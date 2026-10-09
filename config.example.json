@@ -1,0 +1,29 @@
+{
+  "api": {
+    "base_url": "https://open.bigmodel.cn/api/paas/v4",
+    "api_key": "YOUR_BIGMODEL_KEY",
+    "model_correct": "glm-4.5-flash",
+    "model_translate": "glm-4.5-flash",
+    "model_explain": "glm-4.5-air",
+    "temperature": { "correct": 0.1, "translate": 0.25, "explain": 0.5 },
+    "max_tokens": 4096,
+    "timeout": 120
+  },
+  "asr": {
+    "model": "mobiuslabsgmbh/faster-whisper-large-v3-turbo",
+    "device": "cuda",
+    "compute_type": "float16",
+    "cpu_fallback_compute_type": "int8",
+    "beam_size": 5,
+    "language": "en",
+    "vad_filter": true,
+    "condition_on_previous_text": false
+  },
+  "stream": {
+    "chunk_s": 15,
+    "overlap_s": 1.5,
+    "summary_every_n_chunks": 4
+  },
+  "glossary_domains": ["common", "geometry_topology", "algebra_number_theory"],
+  "hotword_prompt_max_terms": 90
+}

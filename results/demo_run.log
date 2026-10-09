@@ -1,0 +1,29 @@
+[chunk 0] asr=0.95s llm=6.24+5.62s changed=0w
+[chunk 1] asr=0.97s llm=7.23+5.77s changed=14w
+[chunk 2] asr=0.94s llm=7.12+6.38s changed=10w
+[chunk 3] asr=0.94s llm=5.44+6.41s changed=2w
+[chunk 4] asr=0.95s llm=5.42+4.4s changed=21w
+[chunk 5] asr=0.87s llm=10.32+5.15s changed=3w
+[chunk 6] asr=0.89s llm=7.33+4.54s changed=2w
+[chunk 7] asr=0.96s llm=7.16+8.46s changed=0w
+[chunk 8] asr=0.89s llm=7.68+7.87s changed=0w
+[chunk 9] asr=0.87s llm=11.65+8.24s changed=4w
+[chunk 10] asr=0.9s llm=7.8+7.45s changed=3w
+[chunk 11] asr=0.9s llm=7.95+8.88s changed=3w
+[chunk 12] asr=0.88s llm=8.13+5.66s changed=9w
+[chunk 13] asr=0.91s llm=3.78+4.61s changed=11w
+[chunk 14] asr=0.04s llm=7.01+6.32s changed=23w
+Traceback (most recent call last):
+  File "D:\math-lecture-interpreter\run_demo.py", line 246, in <module>
+    main()
+  File "D:\math-lecture-interpreter\run_demo.py", line 145, in main
+    rc.add(c["start"], c["end"], fixed)
+  File "D:\math-lecture-interpreter\src\explain.py", line 53, in add
+    self._refresh_summary()
+  File "D:\math-lecture-interpreter\src\explain.py", line 61, in _refresh_summary
+    r = self.glm.chat(self.model, 0.2, [
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\math-lecture-interpreter\src\llm.py", line 48, in chat
+    raise RuntimeError(f"GLM chat failed: {last}")
+RuntimeError: GLM chat failed: 429 rate limited
+EXIT=1

@@ -1,0 +1,192 @@
+{
+  "base": [
+    {
+      "start": 0.0,
+      "end": 15.0,
+      "text": "So what is the general homology theory? So general homology theory is assignment of functors from a category of CW complexes to a category of graded abelian groups. In this assignment you need to satisfy a series of",
+      "asr_seconds": 1.85
+    },
+    {
+      "start": 15.0,
+      "end": 30.0,
+      "text": "are a series of actions. So for example, the homotopy actions, suspension actions, activity actions, and the exactness actions. For the first three actions, these three actions will also hold in our assignment like for example, the homotopy action.",
+      "asr_seconds": 0.94
+    },
+    {
+      "start": 30.0,
+      "end": 45.0,
+      "text": "for example, the homotopy actions hold this because the mu star, the general homology, mu star on x satisfy the homotopy actions, and these suspension actions and aty actions also satisfy.",
+      "asr_seconds": 0.9
+    },
+    {
+      "start": 45.0,
+      "end": 60.0,
+      "text": "However, the problem happens in the first condition about the exactness. So what does mu be exactness? The exactness means if you have a cofiber sequence, x maps to y maps to z in CW complexes.",
+      "asr_seconds": 0.9
+    },
+    {
+      "start": 60.0,
+      "end": 75.0,
+      "text": "Then it will induce a sequence from mu star x tensor r star maps to mu star y tensor r star and maps to mu star z tensor r star and tensor products over mu star. The problem is that these",
+      "asr_seconds": 0.87
+    },
+    {
+      "start": 75.0,
+      "end": 90.0,
+      "text": "The problem is that this sequence might not be exact. So you know. So how to understand the exactness here? So this is just if you consider the exactness from a mu star module.",
+      "asr_seconds": 0.89
+    },
+    {
+      "start": 90.0,
+      "end": 105.0,
+      "text": "to the category of a billion groups from M-module to M-tensor, MU-star, R-star. The exactness of this function is just a means like",
+      "asr_seconds": 0.87
+    },
+    {
+      "start": 105.0,
+      "end": 120.0,
+      "text": "this function is exact. Let's just say if r, if r star, if a flat module over mu star, over mu star, then it is",
+      "asr_seconds": 0.85
+    },
+    {
+      "start": 120.0,
+      "end": 135.0,
+      "text": "exact, then the homology theory we constructed the assignment the assignment we constructed is a truly homology theory. But it seems like but this condition is",
+      "asr_seconds": 0.84
+    },
+    {
+      "start": 135.0,
+      "end": 150.0,
+      "text": "too restrictive. This is because mu star, home to be groups of mu, this is a polynomial ring with c coefficient and infinite generators.",
+      "asr_seconds": 0.85
+    },
+    {
+      "start": 150.0,
+      "end": 165.0,
+      "text": "And actually, the flat module over this polynomial ring is pretty rare. So the flat module over mu star is pretty rare. So this is the two results.",
+      "asr_seconds": 0.85
+    },
+    {
+      "start": 165.0,
+      "end": 180.0,
+      "text": "So this is the two restriction conditions. Can we find a better way to describe the flatness, for example, in different environments to talk about flatness, not just a mu star module?",
+      "asr_seconds": 0.88
+    },
+    {
+      "start": 180.0,
+      "end": 195.0,
+      "text": "This is true. This is because the mu star algebra, the mu star x, so the general homology of the CW complex x is not just the mu star module.",
+      "asr_seconds": 0.85
+    },
+    {
+      "start": 195.0,
+      "end": 210.02,
+      "text": "just a mu star module this is enjoys a rich structure it is actually a co-module over mu star mu so we record",
+      "asr_seconds": 0.82
+    },
+    {
+      "start": 210.0,
+      "end": 210.02,
+      "text": "",
+      "asr_seconds": 0.05
+    }
+  ],
+  "boost": [
+    {
+      "start": 0.0,
+      "end": 15.0,
+      "text": "So, what is the general homology theory? So general homology theory is assignment of functors from a category of CW complexes to a category of graded abelian groups. For this assignment, you need to satisfy a series of",
+      "asr_seconds": 0.95
+    },
+    {
+      "start": 15.0,
+      "end": 30.0,
+      "text": "So, for example, the homotopy actions, suspension actions, additivity actions, and the exactness actions. For the first three actions, these three actions will also hold in our assignment, like, for example, the homotopy action.",
+      "asr_seconds": 0.97
+    },
+    {
+      "start": 30.0,
+      "end": 45.0,
+      "text": "For example, the homotopy actions hold this is because the mu star, the general homology mu star on x satisfy the homotopy actions, and these suspension actions and aty actions also satisfy. However,",
+      "asr_seconds": 0.94
+    },
+    {
+      "start": 45.0,
+      "end": 60.0,
+      "text": "the problem happens in the first condition, about the exactness. So what does mu be exactness? So the exactness means if you have a cofiber sequence, x maps to y maps to z in CW complexes.",
+      "asr_seconds": 0.94
+    },
+    {
+      "start": 60.0,
+      "end": 75.0,
+      "text": "Then it will induce a sequence from MU star X, tensor R star, maps to MU star Y, tensor R star, and maps to MU star Z, tensor R star, and tensor products over MU star. The problem is that these",
+      "asr_seconds": 0.95
+    },
+    {
+      "start": 75.0,
+      "end": 90.0,
+      "text": "The problem is that this sequence might not be exact. So you know, so how to understand the exactness here. So this is just if you consider the exactness from a mu star module.",
+      "asr_seconds": 0.87
+    },
+    {
+      "start": 90.0,
+      "end": 105.0,
+      "text": "To the category of a billion groups from M-module to M-tensor, MU-star, R-star. The exactness of this function is just a means like",
+      "asr_seconds": 0.89
+    },
+    {
+      "start": 105.0,
+      "end": 120.0,
+      "text": "Just means like this function is the exactness, is the exact. Let's just say, just to say if R, if R star, if, if a flat module over a mu star, is over a mu star, then it is,",
+      "asr_seconds": 0.96
+    },
+    {
+      "start": 120.0,
+      "end": 135.0,
+      "text": "exact, then the homology theory we constructed, the assignment, the assignment we constructed is truly a homology theory, but it seems like, but this condition is too",
+      "asr_seconds": 0.89
+    },
+    {
+      "start": 135.0,
+      "end": 150.0,
+      "text": "restrictive. This is because Mu star, home to be groups of Mu, this is a polynomial ring with C coefficient and infinite generators.",
+      "asr_seconds": 0.87
+    },
+    {
+      "start": 150.0,
+      "end": 165.0,
+      "text": "And actually, the best module over this polynomial ring is pretty rare. So the best module over MU star is pretty rare. So this is the two...",
+      "asr_seconds": 0.9
+    },
+    {
+      "start": 165.0,
+      "end": 180.0,
+      "text": "restriction conditions. Can we find a better way to describe the flatness, for example, in different environments to talk about flatness, not just a mu star module.",
+      "asr_seconds": 0.9
+    },
+    {
+      "start": 180.0,
+      "end": 195.0,
+      "text": "This is true. This is because the mu star algebra, the mu star x, so the general homology of the CW complex x is not just the mu star module.",
+      "asr_seconds": 0.88
+    },
+    {
+      "start": 195.0,
+      "end": 210.02,
+      "text": "This is not just a mu star module. This is enjoys a rich structure. It is actually a co-module over mu star mu. So we recall.",
+      "asr_seconds": 0.91
+    },
+    {
+      "start": 210.0,
+      "end": 210.02,
+      "text": "",
+      "asr_seconds": 0.04
+    }
+  ],
+  "asr_info": {
+    "backend": "cuda/float16",
+    "load_seconds": 3.2,
+    "baseline_wall_s": 13.9,
+    "boosted_wall_s": 13.5
+  }
+}
