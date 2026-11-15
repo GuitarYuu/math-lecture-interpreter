@@ -21,9 +21,10 @@ from src.llm import GLM
 from src.explain import RollingContext, LISTENER_PROFILES, explain
 
 EVAL_TERMS = [
-    "Lazard", "Landweber", "Conner", "Floyd", "Lubin", "Tate", "Morava",
-    "Johnson", "Wilson", "Steenrod", "Adams", "Hopkins", "Smith", "Bousfield",
-    "Balmer", "formal group", "Witt", "Kunneth", "p-series", "spectrum",
+    # passage-relevant: this clip reviews the axioms of generalized homology theories, then MU
+    "axiom", "homology", "homotopy", "suspension", "additivity", "exactness",
+    "graded", "tensor", "functor", "CW", "MU", "cohomology", "Whitehead",
+    "spectrum", "category", "natural transformation",
 ]
 
 CORRECT_SYS = (
@@ -46,7 +47,7 @@ def word_diff_count(a, b):
 
 def term_hits(text):
     low = text.lower()
-    return {t: len(re.findall(re.escape(t.lower()), low)) for t in EVAL_TERMS}
+    return {t: len(re.findall(r"\b" + re.escape(t.lower()) + r"\b", low)) for t in EVAL_TERMS}
 
 
 def main():
@@ -114,6 +115,20 @@ def main():
             corrections.append(e)
             print(f"[chunk {i}] cached")
             prev_en = e["llm_fixed"]
+            continue
+        if len(c["text"].split()) < 3:
+            # silent/tail chunk: LLM would fabricate content from context, so pass through untouched
+            corrected.append(c["text"])
+            translate_cn.append("（静音段）")
+            corrections.append({
+                "chunk": i, "raw": c["text"], "deterministic": [],
+                "llm_fixed": c["text"], "llm_seconds": 0.0, "cn": "（静音段）", "cn_seconds": 0.0,
+                "words_changed": 0, "skipped_silent": True,
+            })
+            cache[i] = corrections[-1]
+            with open(cache_path, "w", encoding="utf-8") as f:
+                json.dump(list(cache.values()), f, ensure_ascii=False, indent=1)
+            print(f"[chunk {i}] silent, skip LLM")
             continue
         det_text, det_applied = gl.apply_confusion_rules(c["text"], rules)
         r = glm.chat(mcorr, temp["correct"], [

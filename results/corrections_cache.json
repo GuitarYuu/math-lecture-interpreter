@@ -4,29 +4,55 @@
   "raw": "So, what is the general homology theory? So general homology theory is assignment of functors from a category of CW complexes to a category of graded abelian groups. For this assignment, you need to satisfy a series of",
   "deterministic": [],
   "llm_fixed": "So, what is the general homology theory? So general homology theory is assignment of functors from a category of CW complexes to a category of graded abelian groups. For this assignment, you need to satisfy a series of",
-  "llm_seconds": 6.24,
+  "llm_seconds": 14.8,
   "cn": "那么，什么是广义同调理论呢？广义同调理论是从 CW 复形范畴到分次交换群范畴的函子赋值。对于这个赋值，你需要满足一系列的",
-  "cn_seconds": 5.62,
+  "cn_seconds": 2.46,
   "words_changed": 0
  },
  {
   "chunk": 1,
   "raw": "So, for example, the homotopy actions, suspension actions, additivity actions, and the exactness actions. For the first three actions, these three actions will also hold in our assignment, like, for example, the homotopy action.",
-  "deterministic": [],
+  "deterministic": [
+   [
+    "homotopy actions",
+    "homotopy axioms"
+   ],
+   [
+    "suspension actions",
+    "suspension axioms"
+   ],
+   [
+    "additivity actions",
+    "additivity axioms"
+   ],
+   [
+    "exactness actions",
+    "exactness axioms"
+   ]
+  ],
   "llm_fixed": "So, for example, the homotopy axioms, suspension axioms, additivity axioms, and the exactness axioms. For the first three axioms, these three axioms will also hold in our assignment, like, for example, the homotopy axiom.",
-  "llm_seconds": 7.23,
-  "cn": "例如，同伦公理、悬置公理、加性公理和正合性公理。对于前三个公理，这三个公理在我们的赋值中也成立，例如同伦公理。",
-  "cn_seconds": 5.77,
+  "llm_seconds": 2.75,
+  "cn": "例如，同伦公理、悬置公理、加性公理以及正合性公理。对于前三个公理，这三个公理在我们的赋值中也成立，例如同伦公理。",
+  "cn_seconds": 2.08,
   "words_changed": 14
  },
  {
   "chunk": 2,
   "raw": "For example, the homotopy actions hold this is because the mu star, the general homology mu star on x satisfy the homotopy actions, and these suspension actions and aty actions also satisfy. However,",
-  "deterministic": [],
-  "llm_fixed": "For example, the homotopy axioms hold this is because the mu star, the general homology mu star on x satisfy the homotopy axioms, and these suspension axioms and additivity axioms also satisfy. However,",
-  "llm_seconds": 7.12,
-  "cn": "例如，同伦公理成立，这是因为一般的同调 mu star 在 x 上满足同伦公理，并且这些悬置公理和加性公理也满足。然而，",
-  "cn_seconds": 6.38,
+  "deterministic": [
+   [
+    "homotopy actions",
+    "homotopy axioms"
+   ],
+   [
+    "suspension actions",
+    "suspension axioms"
+   ]
+  ],
+  "llm_fixed": "For example, the homotopy axioms hold this is because the mu star, the general homology mu star on x satisfy the homotopy axioms, and these suspension axioms and exactness axioms also satisfy. However,",
+  "llm_seconds": 19.98,
+  "cn": "例如，同伦公理成立，这是因为一般的同调 mu star 在 x 上满足同伦公理，并且这些悬置公理和正合性公理也满足。然而，",
+  "cn_seconds": 7.19,
   "words_changed": 10
  },
  {
@@ -34,9 +60,9 @@
   "raw": "the problem happens in the first condition, about the exactness. So what does mu be exactness? So the exactness means if you have a cofiber sequence, x maps to y maps to z in CW complexes.",
   "deterministic": [],
   "llm_fixed": "the problem happens in the first condition, about the exactness. So what does μ be exactness? So the exactness means if you have a cofiber sequence, x maps to y maps to z in CW complexes.",
-  "llm_seconds": 5.44,
+  "llm_seconds": 2.11,
   "cn": "问题出现在第一个条件，关于正合性。那么μ的正合性是什么意思呢？正合性意味着如果你有一个余纤维序列，在CW复形中，x映射到y映射到z。",
-  "cn_seconds": 6.41,
+  "cn_seconds": 2.17,
   "words_changed": 2
  },
  {
@@ -44,9 +70,9 @@
   "raw": "Then it will induce a sequence from MU star X, tensor R star, maps to MU star Y, tensor R star, and maps to MU star Z, tensor R star, and tensor products over MU star. The problem is that these",
   "deterministic": [],
   "llm_fixed": "Then it will induce a sequence from MU^* X, tensor R^*, maps to MU^* Y, tensor R^*, and maps to MU^* Z, tensor R^*, and tensor products over MU^*. The problem is that these",
-  "llm_seconds": 5.42,
-  "cn": "那么它将诱导从MU^* X，张量R^*，到MU^* Y，张量R^*，再到MU^* Z，张量R^*的序列，并且在MU^*上进行张量积。问题是这些",
-  "cn_seconds": 4.4,
+  "llm_seconds": 2.67,
+  "cn": "那么它将诱导从MU^* X，张量R^*到MU^* Y，张量R^*，再到MU^* Z，张量R^*的序列，并且在MU^*上进行张量积。问题是这些",
+  "cn_seconds": 2.24,
   "words_changed": 21
  },
  {
@@ -54,9 +80,9 @@
   "raw": "The problem is that this sequence might not be exact. So you know, so how to understand the exactness here. So this is just if you consider the exactness from a mu star module.",
   "deterministic": [],
   "llm_fixed": "The problem is that this sequence might not be exact. So you know, so how to understand the exactness here. So this is just if you consider the exactness from a MU^* module.",
-  "llm_seconds": 10.32,
-  "cn": "问题是这个序列可能不是正合的。所以你知道，那么如何理解这里的正合性。所以这只是如果你从一个MU^*模的角度来考虑正合性。",
-  "cn_seconds": 5.15,
+  "llm_seconds": 1.89,
+  "cn": "问题是这个序列可能不是正合的。所以，你知道，如何理解这里的正合性。所以这只是如果你从一个MU^*模的角度考虑正合性。",
+  "cn_seconds": 1.7,
   "words_changed": 3
  },
  {
@@ -64,29 +90,29 @@
   "raw": "To the category of a billion groups from M-module to M-tensor, MU-star, R-star. The exactness of this function is just a means like",
   "deterministic": [],
   "llm_fixed": "To the category of a billion groups from M-module to M-tensor, MU-star, R-star. The exactness of this functor is just a means like",
-  "llm_seconds": 7.33,
-  "cn": "从 M-模到 M-张量的十亿个群的范畴，MU_星，R_星。这个函子的正合性只是一种手段，比如",
-  "cn_seconds": 4.54,
+  "llm_seconds": 6.43,
+  "cn": "从 M-模到 M-张量的十亿个群的范畴，MU-星，R-星。这个函子的正合性只是一种手段，比如",
+  "cn_seconds": 1.67,
   "words_changed": 2
  },
  {
   "chunk": 7,
   "raw": "Just means like this function is the exactness, is the exact. Let's just say, just to say if R, if R star, if, if a flat module over a mu star, is over a mu star, then it is,",
   "deterministic": [],
-  "llm_fixed": "Just means like this function is the exactness, is the exact. Let's just say, just to say if R, if R star, if, if a flat module over a mu star, is over a mu star, then it is,",
-  "llm_seconds": 7.16,
-  "cn": "只是说这个函数的正合性，是正合的。我们只是说，比如说，如果R，如果R*，如果一个平坦模在μ*上，是在μ*上，那么它是，",
-  "cn_seconds": 8.46,
-  "words_changed": 0
+  "llm_fixed": "Just means like this function is the exactness, is the exact. Let's just say, just to say if R, if R star, if, if a flat module over a MU-star, is over a MU-star, then it is,",
+  "llm_seconds": 2.19,
+  "cn": "只是说这个函数是正合的，是正合的。我们只是说，如果R，如果R*，如果，如果是一个MU*上的平坦模，是在一个MU*上，那么它是，",
+  "cn_seconds": 2.05,
+  "words_changed": 6
  },
  {
   "chunk": 8,
   "raw": "exact, then the homology theory we constructed, the assignment, the assignment we constructed is truly a homology theory, but it seems like, but this condition is too",
   "deterministic": [],
   "llm_fixed": "exact, then the homology theory we constructed, the assignment, the assignment we constructed is truly a homology theory, but it seems like, but this condition is too",
-  "llm_seconds": 7.68,
+  "llm_seconds": 1.63,
   "cn": "精确地说，那么我们构造的同调理论，这个映射，我们构造的这个映射确实是一个同调理论，但看起来，但这个条件太",
-  "cn_seconds": 7.87,
+  "cn_seconds": 1.58,
   "words_changed": 0
  },
  {
@@ -94,9 +120,9 @@
   "raw": "restrictive. This is because Mu star, home to be groups of Mu, this is a polynomial ring with C coefficient and infinite generators.",
   "deterministic": [],
   "llm_fixed": "restrictive. This is because Mu star, homotopy groups of Mu, this is a polynomial ring with C coefficient and infinite generators.",
-  "llm_seconds": 11.65,
+  "llm_seconds": 1.89,
   "cn": "这是限制性的。这是因为 Mu 的同伦群，这是一个以 C 为系数、具有无限生成元的多项式环。",
-  "cn_seconds": 8.24,
+  "cn_seconds": 6.8,
   "words_changed": 4
  },
  {
@@ -104,9 +130,9 @@
   "raw": "And actually, the best module over this polynomial ring is pretty rare. So the best module over MU star is pretty rare. So this is the two...",
   "deterministic": [],
   "llm_fixed": "And actually, the best module over this polynomial ring is pretty rare. So the best module over MU* is pretty rare. So this is the two...",
-  "llm_seconds": 7.8,
-  "cn": "实际上，在这个多项式环上最好的模是非常罕见的。所以在MU*上最好的模也是非常罕见的。这就是这两个...",
-  "cn_seconds": 7.45,
+  "llm_seconds": 8.0,
+  "cn": "实际上，在这个多项式环上最好的模是非常罕见的。所以 MU* 上最好的模也是非常罕见的。这就是这两个...",
+  "cn_seconds": 57.52,
   "words_changed": 3
  },
  {
@@ -114,9 +140,9 @@
   "raw": "restriction conditions. Can we find a better way to describe the flatness, for example, in different environments to talk about flatness, not just a mu star module.",
   "deterministic": [],
   "llm_fixed": "restriction conditions. Can we find a better way to describe the flatness, for example, in different environments to talk about flatness, not just a MU* module.",
-  "llm_seconds": 7.95,
-  "cn": "限制条件。我们能否找到一种更好的方式来描述平坦性，例如在不同的环境中讨论平坦性，而不仅仅是一个MU*模。",
-  "cn_seconds": 8.88,
+  "llm_seconds": 7.34,
+  "cn": "限制条件。我们能否找到一种更好的方式来描述平坦性，例如在不同的环境中讨论平坦性，而不仅仅是 MU* 模。",
+  "cn_seconds": 1.62,
   "words_changed": 3
  },
  {
@@ -124,29 +150,30 @@
   "raw": "This is true. This is because the mu star algebra, the mu star x, so the general homology of the CW complex x is not just the mu star module.",
   "deterministic": [],
   "llm_fixed": "This is true. This is because the MU* algebra, the MU* x, so the general homology of the CW complex x is not just the MU* module.",
-  "llm_seconds": 8.13,
-  "cn": "这是正确的。这是因为 MU* 代数，MU* x，所以 CW 复形 x 的一般同调不仅仅是 MU* 模。",
-  "cn_seconds": 5.66,
+  "llm_seconds": 2.01,
+  "cn": "这是正确的。这是因为 MU* 代数，MU* x，所以 CW 复形 x 的一般同不仅仅是 MU* 模。",
+  "cn_seconds": 2.75,
   "words_changed": 9
  },
  {
   "chunk": 13,
   "raw": "This is not just a mu star module. This is enjoys a rich structure. It is actually a co-module over mu star mu. So we recall.",
   "deterministic": [],
-  "llm_fixed": "This is not just a MU* module. This enjoys a rich structure. It is actually a comodule over MU* MU. So we recall.",
-  "llm_seconds": 3.78,
-  "cn": "这不仅仅是一个MU*模。它拥有丰富的结构。实际上它是MU* MU上的一个余模。所以我们回顾一下。",
-  "cn_seconds": 4.61,
+  "llm_fixed": "This is not just a MU* module. This enjoys a rich structure. It is actually a comodule over MU* MU*. So we recall.",
+  "llm_seconds": 21.02,
+  "cn": "这不仅仅是一个MU*模。它拥有丰富的结构。实际上它是MU* MU*上的一个余模。所以我们回顾一下。",
+  "cn_seconds": 6.28,
   "words_changed": 11
  },
  {
   "chunk": 14,
   "raw": "",
   "deterministic": [],
-  "llm_fixed": "This is not just a MU* module. This enjoys a rich structure. It is actually a comodule over MU* MU. So we recall.",
-  "llm_seconds": 7.01,
-  "cn": "这不仅仅是一个MU*模。它拥有丰富的结构。实际上它是MU* MU上的一个余模。所以我们回顾一下。",
-  "cn_seconds": 6.32,
-  "words_changed": 23
+  "llm_fixed": "",
+  "llm_seconds": 0.0,
+  "cn": "（静音段）",
+  "cn_seconds": 0.0,
+  "words_changed": 0,
+  "skipped_silent": true
  }
 ]

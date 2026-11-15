@@ -1,0 +1,21 @@
+[chunk 0] cached
+[chunk 1] cached
+[chunk 2] cached
+[chunk 3] cached
+[chunk 4] cached
+[chunk 5] cached
+[chunk 6] cached
+[chunk 7] cached
+[chunk 8] cached
+[chunk 9] cached
+[chunk 10] cached
+[chunk 11] cached
+[chunk 12] cached
+[chunk 13] cached
+[chunk 14] cached
+[explain:undergrad_lower] FAILED: GLM chat failed: 429 rate limited
+[explain:grad_allied] FAILED: GLM chat failed: 429 rate limited
+
+[done] results/demo_report.md, results/demo_data.json
+[summary] term hits 0 -> 0; ASR ×0.057, LLM ×0.916 realtime
+EXIT=0

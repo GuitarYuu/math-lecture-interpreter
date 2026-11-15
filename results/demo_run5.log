@@ -1,0 +1,21 @@
+[chunk 0] asr=0.95s llm=14.8+2.46s changed=0w
+[chunk 1] asr=0.97s llm=2.75+2.08s changed=14w
+[chunk 2] asr=0.94s llm=19.98+7.19s changed=10w
+[chunk 3] asr=0.94s llm=2.11+2.17s changed=2w
+[chunk 4] asr=0.95s llm=2.67+2.24s changed=21w
+[chunk 5] asr=0.87s llm=1.89+1.7s changed=3w
+[chunk 6] asr=0.89s llm=6.43+1.67s changed=2w
+[chunk 7] asr=0.96s llm=2.19+2.05s changed=6w
+[chunk 8] asr=0.89s llm=1.63+1.58s changed=0w
+[chunk 9] asr=0.87s llm=1.89+6.8s changed=4w
+[chunk 10] asr=0.9s llm=8.0+57.52s changed=3w
+[chunk 11] asr=0.9s llm=7.34+1.62s changed=3w
+[chunk 12] asr=0.88s llm=2.01+2.75s changed=9w
+[chunk 13] asr=0.91s llm=21.02+6.28s changed=11w
+[chunk 14] silent, skip LLM
+[explain:undergrad_lower] 4.37s
+[explain:grad_allied] 21.09s
+
+[done] results/demo_report.md, results/demo_data.json
+[summary] term hits 52 -> 54; ASR ×0.057, LLM ×0.857 realtime
+EXIT=0
