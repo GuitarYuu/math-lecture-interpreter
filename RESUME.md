@@ -29,6 +29,21 @@ python run_demo.py                # 全新跑
 python run_demo.py --skip-asr results/asr_cache.json   # 复用 ASR 缓存
 ```
 
+## ✅ Phase 3 完成（2026-11-19）：解说面板 panel.py
+浏览器实测三项交互全通过（Gradio 6.20，127.0.0.1:7862）：
+- 载入全部：15 行双语字幕 + 表格 + 自动解说（高年级档内容准确）
+- 点字幕行：围绕该句按需展开（实测点 90s 行，解说正确聚焦张量积函子正合性→平坦模）
+- 画像切换/提问：同 explain 链路（profile.change 改档，ask=focus 追问）
+- 成品截图：results/panel_screenshot.png（答辩素材）
+- 启动：`python panel.py --port 7862`；当前有孤儿实例在跑，重启先 kill python
+
+**实测中抓到两条新误听并入库 known_confusions.json**（术语资产随使用增长的活例证）：
+- `a billion groups`→`abelian groups`（chunk 90s，CN 曾错译"十亿个群"）
+- `best module`→`flat module`（chunk 150s，平坦性语境；⚠️ 全局替换有理论误伤风险，数学语境外复用需复核）
+- 注意：这两条只对未来 ASR 重跑生效，corrections_cache 是旧数据；要刷新须删缓存重跑 run_demo
+
+Gradio 6 坑：launch() 无 show_api 参数；组件更新用返回组件实例（gr.Button(interactive=False)）而非 gr.update
+
 ## 下一步（按课程阶段规划）
 1. 阶段二：问卷发放（问卷 v0.5 已在课程文件夹）+ 23 部讲座全量纠错率对照实验（扩 run_demo 的 term_hits 口径到全片）
 2. 阶段三：解说面板 UI（Gradio mini 窗口）+ 真·实时输入（麦克风/系统声音，借鉴 stream-translator 采集层思路）
