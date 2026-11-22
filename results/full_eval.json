@@ -1,0 +1,844 @@
+{
+ "aggregate": {
+  "n_lectures": 25,
+  "audio_hours": 10.7,
+  "words_base": 138510,
+  "words_boost": 138607,
+  "mishear_base": 222,
+  "mishear_boost": 227,
+  "term_hits_base": 2121,
+  "term_hits_boost": 2120,
+  "distinct_terms_base": 225,
+  "distinct_terms_boost": 227,
+  "mishear_reduction_pct": -2.3,
+  "term_gain_pct": -0.0
+ },
+ "per_lecture": {
+  "BV1SB4y1672f": {
+   "lect": "Chromatic L1",
+   "series": "chromatic",
+   "title": "Cohomology Theories, Brown Representability and K-theory",
+   "words": {
+    "base": 3353,
+    "boost": 3357
+   },
+   "mishear_hits": {
+    "base": 3,
+    "boost": 3
+   },
+   "term_hits_total": {
+    "base": 20,
+    "boost": 20
+   },
+   "distinct_terms": {
+    "base": 3,
+    "boost": 3
+   },
+   "n_eval_terms": 46,
+   "mishears_base_list": [
+    "the junction",
+    "root space"
+   ],
+   "mishears_boost_list": [
+    "the junction",
+    "root space"
+   ],
+   "mishears_eliminated": []
+  },
+  "BV1QW4y1h7BA": {
+   "lect": "Chromatic L2",
+   "series": "chromatic",
+   "title": "Complex Cobordism and Thom Construction",
+   "words": {
+    "base": 3479,
+    "boost": 3484
+   },
+   "mishear_hits": {
+    "base": 9,
+    "boost": 6
+   },
+   "term_hits_total": {
+    "base": 70,
+    "boost": 73
+   },
+   "distinct_terms": {
+    "base": 3,
+    "boost": 3
+   },
+   "n_eval_terms": 46,
+   "mishears_base_list": [
+    "thorn space",
+    "thorn spectrum",
+    "single homology",
+    "direct sound"
+   ],
+   "mishears_boost_list": [
+    "thorn space",
+    "thorn spectrum",
+    "single homology"
+   ],
+   "mishears_eliminated": [
+    "direct sound"
+   ]
+  },
+  "BV18B4y1B7kA": {
+   "lect": "Chromatic L3",
+   "series": "chromatic",
+   "title": "Spectra and Smash Products",
+   "words": {
+    "base": 4651,
+    "boost": 4646
+   },
+   "mishear_hits": {
+    "base": 2,
+    "boost": 2
+   },
+   "term_hits_total": {
+    "base": 54,
+    "boost": 54
+   },
+   "distinct_terms": {
+    "base": 6,
+    "boost": 6
+   },
+   "n_eval_terms": 46,
+   "mishears_base_list": [
+    "the junction",
+    "carries note"
+   ],
+   "mishears_boost_list": [
+    "the junction",
+    "carries note"
+   ],
+   "mishears_eliminated": []
+  },
+  "BV1ae4y1f7Zk": {
+   "lect": "Chromatic L4",
+   "series": "chromatic",
+   "title": "Complex Orientations and Formal Group Laws",
+   "words": {
+    "base": 5446,
+    "boost": 5444
+   },
+   "mishear_hits": {
+    "base": 0,
+    "boost": 0
+   },
+   "term_hits_total": {
+    "base": 33,
+    "boost": 33
+   },
+   "distinct_terms": {
+    "base": 5,
+    "boost": 5
+   },
+   "n_eval_terms": 46,
+   "mishears_base_list": [],
+   "mishears_boost_list": [],
+   "mishears_eliminated": []
+  },
+  "BV1La41157Ho": {
+   "lect": "Chromatic L5",
+   "series": "chromatic",
+   "title": "MU as the Universal Complex-Oriented Cohomology Theory",
+   "words": {
+    "base": 6656,
+    "boost": 6629
+   },
+   "mishear_hits": {
+    "base": 13,
+    "boost": 12
+   },
+   "term_hits_total": {
+    "base": 76,
+    "boost": 78
+   },
+   "distinct_terms": {
+    "base": 5,
+    "boost": 5
+   },
+   "n_eval_terms": 46,
+   "mishears_base_list": [
+    "single homology",
+    "direct sound",
+    "Coachman"
+   ],
+   "mishears_boost_list": [
+    "single homology",
+    "direct sound",
+    "Coachman"
+   ],
+   "mishears_eliminated": []
+  },
+  "BV12a411d7f2": {
+   "lect": "Chromatic L6",
+   "series": "chromatic",
+   "title": "Quillen's Theorem on pi_*MU",
+   "words": {
+    "base": 5770,
+    "boost": 5769
+   },
+   "mishear_hits": {
+    "base": 0,
+    "boost": 0
+   },
+   "term_hits_total": {
+    "base": 102,
+    "boost": 102
+   },
+   "distinct_terms": {
+    "base": 6,
+    "boost": 6
+   },
+   "n_eval_terms": 46,
+   "mishears_base_list": [],
+   "mishears_boost_list": [],
+   "mishears_eliminated": []
+  },
+  "BV1Gd4y1N7cQ": {
+   "lect": "Chromatic L7",
+   "series": "chromatic",
+   "title": "Formal Groups: Heights, p-typical, Honda, BP",
+   "words": {
+    "base": 6189,
+    "boost": 6197
+   },
+   "mishear_hits": {
+    "base": 4,
+    "boost": 7
+   },
+   "term_hits_total": {
+    "base": 108,
+    "boost": 114
+   },
+   "distinct_terms": {
+    "base": 13,
+    "boost": 14
+   },
+   "n_eval_terms": 46,
+   "mishears_base_list": [
+    "dual-signal algebra",
+    "p theory",
+    "chain of ring"
+   ],
+   "mishears_boost_list": [
+    "brown pigeon theorem",
+    "p theory",
+    "MU's blitz",
+    "chain of ring"
+   ],
+   "mishears_eliminated": [
+    "dual-signal algebra"
+   ]
+  },
+  "BV1xT411w7kG": {
+   "lect": "Chromatic L8",
+   "series": "chromatic",
+   "title": "Ring Spectra, Modules & Morava K/E Theories",
+   "words": {
+    "base": 6492,
+    "boost": 6492
+   },
+   "mishear_hits": {
+    "base": 22,
+    "boost": 22
+   },
+   "term_hits_total": {
+    "base": 266,
+    "boost": 266
+   },
+   "distinct_terms": {
+    "base": 10,
+    "boost": 10
+   },
+   "n_eval_terms": 46,
+   "mishears_base_list": [
+    "land wave",
+    "six subcategories",
+    "homotopy actions",
+    "suspension actions",
+    "additivity actions",
+    "exactness actions",
+    "a billion groups",
+    "Moriah",
+    "Lanjing Normal",
+    "Iowa 2022"
+   ],
+   "mishears_boost_list": [
+    "land wave",
+    "six subcategories",
+    "homotopy actions",
+    "suspension actions",
+    "additivity actions",
+    "exactness actions",
+    "a billion groups",
+    "Moriah",
+    "Lanjing Normal",
+    "Iowa 2022"
+   ],
+   "mishears_eliminated": []
+  },
+  "BV1qN4y1F7bS": {
+   "lect": "Chromatic L9",
+   "series": "chromatic",
+   "title": "Thick Subcategories & the Balmer Spectrum",
+   "words": {
+    "base": 4612,
+    "boost": 4643
+   },
+   "mishear_hits": {
+    "base": 6,
+    "boost": 6
+   },
+   "term_hits_total": {
+    "base": 84,
+    "boost": 87
+   },
+   "distinct_terms": {
+    "base": 9,
+    "boost": 10
+   },
+   "n_eval_terms": 46,
+   "mishears_base_list": [
+    "Bomber spectrum",
+    "six subcategories",
+    "tsaritsky"
+   ],
+   "mishears_boost_list": [
+    "Bomber spectrum",
+    "six subcategories",
+    "tsaritsky"
+   ],
+   "mishears_eliminated": []
+  },
+  "BV1rW4y1t7dr": {
+   "lect": "Chromatic L10",
+   "series": "chromatic",
+   "title": "Nilpotence Theorem & Proof of Thick Subcategory Theorem",
+   "words": {
+    "base": 6072,
+    "boost": 6035
+   },
+   "mishear_hits": {
+    "base": 25,
+    "boost": 26
+   },
+   "term_hits_total": {
+    "base": 60,
+    "boost": 60
+   },
+   "distinct_terms": {
+    "base": 5,
+    "boost": 5
+   },
+   "n_eval_terms": 46,
+   "mishears_base_list": [
+    "laser ring",
+    "Bomber spectrum",
+    "six subcategories theorem",
+    "six subcategories",
+    "David Nash",
+    "neoprotence",
+    "neopotence",
+    "single homology"
+   ],
+   "mishears_boost_list": [
+    "laser ring",
+    "Bomber spectrum",
+    "six subcategories theorem",
+    "six subcategories",
+    "David Nash",
+    "neoprotence",
+    "neopotence",
+    "single homology"
+   ],
+   "mishears_eliminated": []
+  },
+  "BV1YU4y167zw": {
+   "lect": "Chromatic L11",
+   "series": "chromatic",
+   "title": "Construction of v_n Self-maps",
+   "words": {
+    "base": 5899,
+    "boost": 5909
+   },
+   "mishear_hits": {
+    "base": 9,
+    "boost": 10
+   },
+   "term_hits_total": {
+    "base": 66,
+    "boost": 68
+   },
+   "distinct_terms": {
+    "base": 6,
+    "boost": 6
+   },
+   "n_eval_terms": 46,
+   "mishears_base_list": [
+    "inspection",
+    "six subcategories",
+    "neopotence",
+    "the junction"
+   ],
+   "mishears_boost_list": [
+    "inspection",
+    "six subcategories",
+    "neopotence",
+    "the junction"
+   ],
+   "mishears_eliminated": []
+  },
+  "BV1vd4y1A7RQ": {
+   "lect": "Chromatic L12",
+   "series": "chromatic",
+   "title": "Bousfield Localization",
+   "words": {
+    "base": 5696,
+    "boost": 5693
+   },
+   "mishear_hits": {
+    "base": 0,
+    "boost": 0
+   },
+   "term_hits_total": {
+    "base": 81,
+    "boost": 79
+   },
+   "distinct_terms": {
+    "base": 6,
+    "boost": 6
+   },
+   "n_eval_terms": 46,
+   "mishears_base_list": [],
+   "mishears_boost_list": [],
+   "mishears_eliminated": []
+  },
+  "BV1fW4y1t7Vx": {
+   "lect": "Chromatic L13",
+   "series": "chromatic",
+   "title": "Monochromatic Layers & Chromatic Convergence",
+   "words": {
+    "base": 6024,
+    "boost": 6047
+   },
+   "mishear_hits": {
+    "base": 5,
+    "boost": 3
+   },
+   "term_hits_total": {
+    "base": 106,
+    "boost": 101
+   },
+   "distinct_terms": {
+    "base": 11,
+    "boost": 11
+   },
+   "n_eval_terms": 46,
+   "mishears_base_list": [
+    "Rabinow",
+    "Moriah",
+    "Iotem",
+    "direct sound"
+   ],
+   "mishears_boost_list": [
+    "Moriah",
+    "direct sound"
+   ],
+   "mishears_eliminated": [
+    "Iotem",
+    "Rabinow"
+   ]
+  },
+  "BV1XW4y1h78A": {
+   "lect": "InfCat L1",
+   "series": "infcat",
+   "title": "Infinity-Category Theory of Infinity-Categories",
+   "words": {
+    "base": 7999,
+    "boost": 8043
+   },
+   "mishear_hits": {
+    "base": 6,
+    "boost": 7
+   },
+   "term_hits_total": {
+    "base": 89,
+    "boost": 79
+   },
+   "distinct_terms": {
+    "base": 8,
+    "boost": 8
+   },
+   "n_eval_terms": 63,
+   "mishears_base_list": [
+    "count complex",
+    "phase operators",
+    "the junction"
+   ],
+   "mishears_boost_list": [
+    "count complex",
+    "phase operators",
+    "the junction"
+   ],
+   "mishears_eliminated": []
+  },
+  "BV1ST411A7eN": {
+   "lect": "InfCat L2",
+   "series": "infcat",
+   "title": "Infinity-Category Theory of Infinity-Categories (II)",
+   "words": {
+    "base": 8114,
+    "boost": 8219
+   },
+   "mishear_hits": {
+    "base": 4,
+    "boost": 10
+   },
+   "term_hits_total": {
+    "base": 45,
+    "boost": 45
+   },
+   "distinct_terms": {
+    "base": 12,
+    "boost": 13
+   },
+   "n_eval_terms": 63,
+   "mishears_base_list": [
+    "Cardone",
+    "concomplex",
+    "phase operators",
+    "standard zero syntax"
+   ],
+   "mishears_boost_list": [
+    "Cardone",
+    "Jake Lewis",
+    "phase operators",
+    "cyclic fibrations",
+    "standard zero syntax",
+    "color of a drawer",
+    "Yoneta",
+    "the junction"
+   ],
+   "mishears_eliminated": [
+    "concomplex"
+   ]
+  },
+  "BV1cU4y1y77V": {
+   "lect": "InfCat L3",
+   "series": "infcat",
+   "title": "Left/Right Fibrations, coCartesian Fibrations & Straightening",
+   "words": {
+    "base": 4957,
+    "boost": 4925
+   },
+   "mishear_hits": {
+    "base": 11,
+    "boost": 11
+   },
+   "term_hits_total": {
+    "base": 32,
+    "boost": 31
+   },
+   "distinct_terms": {
+    "base": 11,
+    "boost": 10
+   },
+   "n_eval_terms": 63,
+   "mishears_base_list": [
+    "half-algebraoid",
+    "Cartesian vibration",
+    "the junction"
+   ],
+   "mishears_boost_list": [
+    "half-algebraoid",
+    "Cartesian vibration",
+    "the junction"
+   ],
+   "mishears_eliminated": []
+  },
+  "BV1dV4y1s727": {
+   "lect": "InfCat L4",
+   "series": "infcat",
+   "title": "Adjoint Functor Theorem, Presentability, Tensor Products",
+   "words": {
+    "base": 6227,
+    "boost": 6225
+   },
+   "mishear_hits": {
+    "base": 8,
+    "boost": 8
+   },
+   "term_hits_total": {
+    "base": 136,
+    "boost": 136
+   },
+   "distinct_terms": {
+    "base": 16,
+    "boost": 16
+   },
+   "n_eval_terms": 63,
+   "mishears_base_list": [
+    "your net embedding",
+    "Cartesian vibration"
+   ],
+   "mishears_boost_list": [
+    "your net embedding",
+    "Cartesian vibration"
+   ],
+   "mishears_eliminated": []
+  },
+  "BV1eB4y1z7Yi": {
+   "lect": "InfCat L5",
+   "series": "infcat",
+   "title": "Stable Infinity-Categories, Stabilization & Tensor Products",
+   "words": {
+    "base": 6558,
+    "boost": 6557
+   },
+   "mishear_hits": {
+    "base": 3,
+    "boost": 3
+   },
+   "term_hits_total": {
+    "base": 254,
+    "boost": 254
+   },
+   "distinct_terms": {
+    "base": 23,
+    "boost": 23
+   },
+   "n_eval_terms": 63,
+   "mishears_base_list": [
+    "a billion groups",
+    "Cartesian vibration",
+    "the junction"
+   ],
+   "mishears_boost_list": [
+    "a billion groups",
+    "Cartesian vibration",
+    "the junction"
+   ],
+   "mishears_eliminated": []
+  },
+  "BV1JB4y1x7bV": {
+   "lect": "InfCat L6",
+   "series": "infcat",
+   "title": "Derived Categories, Triangulated Categories & t-Structures",
+   "words": {
+    "base": 4674,
+    "boost": 4667
+   },
+   "mishear_hits": {
+    "base": 0,
+    "boost": 0
+   },
+   "term_hits_total": {
+    "base": 69,
+    "boost": 69
+   },
+   "distinct_terms": {
+    "base": 10,
+    "boost": 10
+   },
+   "n_eval_terms": 63,
+   "mishears_base_list": [],
+   "mishears_boost_list": [],
+   "mishears_eliminated": []
+  },
+  "BV1LG41157GL": {
+   "lect": "InfCat L7",
+   "series": "infcat",
+   "title": "Monoidal & Symmetric Monoidal Structures",
+   "words": {
+    "base": 5572,
+    "boost": 5593
+   },
+   "mishear_hits": {
+    "base": 20,
+    "boost": 19
+   },
+   "term_hits_total": {
+    "base": 38,
+    "boost": 39
+   },
+   "distinct_terms": {
+    "base": 9,
+    "boost": 9
+   },
+   "n_eval_terms": 63,
+   "mishears_base_list": [
+    "seagull condition",
+    "thin star",
+    "thing star",
+    "Cartesian vibration"
+   ],
+   "mishears_boost_list": [
+    "seagull condition",
+    "thin star",
+    "Cartesian vibration"
+   ],
+   "mishears_eliminated": [
+    "thing star"
+   ]
+  },
+  "BV1se411g7Gu": {
+   "lect": "InfCat L8",
+   "series": "infcat",
+   "title": "Infinity-Operads, Algebras & E_n",
+   "words": {
+    "base": 5406,
+    "boost": 5407
+   },
+   "mishear_hits": {
+    "base": 35,
+    "boost": 35
+   },
+   "term_hits_total": {
+    "base": 77,
+    "boost": 77
+   },
+   "distinct_terms": {
+    "base": 10,
+    "boost": 10
+   },
+   "n_eval_terms": 63,
+   "mishears_base_list": [
+    "thin star",
+    "thing star",
+    "data op",
+    "Cartesian vibration"
+   ],
+   "mishears_boost_list": [
+    "thin star",
+    "thing star",
+    "data op",
+    "Cartesian vibration"
+   ],
+   "mishears_eliminated": []
+  },
+  "BV1Xt4y1E7X6": {
+   "lect": "InfCat L9",
+   "series": "infcat",
+   "title": "Barr-Beck-Lurie Monadicity Theorem",
+   "words": {
+    "base": 4234,
+    "boost": 4226
+   },
+   "mishear_hits": {
+    "base": 8,
+    "boost": 7
+   },
+   "term_hits_total": {
+    "base": 10,
+    "boost": 11
+   },
+   "distinct_terms": {
+    "base": 3,
+    "boost": 3
+   },
+   "n_eval_terms": 63,
+   "mishears_base_list": [
+    "Emily Rowe",
+    "Barbeck",
+    "the junction"
+   ],
+   "mishears_boost_list": [
+    "Emily Rowe",
+    "the junction"
+   ],
+   "mishears_eliminated": [
+    "Barbeck"
+   ]
+  },
+  "BV1Yv4y1c71w": {
+   "lect": "Opening",
+   "series": "chromatic",
+   "title": "Chromatic Homotopy Theory (Jacob Lurie)",
+   "words": {
+    "base": 7039,
+    "boost": 7036
+   },
+   "mishear_hits": {
+    "base": 0,
+    "boost": 0
+   },
+   "term_hits_total": {
+    "base": 151,
+    "boost": 150
+   },
+   "distinct_terms": {
+    "base": 15,
+    "boost": 15
+   },
+   "n_eval_terms": 46,
+   "mishears_base_list": [],
+   "mishears_boost_list": [],
+   "mishears_eliminated": []
+  },
+  "BV1Td4y1P7Rw": {
+   "lect": "Opening",
+   "series": "infcat",
+   "title": "Introduction to Infinity-Categories (David Gepner)",
+   "words": {
+    "base": 5934,
+    "boost": 5933
+   },
+   "mishear_hits": {
+    "base": 28,
+    "boost": 28
+   },
+   "term_hits_total": {
+    "base": 94,
+    "boost": 94
+   },
+   "distinct_terms": {
+    "base": 20,
+    "boost": 20
+   },
+   "n_eval_terms": 63,
+   "mishears_base_list": [
+    "concomplex",
+    "Yoneta",
+    "Cartesian vibration",
+    "Iowa 2022"
+   ],
+   "mishears_boost_list": [
+    "concomplex",
+    "Yoneta",
+    "Cartesian vibration",
+    "Iowa 2022"
+   ],
+   "mishears_eliminated": []
+  },
+  "BV1u14y147Rq": {
+   "lect": "Closing",
+   "series": "chromatic",
+   "title": "Closing Remarks (Jie Wu)",
+   "words": {
+    "base": 1457,
+    "boost": 1431
+   },
+   "mishear_hits": {
+    "base": 1,
+    "boost": 2
+   },
+   "term_hits_total": {
+    "base": 0,
+    "boost": 0
+   },
+   "distinct_terms": {
+    "base": 0,
+    "boost": 0
+   },
+   "n_eval_terms": 46,
+   "mishears_base_list": [
+    "p theory"
+   ],
+   "mishears_boost_list": [
+    "p theory"
+   ],
+   "mishears_eliminated": []
+  }
+ }
+}

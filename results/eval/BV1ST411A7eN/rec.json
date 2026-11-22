@@ -1,0 +1,41 @@
+{
+ "lect": "InfCat L2",
+ "series": "infcat",
+ "title": "Infinity-Category Theory of Infinity-Categories (II)",
+ "words": {
+  "base": 8114,
+  "boost": 8219
+ },
+ "mishear_hits": {
+  "base": 4,
+  "boost": 10
+ },
+ "term_hits_total": {
+  "base": 45,
+  "boost": 45
+ },
+ "distinct_terms": {
+  "base": 12,
+  "boost": 13
+ },
+ "n_eval_terms": 63,
+ "mishears_base_list": [
+  "Cardone",
+  "concomplex",
+  "phase operators",
+  "standard zero syntax"
+ ],
+ "mishears_boost_list": [
+  "Cardone",
+  "Jake Lewis",
+  "phase operators",
+  "cyclic fibrations",
+  "standard zero syntax",
+  "color of a drawer",
+  "Yoneta",
+  "the junction"
+ ],
+ "mishears_eliminated": [
+  "concomplex"
+ ]
+}

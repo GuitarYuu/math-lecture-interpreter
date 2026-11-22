@@ -1,0 +1,36 @@
+{
+ "lect": "InfCat L7",
+ "series": "infcat",
+ "title": "Monoidal & Symmetric Monoidal Structures",
+ "words": {
+  "base": 5572,
+  "boost": 5593
+ },
+ "mishear_hits": {
+  "base": 20,
+  "boost": 19
+ },
+ "term_hits_total": {
+  "base": 38,
+  "boost": 39
+ },
+ "distinct_terms": {
+  "base": 9,
+  "boost": 9
+ },
+ "n_eval_terms": 63,
+ "mishears_base_list": [
+  "seagull condition",
+  "thin star",
+  "thing star",
+  "Cartesian vibration"
+ ],
+ "mishears_boost_list": [
+  "seagull condition",
+  "thin star",
+  "Cartesian vibration"
+ ],
+ "mishears_eliminated": [
+  "thing star"
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "lect": "Chromatic L9",
+ "series": "chromatic",
+ "title": "Thick Subcategories & the Balmer Spectrum",
+ "words": {
+  "base": 4612,
+  "boost": 4643
+ },
+ "mishear_hits": {
+  "base": 6,
+  "boost": 6
+ },
+ "term_hits_total": {
+  "base": 84,
+  "boost": 87
+ },
+ "distinct_terms": {
+  "base": 9,
+  "boost": 10
+ },
+ "n_eval_terms": 46,
+ "mishears_base_list": [
+  "Bomber spectrum",
+  "six subcategories",
+  "tsaritsky"
+ ],
+ "mishears_boost_list": [
+  "Bomber spectrum",
+  "six subcategories",
+  "tsaritsky"
+ ],
+ "mishears_eliminated": []
+}

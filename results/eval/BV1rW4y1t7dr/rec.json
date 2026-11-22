@@ -1,0 +1,43 @@
+{
+ "lect": "Chromatic L10",
+ "series": "chromatic",
+ "title": "Nilpotence Theorem & Proof of Thick Subcategory Theorem",
+ "words": {
+  "base": 6072,
+  "boost": 6035
+ },
+ "mishear_hits": {
+  "base": 25,
+  "boost": 26
+ },
+ "term_hits_total": {
+  "base": 60,
+  "boost": 60
+ },
+ "distinct_terms": {
+  "base": 5,
+  "boost": 5
+ },
+ "n_eval_terms": 46,
+ "mishears_base_list": [
+  "laser ring",
+  "Bomber spectrum",
+  "six subcategories theorem",
+  "six subcategories",
+  "David Nash",
+  "neoprotence",
+  "neopotence",
+  "single homology"
+ ],
+ "mishears_boost_list": [
+  "laser ring",
+  "Bomber spectrum",
+  "six subcategories theorem",
+  "six subcategories",
+  "David Nash",
+  "neoprotence",
+  "neopotence",
+  "single homology"
+ ],
+ "mishears_eliminated": []
+}

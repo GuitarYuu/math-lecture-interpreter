@@ -1,0 +1,31 @@
+{
+ "lect": "Chromatic L3",
+ "series": "chromatic",
+ "title": "Spectra and Smash Products",
+ "words": {
+  "base": 4651,
+  "boost": 4646
+ },
+ "mishear_hits": {
+  "base": 2,
+  "boost": 2
+ },
+ "term_hits_total": {
+  "base": 54,
+  "boost": 54
+ },
+ "distinct_terms": {
+  "base": 6,
+  "boost": 6
+ },
+ "n_eval_terms": 46,
+ "mishears_base_list": [
+  "the junction",
+  "carries note"
+ ],
+ "mishears_boost_list": [
+  "the junction",
+  "carries note"
+ ],
+ "mishears_eliminated": []
+}

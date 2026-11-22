@@ -1,0 +1,30 @@
+{
+  "school": "IWoAT 2022 (chromatic homotopy theory & higher categorical algebra, Fudan SCMS & BIMSA)",
+  "items": [
+    {"bv": "BV1SB4y1672f", "lect": "Chromatic L1",  "title": "Cohomology Theories, Brown Representability and K-theory", "series": "chromatic"},
+    {"bv": "BV1QW4y1h7BA", "lect": "Chromatic L2",  "title": "Complex Cobordism and Thom Construction", "series": "chromatic"},
+    {"bv": "BV18B4y1B7kA", "lect": "Chromatic L3",  "title": "Spectra and Smash Products", "series": "chromatic"},
+    {"bv": "BV1ae4y1f7Zk", "lect": "Chromatic L4",  "title": "Complex Orientations and Formal Group Laws", "series": "chromatic"},
+    {"bv": "BV1La41157Ho", "lect": "Chromatic L5",  "title": "MU as the Universal Complex-Oriented Cohomology Theory", "series": "chromatic"},
+    {"bv": "BV12a411d7f2", "lect": "Chromatic L6",  "title": "Quillen's Theorem on pi_*MU", "series": "chromatic"},
+    {"bv": "BV1Gd4y1N7cQ", "lect": "Chromatic L7",  "title": "Formal Groups: Heights, p-typical, Honda, BP", "series": "chromatic"},
+    {"bv": "BV1xT411w7kG", "lect": "Chromatic L8",  "title": "Ring Spectra, Modules & Morava K/E Theories", "series": "chromatic"},
+    {"bv": "BV1qN4y1F7bS", "lect": "Chromatic L9",  "title": "Thick Subcategories & the Balmer Spectrum", "series": "chromatic"},
+    {"bv": "BV1rW4y1t7dr", "lect": "Chromatic L10", "title": "Nilpotence Theorem & Proof of Thick Subcategory Theorem", "series": "chromatic"},
+    {"bv": "BV1YU4y167zw", "lect": "Chromatic L11", "title": "Construction of v_n Self-maps", "series": "chromatic"},
+    {"bv": "BV1vd4y1A7RQ", "lect": "Chromatic L12", "title": "Bousfield Localization", "series": "chromatic"},
+    {"bv": "BV1fW4y1t7Vx", "lect": "Chromatic L13", "title": "Monochromatic Layers & Chromatic Convergence", "series": "chromatic"},
+    {"bv": "BV1XW4y1h78A", "lect": "InfCat L1",     "title": "Infinity-Category Theory of Infinity-Categories", "series": "infcat"},
+    {"bv": "BV1ST411A7eN", "lect": "InfCat L2",     "title": "Infinity-Category Theory of Infinity-Categories (II)", "series": "infcat"},
+    {"bv": "BV1cU4y1y77V", "lect": "InfCat L3",     "title": "Left/Right Fibrations, coCartesian Fibrations & Straightening", "series": "infcat"},
+    {"bv": "BV1dV4y1s727", "lect": "InfCat L4",     "title": "Adjoint Functor Theorem, Presentability, Tensor Products", "series": "infcat"},
+    {"bv": "BV1eB4y1z7Yi", "lect": "InfCat L5",     "title": "Stable Infinity-Categories, Stabilization & Tensor Products", "series": "infcat"},
+    {"bv": "BV1JB4y1x7bV", "lect": "InfCat L6",     "title": "Derived Categories, Triangulated Categories & t-Structures", "series": "infcat"},
+    {"bv": "BV1LG41157GL", "lect": "InfCat L7",     "title": "Monoidal & Symmetric Monoidal Structures", "series": "infcat"},
+    {"bv": "BV1se411g7Gu", "lect": "InfCat L8",     "title": "Infinity-Operads, Algebras & E_n", "series": "infcat"},
+    {"bv": "BV1Xt4y1E7X6", "lect": "InfCat L9",     "title": "Barr-Beck-Lurie Monadicity Theorem", "series": "infcat"},
+    {"bv": "BV1Yv4y1c71w", "lect": "Opening",       "title": "Chromatic Homotopy Theory (Jacob Lurie)", "series": "chromatic"},
+    {"bv": "BV1Td4y1P7Rw", "lect": "Opening",       "title": "Introduction to Infinity-Categories (David Gepner)", "series": "infcat"},
+    {"bv": "BV1u14y147Rq", "lect": "Closing",       "title": "Closing Remarks (Jie Wu)", "series": "chromatic"}
+  ]
+}

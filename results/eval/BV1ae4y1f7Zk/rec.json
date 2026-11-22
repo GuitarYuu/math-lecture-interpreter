@@ -1,0 +1,25 @@
+{
+ "lect": "Chromatic L4",
+ "series": "chromatic",
+ "title": "Complex Orientations and Formal Group Laws",
+ "words": {
+  "base": 5446,
+  "boost": 5444
+ },
+ "mishear_hits": {
+  "base": 0,
+  "boost": 0
+ },
+ "term_hits_total": {
+  "base": 33,
+  "boost": 33
+ },
+ "distinct_terms": {
+  "base": 5,
+  "boost": 5
+ },
+ "n_eval_terms": 46,
+ "mishears_base_list": [],
+ "mishears_boost_list": [],
+ "mishears_eliminated": []
+}

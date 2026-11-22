@@ -1,0 +1,33 @@
+{
+ "lect": "InfCat L3",
+ "series": "infcat",
+ "title": "Left/Right Fibrations, coCartesian Fibrations & Straightening",
+ "words": {
+  "base": 4957,
+  "boost": 4925
+ },
+ "mishear_hits": {
+  "base": 11,
+  "boost": 11
+ },
+ "term_hits_total": {
+  "base": 32,
+  "boost": 31
+ },
+ "distinct_terms": {
+  "base": 11,
+  "boost": 10
+ },
+ "n_eval_terms": 63,
+ "mishears_base_list": [
+  "half-algebraoid",
+  "Cartesian vibration",
+  "the junction"
+ ],
+ "mishears_boost_list": [
+  "half-algebraoid",
+  "Cartesian vibration",
+  "the junction"
+ ],
+ "mishears_eliminated": []
+}

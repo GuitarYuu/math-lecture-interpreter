@@ -14,7 +14,7 @@
     "timeout": 120
   },
   "asr": {
-    "model": "mobiuslabsgmbh/faster-whisper-large-v3-turbo",
+    "model": "models/turbo",
     "device": "cuda",
     "compute_type": "float16",
     "cpu_fallback_compute_type": "int8",

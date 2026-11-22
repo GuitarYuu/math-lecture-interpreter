@@ -1,0 +1,35 @@
+{
+ "lect": "Chromatic L11",
+ "series": "chromatic",
+ "title": "Construction of v_n Self-maps",
+ "words": {
+  "base": 5899,
+  "boost": 5909
+ },
+ "mishear_hits": {
+  "base": 9,
+  "boost": 10
+ },
+ "term_hits_total": {
+  "base": 66,
+  "boost": 68
+ },
+ "distinct_terms": {
+  "base": 6,
+  "boost": 6
+ },
+ "n_eval_terms": 46,
+ "mishears_base_list": [
+  "inspection",
+  "six subcategories",
+  "neopotence",
+  "the junction"
+ ],
+ "mishears_boost_list": [
+  "inspection",
+  "six subcategories",
+  "neopotence",
+  "the junction"
+ ],
+ "mishears_eliminated": []
+}

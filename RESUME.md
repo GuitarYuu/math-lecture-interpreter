@@ -44,6 +44,20 @@ python run_demo.py --skip-asr results/asr_cache.json   # 复用 ASR 缓存
 
 Gradio 6 坑：launch() 无 show_api 参数；组件更新用返回组件实例（gr.Button(interactive=False)）而非 gr.update
 
+## ✅ 全量对照实验完成（2026-11-22）
+25 讲（IWoAT 2022 全套，17.8h 音频）三路实验，成果 = results/full_eval_report.md：
+- **turbo 全量**：base 误听 222 / boost 227——热词零增益（assets/iwoat_manifest.json 清单；results/eval/<BV>/ 两遍文本+rec.json）
+- **large-v3 抽讲 ×5**：base 28 / boost 32——热词同样无效，但 base 底子好 ~30%（慢 4 倍；results/eval_lv3/）
+- **管线终态抽样（25 讲×2 块）**：已知误听 boost 10 → 规则 0 → 规则+LLM 0，全清（results/pipeline_sample.json）
+- **核心结论**：热词层被证伪（双模型负结果）→ 壁垒=纠错层+规则库；项目书 3.2/3.3 与项目介绍已按此改写
+- 新脚本：batch_eval.py（--model/--tag/--only，断点=txt/rec.json 落盘）、sample_pipeline.py（GLM 抽样，增量缓存）、make_full_report.py
+- 误听规则库 39→106 条（67 条挖自 25 讲修补史）
+
+## 环境事实（2026-11-19 起生效）
+- **C 盘 .cache 被清理，HF 模型缓存全失**；HuggingFace/hf-mirror 均不可达；**ModelScope 大陆直连 OK（~2.5MB/s）**
+- 模型已重建到 D 盘：models/turbo（1.6GB）、models/large-v3（3.1GB），config.asr.model="models/turbo"；.gitignore 已含 models/
+- B 站全片音频下载 ~2.4MB/s 稳定；media/full/*.wav 共 ~2GB（25 讲 16k wav+m4a）
+
 ## 下一步（按课程阶段规划）
 1. 阶段二：问卷发放（问卷 v0.5 已在课程文件夹）+ 23 部讲座全量纠错率对照实验（扩 run_demo 的 term_hits 口径到全片）
 2. 阶段三：解说面板 UI（Gradio mini 窗口）+ 真·实时输入（麦克风/系统声音，借鉴 stream-translator 采集层思路）

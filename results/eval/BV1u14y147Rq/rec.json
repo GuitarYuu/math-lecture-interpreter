@@ -1,0 +1,29 @@
+{
+ "lect": "Closing",
+ "series": "chromatic",
+ "title": "Closing Remarks (Jie Wu)",
+ "words": {
+  "base": 1457,
+  "boost": 1431
+ },
+ "mishear_hits": {
+  "base": 1,
+  "boost": 2
+ },
+ "term_hits_total": {
+  "base": 0,
+  "boost": 0
+ },
+ "distinct_terms": {
+  "base": 0,
+  "boost": 0
+ },
+ "n_eval_terms": 46,
+ "mishears_base_list": [
+  "p theory"
+ ],
+ "mishears_boost_list": [
+  "p theory"
+ ],
+ "mishears_eliminated": []
+}

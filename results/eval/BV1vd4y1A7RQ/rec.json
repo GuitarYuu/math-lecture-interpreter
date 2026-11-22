@@ -1,0 +1,25 @@
+{
+ "lect": "Chromatic L12",
+ "series": "chromatic",
+ "title": "Bousfield Localization",
+ "words": {
+  "base": 5696,
+  "boost": 5693
+ },
+ "mishear_hits": {
+  "base": 0,
+  "boost": 0
+ },
+ "term_hits_total": {
+  "base": 81,
+  "boost": 79
+ },
+ "distinct_terms": {
+  "base": 6,
+  "boost": 6
+ },
+ "n_eval_terms": 46,
+ "mishears_base_list": [],
+ "mishears_boost_list": [],
+ "mishears_eliminated": []
+}

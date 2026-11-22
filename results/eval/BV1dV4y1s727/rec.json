@@ -1,0 +1,31 @@
+{
+ "lect": "InfCat L4",
+ "series": "infcat",
+ "title": "Adjoint Functor Theorem, Presentability, Tensor Products",
+ "words": {
+  "base": 6227,
+  "boost": 6225
+ },
+ "mishear_hits": {
+  "base": 8,
+  "boost": 8
+ },
+ "term_hits_total": {
+  "base": 136,
+  "boost": 136
+ },
+ "distinct_terms": {
+  "base": 16,
+  "boost": 16
+ },
+ "n_eval_terms": 63,
+ "mishears_base_list": [
+  "your net embedding",
+  "Cartesian vibration"
+ ],
+ "mishears_boost_list": [
+  "your net embedding",
+  "Cartesian vibration"
+ ],
+ "mishears_eliminated": []
+}

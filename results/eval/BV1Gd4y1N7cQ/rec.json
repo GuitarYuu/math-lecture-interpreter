@@ -1,0 +1,36 @@
+{
+ "lect": "Chromatic L7",
+ "series": "chromatic",
+ "title": "Formal Groups: Heights, p-typical, Honda, BP",
+ "words": {
+  "base": 6189,
+  "boost": 6197
+ },
+ "mishear_hits": {
+  "base": 4,
+  "boost": 7
+ },
+ "term_hits_total": {
+  "base": 108,
+  "boost": 114
+ },
+ "distinct_terms": {
+  "base": 13,
+  "boost": 14
+ },
+ "n_eval_terms": 46,
+ "mishears_base_list": [
+  "dual-signal algebra",
+  "p theory",
+  "chain of ring"
+ ],
+ "mishears_boost_list": [
+  "brown pigeon theorem",
+  "p theory",
+  "MU's blitz",
+  "chain of ring"
+ ],
+ "mishears_eliminated": [
+  "dual-signal algebra"
+ ]
+}

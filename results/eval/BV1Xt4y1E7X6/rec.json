@@ -1,0 +1,34 @@
+{
+ "lect": "InfCat L9",
+ "series": "infcat",
+ "title": "Barr-Beck-Lurie Monadicity Theorem",
+ "words": {
+  "base": 4234,
+  "boost": 4226
+ },
+ "mishear_hits": {
+  "base": 8,
+  "boost": 7
+ },
+ "term_hits_total": {
+  "base": 10,
+  "boost": 11
+ },
+ "distinct_terms": {
+  "base": 3,
+  "boost": 3
+ },
+ "n_eval_terms": 63,
+ "mishears_base_list": [
+  "Emily Rowe",
+  "Barbeck",
+  "the junction"
+ ],
+ "mishears_boost_list": [
+  "Emily Rowe",
+  "the junction"
+ ],
+ "mishears_eliminated": [
+  "Barbeck"
+ ]
+}

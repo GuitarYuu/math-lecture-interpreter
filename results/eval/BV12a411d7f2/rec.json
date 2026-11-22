@@ -1,0 +1,25 @@
+{
+ "lect": "Chromatic L6",
+ "series": "chromatic",
+ "title": "Quillen's Theorem on pi_*MU",
+ "words": {
+  "base": 5770,
+  "boost": 5769
+ },
+ "mishear_hits": {
+  "base": 0,
+  "boost": 0
+ },
+ "term_hits_total": {
+  "base": 102,
+  "boost": 102
+ },
+ "distinct_terms": {
+  "base": 6,
+  "boost": 6
+ },
+ "n_eval_terms": 46,
+ "mishears_base_list": [],
+ "mishears_boost_list": [],
+ "mishears_eliminated": []
+}

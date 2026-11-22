@@ -1,0 +1,35 @@
+{
+ "lect": "InfCat L8",
+ "series": "infcat",
+ "title": "Infinity-Operads, Algebras & E_n",
+ "words": {
+  "base": 5406,
+  "boost": 5407
+ },
+ "mishear_hits": {
+  "base": 35,
+  "boost": 35
+ },
+ "term_hits_total": {
+  "base": 77,
+  "boost": 77
+ },
+ "distinct_terms": {
+  "base": 10,
+  "boost": 10
+ },
+ "n_eval_terms": 63,
+ "mishears_base_list": [
+  "thin star",
+  "thing star",
+  "data op",
+  "Cartesian vibration"
+ ],
+ "mishears_boost_list": [
+  "thin star",
+  "thing star",
+  "data op",
+  "Cartesian vibration"
+ ],
+ "mishears_eliminated": []
+}

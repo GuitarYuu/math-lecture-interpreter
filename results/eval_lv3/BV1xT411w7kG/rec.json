@@ -1,0 +1,38 @@
+{
+ "lect": "Chromatic L8",
+ "series": "chromatic",
+ "title": "Ring Spectra, Modules & Morava K/E Theories",
+ "words": {
+  "base": 6511,
+  "boost": 6515
+ },
+ "mishear_hits": {
+  "base": 11,
+  "boost": 12
+ },
+ "term_hits_total": {
+  "base": 274,
+  "boost": 267
+ },
+ "distinct_terms": {
+  "base": 10,
+  "boost": 11
+ },
+ "n_eval_terms": 46,
+ "mishears_base_list": [
+  "land wave",
+  "homotopy actions",
+  "suspension actions",
+  "a billion groups",
+  "Iowa 2022"
+ ],
+ "mishears_boost_list": [
+  "land wave",
+  "p theory",
+  "homotopy actions",
+  "suspension actions",
+  "a billion groups",
+  "Iowa 2022"
+ ],
+ "mishears_eliminated": []
+}

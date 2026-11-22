@@ -1,0 +1,36 @@
+{
+ "lect": "Chromatic L13",
+ "series": "chromatic",
+ "title": "Monochromatic Layers & Chromatic Convergence",
+ "words": {
+  "base": 6024,
+  "boost": 6047
+ },
+ "mishear_hits": {
+  "base": 5,
+  "boost": 3
+ },
+ "term_hits_total": {
+  "base": 106,
+  "boost": 101
+ },
+ "distinct_terms": {
+  "base": 11,
+  "boost": 11
+ },
+ "n_eval_terms": 46,
+ "mishears_base_list": [
+  "Rabinow",
+  "Moriah",
+  "Iotem",
+  "direct sound"
+ ],
+ "mishears_boost_list": [
+  "Moriah",
+  "direct sound"
+ ],
+ "mishears_eliminated": [
+  "Iotem",
+  "Rabinow"
+ ]
+}

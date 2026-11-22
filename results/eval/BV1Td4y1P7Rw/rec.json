@@ -1,0 +1,35 @@
+{
+ "lect": "Opening",
+ "series": "infcat",
+ "title": "Introduction to Infinity-Categories (David Gepner)",
+ "words": {
+  "base": 5934,
+  "boost": 5933
+ },
+ "mishear_hits": {
+  "base": 28,
+  "boost": 28
+ },
+ "term_hits_total": {
+  "base": 94,
+  "boost": 94
+ },
+ "distinct_terms": {
+  "base": 20,
+  "boost": 20
+ },
+ "n_eval_terms": 63,
+ "mishears_base_list": [
+  "concomplex",
+  "Yoneta",
+  "Cartesian vibration",
+  "Iowa 2022"
+ ],
+ "mishears_boost_list": [
+  "concomplex",
+  "Yoneta",
+  "Cartesian vibration",
+  "Iowa 2022"
+ ],
+ "mishears_eliminated": []
+}

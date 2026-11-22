@@ -1,0 +1,31 @@
+[asr] model loaded in 7s
+[BV1La41157Ho] base 6701w in 291s
+[BV1La41157Ho] boost 6710w in 321s
+[BV1La41157Ho] DONE mishear 10->13 terms 82->84
+[BV1xT411w7kG] base 6511w in 304s
+[BV1xT411w7kG] boost 6515w in 283s
+[BV1xT411w7kG] DONE mishear 11->12 terms 274->267
+[BV1vd4y1A7RQ] base 5775w in 214s
+[BV1vd4y1A7RQ] boost 5713w in 222s
+[BV1vd4y1A7RQ] DONE mishear 0->0 terms 75->74
+[BV1XW4y1h78A] base 7888w in 274s
+[BV1XW4y1h78A] boost 7932w in 268s
+[BV1XW4y1h78A] DONE mishear 7->7 terms 88->87
+[BV1Yv4y1c71w] base 7020w in 227s
+[BV1Yv4y1c71w] boost 7017w in 260s
+[BV1Yv4y1c71w] DONE mishear 0->0 terms 148->148
+{
+ "n_lectures": 5,
+ "audio_hours": 2.6,
+ "words_base": 33895,
+ "words_boost": 33887,
+ "mishear_base": 28,
+ "mishear_boost": 32,
+ "term_hits_base": 667,
+ "term_hits_boost": 660,
+ "distinct_terms_base": 45,
+ "distinct_terms_boost": 46,
+ "mishear_reduction_pct": -14.3,
+ "term_gain_pct": -1.0
+}
+EXIT=0

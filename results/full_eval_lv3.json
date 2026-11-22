@@ -1,0 +1,172 @@
+{
+ "aggregate": {
+  "n_lectures": 5,
+  "audio_hours": 2.6,
+  "words_base": 33895,
+  "words_boost": 33887,
+  "mishear_base": 28,
+  "mishear_boost": 32,
+  "term_hits_base": 667,
+  "term_hits_boost": 660,
+  "distinct_terms_base": 45,
+  "distinct_terms_boost": 46,
+  "mishear_reduction_pct": -14.3,
+  "term_gain_pct": -1.0
+ },
+ "per_lecture": {
+  "BV1La41157Ho": {
+   "lect": "Chromatic L5",
+   "series": "chromatic",
+   "title": "MU as the Universal Complex-Oriented Cohomology Theory",
+   "words": {
+    "base": 6701,
+    "boost": 6710
+   },
+   "mishear_hits": {
+    "base": 10,
+    "boost": 13
+   },
+   "term_hits_total": {
+    "base": 82,
+    "boost": 84
+   },
+   "distinct_terms": {
+    "base": 6,
+    "boost": 6
+   },
+   "n_eval_terms": 46,
+   "mishears_base_list": [
+    "inspection",
+    "single homology",
+    "direct sound",
+    "Coachman"
+   ],
+   "mishears_boost_list": [
+    "inspection",
+    "single homology",
+    "direct sound",
+    "Coachman"
+   ],
+   "mishears_eliminated": []
+  },
+  "BV1xT411w7kG": {
+   "lect": "Chromatic L8",
+   "series": "chromatic",
+   "title": "Ring Spectra, Modules & Morava K/E Theories",
+   "words": {
+    "base": 6511,
+    "boost": 6515
+   },
+   "mishear_hits": {
+    "base": 11,
+    "boost": 12
+   },
+   "term_hits_total": {
+    "base": 274,
+    "boost": 267
+   },
+   "distinct_terms": {
+    "base": 10,
+    "boost": 11
+   },
+   "n_eval_terms": 46,
+   "mishears_base_list": [
+    "land wave",
+    "homotopy actions",
+    "suspension actions",
+    "a billion groups",
+    "Iowa 2022"
+   ],
+   "mishears_boost_list": [
+    "land wave",
+    "p theory",
+    "homotopy actions",
+    "suspension actions",
+    "a billion groups",
+    "Iowa 2022"
+   ],
+   "mishears_eliminated": []
+  },
+  "BV1vd4y1A7RQ": {
+   "lect": "Chromatic L12",
+   "series": "chromatic",
+   "title": "Bousfield Localization",
+   "words": {
+    "base": 5775,
+    "boost": 5713
+   },
+   "mishear_hits": {
+    "base": 0,
+    "boost": 0
+   },
+   "term_hits_total": {
+    "base": 75,
+    "boost": 74
+   },
+   "distinct_terms": {
+    "base": 5,
+    "boost": 5
+   },
+   "n_eval_terms": 46,
+   "mishears_base_list": [],
+   "mishears_boost_list": [],
+   "mishears_eliminated": []
+  },
+  "BV1XW4y1h78A": {
+   "lect": "InfCat L1",
+   "series": "infcat",
+   "title": "Infinity-Category Theory of Infinity-Categories",
+   "words": {
+    "base": 7888,
+    "boost": 7932
+   },
+   "mishear_hits": {
+    "base": 7,
+    "boost": 7
+   },
+   "term_hits_total": {
+    "base": 88,
+    "boost": 87
+   },
+   "distinct_terms": {
+    "base": 10,
+    "boost": 10
+   },
+   "n_eval_terms": 63,
+   "mishears_base_list": [
+    "count complex",
+    "phase operators"
+   ],
+   "mishears_boost_list": [
+    "count complex",
+    "phase operators"
+   ],
+   "mishears_eliminated": []
+  },
+  "BV1Yv4y1c71w": {
+   "lect": "Opening",
+   "series": "chromatic",
+   "title": "Chromatic Homotopy Theory (Jacob Lurie)",
+   "words": {
+    "base": 7020,
+    "boost": 7017
+   },
+   "mishear_hits": {
+    "base": 0,
+    "boost": 0
+   },
+   "term_hits_total": {
+    "base": 148,
+    "boost": 148
+   },
+   "distinct_terms": {
+    "base": 14,
+    "boost": 14
+   },
+   "n_eval_terms": 46,
+   "mishears_base_list": [],
+   "mishears_boost_list": [],
+   "mishears_eliminated": []
+  }
+ }
+}

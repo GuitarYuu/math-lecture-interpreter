@@ -1,0 +1,31 @@
+{
+ "lect": "Chromatic L1",
+ "series": "chromatic",
+ "title": "Cohomology Theories, Brown Representability and K-theory",
+ "words": {
+  "base": 3353,
+  "boost": 3357
+ },
+ "mishear_hits": {
+  "base": 3,
+  "boost": 3
+ },
+ "term_hits_total": {
+  "base": 20,
+  "boost": 20
+ },
+ "distinct_terms": {
+  "base": 3,
+  "boost": 3
+ },
+ "n_eval_terms": 46,
+ "mishears_base_list": [
+  "the junction",
+  "root space"
+ ],
+ "mishears_boost_list": [
+  "the junction",
+  "root space"
+ ],
+ "mishears_eliminated": []
+}

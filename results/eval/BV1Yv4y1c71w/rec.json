@@ -1,0 +1,25 @@
+{
+ "lect": "Opening",
+ "series": "chromatic",
+ "title": "Chromatic Homotopy Theory (Jacob Lurie)",
+ "words": {
+  "base": 7039,
+  "boost": 7036
+ },
+ "mishear_hits": {
+  "base": 0,
+  "boost": 0
+ },
+ "term_hits_total": {
+  "base": 151,
+  "boost": 150
+ },
+ "distinct_terms": {
+  "base": 15,
+  "boost": 15
+ },
+ "n_eval_terms": 46,
+ "mishears_base_list": [],
+ "mishears_boost_list": [],
+ "mishears_eliminated": []
+}

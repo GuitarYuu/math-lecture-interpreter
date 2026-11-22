@@ -1,0 +1,33 @@
+[asr] model loaded in 2s
+WARNING: Your yt-dlp version (2026.07.04) is older than 90 days!
+         It is strongly recommended to always use the latest version.
+         You installed yt-dlp with pip or using the wheel from PyPi; Use that to update.
+         To suppress this warning, add --no-update to your command/config.
+[BiliBili] Extracting URL: https://www.bilibili.com/video/BV1La41157Ho
+[BiliBili] 1La41157Ho: Downloading webpage
+[BiliBili] BV1La41157Ho: Extracting videos in anthology
+[BiliBili] BV1La41157Ho: Downloading wbi sign
+[BiliBili] BV1La41157Ho: Downloading video formats for cid 807851353
+[BiliBili] Format(s) 4K 超高清 are missing; you have to become a premium member to download them. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies
+[BiliBili] 217238254: Extracting chapters
+[info] BV1La41157Ho: Downloading 1 format(s): 30280
+[download] Destination: D:\math-lecture-interpreter\media\full\BV1La41157Ho.m4a
+[download]   0.0% of   65.80MiB at  Unknown B/s ETA Unknown[download]   0.0% of   65.80MiB at  Unknown B/s ETA Unknown[download]   0.0% of   65.80MiB at  Unknown B/s ETA Unknown[download]   0.0% of   65.80MiB at    7.32MiB/s ETA 00:08  [download]   0.0% of   65.80MiB at   10.09MiB/s ETA 00:06[download]   0.1% of   65.80MiB at    7.54MiB/s ETA 00:08[download]   0.2% of   65.80MiB at    3.36MiB/s ETA 00:19[download]   0.4% of   65.80MiB at    4.24MiB/s ETA 00:15[download]   0.8% of   65.80MiB at    5.17MiB/s ETA 00:12[download]   1.5% of   65.80MiB at    5.36MiB/s ETA 00:12[download]   3.0% of   65.80MiB at    4.68MiB/s ETA 00:13[download]   6.1% of   65.80MiB at    3.15MiB/s ETA 00:19[download]   9.7% of   65.80MiB at    2.81MiB/s ETA 00:21[download]  13.3% of   65.80MiB at    2.68MiB/s ETA 00:21[download]  16.9% of   65.80MiB at    2.61MiB/s ETA 00:20[download]  20.6% of   65.80MiB at    2.57MiB/s ETA 00:20[download]  24.2% of   65.80MiB at    2.54MiB/s ETA 00:19[download]  27.8% of   65.80MiB at    2.52MiB/s ETA 00:18[download]  31.5% of   65.80MiB at    2.50MiB/s ETA 00:18[download]  35.1% of   65.80MiB at    2.49MiB/s ETA 00:17[download]  38.7% of   65.80MiB at    2.48MiB/s ETA 00:16[download]  42.3% of   65.80MiB at    2.47MiB/s ETA 00:15[download]  45.9% of   65.80MiB at    2.46MiB/s ETA 00:14[download]  49.6% of   65.80MiB at    2.46MiB/s ETA 00:13[download]  53.2% of   65.80MiB at    2.45MiB/s ETA 00:12[download]  56.8% of   65.80MiB at    2.45MiB/s ETA 00:11[download]  60.4% of   65.80MiB at    2.45MiB/s ETA 00:10[download]  64.1% of   65.80MiB at    2.44MiB/s ETA 00:09[download]  67.7% of   65.80MiB at    2.44MiB/s ETA 00:08[download]  71.3% of   65.80MiB at    2.44MiB/s ETA 00:07[download]  74.9% of   65.80MiB at    2.43MiB/s ETA 00:06[download]  78.6% of   65.80MiB at    2.43MiB/s ETA 00:05[download]  82.2% of   65.80MiB at    2.43MiB/s ETA 00:04[download]  85.8% of   65.80MiB at    2.42MiB/s ETA 00:03[download]  89.2% of   65.80MiB at    2.43MiB/s ETA 00:02[download]  93.1% of   65.80MiB at    2.42MiB/s ETA 00:01[download]  96.8% of   65.80MiB at    2.42MiB/s ETA 00:00[download] 100.0% of   65.80MiB at    2.42MiB/s ETA 00:00[download] 100% of   65.80MiB in 00:00:27 at 2.40MiB/s   
+[BV1La41157Ho] base 6656w in 63s
+[BV1La41157Ho] boost 6629w in 63s
+[BV1La41157Ho] DONE mishear 13->12 terms 45->45
+{
+ "n_lectures": 1,
+ "audio_hours": 0.5,
+ "words_base": 6656,
+ "words_boost": 6629,
+ "mishear_base": 13,
+ "mishear_boost": 12,
+ "term_hits_base": 45,
+ "term_hits_boost": 45,
+ "distinct_terms_base": 4,
+ "distinct_terms_boost": 4,
+ "mishear_reduction_pct": 7.7,
+ "term_gain_pct": 0.0
+}
+EXIT=0

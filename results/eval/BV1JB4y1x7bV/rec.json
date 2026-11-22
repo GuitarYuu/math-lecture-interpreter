@@ -1,0 +1,25 @@
+{
+ "lect": "InfCat L6",
+ "series": "infcat",
+ "title": "Derived Categories, Triangulated Categories & t-Structures",
+ "words": {
+  "base": 4674,
+  "boost": 4667
+ },
+ "mishear_hits": {
+  "base": 0,
+  "boost": 0
+ },
+ "term_hits_total": {
+  "base": 69,
+  "boost": 69
+ },
+ "distinct_terms": {
+  "base": 10,
+  "boost": 10
+ },
+ "n_eval_terms": 63,
+ "mishears_base_list": [],
+ "mishears_boost_list": [],
+ "mishears_eliminated": []
+}

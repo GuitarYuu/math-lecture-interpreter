@@ -1,0 +1,35 @@
+{
+ "lect": "Chromatic L5",
+ "series": "chromatic",
+ "title": "MU as the Universal Complex-Oriented Cohomology Theory",
+ "words": {
+  "base": 6701,
+  "boost": 6710
+ },
+ "mishear_hits": {
+  "base": 10,
+  "boost": 13
+ },
+ "term_hits_total": {
+  "base": 82,
+  "boost": 84
+ },
+ "distinct_terms": {
+  "base": 6,
+  "boost": 6
+ },
+ "n_eval_terms": 46,
+ "mishears_base_list": [
+  "inspection",
+  "single homology",
+  "direct sound",
+  "Coachman"
+ ],
+ "mishears_boost_list": [
+  "inspection",
+  "single homology",
+  "direct sound",
+  "Coachman"
+ ],
+ "mishears_eliminated": []
+}

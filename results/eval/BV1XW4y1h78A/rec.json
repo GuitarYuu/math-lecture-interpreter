@@ -1,0 +1,33 @@
+{
+ "lect": "InfCat L1",
+ "series": "infcat",
+ "title": "Infinity-Category Theory of Infinity-Categories",
+ "words": {
+  "base": 7999,
+  "boost": 8043
+ },
+ "mishear_hits": {
+  "base": 6,
+  "boost": 7
+ },
+ "term_hits_total": {
+  "base": 89,
+  "boost": 79
+ },
+ "distinct_terms": {
+  "base": 8,
+  "boost": 8
+ },
+ "n_eval_terms": 63,
+ "mishears_base_list": [
+  "count complex",
+  "phase operators",
+  "the junction"
+ ],
+ "mishears_boost_list": [
+  "count complex",
+  "phase operators",
+  "the junction"
+ ],
+ "mishears_eliminated": []
+}

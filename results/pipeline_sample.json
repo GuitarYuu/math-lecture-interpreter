@@ -1,0 +1,749 @@
+{
+ "BV1SB4y1672f": {
+  "blocks": [
+   {
+    "boost_text": "Okay, let's start our next talk. Our next speaker is Ma Si-Hau from the University of Notre Dame. He will give the first lecture on chromatic homotopy theory. Okay, so that's for introducing and that's for inviting me to this conference. So today I'm going to give the talk about the cohomology theories, Brown representability, and K-theory. So for the introduction, we know that the singular cohomology theory and the singular cohomology theory is the essential objects in the algebraic topology which gives some important algebraic invariants of topological spaces. So in the 20th century many people find out more mathematical objects that that behaves very similar, like the homology, like the singular homology and singular cohomology, which turns out",
+    "deterministic_applied": [],
+    "llm_fixed": "Okay, let's start our next talk. Our next speaker is Ma Si-Hau from the University of Notre Dame. He will give the first lecture on chromatic homotopy theory. Okay, so that's for introducing and that's for inviting me to this conference. So today I'm going to give the talk about the cohomology theories, Brown representability, and K-theory. So for the introduction, we know that the singular cohomology theory and the singular cohomology theory is the essential objects in the algebraic topology which gives some important algebraic invariants of topological spaces. So in the 20th century many people find out more mathematical objects that that behaves very similar, like the homology, like the singular homology and singular cohomology, which turns out",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   },
+   {
+    "boost_text": "when restricted to the connected homotopic category of quanti-connected spaces, is representable, so that, as before, every factor HN is representable. So if we unpack the definition of the representability. So this tells us that for cohomology theory, Hn delta N, we can always find the pointy CW complex Yn in Hs star, such that, The HN of X is isomorphic to the home set from X to YN, which by definition is isomorphic to the pi knot of base point-preserving maps from X to YN. So that's the information that the functus HN gives us. And there's also the natural isomorphisms delta N from HN to HN plus 1 composite suspension. So this map, this natural isomorphism induces the",
+    "deterministic_applied": [],
+    "llm_fixed": "when restricted to the connected homotopy category of pointed-connected spaces, is representable, so that, as before, every factor HN is representable. So if we unpack the definition of the representability. So this tells us that for cohomology theory, Hn delta N, we can always find the pointed CW complex Yn in Hs star, such that, The HN of X is isomorphic to the hom set from X to YN, which by definition is isomorphic to the pi_n of base point-preserving maps from X to YN. So that's the information that the functor HN gives us. And there's also the natural isomorphisms delta N from HN to HN plus 1 composite suspension. So this map, this natural isomorphism induces the",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   }
+  ],
+  "mishear": {
+   "base": 3,
+   "boost_full": 3
+  }
+ },
+ "BV1QW4y1h7BA": {
+  "blocks": [
+   {
+    "boost_text": "Today is Chromatic Lecture 2, and our speaker is Sihau Ma. He will tell us about the complex cobordism, complex cobordism, complex cobordism, and time construction. Okay, so thanks for introducing. So today I'll talk about complex cobordisms. And before that, I would like to give a brief introduction to spectra, since it will be needed in my talks. So I will not dig into the homotomy theory of spectra, which will be the main topics of the talks for the following days. So to introduce the spectra, we recall that yesterday I talked about the brown representability that tells us that every cohomology theory can be represented by a omega spectrum. So it is natural to ask if one",
+    "deterministic_applied": [],
+    "llm_fixed": "Today is Chromatic Lecture 2, and our speaker is Sihau Ma. He will tell us about the complex cobordism, complex cobordism, complex cobordism, and S-construction. Okay, so thanks for introducing. So today I'll talk about complex cobordisms. And before that, I would like to give a brief introduction to spectra, since it will be needed in my talks. So I will not dig into the homotopy theory of spectra, which will be the main topics of the talks for the following days. So to introduce the spectra, we recall that yesterday I talked about the brown representability that tells us that every cohomology theory can be represented by a omega spectrum. So it is natural to ask if one",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   },
+   {
+    "boost_text": "X to be O and another map from B to B0, which is a vibration, and we factor V, it's a factorization of V along the Ksi. So that this will be called a Ksi structure on the vector bundle. And it is worth noting that, so if the KSI is taken to be the identity map of the identity map of BO, then it actually gives nothing, no additional structure. But if psi is the map from BsO to Bo, then it actually gives us the orientation of the vector bundle. and if b is taken to be bu, this map will give us the stable complex structure. And if B is taken to be the path-based PBO, this",
+    "deterministic_applied": [],
+    "llm_fixed": "X to be O and another map from B to B0, which is a fibration, and we factor V, it's a factorization of V along the Ksi. So that this will be called a Ksi structure on the vector bundle. And it is worth noting that, so if the KSI is taken to be the identity map of the identity map of BO, then it actually gives nothing, no additional structure. But if psi is the map from BsO to Bo, then it actually gives us the orientation of the vector bundle. and if B is taken to be BU, this map will give us the stable complex structure. And if B is taken to be the path-based PBO, this",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   }
+  ],
+  "mishear": {
+   "base": 9,
+   "boost_full": 6
+  }
+ },
+ "BV18B4y1B7kA": {
+  "blocks": [
+   {
+    "boost_text": "Is that better? Okay, yeah, yeah. Okay, then I'm using the, I'm not using the webcam now. Okay, that's a little bit weird, because I won't be looking at this angle. So, sorry about that. Yeah, that's unexpected, but hopefully, let's come around with that. So, this talk, I think, is not actually chromatic, but It's more a presentation of something in Topology 3, it's about spectra and some basic settings and some of them you already seen in yesterday's house talk, but I'm going to probably rephrase it again. And the reference I'm using basically carries note on stable homotopy category, and because I'm not using the same device, I can't copy and paste, sorry. In the previous years,",
+    "deterministic_applied": [
+     [
+      "carries note",
+      "Cary Malkiewich"
+     ]
+    ],
+    "llm_fixed": "Is that better? Okay, yeah, yeah. Okay, then I'm using the, I'm not using the webcam now. Okay, that's a little bit weird, because I won't be looking at this angle. So, sorry about that. Yeah, that's unexpected, but hopefully, let's come around with that. So, this talk, I think, is not actually chromatic, but It's more a presentation of something in Topology 3, it's about spectra and some basic settings and some of them you already seen in yesterday's talk, but I'm going to probably rephrase it again. And the reference I'm using basically Cary Malkiewich on stable homotopy category, and because I'm not using the same device, I can't copy and paste, sorry. In the previous years,",
+    "mishear": {
+     "boost": 1,
+     "det": 0,
+     "pipeline": 0
+    }
+   },
+   {
+    "boost_text": "in this category. So it says, if our spectrum is a category, satisfies the axiom from A1 to A4, Then, if you have a strict ring spectrum, namely, you have the, like, multiplication is strict, then it can only, then, okay, there's one more sentence, sorry, then loop infinity of that spectrum is a product of Ellenberg-McLean's space. Sorry, for those you can hear dog barks, I'm sorry about that. So it's a product of Ellenberg-McLean's space. Well, okay, so from this our conclusion is The stabilization of S0 is a product of Heidelberg-McLean space, but this is not true. Okay. Let me try to check for questions. Yeah, Q is a stabilization factor defined as the co-limit of this.",
+    "deterministic_applied": [],
+    "llm_fixed": "in this category. So it says, if our spectrum is a category, satisfies the axiom from A1 to A4, Then, if you have a strict ring spectrum, namely, you have the, like, multiplication is strict, then it can only, then, okay, there's one more sentence, sorry, then loop infinity of that spectrum is a product of Ellenberg-MacLane's space. Sorry, for those you can hear dog barks, I'm sorry about that. So it's a product of Ellenberg-MacLane's space. Well, okay, so from this our conclusion is The stabilization of S0 is a product of Heidelberg-MacLane space, but this is not true. Okay. Let me try to check for questions. Yeah, Q is a stabilization factor defined as the co-limit of this.",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   }
+  ],
+  "mishear": {
+   "base": 2,
+   "boost_full": 2
+  }
+ },
+ "BV1ae4y1f7Zk": {
+  "blocks": [
+   {
+    "boost_text": "So now let's start today's first lecture from Yu Tao-Liu. Yu Tao-Liu is from University of Chicago, and he will talk about complex orientations, formal group laws, and example of KU. You lost your sound again. yeah so I know the microphone is not working at all anyway okay no it's perfect right so thanks for inviting me to the conference uh today I will talk about complex orientations uh on general cohomology series and the formal groups which arise naturally when you further analyze the structure on the you know the complex oriented cohomology series so the initial idea of the orientation comes from vector spaces, which corresponds to your choice of basis elements. This idea can be further",
+    "deterministic_applied": [],
+    "llm_fixed": "So now let's start today's first lecture from Yu Tao-Liu. Yu Tao-Liu is from University of Chicago, and he will talk about complex orientations, formal group laws, and example of KU. You lost your sound again. yeah so I know the microphone is not working at all anyway okay no it's perfect right so thanks for inviting me to the conference uh today I will talk about complex orientations uh on general cohomology theories and the formal groups which arise naturally when you further analyze the structure on the you know the complex oriented cohomology theories so the initial idea of the orientation comes from vector spaces, which corresponds to your choice of basis elements. This idea can be further",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   },
+   {
+    "boost_text": "to remove the trivia bundle. So a natural choice of its generator. A natural choice of the generator of the reduced Ku cohomology of CP1 is represented by the tautological bundle minus the trivia bundle. So now in order to find a complex orientation on KU, basically you want to find an element in the KU cohomology of CP infinity whose restriction is this tautological bundle of minus 1. So what you can do is you can just choose it to be the tautological bundle over CP infinity which we denote by O infinity minus 1. Then if you consider the inclusion from CP1 to CP infinity, the restriction of this element will be O1-1. In other words, it's a",
+    "deterministic_applied": [],
+    "llm_fixed": "to remove the trivial bundle. So a natural choice of its generator. A natural choice of the generator of the reduced Ku cohomology of CP1 is represented by the tautological bundle minus the trivial bundle. So now in order to find a complex orientation on KU, basically you want to find an element in the KU cohomology of CP infinity whose restriction is this tautological bundle of minus 1. So what you can do is you can just choose it to be the tautological bundle over CP infinity which we denote by O infinity minus 1. Then if you consider the inclusion from CP1 to CP infinity, the restriction of this element will be O1-1. In other words, it's a",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   }
+  ],
+  "mishear": {
+   "base": 0,
+   "boost_full": 0
+  }
+ },
+ "BV1La41157Ho": {
+  "blocks": [
+   {
+    "boost_text": "Learn more about complex comparatism theory, and we'll learn it from Zhipeng. Zhipeng Duan is from Nanjing Normal University. Okay, thank you very much for Guchuan for introducing me, and thank you very much for organizers to invite me to give two talks in this summer school about chromatics. stuff. So today my talk is about the calculations of generalized homology on complex cobordeson spectrum MU and try to explain the spectrum MU is a universal complex-oriented core mode theory. So here COCT is just a short hand for complex-oriented core mode theory. So my talk will separate into the following three parts. So we'll first try to calculate the generalized homology and co-homology of classifying space BU. And the",
+    "deterministic_applied": [],
+    "llm_fixed": "Learn more about complex cobordism theory, and we'll learn it from Zhipeng. Zhipeng Duan is from Nanjing Normal University. Okay, thank you very much for Guchuan for introducing me, and thank you very much for organizers to invite me to give two talks in this summer school about chromatic stuff. So today my talk is about the calculations of generalized homology on complex cobordism spectrum MU and try to explain the spectrum MU is a universal complex-oriented cohomology theory. So here COCT is just a short hand for complex-oriented cohomology theory. So my talk will separate into the following three parts. So we'll first try to calculate the generalized homology and cohomology of classifying space BU. And the",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   },
+   {
+    "boost_text": "B2 pitch. So those classes are permanent cycles. Then the test product is also a permanent cycle. Then this naturality where forces, the generators here, these monomials, are also permanent cycles. So it just proved that this spectral sequence collapsed at E2 page. So then because this spectral sequence collapsed at E2 page, then the generalized homology BUN is just asomorphic to the homology of BUN tensor with the coefficient E star. So just in other words, it's a free E star module on those monomial. So what about the cohomological version? As you see, the cohomological archivisible spectral sequence, we need to ask the complex to be finite. So we first try to filter the class-fine space BUN by",
+    "deterministic_applied": [],
+    "llm_fixed": "B2 pitch. So those classes are permanent cycles. Then the tensor product is also a permanent cycle. Then this naturality forces, the generators here, these monomials, are also permanent cycles. So it just proved that this spectral sequence collapsed at E2 page. So then because this spectral sequence collapsed at E2 page, then the generalized homology BUN is just isomorphic to the homology of BUN tensor with the coefficient E star. So just in other words, it's a free E star module on those monomial. So what about the cohomological version? As you see, the cohomological visible spectral sequence, we need to ask the complex to be finite. So we first try to filter the class-fine space BUN by",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   }
+  ],
+  "mishear": {
+   "base": 13,
+   "boost_full": 12
+  }
+ },
+ "BV12a411d7f2": {
+  "blocks": [
+   {
+    "boost_text": "Okay, it's 8.30, so today we will have, today is the fifth day of the summer school, and we will have two lectures on chromatic, chromatic homotopy theory, both given by Gu Chuan from Michigan University, and the first talk Gu Chuan will be telling us is about Quillen's Serum on pi star MU. Thank you for the introduction, Hana. It's really my pleasure and honor to speak in this summer school. So today's topic is Quillen's theorem on home-to-be groups of MU. So at the opening talk advertised, so asking the right question can reveal orderly or periodic behavior among the parent chaos of other homotopy groups. And the starting point of this picture is from the deep relation",
+    "deterministic_applied": [],
+    "llm_fixed": "Okay, it's 8.30, so today we will have, today is the fifth day of the summer school, and we will have two lectures on chromatic, chromatic homotopy theory, both given by Gu Chuan from Michigan University, and the first talk Gu Chuan will be telling us is about Quillen's theorem on pi star MU. Thank you for the introduction, Hana. It's really my pleasure and honor to speak in this summer school. So today's topic is Quillen's theorem on homotopy groups of MU. So at the opening talk advertised, so asking the right question can reveal orderly or periodic behavior among the parent chaos of other homotopy groups. And the starting point of this picture is from the deep relation",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   },
+   {
+    "boost_text": "moreover, I also know the image, so the image is p times c, if n is of the form p to the k, p to the power k minus 1, and if it's else, then it's just the image is copy of Z. So you see after rationalize like P is invertible, so it's SO on every degree, but before it's only SO on the degrees, it's not of the form P to K minus one. So this is a harder part we will not prove. But once you assume this fact, then it follows like the original ring must also be a torsion free ones and now generator xi and you can particularly choose xi such that the image",
+    "deterministic_applied": [],
+    "llm_fixed": "moreover, I also know the image, so the image is p times c, if n is of the form p to the k, p to the power k minus 1, and if it's else, then it's just the image is copy of Z. So you see after localize like P is invertible, so it's SO on every degree, but before it's only SO on the degrees, it's not of the form P to K minus one. So this is a harder part we will not prove. But once you assume this fact, then it follows like the original ring must also be a torsion free ones and now generator xi and you can particularly choose xi such that the image",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   }
+  ],
+  "mishear": {
+   "base": 0,
+   "boost_full": 0
+  }
+ },
+ "BV1Gd4y1N7cQ": {
+  "blocks": [
+   {
+    "boost_text": "From Michigan University, who will be telling us about formal groups. Yeah, so the talk is about formal groups. Yeah, so as last talk, we see there is a deep connection, such that between the homotopy theory and algebra. So on the homotopy theory side, we have the complex cobordism theory, and upshot is this one, but it means the universal formal group law. So, then everything on this algebra about the structures of formal group, where this deep connection by Quaden's theorem can pass to the homotopy side or the topology side. And that gives all the pictures, all other important players in the chromatic homopathy theories, namely like the filtration, like the height filtration, and everything comes from",
+    "deterministic_applied": [],
+    "llm_fixed": "From Michigan University, who will be telling us about formal groups. Yeah, so the talk is about formal groups. Yeah, so as last talk, we see there is a deep connection, such that between the homotopy theory and algebra. So on the homotopy theory side, we have the complex cobordism theory, and upshot is this one, but it means the universal formal group law. So, then everything on this algebra about the structures of formal group, where this deep connection by Quillen's theorem can pass to the homotopy side or the topology side. And that gives all the pictures, all other important players in the chromatic homotopy theories, namely like the filtration, like the height filtration, and everything comes from",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   },
+   {
+    "boost_text": "is co-tensor and looks much more complicated than it has to be. So you notice here, like this one gets smaller than before. So then what has what has happened in the in the in the previous case is also the similar situations so but but like uh but also like uh let me just advertise that in lury uh it like for the co-modal case like it's easier to think in the algebra geometry language because you will change the covariance once more so the intuition on the job algebra geometry object is much more intuitive it's just like the quotient, it's like the above. So I quotient the group by g. So I can first quotient by the",
+    "deterministic_applied": [],
+    "llm_fixed": "is co-tensor and looks much more complicated than it has to be. So you notice here, like this one gets smaller than before. So then what has what has happened in the in the in the previous case is also the similar situations so but but like uh but also like uh let me just advertise that in lury uh it like for the co-modal case like it's easier to think in the algebra geometry language because you will change the covariance once more so the intuition on the job algebra geometry object is much more intuitive it's just like the quotient, it's like the above. So I quotient the group by G. So I can first quotient by the",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   }
+  ],
+  "mishear": {
+   "base": 4,
+   "boost_full": 7
+  }
+ },
+ "BV1xT411w7kG": {
+  "blocks": [
+   {
+    "boost_text": "Okay, it's now 8.30, and hi everyone, welcome back to the second week of the Iowa 2022 summer school, and I hope everyone enjoy their weekends, and today we will have two lectures, one on chromatic homotopy theory, and the other is on the other topic, infinite category theory, And the first talk will be given by Zhipeng Duan from Lanjing Normal University, and he will be telling us about rings, spectra, and modules, and applications of that in the chromatic chromatomy theory. Okay, so thank you, Hana, for introducing me. So this is my second talk about chromatic stuff. and today I'm going to talk about the two important theories of complex oriented ring spectrums which are called the",
+    "deterministic_applied": [
+     [
+      "Lanjing Normal",
+      "Nanjing Normal"
+     ],
+     [
+      "Iowa 2022",
+      "IWoAT 2022"
+     ]
+    ],
+    "llm_fixed": "Okay, it's now 8.30, and hi everyone, welcome back to the second week of the IWoAT 2022 summer school, and I hope everyone enjoy their weekends, and today we will have two lectures, one on chromatic homotopy theory, and the other is on the other topic, infinite category theory, And the first talk will be given by Zhipeng Duan from Nanjing Normal University, and he will be telling us about rings, spectra, and modules, and applications of that in the chromatic chromatic homotopy theory. Okay, so thank you, Hana, for introducing me. So this is my second talk about chromatic stuff. and today I'm going to talk about the two important theories of complex oriented ring spectra which are called the",
+    "mishear": {
+     "boost": 2,
+     "det": 0,
+     "pipeline": 0
+    }
+   },
+   {
+    "boost_text": "also you also calculate the P-Series by hand, so the P-Series it just looks like this. So in this case, these theories will tell you in compact K-Series, the V0 is P, V1 is beta, P-1, and for higher Vi is zero. So then we check the land wave exactness, the condition for land wave exactness here. So in the first case, you have KU star mod P, and KU star mod P, but you multiply by V1. So this is clearly an injecting method, and because the beta is in the invertible. And then for the next step, you both sides quotient P and V1. But this, because beta is invertible, so then both sides are trivial. So all",
+    "deterministic_applied": [
+     [
+      "land wave",
+      "Landweber"
+     ]
+    ],
+    "llm_fixed": "also you also calculate the P-Series by hand, so the P-Series it just looks like this. So in this case, these theories will tell you in compact K-Series, the V0 is P, V1 is beta, P-1, and for higher Vi is zero. So then we check the Landweber exactness, the condition for Landweber exactness here. So in the first case, you have KU star mod P, and KU star mod P, but you multiply by V1. So this is clearly an injective module, and because the beta is in the invertible. And then for the next step, you both sides quotient P and V1. But this, because beta is invertible, so then both sides are trivial. So all",
+    "mishear": {
+     "boost": 2,
+     "det": 0,
+     "pipeline": 0
+    }
+   }
+  ],
+  "mishear": {
+   "base": 22,
+   "boost_full": 22
+  }
+ },
+ "BV1qN4y1F7bS": {
+  "blocks": [
+   {
+    "boost_text": "Weidnan Linh from Peking University. Names Li you want to tell us about thick subcategories and Bollmer spectrum? Hi, everyone. Make sure that you can hear me. OK. Hi, welcome back and thanks for the introduction. So today I'll be talking about thick subcategories in Bollmer spectrum. they are about something in chromatic theory called type n theory. So what's type n theory? Recall that for each n we have Meravis k-theory kn with a homotopy groups isomorphic to something looks like Lorentz polynomial that has that can have and that's invertible and so this looks like a bot element but in degree n so it's n periodic It has height exactly and typical formal group law. And yesterday, Zhipeng",
+    "deterministic_applied": [],
+    "llm_fixed": "Weideman Linh from Peking University. Names Li you want to tell us about thick subcategories and Bousfield spectrum? Hi, everyone. Make sure that you can hear me. OK. Hi, welcome back and thanks for the introduction. So today I'll be talking about thick subcategories in Bousfield spectrum. they are about something in chromatic theory called type n theory. So what's type n theory? Recall that for each n we have Morava k-theory kn with a homotopy groups isomorphic to something looks like Laurent polynomial that has that can have and that's invertible and so this looks like a Bott element but in degree n so it's n periodic It has height exactly and typical formal group law. And yesterday, Zhipeng",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   },
+   {
+    "boost_text": "just talking about that I'm comparing this category to a commutative ring, and the tensor is like the multiplication, the triangulated categories, condition is like the addition, and then you can in commutative rings in commutative algebra we can we can define a spectrum the spec uh it is now it is called the bomber spectrum of this category uh so i should warn you that uh i mean to avoid confusion i should warn you that the spectrum here is different from the word spectrum in the stable homotopy category we will keep talking about spectrum spectrum but here this spectrum means something different it's the spectrum in the in the algebraic geometry it's it's the spectrum of prime",
+    "deterministic_applied": [
+     [
+      "Bomber spectrum",
+      "Balmer spectrum"
+     ]
+    ],
+    "llm_fixed": "just talking about that I'm comparing this category to a commutative ring, and the tensor is like the multiplication, the triangulated categories, condition is like the addition, and then you can in commutative rings in commutative algebra we can we can define a spectrum the spec uh it is now it is called the Balmer spectrum of this category uh so i should warn you that uh i mean to avoid confusion i should warn you that the spectrum here is different from the word spectrum in the stable homotopy category we will keep talking about spectrum spectrum but here this spectrum means something different it's the spectrum in the in the algebraic geometry it's it's the spectrum of prime ideals",
+    "mishear": {
+     "boost": 1,
+     "det": 0,
+     "pipeline": 0
+    }
+   }
+  ],
+  "mishear": {
+   "base": 6,
+   "boost_full": 6
+  }
+ },
+ "BV1rW4y1t7dr": {
+  "blocks": [
+   {
+    "boost_text": "Hi, everyone. Thanks, Hanna, for the introduction. And today, we'll be talking about the neoprotence theorem. And as an application, I will prove a theorem I stated yesterday about the thick subcategory theorem. All right. uh so so uh let's define something called a field we say that a ring spectrum e is a field if it's homotopy groups is a graded field and for example uh every monrava k-theory is a field so So we know that pi star of kn is isomorphic to fp and vn plus minus one. And for people who haven't encountered the notion of graded field, you may feel that this is not a field because, for example, 1 plus v is not invertible,",
+    "deterministic_applied": [
+     [
+      "neoprotence",
+      "nilpotence"
+     ]
+    ],
+    "llm_fixed": "Hi, everyone. Thanks, Hanna, for the introduction. And today, we'll be talking about the nilpotence theorem. And as an application, I will prove a theorem I stated yesterday about the thick subcategory theorem. All right. uh so so uh let's define something called a field we say that a ring spectrum e is a field if it's homotopy groups is a graded field and for example uh every Morava K-theory is a field so So we know that pi star of Kn is isomorphic to Fp and vn plus minus one. And for people who haven't encountered the notion of graded field, you may feel that this is not a field because, for example, 1 plus v is not invertible,",
+    "mishear": {
+     "boost": 1,
+     "det": 0,
+     "pipeline": 0
+    }
+   },
+   {
+    "boost_text": "assume that, then our goal is to show that goal is to show that this is also trivial. And since this one is, since we already assume that this is trivial, then if you consider, you tensor this cofiber sequence with T, then you know that PM tensor with T is isomorphic to PM tensor with T with VM inverted because the last one is trivial. If you tensor if you tensor with t with the last one is trivial therefore uh by the long exact sequence we know that the middle one should be after tensor tensor with t the middle one should be an isomorphism so it means that the vm multiplication is uh is invertible here and",
+    "deterministic_applied": [],
+    "llm_fixed": "assume that, then our goal is to show that goal is to show that this is also trivial. And since this one is, since we already assume that this is trivial, then if you consider, you tensor this cofiber sequence with T, then you know that PM tensor with T is isomorphic to PM tensor with T with VM inverted because the last one is trivial. If you tensor if you tensor with t with the last one is trivial therefore uh by the long exact sequence we know that the middle one should be after tensor tensor with t the middle one should be an isomorphism so it means that the vm multiplication is uh is invertible here and",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   }
+  ],
+  "mishear": {
+   "base": 25,
+   "boost_full": 26
+  }
+ },
+ "BV1YU4y167zw": {
+  "blocks": [
+   {
+    "boost_text": "Ninth day of our IWAT summer school, and we will have two talks. The first will be on chromatic homotopy theory, and the second will be also on chromatic homotopy theory. Okay, so our first speaker is Yutao Liu from the University of Chicago, and he will tell us about the construction of vn self-maps. Welcome. All right. Can you hear me? All right, so today I'm going to talk about the construction of VN self-maps. It is the central part of the periodicity theorem which describes a special class of periodic maps on type n spectrum and also its relation with the more of a k-series. So the main references for today's talk includes one lecture in Professor Louis'",
+    "deterministic_applied": [],
+    "llm_fixed": "Ninth day of our IWAT summer school, and we will have two talks. The first will be on chromatic homotopy theory, and the second will be also on chromatic homotopy theory. Okay, so our first speaker is Yutao Liu from the University of Chicago, and he will tell us about the construction of vn self-maps. Welcome. All right. Can you hear me? All right, so today I'm going to talk about the construction of vn self-maps. It is the central part of the periodicity theorem which describes a special class of periodic maps on type n spectrum and also its relation with the Morava K-theory. So the main references for today's talk includes one lecture in Professor Louis'",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   },
+   {
+    "boost_text": "to apply our computation, and you can see the x group will become more computable. So following this idea, one second, so following this idea, we are going to define some special sub-algebras of A, and we have to talk about the structure of A a little bit. So I'm only going to talk about the case when P is an old prime. If P equals 2, the standard algebra A will have a different expression, but easier. So you can apply the similar but more simple argument on that. And there is a commutation by Milner, which is on the deuce linear algebra, A star. So A star can be expressed as a tensor product between a polynomial algebra",
+    "deterministic_applied": [],
+    "llm_fixed": "to apply our computation, and you can see the x group will become more computable. So following this idea, one second, so following this idea, we are going to define some special sub-algebras of A, and we have to talk about the structure of A a little bit. So I'm only going to talk about the case when P is an odd prime. If P equals 2, the standard algebra A will have a different expression, but easier. So you can apply the similar but more simple argument on that. And there is a commutation by Milnor, which is on the dual linear algebra, A star. So A star can be expressed as a tensor product between a polynomial algebra",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   }
+  ],
+  "mishear": {
+   "base": 9,
+   "boost_full": 10
+  }
+ },
+ "BV1vd4y1A7RQ": {
+  "blocks": [
+   {
+    "boost_text": "Hello, everyone. Welcome back. Our next speaker is Ninh Chuan Zhang from University of Pennsylvania. He will give the next last two talks on chromatic homotopy theory. Today, he will talk about biosphere localizations. Welcome. Ninh Chuan Zhang, Thanks, Windra. Thanks for the invitation and the introduction. So today, I will talk about the 12th lecture in chromatic homotopy theory on Balsu localization. And I have posted the links to the three references I wrote here. I don't know if anyone, everyone can access them. So even though this talk is in NISTRA's part of the chromatic series, it's also pretty categorical. It's pretty categorical. It will lay the foundation for the next talk on one of chromatic layers and",
+    "deterministic_applied": [],
+    "llm_fixed": "Hello, everyone. Welcome back. Our next speaker is Ninh Chuan Zhang from University of Pennsylvania. He will give the next last two talks on chromatic homotopy theory. Today, he will talk about Bousfield localizations. Welcome. Ninh Chuan Zhang, Thanks, Windra. Thanks for the invitation and the introduction. So today, I will talk about the 12th lecture in chromatic homotopy theory on Bousfield localization. And I have posted the links to the three references I wrote here. I don't know if anyone, everyone can access them. So even though this talk is in Nishida's part of the chromatic series, it's also pretty categorical. It's pretty categorical. It will lay the foundation for the next talk on one of chromatic layers and",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   },
+   {
+    "boost_text": "to show, so suppose x to y, what's the right direction? I think that, yeah, this one is probably better. x to y is e-equivalent, y is e-local. This is, wait a sec, so suppose f from x to y and y is e-local. Then we can, we consider the system, Then we consider the map from X, the localization map from X to LEX and its fiber. Well, by definition, this fiber is eliciclic. So that means the composition of the map from the fiber of the localization map to Y, this composition has to be zero. This is zero. This composition is zero. And by the universal property of cofiber, since we're doing things stably, fiber sequence is",
+    "deterministic_applied": [],
+    "llm_fixed": "to show, so suppose x to y, what's the right direction? I think that, yeah, this one is probably better. x to y is e-equivalent, y is e-local. This is, wait a sec, so suppose f from x to y and y is e-local. Then we can, we consider the system, Then we consider the map from X, the localization map from X to LEX and its fiber. Well, by definition, this fiber is elliptic. So that means the composition of the map from the fiber of the localization map to Y, this composition has to be zero. This is zero. This composition is zero. And by the universal property of cofiber, since we're doing things stably, fiber sequence is",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   }
+  ],
+  "mishear": {
+   "base": 0,
+   "boost_full": 0
+  }
+ },
+ "BV1fW4y1t7Vx": {
+  "blocks": [
+   {
+    "boost_text": "Welcome back to the last day of the workshop and now we will have Ninchuan Zhang from University of Pennsylvania who will give us the last lecture on the chromatic series. He will tell us about Monochromatic Layers, Chromatic Convergence Theorem. Okay, take your time. Yeah, thanks for the introduction. So since this is the last day of the online summer school, I would like to take this opportunity to thank all the organizers to put together this wonderful summer school. so so today this is going to be the last of the chromatic of the lectures on chromatic homotopy theory so the so the title of my talk is monochromatic layers and the chromatic convergence this is part of",
+    "deterministic_applied": [],
+    "llm_fixed": "Welcome back to the last day of the workshop and now we will have Ninchuan Zhang from University of Pennsylvania who will give us the last lecture on the chromatic series. He will tell us about Monochromatic Layers, Chromatic Convergence Theorem. Okay, take your time. Yeah, thanks for the introduction. So since this is the last day of the online summer school, I would like to take this opportunity to thank all the organizers to put together this wonderful summer school. so so today this is going to be the last of the chromatic of the lectures on chromatic homotopy theory so the so the title of my talk is monochromatic layers and the chromatic convergence this is part of",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   },
+   {
+    "boost_text": "coefficient is fp adjoin some plus minus because those two are equivalent turns out they are equivalent they have the same Bousfield class so at least for u1 we proved this sort of decomposition but of course for en it's it's going to be more complicated and actually certain to prove this fact to prove this sort of splitting of vows field class we have to use the language of stack if you read that chapter in tmf book when they when they prove the splitting they use the language of stack to really prove to make sense of this argument okay so what does this splitting bias Anama is the following. So this is a generalization of the fracture",
+    "deterministic_applied": [],
+    "llm_fixed": "coefficient is fp adjoin some plus minus because those two are equivalent turns out they are equivalent they have the same Bousfield class so at least for u1 we proved this sort of decomposition but of course for en it's it's going to be more complicated and actually certain to prove this fact to prove this sort of splitting of vows field class we have to use the language of stack if you read that chapter in tmf book when they when they prove the splitting they use the language of stack to really prove to make sense of this argument okay so what does this splitting bias Anama is the following. So this is a generalization of the fracture",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   }
+  ],
+  "mishear": {
+   "base": 5,
+   "boost_full": 3
+  }
+ },
+ "BV1XW4y1h78A": {
+  "blocks": [
+   {
+    "boost_text": "Let's start our next lecture. Our next speaker is Zhu Heyi from URUC. He will talk about the first lecture on high-category theory. So I will start. Thank you for the introduction, Gogen. So the title of my talk, as it says here, is a one-category theory of infinity categories. So this is my first ever lecture talk at IWAT, and also first ever about the Infinity Categories. So during the preparation for the talk, I got a lot of help from virus people. So let me first credit them before I forget. So my talk today and tomorrow are going to follow closely the lecture notes written by my advisor Charles Rask. So it's called an introduction to quality",
+    "deterministic_applied": [],
+    "llm_fixed": "Let's start our next lecture. Our next speaker is Zhu Heyi from URUC. He will talk about the first lecture on higher-category theory. So I will start. Thank you for the introduction, Gogen. So the title of my talk, as it says here, is a one-category theory of infinity categories. So this is my first ever lecture talk at IWAT, and also first ever about the Infinity Categories. So during the preparation for the talk, I got a lot of help from various people. So let me first credit them before I forget. So my talk today and tomorrow are going to follow closely the lecture notes written by my advisor Charles Rees. So it's called an introduction to quality",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   },
+   {
+    "boost_text": "of the triangle is not empty here. So, maybe let's look at the middle horn. So, the horn opposite to the vertex one is obtained by first deleting the interior of the triangle. So, that's a two-dimensional cell. and also the co-dimensional one cell, so that the one cell opposite of the vertex one. So we're deleting alpha and also this edge. So we arrive at this. So similarly, we can do the one opposite to the vertex, opposite of the vertex zero and opposite of the vertex two. So this one is called the left one. Well, let me just say here. So the horn where j is smaller than n are called left horns. If j is plummeted,",
+    "deterministic_applied": [],
+    "llm_fixed": "of the triangle is not empty here. So, maybe let's look at the middle horn. So, the horn opposite to the vertex one is obtained by first deleting the interior of the triangle. So, that's a two-dimensional cell. and also the co-dimensional one cell, so that the one cell opposite of the vertex one. So we're deleting alpha and also this edge. So we arrive at this. So similarly, we can do the one opposite to the vertex, opposite of the vertex zero and opposite of the vertex two. So this one is called the left one. Well, let me just say here. So the horn where j is smaller than n are called left horns. If j is plotted,",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   }
+  ],
+  "mishear": {
+   "base": 6,
+   "boost_full": 7
+  }
+ },
+ "BV1ST411A7eN": {
+  "blocks": [
+   {
+    "boost_text": "We'll have Hei-Chu to tell us about the the second lecture of the higher category theory. Thank you, Hannah, for introducing me. So today's lecture is going to be a continuation of yesterday's talk. So it's still going to be the one category theory of infinity categories. So, yesterday's talk was mostly on the definitions, basic definitions of the, well, basic concepts. Right, today we're, hopefully I'm going to show you like a flavor of what type of the, a flavor of the proofs that's usually used, even just to prove some something wrong categorical about infinity categories. So, first let me address the problem I had yesterday. So, and I will make it as also an introduction, a selling",
+    "deterministic_applied": [],
+    "llm_fixed": "We'll have Hei-Chu to tell us about the second lecture of the higher category theory. Thank you, Hannah, for introducing me. So today's lecture is going to be a continuation of yesterday's talk. So it's still going to be the one category theory of infinity categories. So, yesterday's talk was mostly on the definitions, basic definitions of the, well, basic concepts. Right, today we're, hopefully I'm going to show you like a flavor of what type of the, a flavor of the proofs that's usually used, even just to prove some something wrong categorical about infinity categories. So, first let me address the problem I had yesterday. So, and I will make it as also an introduction, a selling",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   },
+   {
+    "boost_text": "going to use in some of the proofs we want to do? So for instance, why is the function complex mapping to infinity category, a quality category. It's called enrich lifting. So for F, G, and H, we define a push-out product. Sometimes I just read it as a box product to be the unique map fitting in this push-out diagram in this initial set. So it's still one category code, so it's unique. So I've written out the maps here. And then the push-out, the push-out h, like I might say it's a pullback of h along g here, so it's this unique map fitting into this pullback diagram, right. So it's h because h, I say h pullback",
+    "deterministic_applied": [],
+    "llm_fixed": "going to use in some of the proofs we want to do? So for instance, why is the function complex mapping to infinity category, a quality category. It's called enrich lifting. So for F, G, and H, we define a push-out product. Sometimes I just read it as a box product to be the unique map fitting in this push-out diagram in this initial set. So it's still one category code, so it's unique. So I've written out the maps here. And then the push-out, the push-out h, like I might say it's a pullback of h along g here, so it's this unique map fitting into this pullback diagram, right. So it's h because h, I say h pullback",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   }
+  ],
+  "mishear": {
+   "base": 4,
+   "boost_full": 10
+  }
+ },
+ "BV1cU4y1y77V": {
+  "blocks": [
+   {
+    "boost_text": "Ann will continue talk about the topic that will be shaped to infinity categories. So, I will talk about mega-stri me here, so let me say that here. Yeah, so as a non-chromatic, well, none of my research is actually on chromatic or infinity category, it's a great chance to speak here and talk about things. And I would like to thank Hannah, Hei, and Gu Chuan, and Fo-Ling for when I'm preparing the talk. Thanks for their great help. Okay, so regarding this talk, it's on the infinity category topic, and I basically prepared that under the course I took from Annette Stapleton last semester, and the reference he is following is the lecture notes by Marcus Land. I",
+    "deterministic_applied": [],
+    "llm_fixed": "Ann will continue talk about the topic that will be shaped to infinity categories. So, I will talk about mega-stri me here, so let me say that here. Yeah, so as a non-chromatic, well, none of my research is actually on chromatic or infinity category, it's a great chance to speak here and talk about things. And I would like to thank Hannah, Hei, and Gu Chuan, and Fo-Ling for when I'm preparing the talk. Thanks for their great help. Okay, so regarding this talk, it's on the infinity category topic, and I basically prepared that under the course I took from Annette Stapleton last semester, and the reference he is following is the lecture notes by Marcus Land. I",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   },
+   {
+    "boost_text": "assignment like the pullback diagram gives you a functor from C to the category of infinity categories right. So is there anything you can say about the functor that corresponds to the fact that would say this functor factors through the infinity category of infinity group points. I think what you mean, if I rephrase it correctly, is you're asking how tight this condition is. I think it's an if and only if condition, because you're constructing using this fiber, right? I think only if and only if it's a left or right vibration I think okay okay okay so you see and really here left and right doesn't matter okay okay great thanks sure um other questions? How can",
+    "deterministic_applied": [],
+    "llm_fixed": "assignment like the pullback diagram gives you a functor from C to the category of infinity categories right. So is there anything you can say about the functor that corresponds to the fact that would say this functor factors through the infinity category of infinity groupoids. I think what you mean, if I rephrase it correctly, is you're asking how tight this condition is. I think it's an if and only if condition, because you're constructing using this fiber, right? I think only if and only if it's a left or right fibration I think okay okay okay so you see and really here left and right doesn't matter okay okay great thanks sure um other questions? How can",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   }
+  ],
+  "mishear": {
+   "base": 11,
+   "boost_full": 11
+  }
+ },
+ "BV1dV4y1s727": {
+  "blocks": [
+   {
+    "boost_text": "Now it's 11. So we will have today's last talk. Yunzhe will tell us something about the infinity category. So in particularly, the topic is a joint factors, presentability, and tensor products. All right. So first, of course, I want to thank Wu Chuan for the introduction and also to thank the organizers for organizing this event. It's my pleasure to have a chance to speak here and also thank all the audience for coming. All right, so for this talk I will be talking about some aspects of infinity categories. In particular, I will be talking about adjoined functors and presentable infinity categories. So in this schedule, you can see that there is also a topic called tensor product.",
+    "deterministic_applied": [],
+    "llm_fixed": "Now it's 11. So we will have today's last talk. Yunzhe will tell us something about the infinity category. So in particularly, the topic is a joint factors, presentability, and tensor products. All right. So first, of course, I want to thank Wu Chuan for the introduction and also to thank the organizers for organizing this event. It's my pleasure to have a chance to speak here and also thank all the audience for coming. All right, so for this talk I will be talking about some aspects of infinity categories. In particular, I will be talking about adjoint functors and presentable infinity categories. So in this schedule, you can see that there is also a topic called tensor product.",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   },
+   {
+    "boost_text": "can form a natural using the universal property to form a natural equivalence between the two candidates if you have two functors that are both going to be right adjoints and prove that this is going to be an equivalence of functors. And the next thing I want to talk about is that the adjunction has its two functor categories. So all these are just going to be very nice properties and which are parallel to the results in classical category theory. So this is going to say that if you have an adjunction and you have two functors which are adjoins of each other between infinity categories and then if k is a simplicial set and e is an",
+    "deterministic_applied": [],
+    "llm_fixed": "can form a natural using the universal property to form a natural equivalence between the two candidates if you have two functors that are both going to be right adjoints and prove that this is going to be an equivalence of functors. And the next thing I want to talk about is that the adjunction has its two functor categories. So all these are just going to be very nice properties and which are parallel to the results in classical category theory. So this is going to say that if you have an adjunction and you have two functors which are adjoints of each other between infinity categories and then if k is a simplicial set and e is an",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   }
+  ],
+  "mishear": {
+   "base": 8,
+   "boost_full": 8
+  }
+ },
+ "BV1eB4y1z7Yi": {
+  "blocks": [
+   {
+    "boost_text": "I will continue talking, giving lectures on infinity category. And last time we talked about adjoined factors and presentable infinity categories. So today I will talk about stable. There are three topics. The first, I will talk about stable infinity categories. What does it mean for infinity category to be stable? Next, I will talk about stabilization, which is a technique that if you give me a good enough or just a good stable infinity category, I can stabilize and get a stable infinity category. So that's just like the input is an infinity category. Under very mild assumption, you can stabilize and get an infinity category which is stable, which is the the category of spectrum objects in C.",
+    "deterministic_applied": [],
+    "llm_fixed": "I will continue talking, giving lectures on infinity category. And last time we talked about adjoined factors and presentable infinity categories. So today I will talk about stable. There are three topics. The first, I will talk about stable infinity categories. What does it mean for infinity category to be stable? Next, I will talk about stabilization, which is a technique that if you give me a good enough or just a good stable infinity category, I can stabilize and get a stable infinity category. So that's just like the input is an infinity category. Under very mild assumption, you can stabilize and get an infinity category which is stable, which is the the category of spectrum objects in C.",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   },
+   {
+    "boost_text": "to combine these two good properties to see what we can do and to get some good results and simplify all of these. I'll go back to this later. So basically, we sort of mentioned, I believe, last time that if you have a presentable category, then if you map into this presentable category to form the functor category, the functor category is going to be presentable. And these subcategories are going to be accessible localizations of these presentable categories. So they are still going to be presentable. That's like how you understand this fact. Yeah, all right. So next, I'm ready to define this category of spectrum objects. So first, let's denote by Sfin to be the full subcategory",
+    "deterministic_applied": [],
+    "llm_fixed": "to combine these two good properties to see what we can do and to get some good results and simplify all of these. I'll go back to this later. So basically, we sort of mentioned, I believe, last time that if you have a presentable category, then if you map into this presentable category to form the functor category, the functor category is going to be presentable. And these subcategories are going to be accessible localizations of these presentable categories. So they are still going to be presentable. That's like how you understand this fact. Yeah, all right. So next, I'm ready to define this category of spectrum objects. So first, let's denote by Sfin to be the full subcategory",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   }
+  ],
+  "mishear": {
+   "base": 3,
+   "boost_full": 3
+  }
+ },
+ "BV1JB4y1x7bV": {
+  "blocks": [
+   {
+    "boost_text": "Our first speaker today is Hana Jiakun from the Institute for Advanced Study, and she will tell us about derived categories, triangulated categories, and T-structures. Okay, thanks for introducing me. Yeah, so I will be talking about these three things today, and I will start with derived categories and triangulated categories in the classical setting, in the, I mean, ordinary categorical setting. So what is a derived category? We start with a billion category, which I denote as A. And if you have a billion category, you can talk about the category of co-chains in A, co-chains in A, and the objects there are co-chains, and morphisms are co-chain maps. So for example, an object is like this. So for",
+    "deterministic_applied": [],
+    "llm_fixed": "Our first speaker today is Hana Jiakun from the Institute for Advanced Study, and she will tell us about derived categories, triangulated categories, and t-structures. Okay, thanks for introducing me. Yeah, so I will be talking about these three things today, and I will start with derived categories and triangulated categories in the classical setting, in the, I mean, ordinary categorical setting. So what is a derived category? We start with an abelian category, which I denote as A. And if you have an abelian category, you can talk about the category of co-chains in A, co-chains in A, and the objects there are co-chains, and morphisms are co-chain maps. So for example, an object is like this. So for",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   },
+   {
+    "boost_text": "co-fiber sequence construction in the, remember that's defined by you take the push out of a square. And that is essentially unique. So, the meaning of essentially unique is that it's unique up to some choice of contractible spaces. Or when you say unique, you can talk about unique up to isomorphism or unique up to not unique isomorphism but the choice of isomorphisms they're unique up to some isomorphism between these isomorphisms and so there are all these levels of homotopy hierarchy and essentially unique basically is saying that you have uniqueness if you consider all the uniqueness in higher homotopies. Okay So that is about the derived category and triangulated category in the classical setting. And we also",
+    "deterministic_applied": [],
+    "llm_fixed": "co-fiber sequence construction in the, remember that's defined by you take the push out of a square. And that is essentially unique. So, the meaning of essentially unique is that it's unique up to some choice of contractible spaces. Or when you say unique, you can talk about unique up to isomorphism or unique up to not unique isomorphism but the choice of isomorphisms they're unique up to some isomorphism between these isomorphisms and so there are all these levels of homotopy hierarchy and essentially unique basically is saying that you have uniqueness if you consider all the uniqueness in higher homotopies. Okay So that is about the derived category and triangulated category in the classical setting. And we also",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   }
+  ],
+  "mishear": {
+   "base": 0,
+   "boost_full": 0
+  }
+ },
+ "BV1LG41157GL": {
+  "blocks": [
+   {
+    "boost_text": "Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names I'm going to talk about monoidal structures. This is a roadmap of what I'm going to talk about in these two talks. So on top is the one category world and there we have the notion of symmetric monoidal categories and I'll also introduce a little",
+    "deterministic_applied": [],
+    "llm_fixed": "Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names, Names I'm going to talk about monoidal structures. This is a roadmap of what I'm going to talk about in these two talks. So on top is the one category world and there we have the notion of symmetric monoidal categories and I'll also introduce a little",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   },
+   {
+    "boost_text": "but all the idea in the infinity category and in this story actually originate from his idea. So what is this functor? Well this is a morph it sends m to m, and this is amorphism in delta op, which I have drawn on the left. So amorphism in delta is an order-preserving map from 0 to, for example, 3 here to 0 to 6. And now I'm going to produce for you a map from bracket m to bracket n. Okay, what it does is that it sends this interval, these points to 1, it sends this interval to three and nothing to two because one and two hits the same thing and it sends this to zero. Okay",
+    "deterministic_applied": [],
+    "llm_fixed": "but all the idea in the infinity category and in this story actually originate from his idea. So what is this functor? Well this is a morphism it sends m to m, and this is a morphism in delta op, which I have drawn on the left. So a morphism in delta is an order-preserving map from 0 to, for example, 3 here to 0 to 6. And now I'm going to produce for you a map from bracket m to bracket n. Okay, what it does is that it sends this interval, these points to 1, it sends this interval to three and nothing to two because one and two hits the same thing and it sends this to zero. Okay",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   }
+  ],
+  "mishear": {
+   "base": 20,
+   "boost_full": 19
+  }
+ },
+ "BV1se411g7Gu": {
+  "blocks": [
+   {
+    "boost_text": "Ho Ling will be telling us about more about monoidal structures. Thanks, Hannah. And thanks everyone for coming back. Right. So in the previous talk, we introduced what are symmetric monoidal infinity categories and what are infinity operads. And we said that if we have an ordinary monoidal symmetric monoidal category or an ordinary operad, we can do a construction via multi-category to obtain a symmetric monoidal infinity category and an infinity operand. Okay so now in my second part I'm going to first introduce more operands, the EN operands, and then I'm going to talk about algebras over operands. So I'm going to start with one category concept. The little n disk operates, which are operating spaces. They consist",
+    "deterministic_applied": [],
+    "llm_fixed": "Ho Ling will be telling us about more about monoidal structures. Thanks, Hannah. And thanks everyone for coming back. Right. So in the previous talk, we introduced what are symmetric monoidal infinity categories and what are infinity operads. And we said that if we have an ordinary monoidal symmetric monoidal category or an ordinary operad, we can do a construction via multi-category to obtain a symmetric monoidal infinity category and an infinity operad. Okay so now in my second part I'm going to first introduce more operads, the EN operads, and then I'm going to talk about algebras over operads. So I'm going to start with one category concept. The little n disk operads, which are operad spaces. They consist",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   },
+   {
+    "boost_text": "are over comp star comp tensor are exactly infinity operas okay so this is how we think about these notions okay and these are things i'm not going to talk about um and then there should be things below wait what happened My computer is pretty old and but the memory is fine. Maybe you can try the other document. Yeah, I won't but I'm going to restart one moment. Thank you. Okay, now I have it. Great. You're not... Oh, okay. You just started sharing. Yes. Yes. Okay. So now I'm using a reference from a paper by Roth called... what's called uh hannah shared it um a short course on infinity categories i think yeah of course yeah",
+    "deterministic_applied": [],
+    "llm_fixed": "are over comp star comp tensor are exactly infinity operas okay so this is how we think about these notions okay and these are things i'm not going to talk about um and then there should be things below wait what happened My computer is pretty old and but the memory is fine. Maybe you can try the other document. Yeah, I won't but I'm going to restart one moment. Thank you. Okay, now I have it. Great. You're not... Oh, okay. You just started sharing. Yes. Yes. Okay. So now I'm using a reference from a paper by Roth called... what's called uh hannah shared it um a short course on infinity categories i think yeah of course yeah",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   }
+  ],
+  "mishear": {
+   "base": 35,
+   "boost_full": 35
+  }
+ },
+ "BV1Xt4y1E7X6": {
+  "blocks": [
+   {
+    "boost_text": "Our last talk of the workshop, which is also the last talk in the infinity category series, is going to be given by Hannah Jiakom from Institute of Advanced Studies, and she's going to talk about the Bar-Beck-Lurie theorem. Thanks for introducing me. Right, so the last talk, and also this talk, I'm going to talk about Bac-Lurie's serum. So like my last talk, I would like to start first with the ordinary categorical case, the Bac-Monadicity Serum. What does Bac-Monadicity Serum, what is it about? So that monadicity theorem is about, so sometimes we have a, we have an adjunction, an adjunction between category C and D. And in many cases, so for example, given an object C in",
+    "deterministic_applied": [],
+    "llm_fixed": "Our last talk of the workshop, which is also the last talk in the infinity category series, is going to be given by Hannah Jiakom from Institute of Advanced Studies, and she's going to talk about the Bar-Beck-Lurie theorem. Thanks for introducing me. Right, so the last talk, and also this talk, I'm going to talk about Beck-Lurie's theorem. So like my last talk, I would like to start first with the ordinary categorical case, the Beck-Monadicity Theorem. What does Beck-Monadicity Theorem, what is it about? So that monadicity theorem is about, so sometimes we have a, we have an adjunction, an adjunction between category C and D. And in many cases, so for example, given an object C in",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   },
+   {
+    "boost_text": "and the second condition, well the second condition, the second condition is where these our variants happen so variations happen so we have let me first write down the crude version The conversion asks for that the category D admits and G preserves, I'm afraid there is not enough space, FLAXIV CODECOLISER wait a second there's something wrong with my pen okay CODECOLISER I will explain what reflexive co-equalizer means and there are also the precise version so in precise version this is if and only if g is monadic if and only if something so if only if D admits and G preserves co-equalizer of G split pairs I also explain what this means so here we have two",
+    "deterministic_applied": [],
+    "llm_fixed": "and the second condition, well the second condition, the second condition is where these our variants happen so variations happen so we have let me first write down the crude version The conversion asks for that the category D admits and G preserves, I'm afraid there is not enough space, FLAT CODECOLISER wait a second there's something wrong with my pen okay CODECOLISER I will explain what reflexive co-equalizer means and there are also the precise version so in precise version this is if and only if g is monadic if and only if something so if only if D admits and G preserves co-equalizer of G split pairs I also explain what this means so here we have two",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   }
+  ],
+  "mishear": {
+   "base": 8,
+   "boost_full": 7
+  }
+ },
+ "BV1Yv4y1c71w": {
+  "blocks": [
+   {
+    "boost_text": "That needs to be full screen. All right. Am I sharing it? Is it? Everyone's seeing my slides, right? Yes. All right. So let me just warn you in advance. Every time I've tried to give a talk using slides, it ends early. So I've tried to compensate by preparing way more slides than I could possibly cover in an hour, and we'll see if I succeeded. So I want to, in this talk, just give you a brief overview of chromatic homotopy theory, sort of an advertisement of what it's about and why you might want to learn about it. So chromatic homotopy theory, it's a part of stable homotopy theory. So let me just remind you that if",
+    "deterministic_applied": [],
+    "llm_fixed": "That needs to be full screen. All right. Am I sharing it? Is it? Everyone's seeing my slides, right? Yes. All right. So let me just warn you in advance. Every time I've tried to give a talk using slides, it ends early. So I've tried to compensate by preparing way more slides than I could possibly cover in an hour, and we'll see if I succeeded. So I want to, in this talk, just give you a brief overview of chromatic homotopy theory, sort of an advertisement of what it's about and why you might want to learn about it. So chromatic homotopy theory, it's a part of stable homotopy theory. So let me just remind you that if",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   },
+   {
+    "boost_text": "When Quillen was thinking about cohomology theories where you had a good notion of Chern class, that initially he assumed that this formula would be true in general. But he quickly realized that that was not the case. For Chern classes in generalized cohomology theories, you don't necessarily have this formula. And in fact, we can see that already by taking E to be complex k-theory. So in the setting of complex k-theory, you have, in some sense, a very simple theory of churn classes. Any complex line bundle is in particular a complex vector bundle of rank one, and therefore defines an element in the k-theory of whatever space it lives on. So I'll write that element as L",
+    "deterministic_applied": [],
+    "llm_fixed": "When Quillen was thinking about cohomology theories where you had a good notion of Chern class, that initially he assumed that this formula would be true in general. But he quickly realized that that was not the case. For Chern classes in generalized cohomology theories, you don't necessarily have this formula. And in fact, we can see that already by taking E to be complex K-theory. So in the setting of complex K-theory, you have, in some sense, a very simple theory of Chern classes. Any complex line bundle is in particular a complex vector bundle of rank one, and therefore defines an element in the K-theory of whatever space it lives on. So I'll write that element as L",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   }
+  ],
+  "mishear": {
+   "base": 0,
+   "boost_full": 0
+  }
+ },
+ "BV1Td4y1P7Rw": {
+  "blocks": [
+   {
+    "boost_text": "Okay, now it's 8.30, I guess we can get started. So, hello everyone, welcome back to the second day of the Iowa 2022 Summer School. Today we will have three lectures. The first one is another overview lecture and it will be on the topic of higher category theory. Then we will continue from where we left off yesterday and have the second chromatic lecture and the second lecture on Infinity Categories. So the speaker for the opening talk today is Professor David Gapner from Johns Hopkins University, and he will tell us about some introduction to Infinity Category Theory. All right, well, it's an honor to speak at this summer school. and i hope to cover a good amount",
+    "deterministic_applied": [
+     [
+      "Iowa 2022",
+      "IWoAT 2022"
+     ]
+    ],
+    "llm_fixed": "Okay, now it's 8.30, I guess we can get started. So, hello everyone, welcome back to the second day of the IWoAT 2022 Summer School. Today we will have three lectures. The first one is another overview lecture and it will be on the topic of higher category theory. Then we will continue from where we left off yesterday and have the second chromatic lecture and the second lecture on Infinity Categories. So the speaker for the opening talk today is Professor David Gepner from Johns Hopkins University, and he will tell us about some introduction to Infinity Category Theory. All right, well, it's an honor to speak at this summer school. and i hope to cover a good amount",
+    "mishear": {
+     "boost": 1,
+     "det": 0,
+     "pipeline": 0
+    }
+   },
+   {
+    "boost_text": "of simplicial sets that happen to be usually all vibrant uh then a limit of f is a terminal object of the slice over the diagram. So objects of this infinity category, you can think of as cones on f, and we're asking for the last one, the one that's closest to f, actually, the vertex that's closest to f itself, the limit. Okay, so maybe it's worth saying, for example, if C is a simplicial category, and that just means simplicially enriched, then, well, because of the enrichment, there is a canonical notion of Bousfield-Kahn style notion of homotopy limit and co-limit. And what happens in practice is that homotopy limits or co-limits in C are, well, they compute,",
+    "deterministic_applied": [],
+    "llm_fixed": "of simplicial sets that happen to be usually all fibrant uh then a limit of f is a terminal object of the slice over the diagram. So objects of this infinity category, you can think of as cones on f, and we're asking for the last one, the one that's closest to f, actually, the vertex that's closest to f itself, the limit. Okay, so maybe it's worth saying, for example, if C is a simplicial category, and that just means simplicially enriched, then, well, because of the enrichment, there is a canonical notion of Bousfield-Kahn style notion of homotopy limit and co-limit. And what happens in practice is that homotopy limits or co-limits in C are, well, they compute,",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   }
+  ],
+  "mishear": {
+   "base": 28,
+   "boost_full": 28
+  }
+ },
+ "BV1u14y147Rq": {
+  "blocks": [
+   {
+    "boost_text": "Closing remarks are given by one of the organizers, Professor Jie Wu from Beijing Institute of Mathematical Sciences and Applications. Okay, so thank everybody to attend to this excellent program and I'm glad to see that there are so many nice lectures and participants are really so many participants in this program. program, right? So I will take this opportunity to introduce because some of you may not have heard that this so-called Beijing Institute of Mathematical Sciences and the application. So I take this opportunity to introduce what is Binzer, which is. Okay, so I share my slides, short slides to see what this institute is. Okay, so let me try to play with the screen, okay, so view,",
+    "deterministic_applied": [],
+    "llm_fixed": "Closing remarks are given by one of the organizers, Professor Jie Wu from Beijing Institute of Mathematical Sciences and Applications. Okay, so thank everybody to attend to this excellent program and I'm glad to see that there are so many nice lectures and participants are really so many participants in this program. program, right? So I will take this opportunity to introduce because some of you may not have heard that this so-called Beijing Institute of Mathematical Sciences and the application. So I take this opportunity to introduce what is BIMSA, which is. Okay, so I share my slides, short slides to see what this institute is. Okay, so let me try to play with the screen, okay, so view,",
+    "mishear": {
+     "boost": 0,
+     "det": 0,
+     "pipeline": 0
+    }
+   },
+   {
+    "boost_text": "configuration space, like breadth, topological complexity, and even actually there's something where we do a lot on the not theory, but it's not a usual not theory. We do the homotopy theory to the point of it. We like to homotopy theory, so we do homotopy theory a lot. We get a lot of nice use of that. And even committal group theory, again, we are working algebra topology, so we get a nice application there. Okay, because recently I think it solved some non-standing problems in group theory, hard problem. So let's see a bit on the, what does means application, guide it. So I show you a bit of things. So here's the same. So of course, there's",
+    "deterministic_applied": [
+     [
+      "p theory",
+      "p-series"
+     ]
+    ],
+    "llm_fixed": "configuration space, like breadth, topological complexity, and even actually there's something where we do a lot on the not theory, but it's not a usual not theory. We do the homotopy theory to the point of it. We like to homotopy theory, so we do homotopy theory a lot. We get a lot of nice use of that. And even commutative group-series, again, we are working algebra topology, so we get a nice application there. Okay because recently I think it solved some non-standing problems in group-series, hard problem. So let's see a bit on the, what does means application, guide it. So I show you a bit of things. So here's the same. So of course, there's",
+    "mishear": {
+     "boost": 2,
+     "det": 0,
+     "pipeline": 0
+    }
+   }
+  ],
+  "mishear": {
+   "base": 1,
+   "boost_full": 2
+  }
+ },
+ "__aggregate__": {
+  "n": 25,
+  "mishear_base_full": 222,
+  "mishear_boost_full": 227,
+  "mishear_boost_sample": 10,
+  "mishear_det": 0,
+  "mishear_pipeline": 0
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "lect": "Chromatic L2",
+ "series": "chromatic",
+ "title": "Complex Cobordism and Thom Construction",
+ "words": {
+  "base": 3479,
+  "boost": 3484
+ },
+ "mishear_hits": {
+  "base": 9,
+  "boost": 6
+ },
+ "term_hits_total": {
+  "base": 70,
+  "boost": 73
+ },
+ "distinct_terms": {
+  "base": 3,
+  "boost": 3
+ },
+ "n_eval_terms": 46,
+ "mishears_base_list": [
+  "thorn space",
+  "thorn spectrum",
+  "single homology",
+  "direct sound"
+ ],
+ "mishears_boost_list": [
+  "thorn space",
+  "thorn spectrum",
+  "single homology"
+ ],
+ "mishears_eliminated": [
+  "direct sound"
+ ]
+}
