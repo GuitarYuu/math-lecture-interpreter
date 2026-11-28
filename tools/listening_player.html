@@ -2,160 +2,102 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<title>译席 · 实时听测</title>
+<title>译席 · 听测播放器</title>
 <style>
   :root { --ink:#1A2E26; --mut:#6F8179; --brand:#1E4D3B; --amber:#C98A1E; --line:#DEE8E2; }
-  body { font-family: "Microsoft YaHei", sans-serif; color: var(--ink); margin: 0; background: #17201C; }
-  .wrap { max-width: 920px; margin: 0 auto; padding: 22px 16px 50px; }
-  h1 { font-size: 18px; margin: 0 0 4px; color: #E8F0EA; }
-  .sub { color: #9DB8AA; font-size: 13px; margin-bottom: 16px; }
-  .bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
-  .bar label { font-size: 14px; color: #9DB8AA; }
-  select { font-size: 14px; padding: 6px 8px; border-radius: 6px; }
-  button { font-size: 15px; padding: 8px 18px; border: 1px solid #2E6B52; background: #1E4D3B; color: #fff; border-radius: 6px; cursor: pointer; }
-  button:disabled { opacity: .45; cursor: default; }
-  /* live stage */
-  .stage { position: relative; background: #0C1210; border: 1px solid #24352D; border-radius: 12px; min-height: 330px; padding: 18px; overflow: hidden; }
-  .livebar { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-  .live { display: none; align-items: center; gap: 6px; font-size: 12px; font-weight: bold; color: #FF6B6B; letter-spacing: 2px; }
-  .live .dot { width: 9px; height: 9px; border-radius: 50%; background: #FF5252; animation: pulse 1.1s infinite; }
-  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
-  .clock { display: none; font-size: 13px; color: #9DB8AA; font-variant-numeric: tabular-nums; }
-  .sig { font-size: 12.5px; color: #5F7568; }
-  .capzone { position: relative; min-height: 150px; }
-  /* YouTube 式（条件 B） */
-  .yt-cap { position: absolute; left: 50%; transform: translateX(-50%); bottom: 12px; width: max-content; max-width: 92%;
-            background: rgba(8,8,8,.78); border-radius: 6px; padding: 10px 16px; text-align: center; }
-  .yt-tag { font-size: 10.5px; color: #AAAAAA; margin-bottom: 4px; }
-  .yt-en { color: #FFFFFF; font-size: 18px; line-height: 1.4; font-family: Arial, sans-serif; }
-  .yt-cn { color: #D6D6D6; font-size: 16px; line-height: 1.4; margin-top: 3px; }
-  /* 译席式（条件 C） */
-  .yx-cap { border: 1px solid #2E6B52; background: #10201A; border-radius: 10px; padding: 14px 18px; }
-  .yx-head { font-size: 11px; color: #C98A1E; letter-spacing: 2px; margin-bottom: 6px; font-weight: bold; }
-  .yx-en { color: #ECF3EE; font-size: 18px; line-height: 1.45; font-family: Cambria, Georgia, serif; min-height: 26px; }
-  .yx-cn { color: #F5D9A8; font-size: 16.5px; line-height: 1.5; margin-top: 6px; min-height: 24px; }
-  .caret { display: inline-block; width: 2px; height: 1em; background: #C98A1E; margin-left: 2px; vertical-align: -0.15em; animation: pulse .8s infinite; }
-  /* 解说 toast */
-  .toast { position: absolute; right: 14px; top: 52px; width: 330px; background: #FFF9EE; color: #1A2E26;
-           border: 1px solid #E8D9B8; border-radius: 10px; padding: 12px 14px; font-size: 13.5px; line-height: 1.55;
-           box-shadow: 0 6px 18px rgba(0,0,0,.35); display: none; }
-  .toast h4 { margin: 0 0 5px; font-size: 12px; color: #C98A1E; letter-spacing: 1px; }
-  .toast .x { position: absolute; right: 9px; top: 7px; color: #9A8B6A; cursor: pointer; font-size: 14px; }
-  .ended { position: absolute; inset: 0; background: rgba(6,10,8,.86); color: #C9D8D0; display: none;
-           align-items: center; justify-content: center; font-size: 17px; letter-spacing: 1px; }
-  .ctrls { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
-  .ctrls button { padding: 6px 14px; font-size: 13.5px; }
-  .vol { flex: 1; accent-color: #2E6B52; }
-  .note { font-size: 12px; color: #7E968B; margin-top: 10px; }
+  body { font-family: "Microsoft YaHei", sans-serif; color: var(--ink); margin: 0; background: #F4F7F5; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { font-size: 20px; margin: 0 0 4px; color: var(--brand); }
+  .sub { color: var(--mut); font-size: 13px; margin-bottom: 18px; }
+  .bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+  .bar label { font-size: 14px; color: var(--mut); }
+  select { font-size: 14px; padding: 6px 8px; }
+  button { font-size: 15px; padding: 8px 18px; border: 1px solid var(--brand); background: var(--brand); color: #fff; border-radius: 6px; cursor: pointer; }
+  audio { width: 100%; margin: 8px 0 4px; }
+  .cap-box { background: #fff; border: 1px solid var(--line); border-radius: 10px; min-height: 170px; padding: 16px 20px; margin-top: 12px; }
+  .cap-prev { color: #A9B8B0; font-size: 14px; margin-bottom: 8px; }
+  .cap-en { font-size: 19px; line-height: 1.45; font-family: Cambria, Georgia, serif; }
+  .cap-cn { font-size: 17px; line-height: 1.5; margin-top: 8px; color: #234; }
+  .cond-tag { font-size: 12px; color: var(--mut); margin-bottom: 10px; }
+  .expl { display: none; background: #FFF9EE; border: 1px solid #E8D9B8; border-radius: 10px; padding: 14px 18px; margin-top: 12px; font-size: 15px; line-height: 1.6; }
+  .expl h3 { margin: 0 0 6px; font-size: 14px; color: var(--amber); }
   .hidden { display: none !important; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>译席 · 实时听测</h1>
-  <div class="sub">按指导员指定的【材料段】与【字幕条件】接入。接入后直播即开始，不能拖动或回放。</div>
-  <div class="bar" id="setup">
+  <h1>译席 · 听测播放器</h1>
+  <div class="sub">按指导员指定的【材料段】与【字幕条件】播放，全程只使用本页面，不要暂停回放已听过的部分。</div>
+  <div class="bar">
     <label>材料段</label>
     <select id="seg"></select>
-    <label>字幕条件</label>
+    <label>条件</label>
     <select id="cond">
-      <option value="B">B · YouTube 式实时双语字幕</option>
-      <option value="C">C · 译席实时字幕 + 解说</option>
+      <option value="B">B · 模拟 YouTube 实时双语字幕（原始转写+机翻）</option>
+      <option value="C">C · 译席字幕 + 解说</option>
     </select>
-    <button id="load">接入直播</button>
+    <button id="load">载入</button>
+    <button id="reveal" class="hidden">看解说（每段一次）</button>
   </div>
-  <div class="stage">
-    <div class="livebar">
-      <span class="live" id="live"><span class="dot"></span>LIVE</span>
-      <span class="clock" id="clock">00:00</span>
-      <span class="sig" id="sig">信号待接入</span>
-    </div>
-    <div class="capzone">
-      <div class="yt-cap hidden" id="yt">
-        <div class="yt-tag">(自动生成的字幕 · 已翻译成中文)</div>
-        <div class="yt-en" id="ytEn"></div>
-        <div class="yt-cn" id="ytCn"></div>
-      </div>
-      <div class="yx-cap hidden" id="yx">
-        <div class="yx-head">译席 · 实时字幕</div>
-        <div class="yx-en" id="yxEn"></div>
-        <div class="yx-cn" id="yxCn"></div>
-      </div>
-      <div class="toast" id="toast"><span class="x" id="toastX">×</span><h4>译席解说 · 实时</h4><div id="toastBody"></div></div>
-    </div>
-    <div class="ended" id="ended">信号结束 · 本段播放完毕，请到答题卡作答</div>
-    <div class="ctrls">
-      <button id="pp" class="hidden">⏸ 暂停</button>
-      <input type="range" id="vol" class="vol" min="0" max="100" value="85">
-    </div>
+  <audio id="au" controls preload="none"></audio>
+  <div id="capbox" class="cap-box hidden">
+    <div class="cond-tag" id="condtag"></div>
+    <div id="prev" class="cap-prev"></div>
+    <div id="en" class="cap-en"></div>
+    <div id="cn" class="cap-cn"></div>
   </div>
-  <div class="note" id="tip">选择后点击【接入直播】。</div>
-  <audio id="au" preload="auto"></audio>
+  <div id="expl" class="expl"><h3>译席解说（本段）</h3><div id="explbody"></div></div>
+  <div class="note" id="tip">载入后从头播放；听完立即到答题卡作答，不要重听。</div>
 </div>
 <script src="data.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-let cur = null, toastShown = false;
+let cur = null;
 const segSel = $("seg");
 LT_DATA.segments.forEach((s, i) => {
   const o = document.createElement("option");
   o.value = i; o.textContent = `材料段 ${i + 1}`;
   segSel.appendChild(o);
 });
-const delay = i => 0.22 + ((i * 37) % 10) * 0.04;   // 0.22~0.58s 伪随机上线延迟
-const clamp01 = x => Math.max(0, Math.min(1, x));
-function partial(text, frac) { return text.slice(0, Math.floor(text.length * clamp01(frac))); }
-function currentLine(lines, t) {
+function lineAt(lines, t) {
   let lo = null;
-  for (const l of lines) if (t >= l.start - delay(lines.indexOf(l))) lo = l; else break;
-  return lo ? { l: lo, i: lines.indexOf(lo) } : null;
+  for (const l of lines) if (t >= l.start) lo = l; else break;
+  return lo;
 }
 function tick() {
-  if (!cur || $("au").paused && $("au").currentTime === 0) return;
-  const c = $("cond").value, t = $("au").currentTime;
+  if (!cur) return;
+  const c = $("cond").value;
+  if (c === "A") return;
+  const t = $("au").currentTime;
   const lines = c === "B" ? cur.base : cur.boost;
-  const r = currentLine(lines, t);
-  const yt = c === "B", yx = !yt;
-  $("yt").classList.toggle("hidden", !yt || !r);
-  $("yx").classList.toggle("hidden", !yx || !r);
-  if (r) {
-    const d = delay(r.i);
-    const fe = clamp01((t - r.l.start - d) / 1.5);
-    const en = partial(r.l.en, fe);
-    const cnSrc = r.l.cn;
-    const fc = clamp01((t - r.l.start - d - 1.0) / 1.7);
-    const cn = partial(cnSrc, fe >= 1 ? fc : 0);
-    if (yt) { $("ytEn").textContent = en; $("ytCn").textContent = cn; }
-    else {
-      $("yxEn").innerHTML = en + (fe < 1 ? '<span class="caret"></span>' : '');
-      $("yxCn").textContent = cn;
-    }
-    // 解说自动弹出（仅 C）
-    if (c === "C" && !toastShown && t >= $("au").duration * 0.52 && $("au").duration > 0) {
-      $("toastBody").textContent = cur.explanation;
-      $("toast").style.display = "block"; toastShown = true;
-    }
-  }
+  const l = lineAt(lines, t);
+  if (!l) { $("en").textContent = ""; $("cn").textContent = ""; return; }
+  const i = lines.indexOf(l);
+  $("prev").textContent = i > 0 ? lines[i - 1].en : "";
+  $("en").textContent = l.en;
+  $("cn").textContent = l.cn;
 }
-function fmt(s) { return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(Math.floor(s % 60)).padStart(2, "0"); }
 function load() {
   cur = LT_DATA.segments[+segSel.value];
-  toastShown = false;
+  const c = $("cond").value;
   $("au").src = cur.audio;
-  $("setup").classList.add("hidden");
-  $("live").style.display = "flex"; $("clock").style.display = "inline"; $("pp").classList.remove("hidden");
-  $("sig").textContent = `正在接收 · 材料段 ${+segSel.value + 1}（${$("cond").value === "B" ? "YouTube 式双语字幕" : "译席字幕+解说"}）`;
-  $("ended").style.display = "none";
-  $("toast").style.display = "none";
-  $("tip").textContent = "直播已开始，不能拖动或回放；听完在答题卡作答。";
-  $("au").play().catch(() => {});
+  $("au").load();
+  $("capbox").classList.remove("hidden");
+  $("reveal").classList.toggle("hidden", c !== "C");
+  $("expl").classList.add("hidden");
+  $("condtag").textContent = c === "B"
+    ? "当前字幕条件：模拟 YouTube 实时双语字幕（机器转写 + 机器翻译，未纠错）"
+    : "当前字幕条件：译席字幕（纠错 + 翻译）+ 可看一次解说";
+  $("prev").textContent = ""; $("en").textContent = ""; $("cn").textContent = "";
 }
 $("load").onclick = load;
-$("pp").onclick = () => { if ($("au").paused) $("au").play(); else $("au").pause(); };
-$("vol").oninput = e => { $("au").volume = e.target.value / 100; };
-$("au").ontimeupdate = () => { $("clock").textContent = fmt($("au").currentTime); tick(); };
-$("au").onended = () => { $("ended").style.display = "flex"; $("pp").classList.add("hidden"); $("sig").textContent = "信号已结束"; };
-$("toastX").onclick = () => { $("toast").style.display = "none"; };
+$("cond").onchange = () => { if (cur) load(); };
+$("au").ontimeupdate = tick;
+$("reveal").onclick = () => {
+  $("explbody").textContent = cur.explanation;
+  $("expl").classList.remove("hidden");
+  $("reveal").disabled = true;
+};
 </script>
 </body>
 </html>
