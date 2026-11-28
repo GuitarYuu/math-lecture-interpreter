@@ -41,3 +41,16 @@
     [translate 36-48] 返回格式不对，重试
     [translate 36-48] 重试前等待 300s（第 4 次）
     [translate 36-48] 返回格式不对，重试
+    [translate] 48/320 句  (15%)
+    [translate] 60/320 句  (19%)
+    [translate] 72/320 句  (22%)
+    [translate] 84/320 句  (26%)
+    [translate] 96/320 句  (30%)
+    [translate 96-108] 返回格式不对，重试
+    [translate 96-108] 重试前等待 30s（第 1 次）
+    [translate 96-108] 返回格式不对，重试
+    [translate 96-108] 重试前等待 90s（第 2 次）
+    [translate 96-108] 返回格式不对，重试
+    [translate 96-108] 重试前等待 180s（第 3 次）
+    [translate 96-108] 返回格式不对，重试
+    [translate 96-108] 重试前等待 300s（第 4 次）

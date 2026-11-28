@@ -101,6 +101,8 @@ def main():
     ap.add_argument("--model", default="D:/math-lecture-interpreter/models/large-v3")
     ap.add_argument("--outdir", default=os.path.join(ROOT, "demo_stage_full"))
     ap.add_argument("--audio", default=None, help="覆盖整场音频来源（仅测试用）")
+    ap.add_argument("--asr-only", action="store_true",
+                    help="只做转写落盘就退出（与 GLM 阶段错峰，GPU 空档时先跑）")
     args = ap.parse_args()
 
     out = os.path.join(args.outdir, args.bv)
@@ -158,6 +160,9 @@ def main():
               f"丢弃疑似幻觉 {len(dropped)} 段", flush=True)
         for d in dropped[:5]:
             print(f"       丢弃 [{d[0]}-{d[1]}s no_speech={d[2]}] {d[3]}", flush=True)
+    if args.asr_only:
+        print(f"[asr-only] segs.json 已就绪，退出（GLM 阶段之后补跑同命令去掉 --asr-only）", flush=True)
+        return
 
     # ---- 2) 组块（~40s 一块，全片覆盖）----
     blocks, cur = [], []

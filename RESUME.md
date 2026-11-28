@@ -181,6 +181,7 @@ Gradio 6 坑：launch() 无 show_api 参数；组件更新用返回组件实例�
 - **公网同步**：`python tools/sync_pages.py [--dry-run]`（Contents API；按 git blob sha 只传变化文件；远端多余的会删除；演示包里的 `demo_player.html` 发布为 `index.html`）。公网 https://guitaryuu.github.io/yixi-demo/ 已验证：面板可见、K-理论 A/B 音频已更新为不重复的两段。
 - **演示包清理**：`D:\译席演示` 根目录的重复 mp3、`audio/BV1yt8161Eac.mp3`（A/B 修正前的旧音频）、中间 json、半成品 lecture_player.html 已删；现在只有 播放器+词条+数据+audio/ 下 4 个被引用的音频。
 - **整讲预处理脚本 `preprocess_full.py`**（为 40~70 分钟全片设计）：转写单独落盘（segs.json）、每批存盘断点续跑、批量化（一次 12 句，整讲调用 ~260→~70）、限流分钟级等待。130s 冒烟测试通过。用法：`python preprocess_full.py --bv <BV> --lect "<讲次标签>" --series chromatic`，输出 `demo_stage_full/<BV>/demo_data.js`。
+- **L3 整讲进行中**：`python preprocess_full.py --bv BV18B4y1B7kA --lect "Chromatic L3「Spectra and Smash Products」" --series chromatic`（后台跑；断点在 `demo_stage_full/BV18B4y1B7kA/progress.json`，中断后直接重跑同命令续）。
 - **首轮 5 讲批量失败的原因**：`tools/batch_5lectures.py` 调的是 preprocess_link.py（为几分钟片段设计，无断点、每块 3 次调用），全片 1 小时超时且 0 产出。改用 preprocess_full.py 逐讲跑。
 - **转写幻觉句（已修）**：带 initial_prompt 时，音频结束后模型会凭提示词补一句（如 "Thank you."，时间戳 130-160s 凭空捏造）。特征：结束时间超出音频时长 + `no_speech_prob`≈0.9（真实句≈0.05）。现在两条规则都丢弃，丢弃清单存 `dropped_hallucinations.json`。这很可能也是之前演示里"陶和实验室""新平台"等怪字幕的来源。
 
