@@ -170,7 +170,7 @@ def main():
     if ok:
         agg = {
             "n_lectures": len(ok),
-            "audio_hours": round(sum(r["words"]["boost"] / 13000 for r in ok), 1),  # ~130 wpm heuristic
+            "audio_hours": round(sum(r["words"]["boost"] / 6215 for r in ok), 1),  # measured pace: 138607 words over 22.3h (ffprobe)
             "words_base": sum(r["words"]["base"] for r in ok),
             "words_boost": sum(r["words"]["boost"] for r in ok),
             "mishear_base": sum(r["mishear_hits"]["base"] for r in ok),

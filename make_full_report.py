@@ -30,7 +30,7 @@ def main():
 
     if full:
         a = dict(full["aggregate"])
-        a["audio_hours"] = round(a["words_boost"] / 7800, 1)  # ~130 wpm lecture pace
+        a["audio_hours"] = round(a["words_boost"] / 6215, 1)  # measured: 25 lectures = 22.3h total (ffprobe), 138607 boost words
         md += ["## 1. turbo 全量（管线底座模型）", ""]
         md += [f"- 讲数 {a['n_lectures']}，音频约 {a['audio_hours']} 小时，词数 base {a['words_base']:,} / boost {a['words_boost']:,}"]
         md += [f"- 已知误听模式残留：base **{a['mishear_base']}** → boost **{a['mishear_boost']}**（{a['mishear_reduction_pct']:+.1f}%，无改善）"]
@@ -85,10 +85,10 @@ def main():
         md.append("")
 
     md += ["## 4. 结论要点（供项目书第 3 节取用）", ""]
-    md += ["1. **热词层被证伪（负结果，双模型验证）**：无论 turbo 还是 large-v3，系列定制 initial_prompt 对口音型术语误听均无修复作用（turbo 全量 222→227；large-v3 抽讲 28→32）。业界普遍认为 hotword/prompt 能修术语误听——在真实数学讲座的重口音场景不成立。"]
-    md += ["2. **误听必须靠领域纠错层修复**：106 条历史规则 + LLM 兜底在 25 讲抽样上把已知误听 10→规则 0→管线终态 0，全部清零。这才是通用转写工具（无此层）与译席的本质差异。"]
-    md += ["3. **模型选型是速度/精度权衡**：large-v3 base 误听比 turbo 低约 30%（抽讲 28 vs 41），但转写慢约 4 倍——实时档用 turbo+纠错层，复盘档可换 large-v3。"]
-    md += ["4. **残余与飞轮**：LLM 修不掉的音学乱码（如 archihisible→Atiyah-Hirzebruch 的新变体）需人工确认后入规则库——每次使用都在扩充术语资产，106 条规则中的 67 条正来自本批 25 讲的校对史。"]
+    md += ["1. **热词未见改善（负结果，双模型）**：在这批 25 讲与两档模型上，系列定制 initial_prompt 均未减少已知误听（turbo 全量 222→227；large-v3 抽 5 讲 28→32）。常见的\"热词提示能修术语误听\"的预期，在本语料上不成立。"]
+    md += ["2. **纠错层是有效防线**：106 条规则 + LLM 兜底在 25 讲抽样上把已知误听 10→规则 0→终态 0。注意规则库大部分条目提炼自这批讲座的校对记录，此为同批回放验证；跨讲迁移待留出法实验。"]
+    md += ["3. **模型选型是速度/精度权衡**：同 5 讲上 large-v3 的裸 ASR 误听 28 处 vs turbo 41 处（约低三成），但转写耗时 3~5 倍（实测 65s vs 214~321s/讲）——实时档用 turbo+纠错层，复盘档可换 large-v3。"]
+    md += ["4. **残余与增长机制**：每讲仍有规则库未覆盖的新变体（如 archihisible 等 Atiyah–Hirzebruch 变体），人工确认后入规则库（确认界面待做，现人工维护规则文件）——规则库随使用增长。"]
 
     open(os.path.join(R, "full_eval_report.md"), "w", encoding="utf-8").write("\n".join(md))
     print("written results/full_eval_report.md,", len(md), "lines")
