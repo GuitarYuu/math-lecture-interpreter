@@ -1,0 +1,10 @@
+[live] base=stream-translator-gpt workers (VAD slicer + FasterWhisper), source=url
+D:\math-lecture-interpreter\live_panel.py:290: UserWarning: The parameters have been moved from the Blocks constructor to the launch() method in Gradio 6.0: css. Please pass these parameters to launch() instead.
+  with gr.Blocks(title="译席 · 实时面板", css=DEMO_CSS) as demo:
+Traceback (most recent call last):
+  File "D:\math-lecture-interpreter\live_panel.py", line 352, in <module>
+    main()
+  File "D:\math-lecture-interpreter\live_panel.py", line 348, in main
+    demo.launch(server_name=args.host, server_port=args.port, inbrowser=False)
+                            ^^^^^^^^^
+AttributeError: 'Namespace' object has no attribute 'host'

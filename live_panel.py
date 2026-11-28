@@ -268,6 +268,7 @@ def pipeline_generator(st, source, url, path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=7863)
+    ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--source", choices=["system", "mic", "url", "testfile"], default="system")
     ap.add_argument("--testfile", default=None, help="wav 路径（--source testfile 时按实时节奏驱动）")
     ap.add_argument("--pacing", type=float, default=1.0, help="测试文件时间倍率（0.5=2倍速）")
@@ -301,16 +302,42 @@ def main():
                                    label="测试文件路径（仅'测试文件'源使用）")
         start_btn = gr.Button("● 开始实时翻译")
         stop_btn = gr.Button("■ 停止")
-        sub_md = gr.Markdown(st.feed_md(), label="实时双语字幕")
+        # 视频窗：贴链接后点开始，这里嵌出对应的 B 站/YouTube 播放器（可见画面、可听声音）
+        video_html = gr.HTML(
+            value='<div style="color:#9DB8AA;font-size:13px;padding:18px;border:1px dashed #34493E;border-radius:8px">'
+                  '选择「外部链接」源并点【开始实时翻译】后，视频会出现在这里。</div>')
         with gr.Row():
-            with gr.Column(scale=3):
-                explain_md = gr.Markdown(st.explain_slot, label="实时解说")
+            with gr.Column(scale=5):
+                sub_md = gr.Markdown(st.feed_md(), label="实时双语字幕")
             with gr.Column(scale=2):
+                explain_md = gr.Markdown(st.explain_slot, label="实时解说")
                 ask = gr.Textbox(placeholder="向解说员提问…", label="实时提问")
                 ask_btn = gr.Button("提问")
 
+        def embed_for(url_text):
+            u = extract_url(url_text or "")
+            if not u:
+                return None
+            m = re.search(r"BV[0-9A-Za-z]{8,10}", u)
+            if m and "bilibili" in u:
+                return ('<iframe src="https://player.bilibili.com/player.html?bvid=' + m.group(0) +
+                        '&page=1&high_quality=1&danmaku=0&autoplay=1" scrolling="no" border="0" '
+                        'frameborder="no" framespacing="0" allowfullscreen="true" '
+                        'style="width:100%;aspect-ratio:16/9;border-radius:8px"></iframe>')
+            m = re.search(r"(?:youtube\.com/watch\?v=|youtu\.be/)([A-Za-z0-9_-]{6,})", u)
+            if m:
+                return ('<iframe src="https://www.youtube.com/embed/' + m.group(1) +
+                        '" allowfullscreen style="width:100%;aspect-ratio:16/9;border-radius:8px"></iframe>')
+            return ('<div style="color:#9DB8AA;font-size:13px;padding:14px;border:1px dashed #34493E;'
+                    'border-radius:8px">该链接暂不支持内嵌播放：' + u +
+                    ' —— 请自行打开观看，字幕会与此处同步生成。</div>')
+
         def run_feed(source, path, url):
             yield from pipeline_generator(st, source, url, path.strip() or "media/clip.wav")
+
+        start_btn.click(lambda s, p, u: (embed_for(u) or "（此来源无视频窗，字幕仍会实时生成）", gr.Button(interactive=True)),
+                        inputs=[src, testfile_path, url_box], outputs=[video_html])
+        start_btn.click(run_feed, inputs=[src, testfile_path, url_box], outputs=[sub_md, explain_md, start_btn])
 
         profile.change(lambda label: setattr(st, "profile_key", PROFILE_CHOICES.get(label, "undergrad_lower")),
                        inputs=profile, outputs=None)
