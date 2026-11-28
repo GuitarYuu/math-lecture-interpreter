@@ -170,7 +170,7 @@ def main():
             "explanation": r["text"],
             "segments": [{"start": round(s["start"] - args.offset, 2),
                           "end": round(s["end"] - args.offset, 2),
-                          "en": f, "cn": c} for s, f, c in zip(block, fixed, cn)],
+                          "en": f, "cn": c, "orig": s["text"]} for s, f, c in zip(block, fixed, cn)],
         })
         time.sleep(2)
 
