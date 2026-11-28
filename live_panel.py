@@ -14,6 +14,7 @@ Usage:
   python live_panel.py --port 7863 --testfile media/clip.wav        # 文件驱动（演示兜底）
 """
 import argparse
+import faulthandler
 import os
 import queue
 import re
@@ -29,6 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from src.config import load
 from src import glossary as gl
+from src import kb, kb_live
 from src.explain import LISTENER_PROFILES, RollingContext, explain
 from src.llm import GLM
 
@@ -60,7 +62,8 @@ class LiveState:
     """GLM 理解层：规则+纠错+翻译+滚动上下文+分档解说（消费上游识别输出）。"""
 
     def __init__(self, cfg, model_path, pacing=1.0):
-        self.cfg = cfg
+        self.cfg = dict(cfg)
+        self.cfg["api"] = {**cfg["api"], "timeout": 45}  # 实时模式：单请求最多挂 45s
         self.model_path = model_path
         self.pacing = pacing
         self.glm = GLM(cfg["api"])
@@ -72,12 +75,19 @@ class LiveState:
         self.chunks = []          # [(t0, en_fixed, cn, err)]
         self.explain_slot = "（解说区：实时刷新）"
         self.stop_flag = False
-        self.lock = threading.Lock()
+        # 可重入锁：pipeline_generator 在 with st.lock 里还会调 st.feed_md()（内部再拿同一把锁），
+        # 不可重入的 Lock 会让生成器线程第一次 yield 前就自锁死、字幕永远停在第一句
+        self.lock = threading.RLock()
         self.n_segments = 0
         self.q_frames = queue.SimpleQueue()
         self.q_ui = queue.SimpleQueue()
         self.slicer = None
         self.transcriber = None
+        # 知识库训练飞轮（src/kb.py 数据层，src/kb_live.py 字幕区 UI）
+        self.kbc = kb.KBCache()  # 词条热加载缓存：审词页入库后下一句即生效，无需重启
+        self.marked = set()      # 已标句的 chunks 下标（进程内判重）
+        self.source_label = ""   # 当前音频来源说明，写进标记便于追溯
+        self.last_kb_hits = []   # 最近一句命中的词条名（状态行展示）
 
     def ensure_transcriber(self):
         """懒加载上游切句+识别工人（GPU 模型 ~3-5s）。"""
@@ -101,31 +111,46 @@ class LiveState:
                                          transcription_keywords=prompt)
         print("[live] upstream slicer + FasterWhisper ready", flush=True)
 
+    def kb_suffix(self, hits, hint):
+        """知识库注入段（命中词条的中译+柯林斯式定义+本档例句）；无命中返回空串。"""
+        block = kb.kb_block(hits, self.profile_key)
+        return hint + block if block else ""
+
+    def kb_text(self, text):
+        """解说用：在一段英文里找命中的词条，压成注入块。"""
+        return kb.kb_block(kb.match_kb(text, self.kbc.get()), self.profile_key)
+
     def glm_understand(self, t0, seg):
-        """规则 → GLM 纠错 → GLM 翻译；写回字幕流与滚动上下文。"""
+        """规则 → 渐进式上屏（英文先出）→ GLM 纠错 → GLM 翻译 → 原位更新中文。"""
         seg = gl.apply_confusion_rules(seg, self.rules)[0]
         en_fixed, cn, err = seg, "", ""
+        with self.lock:
+            self.rc.add(t0, t0 + 10, seg)
+            self.n_segments += 1
+            self.chunks.append((t0, seg, "⏳ 翻译中…", ""))
+            idx = len(self.chunks) - 1
+            hits = kb.match_kb(seg, self.kbc.get())  # 命中的知识库词条先给纠错器当消歧上下文
+            trigger = (self.n_segments % 3 == 0)
+        self.q_ui.put("seg")  # 英文识别完成立即上屏，中文翻译完成后原位更新——不与 GLM 延迟耦合
+        if trigger:  # 解说在后台线程刷新，不阻塞字幕
+            threading.Thread(target=self._explain_bg, daemon=True).start()
         try:
             r = self.glm.chat(self.cfg["api"]["model_correct"], self.cfg["api"]["temperature"]["correct"], [
-                {"role": "system", "content": CORRECT_SYS},
+                {"role": "system", "content": CORRECT_SYS + self.kb_suffix(hits, kb.KB_HINT_CORRECT)},
                 {"role": "user", "content": f"Glossary:\n{self.gblock}\n\nASR text:\n{seg}"},
             ], max_tokens=2048)
             en_fixed = r["text"].strip().strip('"')
+            hits = kb.match_kb(en_fixed, self.kbc.get())  # 纠错改掉的术语此时才命中，以这次为准
             rt = self.glm.chat(self.cfg["api"]["model_translate"], self.cfg["api"]["temperature"]["translate"], [
-                {"role": "system", "content": TRANS_SYS},
+                {"role": "system", "content": TRANS_SYS + self.kb_suffix(hits, kb.KB_HINT_TRANSLATE)},
                 {"role": "user", "content": en_fixed},
             ], max_tokens=2048)
             cn = rt["text"]
         except Exception as e:  # noqa: BLE001 - live pipeline must survive API hiccups
             err = f"纠错/翻译降级：{e}"
-        trigger = False
         with self.lock:
-            self.rc.add(t0, t0 + 10, en_fixed)
-            self.n_segments += 1
-            self.chunks.append((t0, en_fixed, cn, err))
-            trigger = (self.n_segments % 3 == 0)
-        if trigger:  # 解说在后台线程刷新，不阻塞字幕
-            threading.Thread(target=self._explain_bg, daemon=True).start()
+            self.chunks[idx] = (t0, en_fixed, cn or "（翻译失败，见英文）", err)
+            self.last_kb_hits = [e["term"] for e in hits]
 
     def _explain_bg(self):
         try:
@@ -133,7 +158,8 @@ class LiveState:
                 win = list(self.rc.window)
             win_text = "\n".join(f"[{w[0]:.0f}-{w[1]:.0f}s] {w[2]}" for w in win)
             r = explain(self.glm, self.cfg["api"]["model_explain"],
-                        self.cfg["api"]["temperature"]["explain"], self.profile_key, win_text, "")
+                        self.cfg["api"]["temperature"]["explain"], self.profile_key, win_text, "",
+                        kb=self.kb_text(win_text))
             label = LISTENER_PROFILES[self.profile_key]["label"]
             with self.lock:
                 self.explain_slot = f"**【{label}】**\n\n{r['text']}"
@@ -154,7 +180,7 @@ class LiveState:
         try:
             r = explain(self.glm, self.cfg["api"]["model_explain"],
                         self.cfg["api"]["temperature"]["explain"], self.profile_key, win_text, "",
-                        focus=question.strip())
+                        focus=question.strip(), kb=self.kb_text(win_text))
             label = LISTENER_PROFILES[self.profile_key]["label"]
             out = f"**【{label}】**\n\n{r['text']}"
         except Exception as e:  # noqa: BLE001
@@ -201,6 +227,8 @@ def testfile_frames(st, path):
             break
         st.q_frames.put(np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0)
         pos += 512
+        if (pos // 512) % 2000 == 0:
+            print(f'[live][tf] pushed {pos//512} frames ({pos/SR:.0f}s)', flush=True)
         time.sleep(frame_dur * max(0.05, st.pacing))
 
 
@@ -222,6 +250,7 @@ def pipeline_generator(st, source, url, path):
                 t0 = task.time_range[0] if getattr(task, "time_range", None) else t0
             except Exception:  # noqa: BLE001
                 pass
+            print(f'[live][glm] seg@{t0:.1f}s: {seg[:60]}', flush=True)
             st.glm_understand(t0, seg)
             t0 += 10
             st.q_ui.put("seg")
@@ -239,6 +268,7 @@ def pipeline_generator(st, source, url, path):
         threading.Thread(target=glm_worker, args=(q_asr,), daemon=True).start()
         st.workers_started = True
 
+    print('[live] worker chain started', flush=True)
     if source == "测试文件":
         threading.Thread(target=testfile_frames, args=(st, path), daemon=True).start()
     else:
@@ -275,6 +305,7 @@ def main():
     ap.add_argument("--model", default="D:/math-lecture-interpreter/models/turbo",
                     help="Faster-Whisper 模型路径或尺寸")
     args = ap.parse_args()
+    faulthandler.dump_traceback_later(30, repeat=True)  # 每 30s 转储全部线程栈（诊断）
 
     cfg = load()
     st = LiveState(cfg, model_path=args.model, pacing=args.pacing)
@@ -298,20 +329,50 @@ def main():
                                    label="测试文件路径（仅'测试文件'源使用）")
         start_btn = gr.Button("● 开始实时翻译")
         stop_btn = gr.Button("■ 停止")
-        sub_md = gr.Markdown(st.feed_md(), label="实时双语字幕")
+        # 知识库训练飞轮（字幕逐句 ❓ 标记 / 补标下拉 / 状态行）：组件与更新逻辑都在 src/kb_live.py
+        kb_area = kb_live.build_area(st)
         with gr.Row():
             with gr.Column(scale=3):
                 explain_md = gr.Markdown(st.explain_slot, label="实时解说")
             with gr.Column(scale=2):
                 ask = gr.Textbox(placeholder="向解说员提问…", label="实时提问")
                 ask_btn = gr.Button("提问")
+        kb_area.bind()
 
         def run_feed(source, path, url):
-            yield from pipeline_generator(st, source, url, path.strip() or "media/clip.wav")
+            """把 pipeline_generator 的产出转成字幕区（kb_area）的更新。
+
+            内层生成器放到独立线程里跑、经队列交接：它的收尾 yield 写在 with st.lock 里，
+            暂停在 yield 期间锁不释放，直接 for 迭代会让本层读 st.lock 的刷新跟着卡死。"""
+            seq = getattr(st, "run_seq", 0) + 1
+            st.run_seq = seq
+            kb_live.set_source(st, source, path, extract_url(url) or url)
+            items = queue.SimpleQueue()
+
+            def pump():
+                try:
+                    for item in pipeline_generator(st, source, url, path.strip() or "media/clip.wav"):
+                        items.put(item)
+                finally:
+                    items.put(None)
+
+            threading.Thread(target=pump, daemon=True).start()
+            try:
+                while True:
+                    item = items.get()
+                    if item is None or getattr(st, "run_seq", 0) != seq:
+                        break       # 结束，或已被新的一轮「开始」取代
+                    feed, expl, btn = item
+                    # feed 是旧版整块字幕：只有 ⏳ 开头的待机提示有用（进状态行），槽位由 kb_area 自己渲染
+                    yield *kb_area.feed_updates(feed), expl, kb_area.pick_update(), btn
+            finally:
+                if getattr(st, "run_seq", 0) == seq:
+                    st.stop_flag = True   # 页面断开/本轮被关闭时也让内层生成器收尾，不留后台线程
 
         profile.change(lambda label: setattr(st, "profile_key", PROFILE_CHOICES.get(label, "undergrad_lower")),
                        inputs=profile, outputs=None)
-        start_btn.click(run_feed, inputs=[src, testfile_path, url_box], outputs=[sub_md, explain_md, start_btn])
+        start_btn.click(run_feed, inputs=[src, testfile_path, url_box],
+                        outputs=[*kb_area.feed_outputs, explain_md, *kb_area.side_outputs, start_btn])
         stop_btn.click(lambda: setattr(st, "stop_flag", True), outputs=None)
         ask_btn.click(st.ask, inputs=ask, outputs=explain_md)
 

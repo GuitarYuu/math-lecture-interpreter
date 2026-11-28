@@ -70,7 +70,7 @@ class RollingContext:
             print(f"[rolling-summary] refresh failed, keeping previous: {e}")
 
 
-def explain(glm, model, temperature, profile_key, window_text, summary, focus=None):
+def explain(glm, model, temperature, profile_key, window_text, summary, focus=None, kb=""):
     profile = LISTENER_PROFILES[profile_key]
     sys = (
         "你是一位数学讲座的实时解说员，正在给一位特定背景的听众解释讲座最近这一段在讲什么。\n"
@@ -80,6 +80,9 @@ def explain(glm, model, temperature, profile_key, window_text, summary, focus=No
         "若片段里有讲者口误或 ASR 误听残留，指出正确说法。只输出解说正文。"
     )
     user = f"讲座此前进展（供参考）：{summary or '（讲座刚开始）'}\n\n最近片段逐句记录：\n{window_text}"
+    if kb:
+        # 知识库词条（人工审定的柯林斯式定义+分档例句）：解说必须与字幕口径一致
+        user += f"\n\n本段涉及的知识库词条（定义与例句已按听众档位审定，直接采用）：\n{kb}"
     if focus:
         user += f"\n\n听众特别追问了这一点，请优先展开：{focus}"
     return glm.chat(model, temperature, [
