@@ -1,3 +1,16 @@
 D:\math-lecture-interpreter\tools\batch_5lectures.py:5: SyntaxWarning: invalid escape sequence '\d'
   产出：demo_stage_full/<BV>/demo_data.js（每讲独立）→ 合并为 D:\译席演示\demo_data.js
 [run] BV18B4y1B7kA Chromatic L3「Spectra and Smash Products」
+Traceback (most recent call last):
+  File "D:\math-lecture-interpreter\tools\batch_5lectures.py", line 36, in <module>
+    ret = subprocess.run(cmd, capture_output=True, text=True, timeout=3600)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1630, in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+subprocess.TimeoutExpired: Command '['C:\\Users\\25448\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\python.exe', '-u', 'preprocess_link.py', '--url', 'https://www.bilibili.com/video/BV18B4y1B7kA', '--blocks', '999', '--model', 'D:\\math-lecture-interpreter\\models\\large-v3', '--out', 'D:\\math-lecture-interpreter\\demo_stage_full\\BV18B4y1B7kA']' timed out after 3600 seconds

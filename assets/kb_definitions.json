@@ -3,78 +3,134 @@
     "cn": "谱",
     "def": "谱是由一列带基点的拓扑空间 Eₙ 和结构映射 ΣEₙ → Eₙ₊₁ 组成的对象。谱是稳定同伦论的基本研究对象——普通同伦论在悬置后不稳定，而谱通过无限悬置达到稳定。",
     "detail": "如果结构映射是同构，称为 Ω-谱；如果每个 Eₙ 是 CW 复形，称为 CW 谱。Brown 表示定理告诉我们每个广义上同调理论都可由谱表示。",
-    "example": "HG 谱表示普通上同调 Hⁿ(−;G)；KU 表示复 K-理论。"
+    "example": "HG 谱表示普通上同调 Hⁿ(−;G)；KU 表示复 K-理论。",
+    "triggers": [
+      "spectrum",
+      "spectra"
+    ]
   },
   "suspension_spectrum": {
     "cn": "悬置谱",
     "def": "给定带基点拓扑空间 X，其悬置谱 Σ^∞X 第 n 层为 ΣⁿX，结构映射为恒等 Σ(ΣⁿX) = Σⁿ⁺¹X。",
     "detail": "悬置谱是『把普通空间变成谱』的最直接方式——把空间挂在无限阶梯的每一层。约化同调即悬置谱的同调。",
-    "example": "球面谱 Σ^∞S⁰：每一层都是 Sⁿ。"
+    "example": "球面谱 Σ^∞S⁰：每一层都是 Sⁿ。",
+    "triggers": [
+      "suspension spectrum"
+    ]
   },
   "brown_representability": {
     "cn": "Brown 表示定理",
     "def": "约化广义上同调理论 E 可由谱表示：对有限型 CW 复形 X，存在谱 E 使 Eⁿ(X) ≅ [X, Eₙ]（映射空间的同伦类）。",
     "detail": "Brown 表示定理告诉我们：每个合理的广义上同调理论都由谱编码。谱是上同调理论的通用语言。",
-    "example": "Hⁿ(−;G) 由 HG 表示；复 K-理论由 KU 表示。"
+    "example": "Hⁿ(−;G) 由 HG 表示；复 K-理论由 KU 表示。",
+    "triggers": [
+      "brown representability"
+    ]
   },
   "smash_product": {
     "cn": "压积",
     "def": "X∧Y = X × Y / (X × {*} ∪ {*} × Y)。带基点空间的乘法——从笛卡尔积中捏死含基点的边。压积使谱的范畴成为对称幺半范畴。",
     "detail": "压积是稳定同伦论中的基本运算：谱的范畴在压积下闭合对称幺半，这是 Waldhausen 公理的核心要求之一。",
-    "example": "S⁰∧X ≅ X，S¹∧S¹ = S²。"
+    "example": "S⁰∧X ≅ X，S¹∧S¹ = S²。",
+    "triggers": [
+      "smash product",
+      "smash products",
+      "smashed product"
+    ]
   },
   "eilenberg_mac_lane_spectrum": {
     "cn": "Eilenberg–Mac Lane 谱",
     "def": "谱 HG：第 n 层为 K(G,n)（Eilenberg–Mac Lane 空间），其余层可缩。表示普通上同调 Hⁿ(−;G)。",
     "detail": "HG 是最简单的谱之一——把普通上同调编码为谱。存在性是 Brown 表示定理的直接应用。",
-    "example": "HZ 表示整系数上同调；Hℤ/p 表示 mod p 上同调。"
+    "example": "HZ 表示整系数上同调；Hℤ/p 表示 mod p 上同调。",
+    "triggers": [
+      "eilenberg",
+      "eilenberg-mac lane spectrum",
+      "hm spectrum"
+    ]
   },
   "omega_spectrum": {
     "cn": "Ω-谱",
     "def": "谱 E 满足每个结构映射 ΣEₙ → Eₙ₊₁ 是同构（即 Eₙ ≃ ΩEₙ₊₁）。保证无限级稳定性。",
     "detail": "Ω-谱条件确保编码的上同调理论是无限稳定的——每层通过环路空间与下层的联系。KU、HG、球面谱等都是 Ω-谱。",
-    "example": "KUⁿ(X) ≅ K̃⁰(ΣⁿX) 对所有 n 成立。"
+    "example": "KUⁿ(X) ≅ K̃⁰(ΣⁿX) 对所有 n 成立。",
+    "triggers": [
+      "omega spectrum",
+      "omega-spectrum"
+    ]
   },
   "thick_subcategory": {
     "cn": "厚子范畴",
     "def": "谱范畴的满子范畴 C，在余纤维化和 retract 下封闭。厚子范畴定理（DHS）：厚子范畴由 Morava K-理论的支集分类。",
     "detail": "厚子范畴定理是稳定同伦论的核心结果——谱的类型（type n = 使 K(n)∧X≅* 的最小 n）给出厚子范畴链 C≥0 ⊃ C≥1 ⊃ …。",
-    "example": "C≥n = {X : type(X) ≥ n}，C≥1 = 有限型谱。"
+    "example": "C≥n = {X : type(X) ≥ n}，C≥1 = 有限型谱。",
+    "triggers": [
+      "thick subcategor"
+    ]
   },
   "nilpotence": {
     "cn": "幂零性定理",
     "def": "Devinatz–Hopkins–Smith：谱 X 上自映射 α 幂零 ⟺ 所有 Morava K-理论检测不到 α（K(n)∧α = * 对所有 n ≥ 0）。",
     "detail": "幂零性定理是 Smith 构造 Vₙ 自映射的理论基础——不幂零 = 有 K(n) 检测到。",
-    "example": "球面谱上自映射对所有 K(n) 检测不到 → 必幂零。"
+    "example": "球面谱上自映射对所有 K(n) 检测不到 → 必幂零。",
+    "triggers": [
+      "nilpotence",
+      "nilpotent"
+    ]
   },
   "morava_k_theory": {
     "cn": "Morava K-理论",
     "def": "K(n) 系数环 ℤ/p[vₙ]（|vₙ| = 2(pⁿ−1)），色层分析的基本探测器——按形式群高度逐层检测谱。",
     "detail": "K(0) = Hℚ，K(1) ≅ K-理论 mod p，K(n) 对应高度 n 形式群。每个有限型谱恰好被一个 K(n) 检测。",
-    "example": "K(1)∧X 非平凡 ⟺ X 有 p-周期性。"
+    "example": "K(1)∧X 非平凡 ⟺ X 有 p-周期性。",
+    "triggers": [
+      "morava k",
+      "morava k-theory"
+    ]
   },
   "ku": {
     "cn": "复 K-理论谱 KU",
     "def": "由向量丛的格罗滕迪克群构造的谱，系数 ℤ[β,β⁻¹]（|β| = 2，Bott 元素）。KU⁰(X) ≅ K⁰(X)。",
     "detail": "第一个非平凡广义上同调理论。Bott 周期性（KUⁿ ≅ KUⁿ⁺²）使其成为 2-周期谱。",
-    "example": "KU⁰(CPⁿ) ≅ ℤ[t]/(tⁿ⁺¹)。"
+    "example": "KU⁰(CPⁿ) ≅ ℤ[t]/(tⁿ⁺¹)。",
+    "triggers": [
+      "ku theory",
+      "complex k-theory",
+      "complex k theory",
+      "bott periodicity"
+    ]
   },
   "infinity_category": {
     "cn": "∞-范畴",
     "def": "满足 inner horn 扩张条件的单纯集（Joyal 模型结构中的纤维性对象）。∞-范畴中态射复合在同伦意义下唯一确定。",
     "detail": "∞-范畴能自然处理『同伦论』中的高阶结构——普通范畴中态射复合有严格定义，而∞-范畴允许在同伦意义下的复合。",
-    "example": "拓扑空间的∞-范畴（以弱同伦等价为等价）是原型例子。"
+    "example": "拓扑空间的∞-范畴（以弱同伦等价为等价）是原型例子。",
+    "triggers": [
+      "infinity category",
+      "infinity categories",
+      "infinity-categor",
+      "quasi-category"
+    ]
   },
   "waldhausen_category": {
     "cn": "Waldhausen 范畴",
     "def": "带基点范畴 + 余纤维化类 cof + Glueing 公理 + Cofiber 公理。由 Friedhelm Waldhausen 定义，用于构建代数 K-理论的 S-构造。",
     "detail": "Waldhausen 范畴是代数 K-理论的基本输入——正合序列的信息被编码为谱。",
-    "example": "有限生成投射模范畴是 Waldhausen 范畴，其 K-理论给出经典 K₀, K₁, …"
+    "example": "有限生成投射模范畴是 Waldhausen 范畴，其 K-理论给出经典 K₀, K₁, …",
+    "triggers": [
+      "waldhausen"
+    ]
   },
   "algebraic_k_theory": {
     "cn": "代数 K-理论",
     "def": "通过 S-构造从 Waldhausen 范畴构造的谱 K(C)。K₀ = 格罗滕迪克群，Kₙ = πₙK(C)。",
     "detail": "代数 K-理论将正合序列信息编码为谱。Quillen 定义可被 Waldhausen S-构造统一。",
-    "example": "Kₙ(𝔽_q) = ℤ 对 n 为奇数、ℤ/(qⁿ−1) 对 n 为偶数。"
+    "example": "Kₙ(𝔽_q) = ℤ 对 n 为奇数、ℤ/(qⁿ−1) 对 n 为偶数。",
+    "triggers": [
+      "algebraic k-theory",
+      "algebraic k theory",
+      "k-theory",
+      "k theory"
+    ]
   }
 }
