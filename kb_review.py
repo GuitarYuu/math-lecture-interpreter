@@ -150,11 +150,6 @@ def mark_info(m):
             f"- 队员备注：{m.get('note') or '（无）'}")
 
 
-def row_index(evt):
-    idx = evt.index
-    return idx[0] if isinstance(idx, (list, tuple)) else idx
-
-
 # ---------------- AI 起草 ----------------
 
 def draft_entry(glm, api, mark, hint=""):
@@ -221,9 +216,13 @@ def main():
                         f"已入库 {sum(1 for m in ms if m.get('status') == 'resolved')} · "
                         f"已跳过 {sum(1 for m in ms if m.get('status') == 'skipped')}")
 
-            def on_select_mark(rows, done, evt: gr.SelectData):
-                i = row_index(evt)
-                m = kb.get_mark(rows[i][0]) if rows and 0 <= i < len(rows) else None
+            def on_select_mark(evt: gr.SelectData):
+                """点行选中标记。不用表格输入值（Gradio 6 会预处理成 pandas DataFrame），
+                直接用事件自带的 row_value 第一列（mark id）查库——表格重排也不会拿错行。"""
+                rid = (getattr(evt, "row_value", None) or [None])[0]
+                m = kb.get_mark(rid)
+                if not m:
+                    return None, "（这条标记刚被处理过或已不存在，点「🔄 刷新」更新表格）", ""
                 return m, mark_info(m), ""
 
             def on_draft(cur, h):
@@ -271,7 +270,7 @@ def main():
             def on_toggle_done(done):
                 return gr.Dataframe(value=mark_rows(done))
 
-            marks_df.select(on_select_mark, inputs=[marks_df, show_done], outputs=[sel, info, msg])
+            marks_df.select(on_select_mark, inputs=None, outputs=[sel, info, msg])
             show_done.change(on_toggle_done, inputs=show_done, outputs=marks_df)
             draft_btn.click(on_draft, inputs=[sel, hint], outputs=[msg] + f)
             approve_btn.click(on_approve, inputs=[sel, show_done, add_rule] + f, outputs=[msg, marks_df] + f)
@@ -290,12 +289,12 @@ def main():
                 save_btn = gr.Button("💾 保存修改", variant="primary")
                 toggle_btn = gr.Button("停用 / 启用（切换状态）")
 
-            def on_select_entry(rows, evt: gr.SelectData):
-                i = row_index(evt)
-                e = kb.get_entry(rows[i][0]) if rows and 0 <= i < len(rows) else None
+            def on_select_entry(evt: gr.SelectData):
+                term = (getattr(evt, "row_value", None) or [None])[0]
+                e = kb.get_entry(term)
                 if not e:
-                    return None, "（没找到这条词条）", *[gr.skip()] * FORM_N
-                return e, f"已载入「{e['term']}」· 状态 {e.get('status')} · 来源标记 {e.get('source_marks') or '（无）'}", *entry_to_form(e)
+                    return None, "（这条词条刚被删掉或已不存在，点「🔄 刷新」更新表格）", *[gr.skip()] * FORM_N
+                return e, f"已载入「{e['term']}」· 状态 {kb.status_of(e)} · 来源标记 {e.get('source_marks') or '（无）'}", *entry_to_form(e)
 
             def on_save(c, q, off, *vals):
                 table = gr.Dataframe(value=entry_rows(q, off))
@@ -332,7 +331,7 @@ def main():
             def on_filter(q, off):
                 return gr.Dataframe(value=entry_rows(q, off))
 
-            entries_df.select(on_select_entry, inputs=[entries_df], outputs=[cur, msg2] + f2)
+            entries_df.select(on_select_entry, inputs=None, outputs=[cur, msg2] + f2)
             search.change(on_filter, inputs=[search, show_off], outputs=entries_df)
             show_off.change(on_filter, inputs=[search, show_off], outputs=entries_df)
             save_btn.click(on_save, inputs=[cur, search, show_off] + f2, outputs=[cur, msg2, entries_df])

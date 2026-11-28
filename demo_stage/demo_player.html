@@ -28,7 +28,7 @@
 <div class="wrap">
   <h1>译席 · 实时翻译与理解</h1>
   <div class="bar">
-    <button id="go">● 接入直播间</button>
+    <button id="go">● 开始实时翻译</button>
   </div>
   <audio id="au" preload="auto"></audio>
   <div class="cap-box">
@@ -70,7 +70,8 @@ function tick() {
   const efrac = (t - enBegin) / Math.max(0.5, enEnd - enBegin);
   const cfrac = (t - cnBegin) / Math.max(0.5, cnEnd - cnBegin);
   $("en").innerHTML = reveal(seg.en, efrac) + (efrac < 1 ? '<span class="caret"></span>' : '');
-  $("cn").textContent = reveal(seg.cn, cfrac);
+  // 中文翻译：整句讲完之后才出现
+  $("cn").textContent = (t >= seg.end) ? seg.cn : "";
   // 解说：该块讲完（explain_at）之后弹出一次
   blocks.forEach((b, bi) => {
     if (t >= b.explain_at && shownExpl < bi) {
@@ -81,7 +82,7 @@ function tick() {
   });
 }
 au.ontimeupdate = tick;
-au.onended = () => { $("tip").textContent = "演示结束。"; };
+
 
 // 初始化
 segs = [];
