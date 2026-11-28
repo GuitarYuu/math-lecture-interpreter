@@ -27,7 +27,6 @@
 ```bash
 pip install -r requirements.txt
 cp config.example.json config.json   # 填入 BigModel API key
-# 真·实时（系统声音/麦克风，采集引擎基于上游项目）：
 python live_panel.py                 # 系统声音（看直播/播放器时开）
 python live_panel.py --source mic    # 麦克风
 # 知识库训练飞轮（听课时点字幕旁的 ❓ 标记 → 审词入库 → 直播面板自动注入）：
@@ -36,6 +35,8 @@ python tools/practice_eval.py --n 10 # 知识库注入前后的 A/B 对照，组
 # 听测对照实验：
 python build_listening_test.py ...   # 见听测材料文件夹
 ```
+
+**新队员/组员上手**：看 [队员指引.md](队员指引.md)（装环境 → 听课时点 ❓ → 交标记 → 可选：帮词条写"人话"定义）。
 
 config.json 含 key，已被 .gitignore 排除。
 

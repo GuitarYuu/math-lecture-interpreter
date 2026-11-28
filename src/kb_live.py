@@ -52,6 +52,9 @@ class KBArea:
                                     label="补标更早的句子（选一句，可写备注，点「标记」）")
             self.note = gr.Textbox(placeholder="哪个词没懂？（可空）", label="备注", scale=3)
             self.pick_btn = gr.Button("标记选中句", scale=1, min_width=120)
+        # 多人同看：每个打开页面的人（队友设备上的浏览器）靠这个定时器收字幕流，
+        # 不需要每人点「开始」——只有发起人点一次，采集只跑一份（重复拉同一 URL 会触发网站风控）
+        self.timer = gr.Timer(2.0)
         self.feed_outputs = [self.status, self.slot_ids] + [c for row in self.rows for c in row]
         self.side_outputs = [self.pick]
 
@@ -161,6 +164,9 @@ class KBArea:
                       inputs=[self.slot_ids, self.note], outputs=outs)
         self.pick_btn.click(self.mark_picked, inputs=[self.pick, self.note],
                             outputs=outs + [self.pick])
+        # 定时器：所有人（含没点「开始」的队友页面）每 2s 拉一次字幕区 + 补标下拉
+        self.timer.tick(lambda: (*self.feed_updates(), self.pick_update()),
+                        outputs=self.feed_outputs + self.side_outputs)
 
 
 def build_area(st):

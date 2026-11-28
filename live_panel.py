@@ -274,24 +274,27 @@ def pipeline_generator(st, source, url, path):
     else:
         source_frames(st, source, url)
 
-    waited = 0
+    # UI 轮询：每 1s 扫一次字幕流，段数有变化才 yield——不依赖任何事件队列
+    last_v = -1
+    idle = 0
     while not st.stop_flag:
-        try:
-            st.q_ui.get(timeout=1.0)
-            with st.lock:
-                feed, expl = st.feed_md(), st.explain_slot
-            waited = 0
+        time.sleep(1.0)
+        with st.lock:
+            v, feed, expl = st.n_segments, st.feed_md(), st.explain_slot
+        if v != last_v:
+            last_v = v
+            idle = 0
             yield feed, expl, gr.Button(interactive=True)
-        except queue.Empty:
-            waited += 1
-            if waited % 5 == 0:
-                hint = {"外部链接（直播/视频 URL）": "链接解析/缓冲中（直播按实时出字幕，录播会连续快出）",
-                        "系统声音（直播/播放器）": "需要电脑正在播放声音",
-                        "麦克风": "需要对着麦克风说话",
-                        "测试文件": "文件驱动中"}.get(source, "")
-                with st.lock:
-                    feed, expl = st.feed_md(), st.explain_slot
-                yield f"⏳ {hint} · 已识别 {st.n_segments} 段", expl, gr.Button(interactive=True)
+            continue
+        idle += 1
+        if v == 0 and idle % 6 == 0:
+            hint = {"外部链接（直播/视频 URL）": "链接解析/缓冲中（直播按实时出字幕，录播会连续快出）",
+                    "系统声音（直播/播放器）": "需要电脑正在播放声音",
+                    "麦克风": "需要对着麦克风说话",
+                    "测试文件": "文件驱动中"}.get(source, "")
+            yield f"⏳ {hint} · 已识别 {v} 段", expl, gr.Button(interactive=True)
+        elif v > 0 and idle % 15 == 0:
+            yield feed, expl, gr.Button(interactive=True)  # 解说后台刷新后补一次推送
     with st.lock:
         yield st.feed_md(), st.explain_slot, gr.Button(interactive=True)
 
@@ -304,6 +307,8 @@ def main():
     ap.add_argument("--pacing", type=float, default=1.0, help="测试文件时间倍率（0.5=2倍速）")
     ap.add_argument("--model", default="D:/math-lecture-interpreter/models/turbo",
                     help="Faster-Whisper 模型路径或尺寸")
+    ap.add_argument("--host", default="127.0.0.1",
+                    help="绑 0.0.0.0 = 局域网共享（队友用自己设备打开页面一起标记）；默认仅本机")
     args = ap.parse_args()
     faulthandler.dump_traceback_later(30, repeat=True)  # 每 30s 转储全部线程栈（诊断）
 
@@ -376,7 +381,7 @@ def main():
         stop_btn.click(lambda: setattr(st, "stop_flag", True), outputs=None)
         ask_btn.click(st.ask, inputs=ask, outputs=explain_md)
 
-    demo.launch(server_name="127.0.0.1", server_port=args.port, inbrowser=False)
+    demo.launch(server_name=args.host, server_port=args.port, inbrowser=False)
 
 
 if __name__ == "__main__":

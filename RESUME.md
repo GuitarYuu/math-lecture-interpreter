@@ -163,6 +163,8 @@ Gradio 6 坑：launch() 无 show_api 参数；组件更新用返回组件实例�
 - 状态行耐草稿：中文"⏳ 翻译中…"时点 ❓，快照里不存占位符（cn 置空）
 - 测试基建：`/tmp/yixi_kbtest/`（run_sandbox/run_review_sandbox/run_practice_sandbox 启动器把 kb 落盘路径重定向到沙箱；drive*.py 走 gradio_client 实测 UI 事件流）。**gradio_client 返回的组件更新是 {'value':…,'__type__':'update'} 字典**，要取 value；表格点行只能真浏览器触发
 
+- **显示模式定稿（用户拍板）**：demo_player 放弃打字机（长句 reveal 会把文字拖到说出后十几秒、甚至跨句超前显示），改用听测播放器的**整句显示**：上一句灰显 + 当前句完整 EN/CN，音频讲到该句起点+5s 滞后时整句切换；解说块讲完+LAG 弹出。按钮="● 开始实时翻译"，无自我说明文字
+
 ## 下一步（按课程阶段规划）
 1. 阶段二：问卷发放（问卷 v0.5 已在课程文件夹）+ 23 部讲座全量纠错率对照实验（扩 run_demo 的 term_hits 口径到全片）
 2. 阶段三：解说面板 UI（Gradio mini 窗口）+ 真·实时输入（麦克风/系统声音，借鉴 stream-translator 采集层思路）
