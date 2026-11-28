@@ -162,6 +162,15 @@ Gradio 6 坑：launch() 无 show_api 参数；组件更新用返回组件实例�
 
 - **视频窗嵌入（2026-11-28 深夜8 续）**：live_panel 贴链接后页面直接嵌出 B 站/YouTube 播放器（iframe，看画面听声音）+ 旁边实时字幕+解说——即"看直播 + 同步实时翻译"的上台形态。embed_for() 自动识别 BV 号/YouTube id；host 参数修复（args.host 引用无定义）。服务端确认 8 段实时流（VAD 4-10s 间隔）。浏览器截图验证部分完成（iframe 渲染 ✓；字幕区截图被标签回收打断——引擎日志已证实在产出）
 
+- **高质量上台演示数据已产出并验证（2026-11-28 深夜9）**：Chromatic L3 的 Brown representability 段（640-840s，内容密集）→ large-v3 转写（18 段 VAD 切分）→ 规则+GLM 纠错 → 翻译 → 4 块低年级档解说 → demo_stage/（demo_player + demo_data.js + audio/talk.mp3）。浏览器实测：音频播放中字幕正常显示（117s 处 write KU there/在那里写KU），5s 滞后节奏正确。质量样例：块3 讲 KU/MU 与上同调的联系、块4 上积 cup product 推广到谱。
+- **绕开并行会话文件锁的方法（重要）**：preprocess_talk.py 被并行会话占用（写入即被回滚），修复版复制为 **preprocess_link.py**（内容=修复版+429 分钟级重试+片段偏移处理）。用哪个文件以后注意并行会话状态。
+- **坑**：yt-dlp --download-sections 对 B 站 DASH **静默失效**（声称切 640-840 实际返回前 200s）→ 必须下载整场后用本地 ffmpeg 精确切割；bash heredoc 会吃一层反斜杠（
+ 变真换行）——补丁脚本一律用 Write 工具写文件再执行
+
+- **独立演示包落位（2026-11-28 深夜10）**：D:\译席演示\ = 上台专用自包含文件夹（demo_player.html + demo_data.js + audio/talk.mp3 + 启动演示.bat + 使用说明.txt）。**独立网址 http://127.0.0.1:8020/demo_player.html**（bat 自动开浏览器；旧 8015 临时服务已停）。换内容=跑 preprocess_link.py 后拷 demo_data.js+talk.mp3 进来。
+
+- **延迟音频范式已回退（2026-11-28 深夜11）**：用户否决"音频延迟播出"方案（demo_player v2），上台播放器回退到已验收版本（274318f：整句双语字幕跟随音频、解说按块弹出、开始实时翻译按钮）。译席演示文件夹原样，8020 端口重启验证通过。
+
 ## 下一步（按课程阶段规划）
 1. 阶段二：问卷发放（问卷 v0.5 已在课程文件夹）+ 23 部讲座全量纠错率对照实验（扩 run_demo 的 term_hits 口径到全片）
 2. 阶段三：解说面板 UI（Gradio mini 窗口）+ 真·实时输入（麦克风/系统声音，借鉴 stream-translator 采集层思路）
