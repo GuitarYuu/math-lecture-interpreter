@@ -132,6 +132,15 @@ Gradio 6 坑：launch() 无 show_api 参数；组件更新用返回组件实例�
 - 修的接线 bug：无翻译模式导出器吃的是纠错前队列（第 47 行别名在纠错插入前定死）——已补 elif 分支
 - 本仓库（math-lecture-interpreter）定位=研发实验室（实验/听测/资产源）；stream-translator-math=特化产品仓库
 
+## live_panel v3 真·实时架构（2026-11-28 深夜4）
+用户问题："为什么做不到像 7860 一样的真实时" → 答案+修复：
+- **为什么**：v2 是"攒满 15 秒→串行 ASR+GLM"的简化轮子（字幕落后 ~26s）；7860 用上游 **VAD 切句工人+流式识别**（按停顿切、逐段秒出）
+- **v3 架构**：getter（上游三源）→ 上游 AudioSlicer（VAD 切句）→ 上游 FasterWhisper（turbo 本地，色层热词走 transcription_keywords 通道【非 initial_prompt——那是 OpenAI 通道；且与历史上下文共享 500 字符预算，热词须截断 480】）→ 规则+GLM（渐进式：EN 识别完成即上屏、中文原位填充）→ 解说/提问
+- **引擎级验证**（诊断链）：worker chain started → tf 推帧 → glm 收段 → GLM 处理 ✓
+- **修的坑**：① silero VAD 硬性要求 512 样本/帧（上游采集器都按此推；testfile 驱动曾按 5s 整块推→VAD 崩）；② readframes(512)=1024 字节，守卫误写 2048→首帧即 break；③ np.concatenate 逐帧 O(n²)；④ total 计数拆帧少扣→deque 下溢；⑤ 并行会话的 kb 版把渐进式改回"翻译完才上屏"→已重排回渐进式（保留 kb 层）
+- **注意**：并行会话同时在改 live_panel（加了 kb 知识库层+UI 计数器），最后一轮浏览器验证被双方编辑打架干扰——UI 事件流的最终验证待并行会话收敛后做（引擎层已确认）
+- 仓库分工更新：stream-translator-math=CLI 特化产品；math-lecture-interpreter/live_panel=实时理解面板（7863）
+
 ## 下一步（按课程阶段规划）
 1. 阶段二：问卷发放（问卷 v0.5 已在课程文件夹）+ 23 部讲座全量纠错率对照实验（扩 run_demo 的 term_hits 口径到全片）
 2. 阶段三：解说面板 UI（Gradio mini 窗口）+ 真·实时输入（麦克风/系统声音，借鉴 stream-translator 采集层思路）

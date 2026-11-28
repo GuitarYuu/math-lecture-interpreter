@@ -238,15 +238,16 @@ def main():
 
             def on_approve(cur, done, add, *vals):
                 table = gr.Dataframe(value=mark_rows(done))
+                keep = [gr.skip()] * FORM_N      # 出错时表单原样保留，组员改一改再点
                 if not cur:
-                    return "⚠️ 先在表格里点一行选中标记", table
+                    return "⚠️ 先在表格里点一行选中标记", table, *keep
                 m = kb.get_mark(cur.get("id")) or cur
                 if m.get("status") != "open":
-                    return f"这条标记已处理过（{m.get('status')}），不重复入库", table
+                    return f"这条标记已处理过（{m.get('status')}），不重复入库", table, *keep
                 e = form_to_entry(vals)
                 err = validate(e)
                 if err:
-                    return f"⚠️ {err}", table
+                    return f"⚠️ {err}", table, *keep
                 e["source_marks"] = [m["id"]]
                 kb.save_entry(e)
                 notes = []
@@ -298,17 +299,17 @@ def main():
             def on_save(c, q, off, *vals):
                 table = gr.Dataframe(value=entry_rows(q, off))
                 if not c:
-                    return "⚠️ 先在表格里点一行选中词条", table
+                    return c, "⚠️ 先在表格里点一行选中词条", table
                 old = kb.get_entry(c.get("term"))
                 if not old:
-                    return "这条词条已不存在", table
+                    return c, "这条词条已不存在", table
                 e = form_to_entry(vals)
                 err = validate(e)
                 if err:
-                    return f"⚠️ {err}", table
+                    return c, f"⚠️ {err}", table
                 renamed = e["term"].lower() != old["term"].lower()
                 if renamed and kb.get_entry(e["term"]):
-                    return f"⚠️ 改后的 term「{e['term']}」与已有词条重名", table
+                    return c, f"⚠️ 改后的 term「{e['term']}」与已有词条重名", table
                 e["source_marks"] = old.get("source_marks") or []
                 e["status"] = old.get("status", "approved")
                 kb.save_entry(e)

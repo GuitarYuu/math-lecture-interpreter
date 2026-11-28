@@ -6,3 +6,4 @@ __pycache__/
 models/
 pptx/node_modules/
 vendor/**/__pycache__/
+demo_stage/audio/

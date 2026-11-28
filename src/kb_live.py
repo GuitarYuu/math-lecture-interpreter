@@ -127,6 +127,9 @@ class KBArea:
             t0, en, cn, _ = st.chunks[i]
             st.marked.add(i)
             source = st.source_label
+        # 渐进式上屏：中文还没翻完时点 ❓，快照里不存「⏳ 翻译中…」占位符
+        if cn.startswith("⏳"):
+            cn = ""
         kb.append_mark(t0, en, cn, st.profile_key, note, source=source)
         return ""
 

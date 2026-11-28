@@ -1,0 +1,45 @@
+[BiliBili] Extracting URL: https://www.bilibili.com/video/BV1oC816vERg
+[BiliBili] 1oC816vERg: Downloading webpage
+[BiliBili] BV1oC816vERg: Extracting videos in anthology
+[BiliBili] BV1oC816vERg: Downloading wbi sign
+[BiliBili] BV1oC816vERg: Downloading video formats for cid 41155823394
+[BiliBili] 117138136307747: Extracting chapters
+[info] BV1oC816vERg: Downloading 1 format(s): 30280
+[info] BV1oC816vERg: Downloading 1 time ranges: 0.0-200.0
+[download] Destination: demo_stage\audio\talk.raw
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'https://upos-sz-mirrorbd.bilivideo.com/upgcxcode/94/33/41155823394/41155823394-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&og=hw&platform=pc&deadline=1795852594&trid=fd10b3507cea49519e0c585f99e36cau&oi=3702023219&os=bdbv&mid=0&nbs=1&uipk=5&gen=playurlv3&upsig=a4d5c60168635979cb652fe63d9ddac5&uparams=e,og,platform,deadline,trid,oi,os,mid,nbs,uipk,gen&bvc=vod&nettype=0&bw=63602&lrs=-1&V=v3.1.2&build=0&dl=0&f=u_0_0&qn_dyeid=2b57ce96db4c47d100b840636b0a6d12&agrr=0&buvid=D6817049-624E-A319-0ACF-5E37E6846BAE73762infoc&orderid=0,3':
+  Metadata:
+    major_brand     : iso5
+    minor_version   : 512
+    compatible_brands: iso5iso6mp41dash
+    encoder         : Lavf61.7.106
+    description     : Packed by Bilibili XCoder v2.0.2
+  Duration: 01:04:21.08, start: 0.000000, bitrate: 63 kb/s
+  Stream #0:0[0x1](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 62 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+Stream mapping:
+  Stream #0:0 -> #0:0 (copy)
+[ipod @ 00000212a5f4bf80] Warning, extension is not .m4a nor .m4v Quicktime/Ipod might not play the file
+Output #0, ipod, to 'file:demo_stage\audio\talk.raw.part':
+  Metadata:
+    major_brand     : iso5
+    minor_version   : 512
+    compatible_brands: iso5iso6mp41dash
+    description     : Packed by Bilibili XCoder v2.0.2
+    encoder         : Lavf62.12.102
+  Stream #0:0(und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 62 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+Press [q] to stop, [?] for help
+[out#0/ipod @ 00000212a7ec7d00] video:0KiB audio:1512KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 2.477941%
+size=    1550KiB time=00:03:20.00 bitrate=  63.5kbits/s speed=1.06e+03x elapsed=0:00:00.18    
+[download] 100% of    1.51MiB in 00:00:00 at 3.45MiB/s
+Traceback (most recent call last):
+  File "D:\math-lecture-interpreter\preprocess_talk.py", line 177, in <module>
+    main()
+  File "D:\math-lecture-interpreter\preprocess_talk.py", line 106, in main
+    download_audio(args.url, wav, args.download_sections)
+  File "D:\math-lecture-interpreter\preprocess_talk.py", line 46, in download_audio
+    raise FileNotFoundError("下载产物未找到：" + tmp)
+FileNotFoundError: 下载产物未找到：demo_stage\audio\talk.raw
