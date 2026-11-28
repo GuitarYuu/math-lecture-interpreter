@@ -1,0 +1,17 @@
+[dl] cached
+[asr] 9 segments
+[blocks] 4 blocks
+[block 1] 2 segs corrected+translated
+[block 2] 3 segs corrected+translated
+Traceback (most recent call last):
+  File "D:\math-lecture-interpreter\preprocess_talk.py", line 179, in <module>
+    main()
+  File "D:\math-lecture-interpreter\preprocess_talk.py", line 146, in main
+    fixed = glm_numbered(glm, cfg["api"]["model_correct"], cfg["api"]["temperature"]["correct"],
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\math-lecture-interpreter\preprocess_talk.py", line 83, in glm_numbered
+    r = glm.chat(model, temp, [{"role": "system", "content": sys_prompt},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\math-lecture-interpreter\src\llm.py", line 48, in chat
+    raise RuntimeError(f"GLM chat failed: {last}")
+RuntimeError: GLM chat failed: 429 rate limited

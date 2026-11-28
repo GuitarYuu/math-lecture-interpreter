@@ -78,13 +78,24 @@ def parse_numbered(text, n):
     return [got[i] for i in range(1, n + 1)]
 
 
-def glm_numbered(glm, model, temp, sys_prompt, items):
-    user = "\n".join(f"{i + 1}. {t}" for i, t in enumerate(items))
-    r = glm.chat(model, temp, [{"role": "system", "content": sys_prompt},
-                               {"role": "user", "content": user}], max_tokens=4096)
-    out = parse_numbered(r["text"], len(items))
-    return out if out else items
-
+def glm_numbered(glm, model, temp, sys_prompt, items, waits=(0, 60, 120, 180)):
+    """批量翻译/纠错；429 分钟窗限流时按分钟级等待重试（免费档必需）。"""
+    user = "
+".join(f"{i + 1}. {t}" for i, t in enumerate(items))
+    for attempt, wait in enumerate(waits):
+        if wait:
+            print(f"  [glm] 429 rate-limited, wait {wait}s (attempt {attempt})", flush=True)
+            time.sleep(wait)
+        try:
+            r = glm.chat(model, temp, [{"role": "system", "content": sys_prompt},
+                                       {"role": "user", "content": user}], max_tokens=4096)
+        except Exception as e:  # noqa: BLE001
+            print(f"  [glm] attempt {attempt} failed: {str(e)[:80]}", flush=True)
+            continue
+        out = parse_numbered(r["text"], len(items))
+        if out:
+            return out
+    return items
 
 def main():
     ap = argparse.ArgumentParser()
@@ -122,10 +133,11 @@ def main():
     TRANS_SYS = ("你是数学讲座字幕翻译。把编号行逐行译成简体中文：术语按词汇表，人名保留英文，"
                  "忠实原话。保持相同行数，每行前缀编号。只输出译文行。")
 
-    # 组块：~40s 一块
+    # 组块：~40s 一块（片段下载时 VAD 时间戳是相对片段的；整段下载时才是绝对的）
+    # 片段下载模式：VAD 时间戳天然相对片段起点，无需归一化
     blocks, cur = [], []
     for s in segs:
-        if s["start"] < args.offset:
+        if s["end"] <= args.offset or s["start"] < args.offset:
             continue
         cur.append(s)
         if cur and s["end"] - cur[0]["start"] >= BLOCK_S:

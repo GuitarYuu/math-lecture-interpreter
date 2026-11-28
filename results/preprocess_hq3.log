@@ -1,0 +1,10 @@
+[dl] cached
+[asr] 9 segments
+[blocks] 0 blocks
+Traceback (most recent call last):
+  File "D:\math-lecture-interpreter\preprocess_talk.py", line 182, in <module>
+    main()
+  File "D:\math-lecture-interpreter\preprocess_talk.py", line 177, in main
+    print(f"[done] {args.out}/demo_data.js + {audio_name} · 总时长 {demo_blocks[-1]['end']:.0f}s · "
+                                                                    ~~~~~~~~~~~^^^^
+IndexError: list index out of range

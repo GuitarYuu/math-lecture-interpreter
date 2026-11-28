@@ -1,0 +1,11 @@
+[dl] cached
+[asr] 9 segments
+[blocks] 4 blocks
+[block 1] 2 segs corrected+translated
+  [glm] 429 rate-limited, wait 60s (attempt 1)
+  [glm] 429 rate-limited, wait 120s (attempt 2)
+  [glm] 429 rate-limited, wait 180s (attempt 3)
+[block 2] 3 segs corrected+translated
+[block 3] 3 segs corrected+translated
+[block 4] 1 segs corrected+translated
+[done] D:\math-lecture-interpreter\demo_stage/demo_data.js + audio/talk.mp3 · 总时长 193s · 9 段

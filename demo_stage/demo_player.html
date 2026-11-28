@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>译席 · 上台演示（假实时）</title>
+<style>
+  :root { --ink:#1A2E26; --mut:#6F8179; --brand:#1E4D3B; --amber:#C98A1E; --line:#DEE8E2; }
+  body { font-family: "Microsoft YaHei", sans-serif; color: var(--ink); margin: 0; background: #F4F7F5; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { font-size: 20px; margin: 0 0 4px; color: var(--brand); }
+  .sub { color: var(--mut); font-size: 13px; margin-bottom: 16px; }
+  .bar { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+  button { font-size: 15px; padding: 8px 18px; border: 1px solid var(--brand); background: var(--brand); color: #fff; border-radius: 6px; cursor: pointer; }
+  button:disabled { opacity: .45; cursor: default; }
+  audio { width: 100%; margin: 8px 0 4px; }
+  .cap-box { background: #fff; border: 1px solid var(--line); border-radius: 10px; min-height: 150px; padding: 16px 20px; margin-top: 12px; }
+  .cap-prev { color: #A9B8B0; font-size: 14px; margin-bottom: 8px; min-height: 20px; }
+  .cap-en { font-size: 19px; line-height: 1.45; font-family: Cambria, Georgia, serif; min-height: 28px; }
+  .cap-cn { font-size: 17px; line-height: 1.5; margin-top: 8px; color: #234; min-height: 26px; }
+  .cap-en.pending { color: #B8C4BE; }
+  .expl { background: #FFF9EE; border: 1px solid #E8D9B8; border-radius: 10px; padding: 14px 18px; margin-top: 12px; font-size: 15px; line-height: 1.6; display: none; }
+  .expl h3 { margin: 0 0 6px; font-size: 14px; color: var(--amber); }
+  .note { font-size: 12px; color: var(--mut); margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>译席 · 实时翻译与理解</h1>
+  <div class="bar">
+    <button id="go">● 开始实时翻译</button>
+  </div>
+  <audio id="au" preload="auto"></audio>
+  <div class="cap-box">
+    <div id="prev" class="cap-prev"></div>
+    <div id="en" class="cap-en"></div>
+    <div id="cn" class="cap-cn"></div>
+  </div>
+  <div id="expl" class="expl"><h3>译席解说（实时）</h3><div id="explbody"></div></div>
+  <div class="note" id="tip" style="display:none"></div>
+</div>
+<script src="demo_data.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const au = $("au");
+let segs = [], blocks = DEMO.blocks, cur = null, shownExpl = -1;
+const LAG = 5.0;  // 转录滞后语音的秒数（真实字幕员节奏）
+au.src = DEMO.audio;
+
+$("go").onclick = () => {
+  $("go").disabled = true;
+  const start = () => { au.play().catch(() => {}); };
+  if (au.readyState >= 1) start();
+  else au.addEventListener("loadedmetadata", start, { once: true });
+};
+
+function tick() {
+  const t = au.currentTime - LAG;  // 内容时间：字幕比语音慢 5 秒
+  // 当前段：content 时间落在其区间内（整句显示，无打字机）
+  let seg = null, idx = -1;
+  for (let i = 0; i < segs.length; i++) {
+    if (t >= segs[i].start) { seg = segs[i]; idx = i; } else break;
+  }
+  if (!seg) { return; }
+  const prev = idx > 0 ? segs[idx - 1] : null;
+  $("prev").textContent = prev ? prev.en : "";
+  $("en").textContent = seg.en;   // 整句显示：该句被说出（+5s 滞后）后即整句切换
+  $("cn").textContent = seg.cn;   // 中文随句同显（识别+翻译已在预处理完成）
+  // 解说：该块讲完（explain_at）之后弹出一次
+  blocks.forEach((b, bi) => {
+    if (t >= b.explain_at + LAG && shownExpl < bi) {
+      shownExpl = bi;
+      $("explbody").textContent = b.explanation;
+      $("expl").style.display = "block";
+    }
+  });
+}
+au.ontimeupdate = tick;
+
+
+// 初始化
+segs = [];
+blocks.forEach(b => b.segments.forEach(s => segs.push(s)));
+</script>
+</body>
+</html>

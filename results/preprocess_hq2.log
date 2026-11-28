@@ -1,0 +1,19 @@
+[BiliBili] Extracting URL: https://www.bilibili.com/video/BV18B4y1B7kA
+[BiliBili] 18B4y1B7kA: Downloading webpage
+[BiliBili] BV18B4y1B7kA: Extracting videos in anthology
+[BiliBili] BV18B4y1B7kA: Downloading wbi sign
+[BiliBili] BV18B4y1B7kA: Downloading video formats for cid 806297816
+[BiliBili] 599578626: Extracting chapters
+[info] BV18B4y1B7kA: Downloading 1 format(s): 30280
+[info] BV18B4y1B7kA: Downloading 1 time ranges: 640.0-840.0
+[download] D:\math-lecture-interpreter\demo_stage\audio\talk.raw has already been downloaded
+[download] 100% of    1.51MiB
+[asr] 9 segments
+[blocks] 0 blocks
+Traceback (most recent call last):
+  File "D:\math-lecture-interpreter\preprocess_talk.py", line 178, in <module>
+    main()
+  File "D:\math-lecture-interpreter\preprocess_talk.py", line 173, in main
+    print(f"[done] {args.out}/demo_data.js + {audio_name} · 总时长 {demo_blocks[-1]['end']:.0f}s · "
+                                                                    ~~~~~~~~~~~^^^^
+IndexError: list index out of range
