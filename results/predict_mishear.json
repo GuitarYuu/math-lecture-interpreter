@@ -1,0 +1,1283 @@
+{
+ "aggregate": {
+  "n_rules": 106,
+  "n_terms": 86,
+  "recall_exact": 5.7,
+  "recall_fuzzy": 30.2,
+  "avg_preds_per_term": 4.0
+ },
+ "details": [
+  {
+   "bad": "laser ring",
+   "good": "Lazard ring",
+   "predicted": [
+    "Lazard ring",
+    "hazard ring",
+    "laser ring",
+    "lazar ring"
+   ],
+   "exact": true,
+   "fuzzy": true
+  },
+  {
+   "bad": "atom sp sequence",
+   "good": "Adams spectral sequence",
+   "predicted": [
+    "Adams spectral sequence",
+    "adam spectral sequence",
+    "addams spectral sequence",
+    "adam specter sequence"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "item special sequence",
+   "good": "Adams spectral sequence",
+   "predicted": [
+    "Adams spectral sequence",
+    "adam spectral sequence",
+    "addams spectral sequence",
+    "adam specter sequence"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "inspection",
+   "good": "spectrum",
+   "predicted": [
+    "spectrum",
+    "specter",
+    "spectre",
+    "specterum"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "dual-stenoidal algebra",
+   "good": "dual Steenrod algebra",
+   "predicted": [
+    "dual Steenrod algebra",
+    "duel Steenrod algebra",
+    "dual Steen rod algebra",
+    "dual steen road algebra"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "dual-stenoid algebra",
+   "good": "dual Steenrod algebra",
+   "predicted": [
+    "dual Steenrod algebra",
+    "duel Steenrod algebra",
+    "dual Steen rod algebra",
+    "dual steen road algebra"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "dual-signal algebra",
+   "good": "dual Steenrod algebra",
+   "predicted": [
+    "dual Steenrod algebra",
+    "duel Steenrod algebra",
+    "dual Steen rod algebra",
+    "dual steen road algebra"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "Steiner algebra",
+   "good": "Steenrod algebra",
+   "predicted": [
+    "Steenrod algebra",
+    "steen road algebra",
+    "stein rod algebra",
+    "steen rode algebra"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "brown pigeon theorem",
+   "good": "Brown-Peterson theorem",
+   "predicted": [
+    "Brown-Peterson theorem",
+    "brown Peterson theorem",
+    "brown peterson theorem",
+    "brown pierce on theorem"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "looping tape theorem",
+   "good": "Lubin-Tate theorem",
+   "predicted": [
+    "Lubin-Tate theorem",
+    "lube in Tate theorem",
+    "lubin tait theorem",
+    "lubin tate theory"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "looping tape",
+   "good": "Lubin-Tate",
+   "predicted": [
+    "Lubin-Tate",
+    "lube in Tate",
+    "lubin tait",
+    "lubin tate theory"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "Kohn-Fried",
+   "good": "Conner-Floyd",
+   "predicted": [
+    "Conner-Floyd",
+    "coner Floyd",
+    "Connor Floyd",
+    "conner floyd"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "land wave",
+   "good": "Landweber",
+   "predicted": [
+    "Landweber",
+    "land webber",
+    "landeber",
+    "land weather"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "Ballmer spectrum",
+   "good": "Balmer spectrum",
+   "predicted": [
+    "Balmer spectrum",
+    "ballmer spectrum",
+    "palmer spectrum",
+    "balm her spectrum"
+   ],
+   "exact": true,
+   "fuzzy": true
+  },
+  {
+   "bad": "Bomber spectrum",
+   "good": "Balmer spectrum",
+   "predicted": [
+    "Balmer spectrum",
+    "ballmer spectrum",
+    "palmer spectrum",
+    "balm her spectrum"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "Ballmer",
+   "good": "Balmer",
+   "predicted": [
+    "Balmer",
+    "ballmer",
+    "palmer",
+    "balm her"
+   ],
+   "exact": true,
+   "fuzzy": true
+  },
+  {
+   "bad": "catwalks",
+   "good": "categories",
+   "predicted": [
+    "categories",
+    "catagories",
+    "catefories",
+    "catagories"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "six subcategories theorem",
+   "good": "thick subcategory theorem",
+   "predicted": [
+    "thick subcategory theorem",
+    "tick subcategory theorem",
+    "thick subcategory theorum",
+    "thick subcategor theorem"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "six functors theorem",
+   "good": "thick subcategory theorem",
+   "predicted": [
+    "thick subcategory theorem",
+    "tick subcategory theorem",
+    "thick subcategory theorum",
+    "thick subcategor theorem"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "six subcategories",
+   "good": "thick subcategories",
+   "predicted": [
+    "thick subcategories",
+    "tick subcategories",
+    "thick subcategoris",
+    "thick subcategorie"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "parahedral axiom",
+   "good": "octahedral axiom",
+   "predicted": [
+    "octahedral axiom",
+    "octahedron axiom",
+    "octohedral axiom",
+    "octahedral aksiom"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "sea gull condition",
+   "good": "Segal condition",
+   "predicted": [
+    "Segal condition",
+    "Seagal condition",
+    "Segal condishun",
+    "Segal condishun"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "seagull condition",
+   "good": "Segal condition",
+   "predicted": [
+    "Segal condition",
+    "Seagal condition",
+    "Segal condishun",
+    "Segal condishun"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "p theory",
+   "good": "p-series",
+   "predicted": [
+    "p-series",
+    "pee series",
+    "p searies",
+    "p searies"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "David Nash",
+   "good": "Devinatz",
+   "predicted": [
+    "Devinatz",
+    "Devinace",
+    "Devinats",
+    "Devinatz"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "cell theorem",
+   "good": "Serre theorem",
+   "predicted": [
+    "Serre theorem",
+    "Serra theorem",
+    "Serre theorum",
+    "Serre therem"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "thin star",
+   "good": "Fin star",
+   "predicted": [
+    "Fin star",
+    "Fine star",
+    "Fin start",
+    "Fin star"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "thing star",
+   "good": "Fin star",
+   "predicted": [
+    "Fin star",
+    "Fine star",
+    "Fin start",
+    "Fin star"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "Eilenburg McClain",
+   "good": "Eilenberg-Mac Lane",
+   "predicted": [
+    "Eilenberg-Mac Lane",
+    "Eilenberg-Mac Lane",
+    "Eilenberg-Mac Lane",
+    "Eilenberg-Mac Lane"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "allen-brown-mclean",
+   "good": "Eilenberg-Mac Lane",
+   "predicted": [
+    "Eilenberg-Mac Lane",
+    "Eilenberg-Mac Lane",
+    "Eilenberg-Mac Lane",
+    "Eilenberg-Mac Lane"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "homotopy actions",
+   "good": "homotopy axioms",
+   "predicted": [
+    "homotopy axioms",
+    "homotopy axiom",
+    "homotopy axiums",
+    "homotopy axioms"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "suspension actions",
+   "good": "suspension axioms",
+   "predicted": [
+    "suspension axioms",
+    "suspension axioms",
+    "suspension axiom",
+    "suspension axiums"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "additivity actions",
+   "good": "additivity axioms",
+   "predicted": [
+    "additivity axioms",
+    "acidity axioms",
+    "additively axioms",
+    "additivity axiom"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "exactness actions",
+   "good": "exactness axioms",
+   "predicted": [
+    "exactness axioms",
+    "exorcism axioms",
+    "exactness axiom",
+    "exit sense axioms"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "a billion groups",
+   "good": "abelian groups",
+   "predicted": [
+    "abelian groups",
+    "able and groups",
+    "abelian groves",
+    "able in groups"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "best module",
+   "good": "flat module",
+   "predicted": [
+    "flat module",
+    "flat model",
+    "flatted module",
+    "flat modular"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "neoprotence",
+   "good": "nilpotence",
+   "predicted": [
+    "nilpotence",
+    "kill potents",
+    "nil potents",
+    "nilpotent"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "neopotence",
+   "good": "nilpotence",
+   "predicted": [
+    "nilpotence",
+    "kill potents",
+    "nil potents",
+    "nilpotent"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "Rabinow",
+   "good": "Ravenel",
+   "predicted": [
+    "Ravenel",
+    "ravel in",
+    "raven el",
+    "ravine el"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "Moriah",
+   "good": "Morava",
+   "predicted": [
+    "Morava",
+    "more of a",
+    "moray va",
+    "morava"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "Morera",
+   "good": "Morava",
+   "predicted": [
+    "Morava",
+    "more of a",
+    "moray va",
+    "morava"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "Bosphil",
+   "good": "Bousfield",
+   "predicted": [
+    "Bousfield",
+    "boss field",
+    "both field",
+    "bus field"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "Iotem",
+   "good": "Adams-Novikov",
+   "predicted": [
+    "Adams-Novikov",
+    "Adams Novice",
+    "Adams Novikov",
+    "Adams Novak"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "Devin Atiyah Hopkins",
+   "good": "Devinatz-Hopkins-Smith",
+   "predicted": [
+    "Devinatz-Hopkins-Smith",
+    "devin Hopkins Smith",
+    "devin at Hopkins Smith",
+    "Devin Hopkins Smith"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "Emily Rowe",
+   "good": "Emily Riehl",
+   "predicted": [
+    "Emily Riehl",
+    "Emily reel",
+    "Emily real",
+    "Emily Riel"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "Barbeck",
+   "good": "Barr-Beck",
+   "predicted": [
+    "Barr-Beck",
+    "bar back",
+    "bar beck",
+    "Beck Barr"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "data op",
+   "good": "Delta op",
+   "predicted": [
+    "Delta op",
+    "Delta op",
+    "Delta op",
+    "Delta op"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "tsaritsky",
+   "good": "Zariski",
+   "predicted": [
+    "Zariski",
+    "Zarisky",
+    "Zariski",
+    "Zariski"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "Wesley Len",
+   "good": "Wesley Leng",
+   "predicted": [
+    "Wesley Leng",
+    "Wesley Lang",
+    "Wesley Leng",
+    "Wesley Leng"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "people case",
+   "good": "p-typical",
+   "predicted": [
+    "p-typical",
+    "p-typical",
+    "p-typical",
+    "p-typical"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "MU's blitz",
+   "good": "MU splits",
+   "predicted": [
+    "MU splits",
+    "MU splits",
+    "MU splits",
+    "MU splits"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "chain of ring",
+   "good": "change of rings theorem",
+   "predicted": [
+    "change of rings theorem",
+    "change of rings theorem",
+    "change of rings theorem",
+    "change of rings theorem"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "EXC group",
+   "good": "Ext group",
+   "predicted": [
+    "Ext group",
+    "Ext group",
+    "Ext group",
+    "Ext group"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "Hunter Chen",
+   "good": "Guochuan",
+   "predicted": [
+    "Guochuan",
+    "Guochuan",
+    "Guochuan",
+    "Guochuan"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "joint factor theorem",
+   "good": "adjoint functor theorem",
+   "predicted": [
+    "adjoint functor theorem",
+    "adjoint functor theorem",
+    "adjoint functor theorem",
+    "adjoint functor theorem"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "your net embedding",
+   "good": "Yoneda embedding",
+   "predicted": [
+    "Yoneda embedding",
+    "Yoneda embedding",
+    "Yoneda embedding",
+    "Yoneda embedding"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "your data embedding",
+   "good": "Yoneda embedding",
+   "predicted": [
+    "Yoneda embedding",
+    "Yoneda embedding",
+    "Yoneda embedding",
+    "Yoneda embedding"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "market's notes",
+   "good": "Markus notes",
+   "predicted": [
+    "Markus notes",
+    "Marcus notes",
+    "Markus notes",
+    "Markus notes"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "Marcus Lucke",
+   "good": "Markus Land",
+   "predicted": [
+    "Markus Land",
+    "Marcus Land",
+    "Markus Land",
+    "Markus Land"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "Marcus Lurie",
+   "good": "Markus Land",
+   "predicted": [
+    "Markus Land",
+    "Marcus Land",
+    "Markus Land",
+    "Markus Land"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "Cardone",
+   "good": "Kerodon",
+   "predicted": [
+    "Kerodon",
+    "Kerodin",
+    "Carrodin",
+    "Kerr don"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "Jake Lewis",
+   "good": "Jacob Lurie",
+   "predicted": [
+    "Jacob Lurie",
+    "Jacob Jury",
+    "Jack Lurry",
+    "Jacob Lure"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "count complex",
+   "good": "Kan complex",
+   "predicted": [
+    "Kan complex",
+    "Can complex",
+    "Khan complex",
+    "Kan complexes"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "con compacts",
+   "good": "Kan complex",
+   "predicted": [
+    "Kan complex",
+    "Can complex",
+    "Khan complex",
+    "Kan complexes"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "concomplex",
+   "good": "Kan complex",
+   "predicted": [
+    "Kan complex",
+    "Can complex",
+    "Khan complex",
+    "Kan complexes"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "phase operators",
+   "good": "face operators",
+   "predicted": [
+    "face operators",
+    "face operates",
+    "phase operators",
+    "fate operators"
+   ],
+   "exact": true,
+   "fuzzy": true
+  },
+  {
+   "bad": "join or model",
+   "good": "Joyal model structure",
+   "predicted": [
+    "Joyal model structure",
+    "Royal model structure",
+    "oyal model structure",
+    "oyal model structure"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "cyclic fibrations",
+   "good": "acyclic fibrations",
+   "predicted": [
+    "acyclic fibrations",
+    "acidic fibrations",
+    "acyclic fibration",
+    "acyclic fibration"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "standard zero syntax",
+   "good": "standard 0-simplex",
+   "predicted": [
+    "standard 0-simplex",
+    "standard simplex",
+    "standard o-simplex",
+    "standard zero simplex"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "center and syntax",
+   "good": "standard n-simplex",
+   "predicted": [
+    "standard n-simplex",
+    "standard simplex",
+    "standard and simple",
+    "standard en simplex"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "color of a drawer",
+   "good": "corollary",
+   "predicted": [
+    "corollary",
+    "corollary",
+    "corollary",
+    "corollary"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "Yoneta",
+   "good": "Yoneda",
+   "predicted": [
+    "Yoneda",
+    "Yoneda",
+    "Yoneda",
+    "Yoneda"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "group voids",
+   "good": "groupoids",
+   "predicted": [
+    "groupoids",
+    "group odds",
+    "group ideas",
+    "groupoids"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "half-algebraoid",
+   "good": "Hopf algebroid",
+   "predicted": [
+    "Hopf algebroid",
+    "Hope algebroid",
+    "Hopf algebra",
+    "Hopf algebroid"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "PodMFGL",
+   "good": "Mod_MFGL",
+   "predicted": [
+    "Mod_MFGL",
+    "Mod MFG El",
+    "Mod MFG L",
+    "Mod M F G L"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "Hovse",
+   "good": "Heyi",
+   "predicted": [
+    "Heyi",
+    "Hey",
+    "Hay",
+    "Hae"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "stair vibration",
+   "good": "Serre fibration",
+   "predicted": [
+    "Serre fibration",
+    "Sarah fibration",
+    "Air fibration",
+    "Serum fibration"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "sear vibration",
+   "good": "Serre fibration",
+   "predicted": [
+    "Serre fibration",
+    "Sarah fibration",
+    "Air fibration",
+    "Serum fibration"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "third vibration",
+   "good": "Serre fibration",
+   "predicted": [
+    "Serre fibration",
+    "Sarah fibration",
+    "Air fibration",
+    "Serum fibration"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "sterile vibration",
+   "good": "Serre fibration",
+   "predicted": [
+    "Serre fibration",
+    "Sarah fibration",
+    "Air fibration",
+    "Serum fibration"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "Cartesian vibration",
+   "good": "Cartesian fibration",
+   "predicted": [
+    "Cartesian fibration",
+    "Cartesian fiction",
+    "Cartesion fibration",
+    "Cartesian fiber nation"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "the junction",
+   "good": "the adjunction",
+   "predicted": [
+    "the adjunction",
+    "the junction",
+    "the adjunction",
+    "the a junction"
+   ],
+   "exact": true,
+   "fuzzy": true
+  },
+  {
+   "bad": "thorn space",
+   "good": "Thom space",
+   "predicted": [
+    "Thom space",
+    "Tom space",
+    "Foam space",
+    "Thome space"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "thorn spectrum",
+   "good": "Thom spectrum",
+   "predicted": [
+    "Thom spectrum",
+    "Tom spectrum",
+    "Foam spectrum",
+    "Thome spectrum"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "Carrie Malkovich",
+   "good": "Cary Malkiewich",
+   "predicted": [
+    "Cary Malkiewich",
+    "Carry Malkovich",
+    "Kerry Malkiewich",
+    "Cary Malkovich"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "carries note",
+   "good": "Cary Malkiewich",
+   "predicted": [
+    "Cary Malkiewich",
+    "Carry Malkovich",
+    "Kerry Malkiewich",
+    "Cary Malkovich"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "linear asymmetry Alpharad",
+   "good": "linear isometries",
+   "predicted": [
+    "linear isometries",
+    "linear ice metrics",
+    "linear eye metrics",
+    "linear is o metrics"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "40-zone",
+   "good": "extraordinary",
+   "predicted": [
+    "extraordinary",
+    "extra ordinary",
+    "extra ordinary",
+    "extraordinary"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "single homology",
+   "good": "singular homology",
+   "predicted": [
+    "singular homology",
+    "singular holiness",
+    "singular homology",
+    "singularity homology"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "direct sound",
+   "good": "direct sum",
+   "predicted": [
+    "direct sum",
+    "direct some",
+    "direct sum",
+    "direct sun"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "rail bundle",
+   "good": "real vector bundle",
+   "predicted": [
+    "real vector bundle",
+    "real winner bundle",
+    "real vector bungle",
+    "reel vector bundle"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "root space",
+   "good": "loop space",
+   "predicted": [
+    "loop space",
+    "loop space",
+    "lup space",
+    "whoop space"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "long exact sequence space",
+   "good": "Eilenberg-Mac Lane space",
+   "predicted": [
+    "Eilenberg-Mac Lane space",
+    "Ellenberg Mac Lane space",
+    "Eilenberg Mac lane space",
+    "Eilenberg Mack Lane space"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "corner droid cohomology",
+   "good": "Chern-Dold cohomology",
+   "predicted": [
+    "Chern-Dold cohomology",
+    "Chern told cohomology",
+    "Churn Dold cohomology",
+    "Chern dolled cohomology"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "Kunis-Durin",
+   "good": "Kunneth",
+   "predicted": [
+    "Kunneth",
+    "Kenneth",
+    "Caneth",
+    "Kuneth"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "i-Chunker",
+   "good": "Chern class",
+   "predicted": [
+    "Chern class",
+    "Tern class",
+    "Churn class",
+    "Turn class"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "Coachman",
+   "good": "Kochman",
+   "predicted": [
+    "Kochman",
+    "Cockman",
+    "Coachman",
+    "Cogman"
+   ],
+   "exact": true,
+   "fuzzy": true
+  },
+  {
+   "bad": "arterihistible",
+   "good": "Atiyah-Hirzebruch",
+   "predicted": [
+    "Atiyah-Hirzebruch",
+    "Atiya Hirzebruch",
+    "Atiyah Hirschbruch",
+    "Atiyah Herschbruch"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "Gamma Hall",
+   "good": "Gamma op",
+   "predicted": [
+    "Gamma op",
+    "Gamma up",
+    "Gamma op",
+    "Gamma oop"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "Gamma off",
+   "good": "Gamma op",
+   "predicted": [
+    "Gamma op",
+    "Gamma up",
+    "Gamma op",
+    "Gamma oop"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "Yu-Taku",
+   "good": "Yu-Tao",
+   "predicted": [
+    "Yu-Tao",
+    "U-Tao",
+    "You-Tao",
+    "Yoo-Tao"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "Yu-Taolu",
+   "good": "Yu-Tao",
+   "predicted": [
+    "Yu-Tao",
+    "U-Tao",
+    "You-Tao",
+    "Yoo-Tao"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "Lanjing Normal",
+   "good": "Nanjing Normal",
+   "predicted": [
+    "Nanjing Normal",
+    "Nanjing Normal",
+    "Nanking Normal",
+    "Nanjin Normal"
+   ],
+   "exact": false,
+   "fuzzy": true
+  },
+  {
+   "bad": "YUN SEH",
+   "good": "Yuenze",
+   "predicted": [
+    "Yuenze",
+    "Yuenze",
+    "Yuenze",
+    "Yuenze"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "Iowa 2021",
+   "good": "IWoAT 2021",
+   "predicted": [
+    "IWoAT 2021",
+    "I what 2021",
+    "I waltz 2021",
+    "I watt 2021"
+   ],
+   "exact": false,
+   "fuzzy": false
+  },
+  {
+   "bad": "Iowa 2022",
+   "good": "IWoAT 2022",
+   "predicted": [
+    "IWoAT 2022",
+    "I what 2022",
+    "I waltz 2022",
+    "I watt 2022"
+   ],
+   "exact": false,
+   "fuzzy": false
+  }
+ ]
+}
