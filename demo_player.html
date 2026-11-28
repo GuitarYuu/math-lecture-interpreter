@@ -44,6 +44,7 @@
 const $ = id => document.getElementById(id);
 const au = $("au");
 let segs = [], blocks = DEMO.blocks, cur = null, shownExpl = -1;
+const LAG = 5.0;  // 转录滞后语音的秒数（真实字幕员节奏）
 au.src = DEMO.audio;
 
 $("go").onclick = () => {
@@ -74,7 +75,7 @@ function tick() {
   $("cn").textContent = (t >= seg.end) ? seg.cn : "";
   // 解说：该块讲完（explain_at）之后弹出一次
   blocks.forEach((b, bi) => {
-    if (t >= b.explain_at && shownExpl < bi) {
+    if (t >= b.explain_at + LAG && shownExpl < bi) {
       shownExpl = bi;
       $("explbody").textContent = b.explanation;
       $("expl").style.display = "block";
