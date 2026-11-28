@@ -1,0 +1,40 @@
+[asr] 转写完成 320 段，总时长 3473s（音频 3474s）；丢弃疑似幻觉 0 段
+[blocks] 74 块，320 句
+[correct] GLM 批量纠错
+    [correct] 12/320 句  (4%)
+    [correct] 24/320 句  (8%)
+    [correct] 36/320 句  (11%)
+    [correct] 48/320 句  (15%)
+    [correct] 60/320 句  (19%)
+    [correct] 72/320 句  (22%)
+    [correct] 84/320 句  (26%)
+    [correct] 96/320 句  (30%)
+    [correct] 108/320 句  (34%)
+    [correct] 120/320 句  (38%)
+    [correct] 132/320 句  (41%)
+    [correct] 144/320 句  (45%)
+    [correct] 156/320 句  (49%)
+    [correct] 168/320 句  (52%)
+    [correct] 180/320 句  (56%)
+    [correct] 192/320 句  (60%)
+    [correct] 204/320 句  (64%)
+    [correct] 216/320 句  (68%)
+    [correct] 228/320 句  (71%)
+    [correct] 240/320 句  (75%)
+    [correct] 252/320 句  (79%)
+    [correct] 264/320 句  (82%)
+    [correct] 276/320 句  (86%)
+    [correct] 288/320 句  (90%)
+    [correct] 300/320 句  (94%)
+    [correct] 312/320 句  (98%)
+    [correct] 320/320 句  (100%)
+[translate] GLM 批量翻译
+    [translate] 12/320 句  (4%)
+    [translate] 24/320 句  (8%)
+    [translate] 36/320 句  (11%)
+    [translate 36-48] 返回格式不对，重试
+    [translate 36-48] 重试前等待 30s（第 1 次）
+    [translate 36-48] 返回格式不对，重试
+    [translate 36-48] 重试前等待 90s（第 2 次）
+    [translate 36-48] 返回格式不对，重试
+    [translate 36-48] 重试前等待 180s（第 3 次）

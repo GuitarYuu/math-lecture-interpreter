@@ -1,0 +1,1602 @@
+[
+ {
+  "start": 0.0,
+  "end": 22.82,
+  "text": "Is that better? Okay. Yeah. Yeah. Okay. Then I'm using the, I'm not using the webcam now. Okay. That's a little bit weird because I won't be looking at this angle. So sorry about that. Yeah. That's unexpected, but hopefully let's come around with that."
+ },
+ {
+  "start": 22.82,
+  "end": 36.5,
+  "text": "So this talk, I think, is not actually chromatic, but it's more a presentation of something in topology three."
+ },
+ {
+  "start": 36.84,
+  "end": 44.76,
+  "text": "It's about spectra and some basic settings and some of them you've already seen in yesterday's house talk."
+ },
+ {
+  "start": 45.58,
+  "end": 50.2,
+  "text": "But I'm going to probably rephrase it again."
+ },
+ {
+  "start": 50.2,
+  "end": 59.46,
+  "text": "And the reference I'm using is basically Terry's note on stable homotopy category."
+ },
+ {
+  "start": 60.0,
+  "end": 62.98,
+  "text": "And because I'm not using the same device, I can't copy and paste."
+ },
+ {
+  "start": 63.52,
+  "end": 63.9,
+  "text": "Sorry."
+ },
+ {
+  "start": 65.44,
+  "end": 74.6,
+  "text": "In the previous years, people also gave talks on similar stuff, and I've been taking good use of that."
+ },
+ {
+  "start": 74.6,
+  "end": 84.86,
+  "text": "uh i'm also be okay with um recording posted and after the talk i'll try to uh send the notes to"
+ },
+ {
+  "start": 84.86,
+  "end": 92.0,
+  "text": "the organizers so you can access the notes online but it's probably a version with more words so"
+ },
+ {
+  "start": 92.0,
+  "end": 100.17,
+  "text": "yeah it's harder for me to write a lot of things during the talk but uh yeah also uh i think i have"
+ },
+ {
+  "start": 100.17,
+  "end": 107.01,
+  "text": "Asperger's, but some of the time what I'm talking doesn't make sense, but I try to talk slow and"
+ },
+ {
+  "start": 107.01,
+  "end": 116.5,
+  "text": "make it clear. Anyway, let's get started. I'm sorry. Can you say the reference again?"
+ },
+ {
+  "start": 117.52,
+  "end": 123.0,
+  "text": "Oh, it's Carrie's note. Carrie Milkwich's note, the stable homotopy category."
+ },
+ {
+  "start": 123.0,
+  "end": 135.81,
+  "text": "okay thank you all right um so let's start with the motivation and uh well we know we have this"
+ },
+ {
+  "start": 135.81,
+  "end": 153.15,
+  "text": "spanner wet height category that is coming from we stabilize the space so let's write out the"
+ },
+ {
+  "start": 153.15,
+  "end": 163.98,
+  "text": "objects, pointed CW complex. And then the morphism, because we have the"
+ },
+ {
+  "start": 163.98,
+  "end": 170.54,
+  "text": "flu-lenzo suspension theorem, so the morphism is well defined because it's stabilized,"
+ },
+ {
+  "start": 172.83,
+  "end": 189.28,
+  "text": "defined to be, we take the co-limit of the suspension. Okay, so, but this is like only going"
+ },
+ {
+  "start": 189.28,
+  "end": 195.04,
+  "text": "to the positive direction, namely all the thing you get is connective, you don't have negative"
+ },
+ {
+  "start": 195.04,
+  "end": 208.78,
+  "text": "homotopy on this side, but we can also consider the part which has negative. So we can make"
+ },
+ {
+  "start": 209.34,
+  "end": 219.52,
+  "text": "the object to be the pair, where you keep the x which is the pointed CW complex and add another"
+ },
+ {
+  "start": 219.52,
+  "end": 234.46,
+  "text": "component where it is the integer. And then the morphism between the pair is"
+ },
+ {
+  "start": 234.46,
+  "end": 245.59,
+  "text": "almost the same. It's again the co-limit of the homotopy class where you have this"
+ },
+ {
+  "start": 245.59,
+  "end": 254.68,
+  "text": "multiplication of the integer, so things are allowed to be negative. Alright, so"
+ },
+ {
+  "start": 254.68,
+  "end": 261.46,
+  "text": "what you get from here, this is already a triangulated category, and what it means"
+ },
+ {
+  "start": 261.46,
+  "end": 278.12,
+  "text": "to be triangulated probably is going to introduce in later talk. So in the world of introduction,"
+ },
+ {
+  "start": 278.12,
+  "end": 285.0,
+  "text": "it's very coarse and not precise. It's some where you have the suspension as a shift,"
+ },
+ {
+  "start": 285.0,
+  "end": 293.0,
+  "text": "and you have the notion of cofiber sequence. Anyway, but this category doesn't satisfy"
+ },
+ {
+  "start": 293.0,
+  "end": 311.1,
+  "text": "something we want. For instance, it does not preserve coproduct. And that's bad,"
+ },
+ {
+  "start": 311.1,
+  "end": 331.14,
+  "text": "because that means the Brown representability not always hold. Okay, so, well, this category"
+ },
+ {
+  "start": 331.14,
+  "end": 341.54,
+  "text": "apparently is not good enough, and we want to find a good category, and let's move on and see"
+ },
+ {
+  "start": 342.1,
+  "end": 352.09,
+  "text": "what we can, like, approach that good category. All right, so as we already seen, let's do a recall"
+ },
+ {
+  "start": 352.97,
+  "end": 377.43,
+  "text": "that the spectrum has the following data. So first you have a sequence of space,"
+ },
+ {
+  "start": 380.06,
+  "end": 388.66,
+  "text": "I mean based space, and then, okay, sequence, and you have a structure match."
+ },
+ {
+  "start": 400.2,
+  "end": 411.93,
+  "text": "Sigma n is from the suspension of En to the next level. And by putting various of conditions on"
+ },
+ {
+  "start": 411.93,
+  "end": 420.41,
+  "text": "this en and the structure map sigma n, we can obtain special spectra like as a subset of the"
+ },
+ {
+  "start": 420.41,
+  "end": 430.1,
+  "text": "collection of the spectrum. And we have also seen a couple of them yesterday already. Let's"
+ },
+ {
+  "start": 431.22,
+  "end": 443.51,
+  "text": "talk about that again. So first, if your structure map is an isomorphism or identity,"
+ },
+ {
+  "start": 443.51,
+  "end": 455.62,
+  "text": "then it's like the only information of the spectrum is like the space and then"
+ },
+ {
+  "start": 455.62,
+  "end": 468.6,
+  "text": "you just do suspension so it is a suspension spectrum and the famous"
+ },
+ {
+  "start": 468.6,
+  "end": 483.6,
+  "text": "example is our sphere spectrum and the next one is more close to the CW thing"
+ },
+ {
+  "start": 483.6,
+  "end": 493.5,
+  "text": "is like the CW sub-category, output category in quotation marks, because we haven't talked"
+ },
+ {
+  "start": 493.5,
+  "end": 504.1,
+  "text": "about it as a category structure yet. So for that, you want to restrict the EN to be CW"
+ },
+ {
+  "start": 504.1,
+  "end": 529.9,
+  "text": "complex, and you want the structure map also be restricted to the inclusions of sub-complex."
+ },
+ {
+  "start": 529.9,
+  "end": 540.15,
+  "text": "And then you get the family of CW spectrum."
+ },
+ {
+  "start": 540.15,
+  "end": 547.65,
+  "text": "And then another thing that often people talk about, infinite loop space."
+ },
+ {
+  "start": 547.65,
+  "end": 553.15,
+  "text": "And then for that, you want to consider not the structure map, but the induced map from"
+ },
+ {
+  "start": 553.15,
+  "end": 558.89,
+  "text": "the structure map, because we have the suspension loop adjunction."
+ },
+ {
+  "start": 558.89,
+  "end": 561.95,
+  "text": "So what do we want to write down here?"
+ },
+ {
+  "start": 561.95,
+  "end": 573.44,
+  "text": "So the map induced from the structure map sigma n, but it is from En to loop En plus"
+ },
+ {
+  "start": 573.44,
+  "end": 575.4,
+  "text": "1."
+ },
+ {
+  "start": 575.4,
+  "end": 585.16,
+  "text": "So this, let's say, corresponding to sigma n."
+ },
+ {
+  "start": 585.16,
+  "end": 602.61,
+  "text": "So this is an isomorphism for every n, then you get the omega spectrum."
+ },
+ {
+  "start": 602.61,
+  "end": 608.58,
+  "text": "OK, so those are three families that are very important."
+ },
+ {
+  "start": 608.58,
+  "end": 611.84,
+  "text": "But well, from previous talk, we know"
+ },
+ {
+  "start": 611.84,
+  "end": 615.34,
+  "text": "why we cared about spectra, because first,"
+ },
+ {
+  "start": 615.34,
+  "end": 639.61,
+  "text": "Brown representability, so it represents cohomology theory."
+ },
+ {
+  "start": 639.61,
+  "end": 647.52,
+  "text": "OK, so let me briefly write down the Brown representability"
+ },
+ {
+  "start": 647.52,
+  "end": 650.53,
+  "text": "theorem again."
+ },
+ {
+  "start": 650.53,
+  "end": 659.54,
+  "text": "Okay, so let's start with a reduced generalized cohomology theory, and then"
+ },
+ {
+  "start": 671.06,
+  "end": 688.5,
+  "text": "then we can find an omega spectrum such that, well, if we plug in for the gradient and plug in x"
+ },
+ {
+  "start": 689.6,
+  "end": 699.63,
+  "text": "into the theory, and then we get this homotopy class of mapping space for each n."
+ },
+ {
+  "start": 699.63,
+  "end": 711.56,
+  "text": "And an example of that, well I'll give three examples instead of one."
+ },
+ {
+  "start": 711.56,
+  "end": 723.16,
+  "text": "So if your cohomology theory is ordinary cohomology group with coefficients as abelian group A,"
+ },
+ {
+  "start": 723.16,
+  "end": 742.18,
+  "text": "then the spectrum you get is the Allenburg-McLean spectrum."
+ },
+ {
+  "start": 742.18,
+  "end": 749.38,
+  "text": "And then if you're cohomology theory, it is awkward to write down because often we also"
+ },
+ {
+  "start": 749.38,
+  "end": 758.98,
+  "text": "write Ku there. And then corresponding to the spectrum, we write Ku also. And the same"
+ },
+ {
+  "start": 758.98,
+  "end": 771.42,
+  "text": "for Mu. Okay, so we can see that there are strong connections between cohomology theories"
+ },
+ {
+  "start": 771.42,
+  "end": 778.86,
+  "text": "and the spectra. But in this, so far our notion of spectra is not one-to-one correspondence."
+ },
+ {
+  "start": 778.86,
+  "end": 786.46,
+  "text": "The spectra has more in the sense, if you have a map of spectra that is like not zero,"
+ },
+ {
+  "start": 786.46,
+  "end": 794.92,
+  "text": "but it could be like zero in the cohomology theory or pass to the other side. But it's"
+ },
+ {
+  "start": 794.92,
+  "end": 803.64,
+  "text": "still strong connection already so for cohomology we have some kind of product structure as you can"
+ },
+ {
+  "start": 803.64,
+  "end": 813.78,
+  "text": "already seen in the down corner here like cuff product etc and we may expect that to also show up"
+ },
+ {
+  "start": 815.05,
+  "end": 828.18,
+  "text": "in spectra so let's talk about that all right so let me just write down what i already mentioned"
+ },
+ {
+  "start": 828.66,
+  "end": 834.27,
+  "text": "For the ordinary cohomology group, you have CAP product."
+ },
+ {
+  "start": 837.7,
+  "end": 847.74,
+  "text": "And for KU, you know, we constructed"
+ },
+ {
+  "start": 847.74,
+  "end": 851.22,
+  "text": "by using the Grosvenor construction."
+ },
+ {
+  "start": 851.22,
+  "end": 854.02,
+  "text": "Now the one I'm going to talk about in the next talk"
+ },
+ {
+  "start": 854.02,
+  "end": 858.0,
+  "text": "is the additive inverse, that one."
+ },
+ {
+  "start": 858.96,
+  "end": 862.28,
+  "text": "We construct that by doing the G construction"
+ },
+ {
+  "start": 862.28,
+  "end": 866.5,
+  "text": "of vector bundles, but it has an induced multiplication"
+ },
+ {
+  "start": 867.4,
+  "end": 884.5,
+  "text": "It has induced multiplication from the tensor of vector bundle."
+ },
+ {
+  "start": 884.5,
+  "end": 901.7,
+  "text": "And then for the complex cobordism, you have the Cartesian product of manifolds."
+ },
+ {
+  "start": 901.7,
+  "end": 908.3,
+  "text": "So those all make them into multiplicative cohomology theory."
+ },
+ {
+  "start": 908.3,
+  "end": 918.38,
+  "text": "And let me say one more word about the structure of the mapping space."
+ },
+ {
+  "start": 918.38,
+  "end": 929.52,
+  "text": "So usually, if you have something like this, the structure on the mapping space is heavily"
+ },
+ {
+  "start": 929.52,
+  "end": 935.82,
+  "text": "rely on the target space because you can just send it to the target and do multiplication"
+ },
+ {
+  "start": 935.82,
+  "end": 953.09,
+  "text": "there."
+ },
+ {
+  "start": 953.09,
+  "end": 960.95,
+  "text": "So when we expect the multiplication structure on the theory, we will transfer to the target"
+ },
+ {
+  "start": 960.95,
+  "end": 963.8,
+  "text": "space as well."
+ },
+ {
+  "start": 963.8,
+  "end": 970.48,
+  "text": "And then, well, in the ordinary case, we have Kleene's theorem that is basically saying"
+ },
+ {
+  "start": 970.48,
+  "end": 981.12,
+  "text": "in good situation, we can identify the cohomology of a product with the tensor product of cohomology."
+ },
+ {
+  "start": 981.12,
+  "end": 997.69,
+  "text": "So let me just write down the general case, I'll need to write down in good case."
+ },
+ {
+  "start": 997.69,
+  "end": 1014.23,
+  "text": "So in good case, you can pull out the SMASH product inside and it becomes a tensor."
+ },
+ {
+  "start": 1014.23,
+  "end": 1023.87,
+  "text": "And then, well, if we pass it through the Brown representability, let me just use X"
+ },
+ {
+  "start": 1023.87,
+  "end": 1042.46,
+  "text": "and both x to write out the example because it's easier to illustrate in that case. And then"
+ },
+ {
+  "start": 1043.5,
+  "end": 1049.93,
+  "text": "for the first one you can use something like the diagonal. If the second one you're using y,"
+ },
+ {
+  "start": 1049.93,
+  "end": 1057.4,
+  "text": "then you probably need some kind of duality argument, but we are not coming into there"
+ },
+ {
+  "start": 1058.2,
+  "end": 1065.6,
+  "text": "in this stock. All right, and then you apply this multiplication to get"
+ },
+ {
+  "start": 1069.82,
+  "end": 1077.87,
+  "text": "something in the m plus m level. So in short word, we want a product on Spectra."
+ },
+ {
+  "start": 1090.59,
+  "end": 1097.79,
+  "text": "Well okay, so I don't actually know historically like what, why is this"
+ },
+ {
+  "start": 1097.79,
+  "end": 1104.19,
+  "text": "Smash product coming out, like how the name is coming out. I think it's because it's stabilized"
+ },
+ {
+  "start": 1104.19,
+  "end": 1113.95,
+  "text": "of space and in space we do Smash product and then for Spectra we also do Smash product. That's"
+ },
+ {
+  "start": 1113.95,
+  "end": 1118.27,
+  "text": "probably why the name is coming up, but I don't know. If you know that, you're welcome to share"
+ },
+ {
+  "start": 1118.27,
+  "end": 1128.56,
+  "text": "that with me. Anyway, but we call it smash product. So for space, well, the smash product"
+ },
+ {
+  "start": 1128.56,
+  "end": 1136.72,
+  "text": "is defined to be the Cartesian cushion out the one-point union wedge, and then we also define the"
+ },
+ {
+  "start": 1137.68,
+  "end": 1144.32,
+  "text": "smash product between space and the spectrum, that is, you just mesh with the space for every level."
+ },
+ {
+  "start": 1145.36,
+  "end": 1151.76,
+  "text": "But okay, so what's the obstruction if we want to define this mesh product between spectrum?"
+ },
+ {
+  "start": 1152.76,
+  "end": 1161.87,
+  "text": "Well, I draw the diagram because I'm lazy. The problem is when you choose one level,"
+ },
+ {
+  "start": 1161.87,
+  "end": 1167.71,
+  "text": "let's assume we have like the nth level and we want to define the structure map."
+ },
+ {
+  "start": 1168.8,
+  "end": 1176.14,
+  "text": "So we want to go to the next level. I think the gradient is probably not lining up, but"
+ },
+ {
+  "start": 1176.14,
+  "end": 1183.53,
+  "text": "yeah, bear me with that. So if we are standing in this spot and we want to go next,"
+ },
+ {
+  "start": 1183.53,
+  "end": 1189.61,
+  "text": "you can either go horizontally and add one, or you can go vertically, add one, but"
+ },
+ {
+  "start": 1189.61,
+  "end": 1197.01,
+  "text": "there's no way to tell you where to go and or you can say this suspension you"
+ },
+ {
+  "start": 1197.01,
+  "end": 1203.84,
+  "text": "do not know like how to distribute that. So that's a problem and this"
+ },
+ {
+  "start": 1203.84,
+  "end": 1209.66,
+  "text": "obstruction like maybe a more detailed version is well explained in Adam's blue"
+ },
+ {
+  "start": 1209.66,
+  "end": 1216.24,
+  "text": "book. I think the blue book is called stable homotopy and generalized"
+ },
+ {
+  "start": 1216.24,
+  "end": 1223.04,
+  "text": "cohomology. I highly recommend reading that story, even though he is not giving a good"
+ },
+ {
+  "start": 1223.04,
+  "end": 1234.61,
+  "text": "answer in that book, but it's fun to read. Okay, so I'm not going to review the secret"
+ },
+ {
+  "start": 1234.61,
+  "end": 1246.12,
+  "text": "yet. Okay. But we want a good SMASH product to the category of spectra to make it good."
+ },
+ {
+  "start": 1246.12,
+  "end": 1255.45,
+  "text": "what do we mean by good? Well, here are several axioms that we want the category together"
+ },
+ {
+  "start": 1255.45,
+  "end": 1266.9,
+  "text": "with the smash product to satisfy. And let's take a look at them. So first, well, of course,"
+ },
+ {
+  "start": 1266.9,
+  "end": 1274.54,
+  "text": "we want it to be symmetric monoidal. And what symmetric monoidal means will be fully explained"
+ },
+ {
+  "start": 1274.54,
+  "end": 1283.32,
+  "text": "in later, I think, Fuling's talk. But in general, we just want multiplication that"
+ },
+ {
+  "start": 1283.32,
+  "end": 1290.04,
+  "text": "satisfy associativity, so we have the square and the unit, so we have two triangles. And if"
+ },
+ {
+  "start": 1290.04,
+  "end": 1298.27,
+  "text": "symmetric, you want another triangle where you put a twist there. Okay, so that's how the first one"
+ },
+ {
+  "start": 1298.27,
+  "end": 1309.47,
+  "text": "is coming from. And the second one, we want to keep the adjunction from our base space and the"
+ },
+ {
+  "start": 1309.47,
+  "end": 1317.07,
+  "text": "spectrum that is loop infinity and the suspension infinity. And we also want them to keep the"
+ },
+ {
+  "start": 1317.07,
+  "end": 1330.14,
+  "text": "multiplicative structure. So that's why it says it lacks monoidal adjunction. Okay. And the third one,"
+ },
+ {
+  "start": 1330.14,
+  "end": 1339.69,
+  "text": "of course we want the sphere spectrum to be the unit, and the fourth one is kind of explained"
+ },
+ {
+  "start": 1340.57,
+  "end": 1352.57,
+  "text": "from the second one, like what lax monoidoids actually mean. And the fifth one is, so we have"
+ },
+ {
+  "start": 1352.57,
+  "end": 1360.17,
+  "text": "this stabilization factor defined to be the co-limit of Lupin suspension N, and we want"
+ },
+ {
+  "start": 1360.17,
+  "end": 1377.31,
+  "text": "to identify that with the uh infinite version of that sorry could you repeat that or say it louder"
+ },
+ {
+  "start": 1380.56,
+  "end": 1389.64,
+  "text": "i cannot hear you yeah i think it's misspoke so maybe you can continue oh okay yeah um if you"
+ },
+ {
+  "start": 1389.64,
+  "end": 1397.6,
+  "text": "have questions feel free to interrupt me because uh it's harder for me to see the chat oh i see the"
+ },
+ {
+  "start": 1397.6,
+  "end": 1402.21,
+  "text": "the node is posted, okay."
+ },
+ {
+  "start": 1402.21,
+  "end": 1405.39,
+  "text": "Yes, that is the node I highly recommend."
+ },
+ {
+  "start": 1405.39,
+  "end": 1409.01,
+  "text": "I read that for at least 30 times, I think."
+ },
+ {
+  "start": 1409.01,
+  "end": 1412.09,
+  "text": "Anyway, yeah, so we want to identify"
+ },
+ {
+  "start": 1413.11,
+  "end": 1418.11,
+  "text": "the stabilization functor with the unit of this adjunction."
+ },
+ {
+  "start": 1423.65,
+  "end": 1428.37,
+  "text": "That is, we go from this direction and come back."
+ },
+ {
+  "start": 1428.37,
+  "end": 1432.64,
+  "text": "All right, and well, you can guess"
+ },
+ {
+  "start": 1432.64,
+  "end": 1443.53,
+  "text": "and type in the chat, can we find a category satisfy those 1, 2, 3, 4, 5? And well, the"
+ },
+ {
+  "start": 1443.53,
+  "end": 1453.15,
+  "text": "answer is nope. So yeah, sorry. If there's copyright issue with the picture, I'm okay"
+ },
+ {
+  "start": 1453.15,
+  "end": 1459.06,
+  "text": "to take it down."
+ },
+ {
+  "start": 1459.06,
+  "end": 1474.21,
+  "text": "So this is actually Lewis' theorem, and it's explicitly saying there is no notion of category"
+ },
+ {
+  "start": 1474.21,
+  "end": 1488.5,
+  "text": "of spectra satisfy the axiom A1 through A5. And the paper, like, Lewis' paper name is"
+ },
+ {
+  "start": 1489.54,
+  "end": 1493.86,
+  "text": "Is There a Convenient Notion of Spectra? That's a very well-written paper."
+ },
+ {
+  "start": 1510.64,
+  "end": 1532.16,
+  "text": "Okay, so let's briefly explain why. Okay, so first, well, we are assuming"
+ },
+ {
+  "start": 1532.16,
+  "end": 1539.72,
+  "text": "we have such category and we call the category spectrum. And we assume it"
+ },
+ {
+  "start": 1539.72,
+  "end": 1556.8,
+  "text": "satisfies all the axioms we can find. And because our sphere spectrum is a unit, it"
+ },
+ {
+  "start": 1556.8,
+  "end": 1577.99,
+  "text": "is a commutative monoid in our category. And because our loop infinity as part of"
+ },
+ {
+  "start": 1577.99,
+  "end": 1593.79,
+  "text": "the junction is a lax symmetric monoidal factor, so we apply that to the sphere"
+ },
+ {
+  "start": 1593.79,
+  "end": 1618.64,
+  "text": "spectrum is also a commutative monoid. So, well, let's write it in another way. So"
+ },
+ {
+  "start": 1618.64,
+  "end": 1627.54,
+  "text": "this is loop infinity, suspension infinity of S-node, 0-sphere. And by axiom 5, we"
+ },
+ {
+  "start": 1627.54,
+  "end": 1645.16,
+  "text": "identify that with the stabilization. So that means the stabilization of S-node"
+ },
+ {
+  "start": 1645.16,
+  "end": 1663.83,
+  "text": "is a commutative monoid. So far so good. Okay, but we have another theorem."
+ },
+ {
+  "start": 1663.83,
+  "end": 1669.65,
+  "text": "The Morse theorem says, well, there's not that many things that have the strict ring"
+ },
+ {
+  "start": 1669.65,
+  "end": 1689.53,
+  "text": "structure in this category. So it says if our spectrum is a category that satisfies"
+ },
+ {
+  "start": 1689.53,
+  "end": 1706.78,
+  "text": "the axiom from a1 to a4, then if you have a strict ring spectrum, namely you have"
+ },
+ {
+  "start": 1706.78,
+  "end": 1721.43,
+  "text": "the, like, multiplication is strict, then it can only, then, okay, there's one more"
+ },
+ {
+  "start": 1721.43,
+  "end": 1730.74,
+  "text": "sentence, sorry, then loop infinity of that spectrum is a product of Ellenberg"
+ },
+ {
+  "start": 1730.74,
+  "end": 1737.92,
+  "text": "MacLean space. Sorry, for those you can hear dog barks, I'm sorry about that."
+ },
+ {
+  "start": 1741.12,
+  "end": 1752.93,
+  "text": "Okay, yeah, so it's a product of Ellenberg-MacLean space. Well, okay, so from this, our conclusion"
+ },
+ {
+  "start": 1752.93,
+  "end": 1765.76,
+  "text": "is the stabilization of S-node is a product of Ellenberg-MacLean space, but this is not true."
+ },
+ {
+  "start": 1781.03,
+  "end": 1795.88,
+  "text": "Okay, let me try to check for questions. Yeah, Q is a stabilization factor defined as the co-limit"
+ },
+ {
+  "start": 1795.88,
+  "end": 1816.87,
+  "text": "of this. Other questions? Oh, I see there's some lag in the screen sharing. It should be okay."
+ },
+ {
+  "start": 1819.78,
+  "end": 1826.02,
+  "text": "Okay, so let's move on. Well, we know that there's no way we can have a good"
+ },
+ {
+  "start": 1827.81,
+  "end": 1834.77,
+  "text": "category of spectra, but we can still have something, so let's see what people do."
+ },
+ {
+  "start": 1837.4,
+  "end": 1843.48,
+  "text": "Okay, so here are some different approaches to get a category of spectra."
+ },
+ {
+  "start": 1843.48,
+  "end": 1869.47,
+  "text": "And let me add, so S-module, this is by Emendorf, Kreis, Mandel, May, so short as EKMM."
+ },
+ {
+  "start": 1869.47,
+  "end": 1884.75,
+  "text": "And then later, Mandel, May, Schrad, Shipley have this notion of orthogonal spectra."
+ },
+ {
+  "start": 1884.75,
+  "end": 1901.88,
+  "text": "Also, this picture, I steal it from Carey's notes, so credit for him."
+ },
+ {
+  "start": 1901.88,
+  "end": 1922.68,
+  "text": "And then later, Povey, Shipley, and Smith have this notion of symmetric spectra."
+ },
+ {
+  "start": 1922.68,
+  "end": 1928.74,
+  "text": "So here, there are a lot of details to talk about, which makes this talk go on forever."
+ },
+ {
+  "start": 1928.74,
+  "end": 1931.8,
+  "text": "But yeah, that's probably not good."
+ },
+ {
+  "start": 1931.8,
+  "end": 1941.18,
+  "text": "So I will briefly give some idea for each, but not going to say a lot of details."
+ },
+ {
+  "start": 1941.18,
+  "end": 1944.8,
+  "text": "So let's start with the s-module, that one."
+ },
+ {
+  "start": 1944.8,
+  "end": 1953.4,
+  "text": "So the idea is to take use of the linear isometry of alpha-red to make things coordinate-free,"
+ },
+ {
+  "start": 1953.4,
+  "end": 1960.84,
+  "text": "so it doesn't matter where to go if you still remember the obstruction for defining the"
+ },
+ {
+  "start": 1960.84,
+  "end": 1970.76,
+  "text": "smash product. And for more background on Alphared, I think the higher algebra talk"
+ },
+ {
+  "start": 1970.76,
+  "end": 1978.52,
+  "text": "is going to talk about that, but I'm not sure. Yeah. Anyway, Alphared, in short, is a structure"
+ },
+ {
+  "start": 1980.74,
+  "end": 1989.62,
+  "text": "encodes how you multiply things. Anyway, because they want to use that, so they change the index"
+ },
+ {
+  "start": 1989.62,
+  "end": 1997.22,
+  "text": "from integer to the finite dimension inner product vector space. So it's essentially still integer,"
+ },
+ {
+  "start": 1998.81,
+  "end": 2008.3,
+  "text": "but it's more useful so we can take the linear isometry operand on that. So we fix a universe"
+ },
+ {
+  "start": 2009.62,
+  "end": 2027.16,
+  "text": "that is r-infinity, and then we make the spectrum has a gradient. It's also called"
+ },
+ {
+  "start": 2027.16,
+  "end": 2049.08,
+  "text": "pre-spectra in their paper. So it's index over finite dimensional inner product vector space."
+ },
+ {
+  "start": 2056.55,
+  "end": 2070.15,
+  "text": "And then also the structure map is index over two vector spaces. So you have the suspension"
+ },
+ {
+  "start": 2070.15,
+  "end": 2087.3,
+  "text": "of the difference of their dimension."
+ },
+ {
+  "start": 2087.3,
+  "end": 2092.2,
+  "text": "OK, so if this structure map is a homeomorphism"
+ },
+ {
+  "start": 2092.2,
+  "end": 2095.82,
+  "text": "for all of the inner product vector space,"
+ },
+ {
+  "start": 2095.82,
+  "end": 2101.16,
+  "text": "then the spectrum is called Lewis-Math-Emberger spectrum."
+ },
+ {
+  "start": 2101.16,
+  "end": 2107.62,
+  "text": "All right, so let's try to see how they"
+ },
+ {
+  "start": 2107.62,
+  "end": 2120.12,
+  "text": "construct the smash product."
+ },
+ {
+  "start": 2120.12,
+  "end": 2127.58,
+  "text": "Well, ideally, you want to have something like that."
+ },
+ {
+  "start": 2127.58,
+  "end": 2184.39,
+  "text": "So am I making sense of?"
+ },
+ {
+  "start": 2184.39,
+  "end": 2191.43,
+  "text": "Right, so ideally, you want to separate v and v prime"
+ },
+ {
+  "start": 2191.43,
+  "end": 2199.88,
+  "text": "and then define it to be the smash product between E and F."
+ },
+ {
+  "start": 2199.88,
+  "end": 2207.61,
+  "text": "So I should make a note."
+ },
+ {
+  "start": 2207.61,
+  "end": 2209.02,
+  "text": "Yeah."
+ },
+ {
+  "start": 2209.02,
+  "end": 2220.76,
+  "text": "But this depends on a choice. This alpha is a map from the direct sum of your universe,"
+ },
+ {
+  "start": 2220.76,
+  "end": 2234.5,
+  "text": "two copies of that, back to you. So it is sending... Well, we don't want things to depend on a choice."
+ },
+ {
+  "start": 2235.3,
+  "end": 2241.56,
+  "text": "So how? Well, here let me briefly introduce the linear isometry of red."
+ },
+ {
+  "start": 2242.34,
+  "end": 2252.6,
+  "text": "so the linear isometry offered at the nth level, it is defined to be the linear maps from"
+ },
+ {
+  "start": 2255.11,
+  "end": 2262.9,
+  "text": "n copies of the universe to you. And then there's one good thing about that, that is"
+ },
+ {
+  "start": 2263.7,
+  "end": 2276.73,
+  "text": "every level is contractible. So yeah, we have a lot of choice, it's okay, because the choice is"
+ },
+ {
+  "start": 2276.73,
+  "end": 2289.13,
+  "text": "like all homotopic to a point. So that means we can sum up all the choices of the thing we do"
+ },
+ {
+  "start": 2289.13,
+  "end": 2299.98,
+  "text": "product. So they construct this thing called a twisted half-smash product, and the notation"
+ },
+ {
+  "start": 2299.98,
+  "end": 2309.94,
+  "text": "is like this. And then, well, if you construct this product is not associative and it's not"
+ },
+ {
+  "start": 2309.94,
+  "end": 2319.62,
+  "text": "unital and you need to fix that. And the thing, the modified term is the choice of L1 cross L1,"
+ },
+ {
+  "start": 2319.62,
+  "end": 2327.59,
+  "text": "where L1 is like the first level of linear isometry. So you also need to cushion out that."
+ },
+ {
+  "start": 2331.0,
+  "end": 2342.22,
+  "text": "And then things are good enough for you to define a good product. And then, okay,"
+ },
+ {
+  "start": 2342.22,
+  "end": 2352.08,
+  "text": "Okay, I have just done the associativity, and for unital, you also need to restrict"
+ },
+ {
+  "start": 2352.08,
+  "end": 2385.9,
+  "text": "to all the spectrum such that, not such that, if you smash with a spear, it's isomorphic"
+ },
+ {
+  "start": 2385.9,
+  "end": 2401.14,
+  "text": "itself. And then this kind of spectrum is called S-modules. Yeah, so the construction of the"
+ },
+ {
+  "start": 2401.14,
+  "end": 2408.26,
+  "text": "UKMM approach is highly non-trivial, and I have definitely left out a lot of details and say"
+ },
+ {
+  "start": 2408.26,
+  "end": 2416.58,
+  "text": "things incorrectly sometimes. But this is, I think, fitting the storyline and kind of give"
+ },
+ {
+  "start": 2416.58,
+  "end": 2423.38,
+  "text": "you the idea of how they do that. If you're interested in that approach, please go to read"
+ },
+ {
+  "start": 2423.38,
+  "end": 2437.66,
+  "text": "their paper. Okay, so and then we have the symmetric spectra approach. The good thing"
+ },
+ {
+  "start": 2437.66,
+  "end": 2446.1,
+  "text": "about that is you can write out an explicit formula for the SMASH product, which I'm being"
+ },
+ {
+  "start": 2446.1,
+  "end": 2456.38,
+  "text": "lazy and have it pre-written, but let me put the setup first. So the symmetric spectra,"
+ },
+ {
+  "start": 2457.1,
+  "end": 2466.5,
+  "text": "it is an equivariant space as a sequence of its component. Sorry, I might say things"
+ },
+ {
+  "start": 2466.5,
+  "end": 2484.54,
+  "text": "not making sense. Anyway, so E has every level when it's spaced and it's sigma n"
+ },
+ {
+  "start": 2484.54,
+  "end": 2494.88,
+  "text": "equivariant. So this is a symmetric group. It has an action of symmetric group"
+ },
+ {
+  "start": 2496.45,
+  "end": 2509.3,
+  "text": "and play well with the structure map such that the composition, I should write the composition,"
+ },
+ {
+  "start": 2509.3,
+  "end": 2526.41,
+  "text": "Or maybe not. Okay. This composition where you put one copy of the sphere once a time"
+ },
+ {
+  "start": 2526.41,
+  "end": 2541.78,
+  "text": "and then keep going until you hit the p plus q level. So this composition, you want it"
+ },
+ {
+  "start": 2541.78,
+  "end": 2562.3,
+  "text": "to be a segment P cross segment Q equivariant. Okay, so that's their construction and the SMASH"
+ },
+ {
+  "start": 2562.3,
+  "end": 2572.9,
+  "text": "product is explicit formula is defined in this way. So you want to wedge all the copies"
+ },
+ {
+  "start": 2576.8,
+  "end": 2586.7,
+  "text": "of pq that add up to n. It's kind of adding the diagonal line of one gradient. And then"
+ },
+ {
+  "start": 2587.74,
+  "end": 2596.74,
+  "text": "you also want to identify here you have the p copy of sphere and you can either"
+ },
+ {
+  "start": 2598.62,
+  "end": 2605.34,
+  "text": "smash it into the f component or you can smash it into the e component and you want to identify"
+ },
+ {
+  "start": 2605.34,
+  "end": 2618.56,
+  "text": "them. And how the map goes is in this light blue color. So yeah, the formula is slightly tedious,"
+ },
+ {
+  "start": 2618.56,
+  "end": 2625.36,
+  "text": "but at least we have a formula and that's a lot of progress. Also, this formula is much"
+ },
+ {
+  "start": 2625.36,
+  "end": 2635.87,
+  "text": "easier from the EKMM approach. Okay, so I am gonna take a shortcut for orthogonal spectra,"
+ },
+ {
+  "start": 2635.87,
+  "end": 2644.59,
+  "text": "because it's almost the same, and Carrie said the same thing, sorry. Yeah, so if you replace"
+ },
+ {
+  "start": 2644.59,
+  "end": 2654.91,
+  "text": "the sigma n equivariant with O where O is an orthogonal group equivariant, then everything"
+ },
+ {
+  "start": 2655.55,
+  "end": 2665.63,
+  "text": "follows and you can get the orthogonal spectra. But the most modern way to understand orthogonal"
+ },
+ {
+  "start": 2665.63,
+  "end": 2672.43,
+  "text": "spectra is you construct an orthogonal category and think of orthogonal spectra as a functor,"
+ },
+ {
+  "start": 2672.43,
+  "end": 2680.83,
+  "text": "map out of that category. But yeah, I think I might not go there based on the time"
+ },
+ {
+  "start": 2680.83,
+  "end": 2695.38,
+  "text": "restrict. Oh, I see some more questions. Okay. Okay, so we talked about those three"
+ },
+ {
+  "start": 2696.18,
+  "end": 2709.04,
+  "text": "candidates, let's do a comparison about pro and cons. Also, by the way, they all fail the last"
+ },
+ {
+  "start": 2709.92,
+  "end": 2719.76,
+  "text": "axiom, that is the stabilization factor is not the same as the unit that is like loop infinity,"
+ },
+ {
+  "start": 2719.76,
+  "end": 2729.58,
+  "text": "suspension infinity of that. Okay, so we first have EKMM, and we say S-module for that one,"
+ },
+ {
+  "start": 2731.01,
+  "end": 2741.44,
+  "text": "and then we have the symmetric spectrum, and we have the orthogonal spectrum. Sorry,"
+ },
+ {
+  "start": 2741.44,
+  "end": 2753.31,
+  "text": "I'm doing linear square too much. Okay, so the good thing about S-module is, well,"
+ },
+ {
+  "start": 2753.31,
+  "end": 2757.19,
+  "text": "Well, the loop infinity will give you"
+ },
+ {
+  "start": 2757.19,
+  "end": 2769.37,
+  "text": "strictly to the zero space information."
+ },
+ {
+  "start": 2769.37,
+  "end": 2779.88,
+  "text": "And then all the objects are vibrant."
+ },
+ {
+  "start": 2779.88,
+  "end": 2783.9,
+  "text": "And then you also have the stable homotopy equivalence"
+ },
+ {
+  "start": 2783.9,
+  "end": 2794.12,
+  "text": "is the weak equivalence of the model structure"
+ },
+ {
+  "start": 2794.12,
+  "end": 2796.01,
+  "text": "if we put down there."
+ },
+ {
+  "start": 2796.01,
+  "end": 2799.43,
+  "text": "And the cons is, well, we already seen that"
+ },
+ {
+  "start": 2799.43,
+  "end": 2811.66,
+  "text": "it is really hard to define this mesh product."
+ },
+ {
+  "start": 2811.66,
+  "end": 2816.22,
+  "text": "OK, so for the symmetric spectra,"
+ },
+ {
+  "start": 2816.22,
+  "end": 2819.46,
+  "text": "there is convenient model structure"
+ },
+ {
+  "start": 2819.46,
+  "end": 2836.34,
+  "text": "to put on the commutative ring."
+ },
+ {
+  "start": 2836.34,
+  "end": 2841.28,
+  "text": "And it is easier to generalize to simplicial sets"
+ },
+ {
+  "start": 2841.28,
+  "end": 2845.6,
+  "text": "because we know space is almost simplicial sets."
+ },
+ {
+  "start": 2845.6,
+  "end": 2850.06,
+  "text": "So if we want to do things with simplicial sets instead"
+ },
+ {
+  "start": 2850.06,
+  "end": 2853.48,
+  "text": "of space, then symmetric, this definition"
+ },
+ {
+  "start": 2853.48,
+  "end": 2863.12,
+  "text": "make a lot more sense."
+ },
+ {
+  "start": 2863.12,
+  "end": 2871.36,
+  "text": "And then, well, it also have counts that, well, the stable homotopy equivalence is not the weak"
+ },
+ {
+  "start": 2871.36,
+  "end": 2878.75,
+  "text": "equivalence there, because if you take the, well, you take the stable homotopy, I'm kind of saying"
+ },
+ {
+  "start": 2878.75,
+  "end": 2885.71,
+  "text": "the same thing again, if you take the co-limit, it's not going to match with the right notion"
+ },
+ {
+  "start": 2885.71,
+  "end": 2894.92,
+  "text": "in that category. So you probably want a weaker notion than that to be the weak equivalence there."
+ },
+ {
+  "start": 2897.5,
+  "end": 2905.18,
+  "text": "But that's like a huge drawback actually because, well, this is the most natural thing we expect to"
+ },
+ {
+  "start": 2905.18,
+  "end": 2916.19,
+  "text": "be the weak equivalence. And for the orthogonal one, first it is easy to generalize to equivariant"
+ },
+ {
+  "start": 2916.19,
+  "end": 2924.3,
+  "text": "context. And we know Hill-Hopkins-Rivenel did that, and that's their HHR paper."
+ },
+ {
+  "start": 2930.06,
+  "end": 2937.9,
+  "text": "It's an equivariantized word, I don't actually know. Okay, anyway, so all objects are also"
+ },
+ {
+  "start": 2937.9,
+  "end": 2958.78,
+  "text": "vibrant, and stable homotopy equivalence is weak equivalence. Okay, so often when we mention"
+ },
+ {
+  "start": 2958.78,
+  "end": 2967.02,
+  "text": "spectrum, we are not thinking of the actual those three models of spectra. We are thinking of the"
+ },
+ {
+  "start": 2967.02,
+  "end": 2975.18,
+  "text": "stable homotopy category, and it is the homotopy category of those three. So yes, they share the"
+ },
+ {
+  "start": 2975.18,
+  "end": 2997.4,
+  "text": "same homotopy category. Let me write it down. And how to get the homotopy category? You invert the"
+ },
+ {
+  "start": 2997.4,
+  "end": 3000.48,
+  "text": "So with equivalence, I do not have a better way"
+ },
+ {
+  "start": 3000.48,
+  "end": 3004.62,
+  "text": "of saying this in a short amount of time."
+ },
+ {
+  "start": 3004.62,
+  "end": 3007.32,
+  "text": "So, but you do need to be careful."
+ },
+ {
+  "start": 3007.32,
+  "end": 3009.94,
+  "text": "So let me just briefly talk about that."
+ },
+ {
+  "start": 3009.94,
+  "end": 3016.44,
+  "text": "So this too is already a closed symmetric monoidal category"
+ },
+ {
+  "start": 3019.7,
+  "end": 3023.7,
+  "text": "under the SMASH products, the formula given above."
+ },
+ {
+  "start": 3023.7,
+  "end": 3031.82,
+  "text": "So yeah, you can talk about monoids there."
+ },
+ {
+  "start": 3031.82,
+  "end": 3041.52,
+  "text": "And well, but often, well, let me just say the product first before I actually say things about"
+ },
+ {
+  "start": 3041.52,
+  "end": 3054.08,
+  "text": "ring structure. Okay, so you can get the SMASH product in either of them and get the derived"
+ },
+ {
+  "start": 3058.36,
+  "end": 3064.84,
+  "text": "SMASH product on the homotopy category. I think for the homotopy category is also called the"
+ },
+ {
+  "start": 3064.84,
+  "end": 3078.7,
+  "text": "derived category, and you can see that in future Hanna's talk, I think. So let me put SMASH-L there,"
+ },
+ {
+  "start": 3079.26,
+  "end": 3105.92,
+  "text": "where you define this as, so the C is the cofibrin replacement factor. Okay, so the sphere spectrum"
+ },
+ {
+  "start": 3105.92,
+  "end": 3113.04,
+  "text": "is cofibrin, so it is also the unit in the stable homotopy category. Let me give it a name,"
+ },
+ {
+  "start": 3113.04,
+  "end": 3121.47,
+  "text": "so stable homotopy category, yeah. So this category has good property, it is triangulated,"
+ },
+ {
+  "start": 3126.72,
+  "end": 3134.08,
+  "text": "and of course it's stable from the name. And what is good about stable? Well, the fiber sequence"
+ },
+ {
+  "start": 3134.08,
+  "end": 3144.6,
+  "text": "is the same as cofiber sequence at least, and that's already very good. Okay, so I have six"
+ },
+ {
+  "start": 3144.6,
+  "end": 3154.27,
+  "text": "minutes to talk about ring spectra. That's good. Well, okay, so from the name ring spectra,"
+ },
+ {
+  "start": 3154.37,
+  "end": 3162.03,
+  "text": "you may think, oh, okay, so that's, so spectra has a ring structure. Yes, sometimes. But no,"
+ },
+ {
+  "start": 3162.13,
+  "end": 3168.89,
+  "text": "actually, this notion of ring spectra, I think it's because people also call the object in the"
+ },
+ {
+  "start": 3168.89,
+  "end": 3175.73,
+  "text": "stable homotopy category as spectrum and what it means to be a spectrum is really not clear"
+ },
+ {
+  "start": 3175.73,
+  "end": 3183.31,
+  "text": "and they need to tell from the context. So the notion of ring spectra is more like an"
+ },
+ {
+  "start": 3183.31,
+  "end": 3194.04,
+  "text": "H-space, but I don't know if there's notion of H-spectra. Let me just write that is like"
+ },
+ {
+  "start": 3194.04,
+  "end": 3203.96,
+  "text": "H-space. So formally saying it is a moenoid in the stable homotopy category."
+ },
+ {
+  "start": 3203.96,
+  "end": 3217.57,
+  "text": "Or you can think of that as an actual spectrum with a"
+ },
+ {
+  "start": 3217.57,
+  "end": 3257.89,
+  "text": "multiplication and a unit commute up to homotopy. Okay, but often, well, that's a"
+ },
+ {
+  "start": 3257.89,
+  "end": 3263.59,
+  "text": "little bit boring because you only have like the square and triangles and the"
+ },
+ {
+  "start": 3263.59,
+  "end": 3272.61,
+  "text": "commute after a homotopy. And well, we can talk about richer ring structure, and that is not"
+ },
+ {
+  "start": 3272.61,
+  "end": 3280.77,
+  "text": "enough, and we need to take good use of the operand to encode that. And I have some questions"
+ },
+ {
+  "start": 3280.77,
+  "end": 3288.5,
+  "text": "that is fun, and you can put the answers in the chat if you want. So what thing you exchange"
+ },
+ {
+  "start": 3288.5,
+  "end": 3304.71,
+  "text": "during weddings and commute? Well, I'll answer that. That is a commutative ring, of course."
+ },
+ {
+  "start": 3309.99,
+  "end": 3316.58,
+  "text": "And the more version, so what thing is exchanged during weddings and almost commute?"
+ },
+ {
+  "start": 3319.96,
+  "end": 3338.23,
+  "text": "Well, then that will be an E-infinity ring. Okay, so this E-infinity ring is,"
+ },
+ {
+  "start": 3338.23,
+  "end": 3351.81,
+  "text": "let me think of how to make my word make sense. Yeah, so this E-infinity means highly commutative,"
+ },
+ {
+  "start": 3351.81,
+  "end": 3359.49,
+  "text": "and you have all the things commutative up to homotopy, and if you have things that are E-infinity"
+ },
+ {
+  "start": 3359.49,
+  "end": 3372.98,
+  "text": "is guaranteed to be a ring spectrum, that is okay. I'll write this. So if E is an E"
+ },
+ {
+  "start": 3372.98,
+  "end": 3391.43,
+  "text": "infinity ring spectrum, that implies E is a ring spectrum. And well, not vice versa."
+ },
+ {
+  "start": 3391.43,
+  "end": 3399.17,
+  "text": "And actually it is confusing because you can also talk about the end stage of E"
+ },
+ {
+  "start": 3399.17,
+  "end": 3409.11,
+  "text": "infinity, but let me give some example at almost the end of my talk. So the ring spectrum example,"
+ },
+ {
+  "start": 3409.67,
+  "end": 3418.79,
+  "text": "well, the mu and ku, they are all ring spectrum, and actually they're also all"
+ },
+ {
+  "start": 3418.79,
+  "end": 3430.07,
+  "text": "E infinity ring spectrum as well, and sphere also. And I only know one example, and I don't know if"
+ },
+ {
+  "start": 3430.07,
+  "end": 3438.25,
+  "text": "we have talked about, probably not, in the talks regarding to the complex cobordism."
+ },
+ {
+  "start": 3438.25,
+  "end": 3444.83,
+  "text": "But I'll just briefly say that because I think that's fun. So we may know that MU splits"
+ },
+ {
+  "start": 3444.83,
+  "end": 3454.42,
+  "text": "as the wedge of Brown-Peterson spectrum, but this BP is not E-infinity. I think it's E4"
+ },
+ {
+  "start": 3454.42,
+  "end": 3470.42,
+  "text": "or something. So it fails to be an infinity ring spectrum. Okay, so I think that is all I have"
+ },
+ {
+  "start": 3470.42,
+  "end": 3472.92,
+  "text": "for the first talk. Thank you."
+ }
+]

@@ -175,6 +175,15 @@ Gradio 6 坑：launch() 无 show_api 参数；组件更新用返回组件实例�
 
 - **KT-A/KT-B 窗口修正（2026-11-28 深夜14）**：两段重跑用不同 offset（1780 和 2980）→ 内容不再重复；译席演示 audio 目录文件名与 demo_data.js 引用全部对齐（含 _A/_B 后缀）；误留 talk.mp3 已清。
 
+## 定义速查面板 + 公网同步 + 整讲预处理（2026-11-28 晚）
+- **定义速查面板（已上线并实测）**：右栏固定显示的「📖 定义 / 定理速查」，字幕出现收录术语时显示 定义+背景+例子；没有则显示"当前这句没有收录的术语"。词条 `assets/kb_definitions.json`（13 条，每条带 triggers 触发短语，长词优先匹配），经 `tools/build_kb_js.py` 生成 `译席演示\kb_definitions.js`。实测：L3 讲到 "suspension spectrum" 时显示悬置谱定义；逐讲命中数 L3=14 句、L10=3、KT-A=1、KT-B=0（**KT 两讲目前几乎没有可触发的词条**，待补 S-构造/加性公理等词条）。
+- **⚠️ 上一次"面板已上线"是错的**：注入代码没写进 demo_player.html（该文件被并行会话改过，注入锚点不匹配），我只看到字幕正常就报了完成。教训：加功能后要读到面板里的实际内容才算验证。
+- **公网同步**：`python tools/sync_pages.py [--dry-run]`（Contents API；按 git blob sha 只传变化文件；远端多余的会删除；演示包里的 `demo_player.html` 发布为 `index.html`）。公网 https://guitaryuu.github.io/yixi-demo/ 已验证：面板可见、K-理论 A/B 音频已更新为不重复的两段。
+- **演示包清理**：`D:\译席演示` 根目录的重复 mp3、`audio/BV1yt8161Eac.mp3`（A/B 修正前的旧音频）、中间 json、半成品 lecture_player.html 已删；现在只有 播放器+词条+数据+audio/ 下 4 个被引用的音频。
+- **整讲预处理脚本 `preprocess_full.py`**（为 40~70 分钟全片设计）：转写单独落盘（segs.json）、每批存盘断点续跑、批量化（一次 12 句，整讲调用 ~260→~70）、限流分钟级等待。130s 冒烟测试通过。用法：`python preprocess_full.py --bv <BV> --lect "<讲次标签>" --series chromatic`，输出 `demo_stage_full/<BV>/demo_data.js`。
+- **首轮 5 讲批量失败的原因**：`tools/batch_5lectures.py` 调的是 preprocess_link.py（为几分钟片段设计，无断点、每块 3 次调用），全片 1 小时超时且 0 产出。改用 preprocess_full.py 逐讲跑。
+- **转写幻觉句（已修）**：带 initial_prompt 时，音频结束后模型会凭提示词补一句（如 "Thank you."，时间戳 130-160s 凭空捏造）。特征：结束时间超出音频时长 + `no_speech_prob`≈0.9（真实句≈0.05）。现在两条规则都丢弃，丢弃清单存 `dropped_hallucinations.json`。这很可能也是之前演示里"陶和实验室""新平台"等怪字幕的来源。
+
 ## 下一步（按课程阶段规划）
 1. 阶段二：问卷发放（问卷 v0.5 已在课程文件夹）+ 23 部讲座全量纠错率对照实验（扩 run_demo 的 term_hits 口径到全片）
 2. 阶段三：解说面板 UI（Gradio mini 窗口）+ 真·实时输入（麦克风/系统声音，借鉴 stream-translator 采集层思路）
