@@ -109,6 +109,13 @@ Gradio 6 坑：launch() 无 show_api 参数；组件更新用返回组件实例�
 - 旧进程坑：wmic 在此系统不可用，杀端口进程用 `netstat -ano | grep :PORT` + taskkill
 - 听测播放器回退说明：条件标签 B=模拟 YouTube 实时双语字幕（原始转写+机翻，普通样式），字幕区/解说按钮同最初版
 
+## 以上游项目为基准改编（2026-11-28，用户定方向）
+- **vendor 快照**：`vendor/stream-translator-gpt`（ionic-bond fork，MIT，snapshot `9bf2682`，65 文件入库；git 坑=嵌入式仓库要先 `rm .git` 再 `git rm --cached` 展开）
+- **改编内容（live_panel.py v2）**：采集引擎换成上游 `DeviceAudioGetter`（**系统声音 WASAPI loopback / 麦克风**，pyaudiowpatch 依赖已装）——补上了自研方案缺的系统 loopback；LLM 统一接 GLM（BigModel，与 ZCode 同源模型族）：纠错/翻译/解说三用
+- **浏览器验证**：系统声音源点开始 → 采集待机提示正常、无崩溃（loopback 静默不出帧是上游行为；**放音后出块待用户实测**——这是唯一未验证路径）；麦克风通路已验证（78 帧/3s）
+- **谱系说明**已写进 README「谱系：基于什么，干了什么」表（Level 0 基线 / Level 1 上游+本地实例改编 / Level 2 本仓库数学层 / Level 3 live_panel 改编）+ LLM 说明 + MIT 致谢
+- 历史脉络：上游开源 → D:\stream-translator-gpt-main 本地实例（mini 置顶窗/URL 提取/双模式采集/Ollama，未纳入本仓库）→ 本仓库 fork 快照 + GLM 数学层
+
 ## 下一步（按课程阶段规划）
 1. 阶段二：问卷发放（问卷 v0.5 已在课程文件夹）+ 23 部讲座全量纠错率对照实验（扩 run_demo 的 term_hits 口径到全片）
 2. 阶段三：解说面板 UI（Gradio mini 窗口）+ 真·实时输入（麦克风/系统声音，借鉴 stream-translator 采集层思路）

@@ -168,10 +168,10 @@ def capture_generator(st, use_mic):
             pass
 
 
-def testfile_generator(st):
+def testfile_generator(st, path):
     wave_path = os.path.join(tempfile.mkdtemp(prefix="livecap_"), "chunk.wav")
     try:
-        wf = wave.open(st.testfile, "rb")
+        wf = wave.open(path, "rb")
         total_frames, pos, t0 = wf.getnframes(), 0, 0.0
         while not st.stop_flag and pos < total_frames:
             frames = wf.readframes(int(CHUNK_S * SR))
@@ -205,15 +205,15 @@ def main():
           f"source={'testfile' if args.testfile else args.source}", flush=True)
 
     labels = list(PROFILE_CHOICES.keys())
-    src_choices = (["测试文件"] if args.testfile else
-                   ["系统声音（直播/播放器）", "麦克风"])
+    src_choices = ["系统声音（直播/播放器）", "麦克风", "测试文件"]
 
     with gr.Blocks(title="译席 · 实时面板") as demo:
         gr.Markdown("# 译席 · 实时翻译与理解\n采集（基于 stream-translator-gpt 引擎）→ 实时双语字幕（纠错+中译）→ 实时解说（按听者水平）")
         with gr.Row():
             src = gr.Radio(choices=src_choices,
-                           value=src_choices[0], label="音频来源", interactive=False)
+                           value="系统声音（直播/播放器）", label="音频来源")
             profile = gr.Radio(choices=labels, value=labels[0], label="听者画像（解说按此档）")
+        testfile_path = gr.Textbox(value="media/clip.wav", label="测试文件路径（仅'测试文件'源使用）", visible=True)
         start_btn = gr.Button("● 开始实时翻译")
         stop_btn = gr.Button("■ 停止")
         sub_md = gr.Markdown(st.feed_md(), label="实时双语字幕")
@@ -224,15 +224,15 @@ def main():
                 ask = gr.Textbox(placeholder="向解说员提问…", label="实时提问")
                 ask_btn = gr.Button("提问")
 
-        def run_feed():
-            if args.testfile:
-                yield from testfile_generator(st)
+        def run_feed(source, path):
+            if source == "测试文件":
+                yield from testfile_generator(st, path.strip() or "media/clip.wav")
             else:
-                yield from capture_generator(st, use_mic=(args.source == "mic"))
+                yield from capture_generator(st, use_mic=(source == "麦克风"))
 
         profile.change(lambda label: setattr(st, "profile_key", PROFILE_CHOICES.get(label, "undergrad_lower")),
                        inputs=profile, outputs=None)
-        start_btn.click(run_feed, outputs=[sub_md, explain_md, start_btn])
+        start_btn.click(run_feed, inputs=[src, testfile_path], outputs=[sub_md, explain_md, start_btn])
         stop_btn.click(lambda: setattr(st, "stop_flag", True), outputs=None)
         ask_btn.click(st.ask, inputs=ask, outputs=explain_md)
 
