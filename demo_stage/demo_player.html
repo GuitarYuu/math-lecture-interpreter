@@ -26,8 +26,7 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>译席 · 实时翻译与理解（演示）</h1>
-  <div class="sub">点击接入后，字幕与解说严格跟随语音进度出现——字幕讲到哪出到哪，解说在该段讲完之后弹出。</div>
+  <h1>译席 · 实时翻译与理解</h1>
   <div class="bar">
     <button id="go">● 接入直播间</button>
   </div>
@@ -38,7 +37,7 @@
     <div id="cn" class="cap-cn"></div>
   </div>
   <div id="expl" class="expl"><h3>译席解说（实时）</h3><div id="explbody"></div></div>
-  <div class="note" id="tip">点击接入后开始；字幕与解说按语音进度出现，不会抢在讲话之前。</div>
+  <div class="note" id="tip" style="display:none"></div>
 </div>
 <script src="demo_data.js"></script>
 <script>
@@ -49,7 +48,6 @@ au.src = DEMO.audio;
 
 $("go").onclick = () => {
   $("go").disabled = true;
-  $("tip").textContent = "已接入：字幕与解说将按语音进度出现。";
   au.play().catch(() => {});
 };
 
@@ -65,12 +63,14 @@ function tick() {
   if (!seg) { return; }
   const prev = idx > 0 ? segs[idx - 1] : null;
   $("prev").textContent = prev ? prev.en : "";
+  // 真实字幕员的节奏：比语音稍慢半拍——英文在句尾 +0.9s 补全，中文 +1.6s 补全
+  const enBegin = seg.start + 0.25, enEnd = seg.end + 0.9;
+  const cnBegin = seg.start + 0.9, cnEnd = seg.end + 1.6;
   const inSentence = t < seg.end;
-  const frac = (t - seg.start) / Math.max(0.5, seg.end - seg.start);
-  $("en").innerHTML = reveal(seg.en, frac) + (inSentence ? '<span class="caret"></span>' : '');
-  // 中文：同窗口内跟随出现（英文之后半程）
-  const cfrac = Math.max(0, (frac - 0.45) / 0.55);
-  $("cn").textContent = reveal(seg.cn, inSentence ? cfrac : 1);
+  const efrac = (t - enBegin) / Math.max(0.5, enEnd - enBegin);
+  const cfrac = (t - cnBegin) / Math.max(0.5, cnEnd - cnBegin);
+  $("en").innerHTML = reveal(seg.en, efrac) + (efrac < 1 ? '<span class="caret"></span>' : '');
+  $("cn").textContent = reveal(seg.cn, cfrac);
   // 解说：该块讲完（explain_at）之后弹出一次
   blocks.forEach((b, bi) => {
     if (t >= b.explain_at && shownExpl < bi) {
