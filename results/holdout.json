@@ -1,0 +1,1631 @@
+{
+ "aggregate": {
+  "n_rules": 106,
+  "n_attributed": 106,
+  "cross_fires_other": 99,
+  "cross_fires_own": 128,
+  "cross_share_other_pct": 43.6,
+  "rules_firing_outside_source": 16,
+  "ext_rule_fires_in_corpus": 0,
+  "heldout": {
+   "test_lects": [
+    "C5",
+    "C8",
+    "I1",
+    "I8",
+    "OG"
+   ],
+   "baseline_instances": 104,
+   "fixed_by_full_rules": 104,
+   "fixed_by_holdout_rules": 30,
+   "holdout_transfer_share_pct": 28.8,
+   "own_rule_instances_total": 74
+  }
+ },
+ "per_rule": [
+  {
+   "rule": "laser ring",
+   "src": [
+    "C10"
+   ],
+   "src_lects": [
+    "Chromatic L10"
+   ],
+   "own": 2,
+   "other": 0,
+   "own_base": 2,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "atom sp sequence",
+   "src": [
+    "C11"
+   ],
+   "src_lects": [
+    "Chromatic L11"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "item special sequence",
+   "src": [
+    "C6"
+   ],
+   "src_lects": [
+    "Chromatic L6"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "inspection",
+   "src": [
+    "C11"
+   ],
+   "src_lects": [
+    "Chromatic L11"
+   ],
+   "own": 3,
+   "other": 0,
+   "own_base": 2,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "dual-stenoidal algebra",
+   "src": [
+    "C6"
+   ],
+   "src_lects": [
+    "Chromatic L6"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "dual-stenoid algebra",
+   "src": [
+    "C6"
+   ],
+   "src_lects": [
+    "Chromatic L6"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "dual-signal algebra",
+   "src": [
+    "C7"
+   ],
+   "src_lects": [
+    "Chromatic L7"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 1,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Steiner algebra",
+   "src": [
+    "C11"
+   ],
+   "src_lects": [
+    "Chromatic L11"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "brown pigeon theorem",
+   "src": [
+    "C7"
+   ],
+   "src_lects": [
+    "Chromatic L7"
+   ],
+   "own": 1,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "looping tape theorem",
+   "src": [
+    "C8"
+   ],
+   "src_lects": [
+    "Chromatic L8"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "looping tape",
+   "src": [
+    "C8"
+   ],
+   "src_lects": [
+    "Chromatic L8"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Kohn-Fried",
+   "src": [
+    "C8"
+   ],
+   "src_lects": [
+    "Chromatic L8"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "land wave",
+   "src": [
+    "C8"
+   ],
+   "src_lects": [
+    "Chromatic L8"
+   ],
+   "own": 7,
+   "other": 0,
+   "own_base": 7,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Ballmer spectrum",
+   "src": [
+    "C9"
+   ],
+   "src_lects": [
+    "Chromatic L9"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Ballmer",
+   "src": [
+    "C9"
+   ],
+   "src_lects": [
+    "Chromatic L9"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Bomber spectrum",
+   "src": [
+    "C9"
+   ],
+   "src_lects": [
+    "Chromatic L9"
+   ],
+   "own": 3,
+   "other": 1,
+   "own_base": 3,
+   "other_base": 1,
+   "cross_lects": [
+    "Chromatic L10"
+   ]
+  },
+  {
+   "rule": "catwalks",
+   "src": [
+    "C8"
+   ],
+   "src_lects": [
+    "Chromatic L8"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "six subcategories theorem",
+   "src": [
+    "C11"
+   ],
+   "src_lects": [
+    "Chromatic L11"
+   ],
+   "own": 0,
+   "other": 1,
+   "own_base": 0,
+   "other_base": 1,
+   "cross_lects": [
+    "Chromatic L10"
+   ]
+  },
+  {
+   "rule": "six subcategories",
+   "src": [
+    "C11"
+   ],
+   "src_lects": [
+    "Chromatic L11"
+   ],
+   "own": 2,
+   "other": 4,
+   "own_base": 2,
+   "other_base": 4,
+   "cross_lects": [
+    "Chromatic L10",
+    "Chromatic L8",
+    "Chromatic L9"
+   ]
+  },
+  {
+   "rule": "six functors theorem",
+   "src": [
+    "C11"
+   ],
+   "src_lects": [
+    "Chromatic L11"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "parahedral axiom",
+   "src": [
+    "I6"
+   ],
+   "src_lects": [
+    "InfCat L6"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "sea gull condition",
+   "src": [
+    "I7",
+    "I8"
+   ],
+   "src_lects": [
+    "InfCat L7",
+    "InfCat L8"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "seagull condition",
+   "src": [
+    "I7",
+    "I8"
+   ],
+   "src_lects": [
+    "InfCat L7",
+    "InfCat L8"
+   ],
+   "own": 1,
+   "other": 0,
+   "own_base": 1,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "p theory",
+   "src": [
+    "C8"
+   ],
+   "src_lects": [
+    "Chromatic L8"
+   ],
+   "own": 0,
+   "other": 6,
+   "own_base": 0,
+   "other_base": 3,
+   "cross_lects": [
+    "Chromatic L7",
+    "Closing"
+   ]
+  },
+  {
+   "rule": "David Nash",
+   "src": [
+    "C10"
+   ],
+   "src_lects": [
+    "Chromatic L10"
+   ],
+   "own": 1,
+   "other": 0,
+   "own_base": 1,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "cell theorem",
+   "src": [
+    "C10"
+   ],
+   "src_lects": [
+    "Chromatic L10"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "thin star",
+   "src": [
+    "I8"
+   ],
+   "src_lects": [
+    "InfCat L8"
+   ],
+   "own": 17,
+   "other": 7,
+   "own_base": 17,
+   "other_base": 7,
+   "cross_lects": [
+    "InfCat L7"
+   ]
+  },
+  {
+   "rule": "thing star",
+   "src": [
+    "I8"
+   ],
+   "src_lects": [
+    "InfCat L8"
+   ],
+   "own": 2,
+   "other": 0,
+   "own_base": 2,
+   "other_base": 1,
+   "cross_lects": []
+  },
+  {
+   "rule": "Eilenburg McClain",
+   "src": [
+    "C9"
+   ],
+   "src_lects": [
+    "Chromatic L9"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "allen-brown-mclean",
+   "src": [
+    "C8"
+   ],
+   "src_lects": [
+    "Chromatic L8"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "homotopy actions",
+   "src": [
+    "C8"
+   ],
+   "src_lects": [
+    "Chromatic L8"
+   ],
+   "own": 3,
+   "other": 0,
+   "own_base": 3,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "suspension actions",
+   "src": [
+    "C8"
+   ],
+   "src_lects": [
+    "Chromatic L8"
+   ],
+   "own": 2,
+   "other": 0,
+   "own_base": 2,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "additivity actions",
+   "src": [
+    "C8"
+   ],
+   "src_lects": [
+    "Chromatic L8"
+   ],
+   "own": 1,
+   "other": 0,
+   "own_base": 1,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "exactness actions",
+   "src": [
+    "C8"
+   ],
+   "src_lects": [
+    "Chromatic L8"
+   ],
+   "own": 1,
+   "other": 0,
+   "own_base": 1,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "a billion groups",
+   "src": [
+    "C8"
+   ],
+   "src_lects": [
+    "Chromatic L8"
+   ],
+   "own": 3,
+   "other": 1,
+   "own_base": 3,
+   "other_base": 1,
+   "cross_lects": [
+    "InfCat L5"
+   ]
+  },
+  {
+   "rule": "best module",
+   "src": [
+    "C8"
+   ],
+   "src_lects": [
+    "Chromatic L8"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "neoprotence",
+   "src": [
+    "C10"
+   ],
+   "src_lects": [
+    "Chromatic L10"
+   ],
+   "own": 5,
+   "other": 0,
+   "own_base": 5,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "neopotence",
+   "src": [
+    "C10"
+   ],
+   "src_lects": [
+    "Chromatic L10"
+   ],
+   "own": 14,
+   "other": 2,
+   "own_base": 13,
+   "other_base": 2,
+   "cross_lects": [
+    "Chromatic L11"
+   ]
+  },
+  {
+   "rule": "Rabinow",
+   "src": [
+    "C13"
+   ],
+   "src_lects": [
+    "Chromatic L13"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 1,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Moriah",
+   "src": [
+    "C13"
+   ],
+   "src_lects": [
+    "Chromatic L13"
+   ],
+   "own": 2,
+   "other": 2,
+   "own_base": 2,
+   "other_base": 2,
+   "cross_lects": [
+    "Chromatic L8"
+   ]
+  },
+  {
+   "rule": "Morera",
+   "src": [
+    "C13"
+   ],
+   "src_lects": [
+    "Chromatic L13"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Bosphil",
+   "src": [
+    "C13"
+   ],
+   "src_lects": [
+    "Chromatic L13"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Iotem",
+   "src": [
+    "C13"
+   ],
+   "src_lects": [
+    "Chromatic L13"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 1,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Devin Atiyah Hopkins",
+   "src": [
+    "OL"
+   ],
+   "src_lects": [
+    "Opening"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Emily Rowe",
+   "src": [
+    "I9"
+   ],
+   "src_lects": [
+    "InfCat L9"
+   ],
+   "own": 1,
+   "other": 0,
+   "own_base": 1,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Barbeck",
+   "src": [
+    "I9"
+   ],
+   "src_lects": [
+    "InfCat L9"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 1,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "data op",
+   "src": [
+    "I6",
+    "I9"
+   ],
+   "src_lects": [
+    "InfCat L6",
+    "InfCat L9"
+   ],
+   "own": 0,
+   "other": 1,
+   "own_base": 0,
+   "other_base": 1,
+   "cross_lects": [
+    "InfCat L8"
+   ]
+  },
+  {
+   "rule": "tsaritsky",
+   "src": [
+    "C9"
+   ],
+   "src_lects": [
+    "Chromatic L9"
+   ],
+   "own": 1,
+   "other": 0,
+   "own_base": 1,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Wesley Len",
+   "src": [
+    "C9"
+   ],
+   "src_lects": [
+    "Chromatic L9"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "people case",
+   "src": [
+    "C7"
+   ],
+   "src_lects": [
+    "Chromatic L7"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "MU's blitz",
+   "src": [
+    "C7"
+   ],
+   "src_lects": [
+    "Chromatic L7"
+   ],
+   "own": 1,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "chain of ring",
+   "src": [
+    "C6"
+   ],
+   "src_lects": [
+    "Chromatic L6"
+   ],
+   "own": 0,
+   "other": 1,
+   "own_base": 0,
+   "other_base": 1,
+   "cross_lects": [
+    "Chromatic L7"
+   ]
+  },
+  {
+   "rule": "EXC group",
+   "src": [
+    "C6"
+   ],
+   "src_lects": [
+    "Chromatic L6"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Hunter Chen",
+   "src": [
+    "C7"
+   ],
+   "src_lects": [
+    "Chromatic L7"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "joint factor theorem",
+   "src": [
+    "I4"
+   ],
+   "src_lects": [
+    "InfCat L4"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "your net embedding",
+   "src": [
+    "I4"
+   ],
+   "src_lects": [
+    "InfCat L4"
+   ],
+   "own": 1,
+   "other": 0,
+   "own_base": 1,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "your data embedding",
+   "src": [
+    "I2"
+   ],
+   "src_lects": [
+    "InfCat L2"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "market's notes",
+   "src": [
+    "I4"
+   ],
+   "src_lects": [
+    "InfCat L4"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Marcus Lucke",
+   "src": [
+    "I3"
+   ],
+   "src_lects": [
+    "InfCat L3"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Marcus Lurie",
+   "src": [
+    "I3"
+   ],
+   "src_lects": [
+    "InfCat L3"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Cardone",
+   "src": [
+    "I2"
+   ],
+   "src_lects": [
+    "InfCat L2"
+   ],
+   "own": 2,
+   "other": 0,
+   "own_base": 1,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Jake Lewis",
+   "src": [
+    "I2"
+   ],
+   "src_lects": [
+    "InfCat L2"
+   ],
+   "own": 1,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "count complex",
+   "src": [
+    "I1"
+   ],
+   "src_lects": [
+    "InfCat L1"
+   ],
+   "own": 4,
+   "other": 0,
+   "own_base": 3,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "con compacts",
+   "src": [
+    "I1"
+   ],
+   "src_lects": [
+    "InfCat L1"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "concomplex",
+   "src": [
+    "OG"
+   ],
+   "src_lects": [
+    "Opening"
+   ],
+   "own": 7,
+   "other": 0,
+   "own_base": 7,
+   "other_base": 1,
+   "cross_lects": []
+  },
+  {
+   "rule": "phase operators",
+   "src": [
+    "I1"
+   ],
+   "src_lects": [
+    "InfCat L1"
+   ],
+   "own": 2,
+   "other": 1,
+   "own_base": 2,
+   "other_base": 1,
+   "cross_lects": [
+    "InfCat L2"
+   ]
+  },
+  {
+   "rule": "join or model",
+   "src": [
+    "I1",
+    "I2"
+   ],
+   "src_lects": [
+    "InfCat L1",
+    "InfCat L2"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "cyclic fibrations",
+   "src": [
+    "I1",
+    "I2"
+   ],
+   "src_lects": [
+    "InfCat L1",
+    "InfCat L2"
+   ],
+   "own": 1,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "standard zero syntax",
+   "src": [
+    "I1",
+    "I2"
+   ],
+   "src_lects": [
+    "InfCat L1",
+    "InfCat L2"
+   ],
+   "own": 1,
+   "other": 0,
+   "own_base": 1,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "center and syntax",
+   "src": [
+    "I1"
+   ],
+   "src_lects": [
+    "InfCat L1"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "color of a drawer",
+   "src": [
+    "I1",
+    "I2"
+   ],
+   "src_lects": [
+    "InfCat L1",
+    "InfCat L2"
+   ],
+   "own": 1,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Yoneta",
+   "src": [
+    "OG"
+   ],
+   "src_lects": [
+    "Opening"
+   ],
+   "own": 2,
+   "other": 2,
+   "own_base": 2,
+   "other_base": 0,
+   "cross_lects": [
+    "InfCat L2"
+   ]
+  },
+  {
+   "rule": "group voids",
+   "src": [
+    "OG"
+   ],
+   "src_lects": [
+    "Opening"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "half-algebraoid",
+   "src": [
+    "I3"
+   ],
+   "src_lects": [
+    "InfCat L3"
+   ],
+   "own": 2,
+   "other": 0,
+   "own_base": 2,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "PodMFGL",
+   "src": [
+    "I3"
+   ],
+   "src_lects": [
+    "InfCat L3"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Hovse",
+   "src": [
+    "I3"
+   ],
+   "src_lects": [
+    "InfCat L3"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "stair vibration",
+   "src": [
+    "EXT"
+   ],
+   "src_lects": [
+    "EXT"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "sear vibration",
+   "src": [
+    "EXT"
+   ],
+   "src_lects": [
+    "EXT"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "third vibration",
+   "src": [
+    "EXT"
+   ],
+   "src_lects": [
+    "EXT"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "sterile vibration",
+   "src": [
+    "EXT"
+   ],
+   "src_lects": [
+    "EXT"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Cartesian vibration",
+   "src": [
+    "OG"
+   ],
+   "src_lects": [
+    "Opening"
+   ],
+   "own": 18,
+   "other": 42,
+   "own_base": 18,
+   "other_base": 42,
+   "cross_lects": [
+    "InfCat L3",
+    "InfCat L4",
+    "InfCat L5",
+    "InfCat L7",
+    "InfCat L8"
+   ]
+  },
+  {
+   "rule": "the junction",
+   "src": [
+    "OG"
+   ],
+   "src_lects": [
+    "Opening"
+   ],
+   "own": 0,
+   "other": 16,
+   "own_base": 0,
+   "other_base": 15,
+   "cross_lects": [
+    "Chromatic L1",
+    "Chromatic L11",
+    "Chromatic L3",
+    "InfCat L1",
+    "InfCat L2",
+    "InfCat L3",
+    "..."
+   ]
+  },
+  {
+   "rule": "thorn space",
+   "src": [
+    "C2"
+   ],
+   "src_lects": [
+    "Chromatic L2"
+   ],
+   "own": 3,
+   "other": 0,
+   "own_base": 5,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "thorn spectrum",
+   "src": [
+    "C2"
+   ],
+   "src_lects": [
+    "Chromatic L2"
+   ],
+   "own": 2,
+   "other": 0,
+   "own_base": 2,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Carrie Malkovich",
+   "src": [
+    "C3"
+   ],
+   "src_lects": [
+    "Chromatic L3"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "carries note",
+   "src": [
+    "C3"
+   ],
+   "src_lects": [
+    "Chromatic L3"
+   ],
+   "own": 1,
+   "other": 0,
+   "own_base": 1,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "linear asymmetry Alpharad",
+   "src": [
+    "C3"
+   ],
+   "src_lects": [
+    "Chromatic L3"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "40-zone",
+   "src": [
+    "C2"
+   ],
+   "src_lects": [
+    "Chromatic L2"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "single homology",
+   "src": [
+    "C2"
+   ],
+   "src_lects": [
+    "Chromatic L2"
+   ],
+   "own": 1,
+   "other": 6,
+   "own_base": 1,
+   "other_base": 7,
+   "cross_lects": [
+    "Chromatic L10",
+    "Chromatic L5"
+   ]
+  },
+  {
+   "rule": "direct sound",
+   "src": [
+    "C2"
+   ],
+   "src_lects": [
+    "Chromatic L2"
+   ],
+   "own": 0,
+   "other": 6,
+   "own_base": 1,
+   "other_base": 6,
+   "cross_lects": [
+    "Chromatic L13",
+    "Chromatic L5"
+   ]
+  },
+  {
+   "rule": "rail bundle",
+   "src": [
+    "C2"
+   ],
+   "src_lects": [
+    "Chromatic L2"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "root space",
+   "src": [
+    "C1"
+   ],
+   "src_lects": [
+    "Chromatic L1"
+   ],
+   "own": 1,
+   "other": 0,
+   "own_base": 1,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "long exact sequence space",
+   "src": [
+    "I1"
+   ],
+   "src_lects": [
+    "InfCat L1"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "corner droid cohomology",
+   "src": [
+    "C5"
+   ],
+   "src_lects": [
+    "Chromatic L5"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Kunis-Durin",
+   "src": [
+    "C5"
+   ],
+   "src_lects": [
+    "Chromatic L5"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "i-Chunker",
+   "src": [
+    "C5"
+   ],
+   "src_lects": [
+    "Chromatic L5"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Coachman",
+   "src": [
+    "C5"
+   ],
+   "src_lects": [
+    "Chromatic L5"
+   ],
+   "own": 2,
+   "other": 0,
+   "own_base": 2,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "arterihistible",
+   "src": [
+    "C5"
+   ],
+   "src_lects": [
+    "Chromatic L5"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Gamma Hall",
+   "src": [
+    "EXT"
+   ],
+   "src_lects": [
+    "EXT"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Gamma off",
+   "src": [
+    "EXT"
+   ],
+   "src_lects": [
+    "EXT"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Yu-Taku",
+   "src": [
+    "C4"
+   ],
+   "src_lects": [
+    "Chromatic L4"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Yu-Taolu",
+   "src": [
+    "C4"
+   ],
+   "src_lects": [
+    "Chromatic L4"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Lanjing Normal",
+   "src": [
+    "C8"
+   ],
+   "src_lects": [
+    "Chromatic L8"
+   ],
+   "own": 1,
+   "other": 0,
+   "own_base": 1,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "YUN SEH",
+   "src": [
+    "C9"
+   ],
+   "src_lects": [
+    "Chromatic L9"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Iowa 2021",
+   "src": [
+    "OG"
+   ],
+   "src_lects": [
+    "Opening"
+   ],
+   "own": 0,
+   "other": 0,
+   "own_base": 0,
+   "other_base": 0,
+   "cross_lects": []
+  },
+  {
+   "rule": "Iowa 2022",
+   "src": [
+    "C8",
+    "OG"
+   ],
+   "src_lects": [
+    "Chromatic L8",
+    "Opening"
+   ],
+   "own": 2,
+   "other": 0,
+   "own_base": 2,
+   "other_base": 0,
+   "cross_lects": []
+  }
+ ],
+ "heldout_detail": [
+  {
+   "lect": "C5",
+   "lect_name": "Chromatic L5",
+   "n_own_rules": 5,
+   "own_instances": 2,
+   "baseline": 12,
+   "after_full_rules": 0,
+   "after_holdout_rules": 2,
+   "fixed_full": 12,
+   "fixed_holdout": 10
+  },
+  {
+   "lect": "C8",
+   "lect_name": "Chromatic L8",
+   "n_own_rules": 15,
+   "own_instances": 19,
+   "baseline": 22,
+   "after_full_rules": 0,
+   "after_holdout_rules": 19,
+   "fixed_full": 22,
+   "fixed_holdout": 3
+  },
+  {
+   "lect": "I1",
+   "lect_name": "InfCat L1",
+   "n_own_rules": 9,
+   "own_instances": 6,
+   "baseline": 7,
+   "after_full_rules": 0,
+   "after_holdout_rules": 6,
+   "fixed_full": 7,
+   "fixed_holdout": 1
+  },
+  {
+   "lect": "I8",
+   "lect_name": "InfCat L8",
+   "n_own_rules": 4,
+   "own_instances": 19,
+   "baseline": 35,
+   "after_full_rules": 0,
+   "after_holdout_rules": 19,
+   "fixed_full": 35,
+   "fixed_holdout": 16
+  },
+  {
+   "lect": "OG",
+   "lect_name": "Opening",
+   "n_own_rules": 7,
+   "own_instances": 28,
+   "baseline": 28,
+   "after_full_rules": 0,
+   "after_holdout_rules": 28,
+   "fixed_full": 28,
+   "fixed_holdout": 0
+  }
+ ]
+}

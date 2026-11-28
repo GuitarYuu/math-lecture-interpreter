@@ -235,7 +235,7 @@ function header(s, kicker, title) {
     if (i < 2) s.addShape(p.shapes.LINE, { x: 7.0, y: y + 0.98, w: 5.4, h: 0, line: { color: "E4EBE7", width: 0.75 } });
   });
   s.addText("机制：新的误听变体经人工确认后写入规则库，下次自动修复（确认界面待做，现由人工维护规则文件）。", { x: 7.0, y: 5.75, w: 5.7, h: 0.95, fontFace: FONT, fontSize: 13, color: TEXT, italic: true, margin: 0, lineSpacingMultiple: 1.15 });
-  s.addText("抽样：25 讲 × 每讲 2 块。规则库本就提炼自这批讲座的校对记录，此为同批回放验证；跨讲迁移待留出法实验", { x: M, y: 6.55, w: 12.1, h: 0.5, fontFace: FONT, fontSize: 11.5, color: MUTED, margin: 0 });
+  s.addText("抽样：25 讲 × 每讲 2 块（规则提炼自同批校对记录）。留出实验：去掉本讲自有规则后，其余讲次的规则仍修复 28.8% 实例；43.6% 的规则命中发生在来源讲之外", { x: M, y: 6.55, w: 12.1, h: 0.5, fontFace: FONT, fontSize: 11.5, color: MUTED, margin: 0 });
 })();
 
 /* ---------- 9 壁垒 ---------- */
@@ -296,7 +296,7 @@ function header(s, kicker, title) {
   header(s, "10 · 进度", "技术侧已做完，调研与答辩材料在途");
   const ph = [
     ["阶段一", "字幕管线原型", "离线音频分块流式处理；现场拾音待做", "已完成"],
-    ["阶段二", "25 讲对照实验", "热词未见改善；纠错层同批回放清零；留出法待做", "已完成"],
+    ["阶段二", "25 讲对照实验", "热词未见改善；纠错层同批回放清零；留出法：迁移 28.8% 实例 / 43.6% 命中", "已完成"],
     ["阶段二", "必要性问卷", "题目就绪，待发放与回收", "待发放"],
     ["阶段三", "解说面板原型", "画像切换 / 点句展开 / 提问（缓存回放驱动）", "已完成"],
     ["阶段四", "项目书 + 答辩", "项目书与 PPT 初稿已出；讲稿、预录视频待做", "进行中"],
@@ -311,7 +311,7 @@ function header(s, kicker, title) {
     s.addText(it[3], { x: 11.25, y: y + 0.08, w: 1.45, h: 0.44, fontFace: FONT, fontSize: 12, bold: true, color: done ? "FFFFFF" : "B07A1F", align: "center", valign: "middle", margin: 0 });
     if (i < ph.length - 1) s.addShape(p.shapes.LINE, { x: M, y: y + 0.87, w: W - 2 * M, h: 0, line: { color: "E4EBE7", width: 0.75 } });
   });
-  s.addText("还需补齐：问卷数据 · 留出法实验 · 现场拾音 · 讲稿与预录视频 · 队员分工与财务数字", { x: M, y: 6.55, w: 12.0, h: 0.45, fontFace: FONT, fontSize: 14, color: TEXT, margin: 0 });
+  s.addText("还需补齐：问卷数据 · 现场拾音 · 讲稿与预录视频 · 队员分工与财务数字 · 竞品实测", { x: M, y: 6.55, w: 12.0, h: 0.45, fontFace: FONT, fontSize: 14, color: TEXT, margin: 0 });
 })();
 
 /* ---------- 12 结尾 ---------- */

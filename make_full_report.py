@@ -84,11 +84,23 @@ def main():
                 break
         md.append("")
 
-    md += ["## 4. 结论要点（供项目书第 3 节取用）", ""]
+    md += ["## 4. 留出法迁移实验（2026-11-28）", ""]
+    hold = load("holdout.json")
+    if hold:
+        a = hold["aggregate"]
+        h = a["heldout"]
+        md += [f"- 规则来源归因：{a['n_attributed']}/{a['n_rules']} 条（assets/rule_sources.json，自修补史逐条归因；EXT=语料外讲次）"]
+        md += [f"- 跨讲命中：全部规则命中 {a['cross_fires_own'] + a['cross_fires_other']} 次中，**{a['cross_share_other_pct']}% 发生在来源讲之外**；{a['rules_firing_outside_source']} 条规则有跨讲命中（典型：Cartesian vibration 自 Gepner 开幕在 5 个后续 ∞-范畴讲次再现 42 次）"]
+        md += [f"- 留出检验（{len(h['test_lectures']) if 'test_lectures' in h else len(h['test_lects'])} 讲：C5/C8/I1/I8/OG，span 去重计数）：基线 {h['baseline_instances']} 个已知误听实例，全量规则修复 {h['fixed_by_full_rules']}（{round(100 * h['fixed_by_full_rules'] / max(1, h['baseline_instances']))}%）；**去掉本讲自有规则后仍修复 {h['fixed_by_holdout_rules']}（{h['holdout_transfer_share_pct']}%）**"]
+        md += ["- 解读：规则可部分跨讲复用（约三成实例、四成命中），其余为本讲特异变体——由 LLM 兜底与人工确认沉淀为新规则，这正是三层架构与增长机制存在的理由", ""]
+    else:
+        md += ["（results/holdout.json 不存在，先跑 python holdout_eval.py）", ""]
+
+    md += ["## 5. 结论要点（供项目书第 3 节取用）", ""]
     md += ["1. **热词未见改善（负结果，双模型）**：在这批 25 讲与两档模型上，系列定制 initial_prompt 均未减少已知误听（turbo 全量 222→227；large-v3 抽 5 讲 28→32）。常见的\"热词提示能修术语误听\"的预期，在本语料上不成立。"]
     md += ["2. **纠错层是有效防线**：106 条规则 + LLM 兜底在 25 讲抽样上把已知误听 10→规则 0→终态 0。注意规则库大部分条目提炼自这批讲座的校对记录，此为同批回放验证；跨讲迁移待留出法实验。"]
     md += ["3. **模型选型是速度/精度权衡**：同 5 讲上 large-v3 的裸 ASR 误听 28 处 vs turbo 41 处（约低三成），但转写耗时 3~5 倍（实测 65s vs 214~321s/讲）——实时档用 turbo+纠错层，复盘档可换 large-v3。"]
-    md += ["4. **残余与增长机制**：每讲仍有规则库未覆盖的新变体（如 archihisible 等 Atiyah–Hirzebruch 变体），人工确认后入规则库（确认界面待做，现人工维护规则文件）——规则库随使用增长。"]
+    md += ["4. **残余与增长机制**：每讲仍有规则库未覆盖的新变体（如 archihisible 等 Atiyah–Hirzebruch 变体），人工确认后入规则库（确认界面待做，现人工维护规则文件）——留出实验显示规则跨讲迁移率为 28.8%（实例）/ 43.6%（命中），增长机制有效但依赖\"规则+LLM+人工\"三层而非规则单层。"]
 
     open(os.path.join(R, "full_eval_report.md"), "w", encoding="utf-8").write("\n".join(md))
     print("written results/full_eval_report.md,", len(md), "lines")
