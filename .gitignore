@@ -5,3 +5,4 @@ __pycache__/
 .tmp/
 models/
 pptx/node_modules/
+vendor/**/__pycache__/

@@ -101,6 +101,14 @@ Gradio 6 坑：launch() 无 show_api 参数；组件更新用返回组件实例�
 - 未见主题讲座的解法权重重排：① topic 词典包自动组装（喂 LLM 纠错层——该层已证明可清规则外变体）② 讲中真值注入=板书/PPT OCR（数学讲座独有杠杆）③ 低置信标记+人工确认（尾部不可消除，但第二场同讲者讲座成本下降）
 - 数据：results/predict_mishear.json
 
+## 真·实时面板 live_panel.py 完成（2026-11-28，用户纠偏后）
+用户三点纠偏：① 播放器不要"直播感化装"要真·实时功能 ② B 条件不做 YouTube 皮肤，普通样式呈现"模拟 YouTube 实时双语"对比 ③ 面板保持最初简洁版（panel.py 未动，听测播放器已回退 v1 简洁形态，方案/试卷同步）
+- **live_panel.py**（真·实时管线）：麦克风（sounddevice，已装 0.5.6，采集通路烟雾测试过）/测试文件按实时节奏驱动 → 15s 分块 ASR → 规则+GLM 纠错 → 中译 → 双语字幕流 + 滚动上下文 → 实时解说（低年级档默认，每块自动刷新+提问）。启动：`python live_panel.py --port 7863`（麦克风）或 `--testfile media/clip.wav --pacing 0.25`（文件驱动=演示兜底）
+- **浏览器 E2E 验证通过**：文件驱动 3 块上屏（axioms 家族纠错生效），低年级档解说自动刷新且类比到位；每块处理 ~11s < 15s 块长，串行可跟上实时
+- 系统声音 loopback 为 TODO：本版 sounddevice WasapiSettings 无 loopback 参数；方案=借 stream-translator 的子进程采集思路（只读参考未改动）
+- 旧进程坑：wmic 在此系统不可用，杀端口进程用 `netstat -ano | grep :PORT` + taskkill
+- 听测播放器回退说明：条件标签 B=模拟 YouTube 实时双语字幕（原始转写+机翻，普通样式），字幕区/解说按钮同最初版
+
 ## 下一步（按课程阶段规划）
 1. 阶段二：问卷发放（问卷 v0.5 已在课程文件夹）+ 23 部讲座全量纠错率对照实验（扩 run_demo 的 term_hits 口径到全片）
 2. 阶段三：解说面板 UI（Gradio mini 窗口）+ 真·实时输入（麦克风/系统声音，借鉴 stream-translator 采集层思路）

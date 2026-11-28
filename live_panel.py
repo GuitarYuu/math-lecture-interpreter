@@ -1,17 +1,21 @@
 # -*- coding: utf-8 -*-
-"""译席 · 实时翻译+实时理解面板（真·实时管线）。
+"""译席 · 实时翻译+实时理解面板（基于上游 stream-translator-gpt 采集引擎改编）。
 
-麦克风（或测试文件按实时节奏驱动）→ 15s 分块流式 ASR → 规则+GLM 纠错 → GLM 中译
-→ 实时双语字幕流 + 滚动上下文 → 实时解说（每块自动刷新/手动/提问）。
-panel.py（回放面板）保留不变，本文件是它的实时版。
+采集（上游 DeviceAudioGetter：WASAPI loopback 系统声音 / 麦克风，或测试文件实时节奏驱动）
+→ 15s 分块 ASR → 规则+GLM 纠错 → GLM 中译 → 实时双语字幕流 + 滚动上下文
+→ 实时解说（按听者水平，每块自动刷新）+ 实时提问。
+
+LLM 统一接 GLM（BigModel OpenAI 兼容端点，与 ZCode 同源模型族）：纠错/翻译/解说三用，
+thinking 强制关闭 + 429 指数退避（见 src/llm.py）。
 
 Usage:
-  python live_panel.py --port 7863                     # 麦克风实时
-  python live_panel.py --port 7863 --testfile media/clip.wav --pacing 0.25
-                                                       # 文件按实时节奏驱动（演示兜底/验证）
+  python live_panel.py --port 7863                       # 系统声音（看直播/播放器时开）
+  python live_panel.py --port 7863 --source mic          # 麦克风
+  python live_panel.py --port 7863 --testfile media/clip.wav --pacing 0.25   # 文件驱动（演示兜底）
 """
 import argparse
 import os
+import queue
 import sys
 import tempfile
 import threading
@@ -19,6 +23,7 @@ import time
 import wave
 
 import gradio as gr
+import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -29,6 +34,7 @@ from src.llm import GLM
 from src.explain import LISTENER_PROFILES, RollingContext, explain
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+VENDOR = os.path.join(ROOT, "vendor", "stream-translator-gpt")
 CHUNK_S = 15
 SR = 16000
 
@@ -116,53 +122,67 @@ class LiveState:
         return self.explain_now(focus=question.strip())
 
 
-def feed_generator(st):
-    """Blocking generator: drives the source in real time and yields UI updates."""
+def write_chunk_wav(path, pcm_int16):
+    with wave.open(path, "wb") as out:
+        out.setnchannels(1); out.setsampwidth(2); out.setframerate(SR)
+        out.writeframes(pcm_int16)
+
+
+def capture_generator(st, use_mic):
+    """上游 DeviceAudioGetter 采集（系统声音 WASAPI loopback / 麦克风）→ 15s 块处理。"""
+    sys.path.insert(0, VENDOR)
+    from stream_translator_gpt.audio_getter import DeviceAudioGetter
+    q = queue.SimpleQueue()
+    getter = DeviceAudioGetter(device_index=None, use_mic=use_mic, interval=0.5)
+    threading.Thread(target=getter.loop, args=(q,), daemon=True).start()
     tmpdir = tempfile.mkdtemp(prefix="livecap_")
     wave_path = os.path.join(tmpdir, "chunk.wav")
+    samples_needed = CHUNK_S * SR
+    buf = np.empty(0, dtype=np.float32)
+    t0, idx, waited = 0.0, 0, 0
     try:
-        if st.testfile:
-            wf = wave.open(st.testfile, "rb")
-            total_frames, pos, t0, idx = wf.getnframes(), 0, 0.0, 0
-            while not st.stop_flag and pos < total_frames:
-                frames = wf.readframes(int(CHUNK_S * SR))
-                if not frames:
-                    break
-                with wave.open(wave_path, "wb") as out:
-                    out.setnchannels(1); out.setsampwidth(2); out.setframerate(SR)
-                    out.writeframes(frames)
-                st.process_chunk(wave_path, t0)
-                t0 += CHUNK_S
-                pos += len(frames)
-                idx += 1
-                yield st.feed_md(), st.explain_now(), gr.Button(interactive=True)
-                time.sleep(CHUNK_S * max(0.05, st.pacing))
+        while not st.stop_flag:
+            try:
+                f = q.get(timeout=1.0)
+                buf = np.concatenate([buf, f.astype(np.float32)])
+                waited = 0
+            except queue.Empty:
+                waited += 1
+                if waited % 5 == 0:
+                    hint = "（系统声音需要电脑正在播放声音；麦克风需要正常拾音）" if not use_mic else "（等待麦克风声音…）"
+                    yield st.feed_md(), f"（采集待机中 {waited}s {hint}）", gr.Button(interactive=True)
+                continue
+            if len(buf) < samples_needed:
+                continue
+            chunk, buf = buf[:samples_needed], buf[samples_needed:]
+            pcm = (np.clip(chunk, -1, 1) * 32767).astype(np.int16).tobytes()
+            write_chunk_wav(wave_path, pcm)
+            st.process_chunk(wave_path, t0)
+            t0 += CHUNK_S
+            idx += 1
             yield st.feed_md(), st.explain_now(), gr.Button(interactive=True)
-        else:
-            import sounddevice as sd
-            buf = []
-            def callback(indata, frames, t_info, status):
-                buf.append(bytes(indata))
-            with sd.InputStream(samplerate=SR, channels=1, dtype="int16", blocksize=SR, callback=callback):
-                t0, idx = 0.0, 0
-                samples_needed = int(CHUNK_S * SR * 2)  # int16 = 2 bytes/sample
-                while not st.stop_flag:
-                    total = sum(len(b) for b in buf)
-                    if total < samples_needed:
-                        time.sleep(0.5)
-                        continue
-                    raw = b"".join(buf)
-                    data, tail = raw[:samples_needed], raw[samples_needed:]
-                    buf.clear()
-                    if tail:
-                        buf.append(tail)
-                    with wave.open(wave_path, "wb") as out:
-                        out.setnchannels(1); out.setsampwidth(2); out.setframerate(SR)
-                        out.writeframes(data)
-                    st.process_chunk(wave_path, t0)
-                    t0 += CHUNK_S
-                    idx += 1
-                    yield st.feed_md(), st.explain_now(), gr.Button(interactive=True)
+    finally:
+        try:
+            os.remove(wave_path)
+        except OSError:
+            pass
+
+
+def testfile_generator(st):
+    wave_path = os.path.join(tempfile.mkdtemp(prefix="livecap_"), "chunk.wav")
+    try:
+        wf = wave.open(st.testfile, "rb")
+        total_frames, pos, t0 = wf.getnframes(), 0, 0.0
+        while not st.stop_flag and pos < total_frames:
+            frames = wf.readframes(int(CHUNK_S * SR))
+            if not frames:
+                break
+            write_chunk_wav(wave_path, frames)
+            st.process_chunk(wave_path, t0)
+            t0 += CHUNK_S
+            pos += len(frames)
+            yield st.feed_md(), st.explain_now(), gr.Button(interactive=True)
+            time.sleep(CHUNK_S * max(0.05, st.pacing))
     finally:
         try:
             os.remove(wave_path)
@@ -173,6 +193,7 @@ def feed_generator(st):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=7863)
+    ap.add_argument("--source", choices=["system", "mic"], default="system")
     ap.add_argument("--testfile", default=None, help="用 wav 文件按实时节奏驱动（演示兜底/验证）")
     ap.add_argument("--pacing", type=float, default=1.0, help="文件驱动的时间倍率（0.25=4倍速）")
     args = ap.parse_args()
@@ -180,17 +201,20 @@ def main():
     cfg = load()
     asr = StreamingASR(cfg["asr"])
     st = LiveState(cfg, asr, testfile=args.testfile, pacing=args.pacing)
-    print(f"[live] backend={asr.device_used}, source={'testfile' if args.testfile else 'mic'}", flush=True)
+    print(f"[live] backend={asr.device_used}, base=stream-translator-gpt, "
+          f"source={'testfile' if args.testfile else args.source}", flush=True)
 
     labels = list(PROFILE_CHOICES.keys())
+    src_choices = (["测试文件"] if args.testfile else
+                   ["系统声音（直播/播放器）", "麦克风"])
 
     with gr.Blocks(title="译席 · 实时面板") as demo:
-        gr.Markdown("# 译席 · 实时翻译与理解\n麦克风接入 → 实时双语字幕（纠错+中译）→ 实时解说（按听者水平）")
+        gr.Markdown("# 译席 · 实时翻译与理解\n采集（基于 stream-translator-gpt 引擎）→ 实时双语字幕（纠错+中译）→ 实时解说（按听者水平）")
         with gr.Row():
-            src = gr.Radio(choices=["麦克风"] + (["测试文件"] if args.testfile else []),
-                           value="测试文件" if args.testfile else "麦克风", label="音频来源", interactive=False)
+            src = gr.Radio(choices=src_choices,
+                           value=src_choices[0], label="音频来源", interactive=False)
             profile = gr.Radio(choices=labels, value=labels[0], label="听者画像（解说按此档）")
-        start_btn = gr.Button("● 开始实时翻译" if not args.testfile else "▶ 开始实时处理（文件驱动）")
+        start_btn = gr.Button("● 开始实时翻译")
         stop_btn = gr.Button("■ 停止")
         sub_md = gr.Markdown(st.feed_md(), label="实时双语字幕")
         with gr.Row():
@@ -199,8 +223,13 @@ def main():
             with gr.Column(scale=2):
                 ask = gr.Textbox(placeholder="向解说员提问…", label="实时提问")
                 ask_btn = gr.Button("提问")
+
         def run_feed():
-            yield from feed_generator(st)
+            if args.testfile:
+                yield from testfile_generator(st)
+            else:
+                yield from capture_generator(st, use_mic=(args.source == "mic"))
+
         profile.change(lambda label: setattr(st, "profile_key", PROFILE_CHOICES.get(label, "undergrad_lower")),
                        inputs=profile, outputs=None)
         start_btn.click(run_feed, outputs=[sub_md, explain_md, start_btn])

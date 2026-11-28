@@ -1,0 +1,4 @@
+[live] backend=cuda/float16, base=stream-translator-gpt, source=system
+* Running on local URL:  http://127.0.0.1:7863
+* To create a public link, set `share=True` in `launch()`.
+[32m[INFO][0m Recording device: 扬声器 (Realtek(R) Audio) [Loopback] (Output)

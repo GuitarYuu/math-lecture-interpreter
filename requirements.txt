@@ -1,2 +1,7 @@
 faster-whisper>=1.0
 requests
+numpy
+sounddevice
+pyaudiowpatch
+ffmpeg-python
+scipy
