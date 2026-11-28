@@ -1,0 +1,15 @@
+[local] 整场音频已存在，ffmpeg 精确切割 0s +320s
+[asr] 50 segments
+[blocks] 8 blocks
+[block 1] 3 segs corrected+translated
+[block 2] 8 segs corrected+translated
+[block 3] 7 segs corrected+translated
+[block 4] 9 segs corrected+translated
+  [glm] 429 rate-limited, wait 60s (attempt 1)
+  [glm] 429 rate-limited, wait 120s (attempt 2)
+  [glm] 429 rate-limited, wait 180s (attempt 3)
+[block 5] 3 segs corrected+translated
+[block 6] 13 segs corrected+translated
+[block 7] 6 segs corrected+translated
+[block 8] 1 segs corrected+translated
+[done] D:\math-lecture-interpreter\demo_stage_kt_full/demo_data.js + audio/talk.mp3 · 总时长 320s · 50 段
