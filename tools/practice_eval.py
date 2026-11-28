@@ -123,9 +123,10 @@ def run_samples(glm, api, n, profile, with_explain, fresh):
 
 # ---------------- 报告 ----------------
 
-def parse_report(path=REPORT):
+def parse_report(path=None):
     """→ {sid: {"verdict", "problem", "note"}}，只读每个样本块顶部那几行「- 」列表项。"""
     res = {}
+    path = path or REPORT
     if not os.path.exists(path):
         return res
     cur, cur_sid = None, None
@@ -279,13 +280,13 @@ def write_summary():
         lines.append(f"| {t} | - | - | - | （词条已改名/删除） |")
     for e in sorted(entries, key=lambda e: e["term"].lower()):
         if e["term"] not in stat:
-            lines.append(f"| {e['term']} | 0 | 0 | 0 | 未覆盖（状态 {e.get('status')}） |")
+            lines.append(f"| {e['term']} | 0 | 0 | 0 | 未覆盖（状态 {kb.status_of(e)}） |")
     lines += ["", "## 逐条备注", ""]
     notes = [f"- **{t}**：{n}" for t, d in rows for n in d["notes"]]
     lines += notes or ["（还没有带备注的评分）"]
     with open(SUMMARY, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
-    need = [t for t, d in stat if d["worse"]]
+    need = [t for t, d in stat.items() if d["worse"]]
     print(f"已生成 {SUMMARY}" + (f"；需修订的词条：{'、'.join(need)}" if need else "；目前没有词条被打「更差」"))
 
 

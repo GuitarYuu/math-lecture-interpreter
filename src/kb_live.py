@@ -36,7 +36,7 @@ class KBArea:
 
     def __init__(self, st):
         self.st = st
-        self._dd_n = None       # 上次刷新下拉时的句数（没变就不动下拉，免得打断正在选的人）
+        self._dd_sig = None     # 上次下发补标下拉选项时的内容签名（没变就不动下拉，免得打断正在选的人）
         self._flash = ("", 0.0)  # (提示, 写入时刻)，短暂显示在状态行
         self.status = gr.Markdown(self.status_text())
         # 每个槽位当前显示的句 id：点击时按它取句，新句顶上来也不会标错
@@ -93,24 +93,31 @@ class KBArea:
                     gr.Button(MARKED if i in marked else UNMARKED, visible=True)]
         return out + [c for _ in range(FEED_ROWS - len(recent)) for c in self._hidden()]
 
-    def _choices(self):
+    def _dd_signature(self):
+        """补标下拉的内容签名：[(句 id, 是否已标, 时间, 英文前 50 字)]，最新在前。"""
         st = self.st
         with st.lock:
-            n = len(st.chunks)
-            recent = list(st.chunks[-DROPDOWN_ROWS:])
-            marked = set(st.marked)
-        self._dd_n = n
-        choices = []
+            n, recent, marked = len(st.chunks), list(st.chunks[-DROPDOWN_ROWS:]), set(st.marked)
+        out = []
         for k in range(len(recent)):                 # 最新在前
-            t0, en, _, _ = recent[len(recent) - 1 - k]
+            t0, en = recent[len(recent) - 1 - k][:2]
             i = n - 1 - k
-            choices.append(f"{'✓ ' if i in marked else ''}#{i} [{t0:.0f}s] {en[:50]}{'…' if len(en) > 50 else ''}")
-        return choices
+            out.append((i, i in marked, t0, en[:50]))
+        return out
+
+    def _dropdown(self, clear=False):
+        sig = self._dd_signature()
+        self._dd_sig = sig
+        choices = [f"{'✓ ' if tick else ''}#{i} [{t0:.0f}s] {en}{'…' if len(en) == 50 else ''}"
+                   for i, tick, t0, en in sig]
+        return gr.Dropdown(choices=choices, **({"value": None} if clear else {}))
 
     def pick_update(self):
-        if len(self.st.chunks) == self._dd_n:
+        """选项只在内容真变了时才重发（新句到达，或渐进式上屏把英文原地改写成纠错稿），
+        没变就跳过，免得打断正在选的人。"""
+        if self._dd_signature() == self._dd_sig:
             return gr.skip()
-        return gr.Dropdown(choices=self._choices())
+        return self._dropdown()
 
     # ---- 标记 ----
 
@@ -143,9 +150,9 @@ class KBArea:
         return [*self._mark_return(self._mark(i, note)), gr.Textbox(value="")]
 
     def mark_picked(self, choice, note):
-        m = re.search(r"#(\d+)", choice or "")
+        m = re.search(r"#(\d+)", choice or "")       # 按句 id 取句：选项文字被原地改写过也不影响
         return [*self._mark_return(self._mark(int(m.group(1)) if m else None, note)),
-                gr.Textbox(value=""), gr.Dropdown(choices=self._choices(), value=None)]
+                gr.Textbox(value=""), self._dropdown(clear=True)]
 
     def bind(self):
         outs = self.feed_outputs + [self.note]

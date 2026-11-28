@@ -143,10 +143,15 @@ def save_entry(entry):
     return entry
 
 
+def status_of(entry):
+    """词条状态；缺 status 视为 approved（README 允许组员手改 jsonl，漏写不应让词条悄悄失效）。"""
+    return entry.get("status") or "approved"
+
+
 def load_kb(status="approved"):
     entries = _read_jsonl(KB_PATH)
     if status:
-        entries = [e for e in entries if e.get("status") == status]
+        entries = [e for e in entries if status_of(e) == status]
     return entries
 
 
@@ -297,13 +302,13 @@ class KBCache:
         if sig != self._sig:
             self._all = _read_jsonl(self.path)
             self._sig = sig
-        return [e for e in self._all if e.get("status") == "approved"]
+        return [e for e in self._all if status_of(e) == "approved"]
 
     def stats(self):
         """状态行用：(approved 词条数, open 标记数)；标记文件小，每次直接读。"""
         self.get()
         return {
-            "entries": sum(1 for e in self._all if e.get("status") == "approved"),
+            "entries": sum(1 for e in self._all if status_of(e) == "approved"),
             "open_marks": sum(1 for m in _read_jsonl(MARKS_PATH) if m.get("status") == "open"),
         }
 

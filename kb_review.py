@@ -49,7 +49,8 @@ def build_form():
     with gr.Row():
         term = gr.Textbox(label="term · 英文术语（主键。建议 ≥2 个单词或明确的专业词，短单词会到处误命中）", scale=2)
         zh = gr.Textbox(label="zh · 标准中译", scale=1)
-        domain = gr.Dropdown(choices=kb.domain_names(), label="domain · 领域", allow_custom_value=True, scale=1)
+        domain = gr.Dropdown(choices=kb.domain_names(), value=None, label="domain · 领域",
+                             allow_custom_value=True, scale=1)
     aliases = gr.Textbox(label="aliases · 误听/变体（逗号分隔；原句里被听错的形式填这里，命中后同样会注入词条）")
     def_zh = gr.Textbox(label="def_zh · 柯林斯式完整句定义（「如果…，就说它是…」，≤80 字）", lines=2)
     ex = {}
@@ -61,7 +62,7 @@ def build_form():
     return [term, zh, domain, aliases, def_zh] + [ex[k] for k in KEYS]
 
 
-FORM_N = 10   # build_form() 的组件数
+FORM_N = 9   # build_form() 的组件数：term/zh/domain/aliases/def_zh + 四档例句
 
 
 def entry_to_form(e):
@@ -130,13 +131,13 @@ def entry_rows(query, show_disabled):
     q = (query or "").strip().lower()
     rows = []
     for e in kb.load_kb(status=None):
-        if e.get("status") != "approved" and not show_disabled:
+        if kb.status_of(e) != "approved" and not show_disabled:
             continue
         hay = " ".join([e.get("term", ""), e.get("zh", "")] + list(e.get("aliases") or [])).lower()
         if q and q not in hay:
             continue
         rows.append([e.get("term"), e.get("zh", ""), e.get("domain", ""), ", ".join(e.get("aliases") or []),
-                     len(e.get("examples") or []), e.get("status"), e.get("updated", "")])
+                     len(e.get("examples") or []), kb.status_of(e), e.get("updated", "")])
     return sorted(rows, key=lambda r: (r[0] or "").lower())
 
 
@@ -220,7 +221,7 @@ def main():
                         f"已入库 {sum(1 for m in ms if m.get('status') == 'resolved')} · "
                         f"已跳过 {sum(1 for m in ms if m.get('status') == 'skipped')}")
 
-            def on_select_mark(rows, evt, done):
+            def on_select_mark(rows, done, evt: gr.SelectData):
                 i = row_index(evt)
                 m = kb.get_mark(rows[i][0]) if rows and 0 <= i < len(rows) else None
                 return m, mark_info(m), ""
@@ -289,7 +290,7 @@ def main():
                 save_btn = gr.Button("💾 保存修改", variant="primary")
                 toggle_btn = gr.Button("停用 / 启用（切换状态）")
 
-            def on_select_entry(rows, evt):
+            def on_select_entry(rows, evt: gr.SelectData):
                 i = row_index(evt)
                 e = kb.get_entry(rows[i][0]) if rows and 0 <= i < len(rows) else None
                 if not e:
@@ -311,7 +312,7 @@ def main():
                 if renamed and kb.get_entry(e["term"]):
                     return c, f"⚠️ 改后的 term「{e['term']}」与已有词条重名", table
                 e["source_marks"] = old.get("source_marks") or []
-                e["status"] = old.get("status", "approved")
+                e["status"] = kb.status_of(old)
                 kb.save_entry(e)
                 if renamed:
                     kb.delete_entry(old["term"])
@@ -324,7 +325,7 @@ def main():
                 e = kb.get_entry(c.get("term"))
                 if not e:
                     return "这条词条已不存在", table
-                e["status"] = "disabled" if e.get("status") == "approved" else "approved"
+                e["status"] = "disabled" if kb.status_of(e) == "approved" else "approved"
                 kb.save_entry(e)
                 return f"「{e['term']}」已{'停用（保留在库里，不再注入）' if e['status'] == 'disabled' else '重新启用'}", table
 

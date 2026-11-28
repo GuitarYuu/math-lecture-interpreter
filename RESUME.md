@@ -141,6 +141,16 @@ Gradio 6 坑：launch() 无 show_api 参数；组件更新用返回组件实例�
 - **注意**：并行会话同时在改 live_panel（加了 kb 知识库层+UI 计数器），最后一轮浏览器验证被双方编辑打架干扰——UI 事件流的最终验证待并行会话收敛后做（引擎层已确认）
 - 仓库分工更新：stream-translator-math=CLI 特化产品；math-lecture-interpreter/live_panel=实时理解面板（7863）
 
+## 上台演示·假实时模式（2026-11-28 深夜6，用户定兜底方案）
+用户拍板：遇到无法解决的问题就做"假实时"上台展示——给链接提前处理，硬规矩=**字幕与解释出现不早于音频讲完**。
+- **preprocess_talk.py**：链接 → yt-dlp 下载（--download-sections 可只取片段）→ 热词转写（VAD 分段+时间戳，chromatic prompt 截 480）→ 规则+GLM 批量纠错（编号行协议）→ 批量翻译 → 按 ~40s 块生成低年级档解说 → demo_stage/demo_data.js + audio/talk.mp3
+- **demo_stage/demo_player.html**：接入按钮 → 播放音频；字幕打字机逐字跟随语音进度（句尾补全）、解说在块讲完 +1s 自动弹出——时间轴硬绑定，永不抢跑。浏览器实测：块中截图（字幕逐字中、解说未弹）+ 块末截图（解说弹出 ✓）
+- 用法（用户给最终链接后一条命令）：
+  `python preprocess_talk.py --url "链接" --blocks 4 --download-sections "0-200" --out demo_stage`
+  然后 `cd demo_stage && python -m http.server 8015` → 浏览器开 demo_player.html
+- 踩坑：--out 相对路径 × 子进程 cwd → 产物嵌套（已强制 abspath）；yt-dlp 模板名后追加扩展名（按前缀 glob 找产物）；readframes/wave 字节数口径
+- 全量 57 分钟讲座预处理 ≈ 230 段 × 2 调用 + 解说 ≈ 500 调用，配额需规划（可分夜跑）
+
 ## 下一步（按课程阶段规划）
 1. 阶段二：问卷发放（问卷 v0.5 已在课程文件夹）+ 23 部讲座全量纠错率对照实验（扩 run_demo 的 term_hits 口径到全片）
 2. 阶段三：解说面板 UI（Gradio mini 窗口）+ 真·实时输入（麦克风/系统声音，借鉴 stream-translator 采集层思路）
