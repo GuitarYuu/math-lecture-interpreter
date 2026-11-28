@@ -1,0 +1,9 @@
+[local] 整场音频已存在，ffmpeg 精确切割 1780s +200s
+[asr] 17 segments
+[blocks] 5 blocks
+[block 1] 3 segs corrected+translated
+[block 2] 5 segs corrected+translated
+[block 3] 4 segs corrected+translated
+[block 4] 4 segs corrected+translated
+[block 5] 1 segs corrected+translated
+[done] D:\math-lecture-interpreter\demo_stage_kt_a/demo_data.js + audio/talk.mp3 · 总时长 200s · 17 段
