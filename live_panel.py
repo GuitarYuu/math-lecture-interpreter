@@ -16,6 +16,7 @@ Usage:
 import argparse
 import os
 import queue
+import re
 import sys
 import tempfile
 import threading
@@ -128,6 +129,12 @@ def write_chunk_wav(path, pcm_int16):
         out.writeframes(pcm_int16)
 
 
+def extract_url(text):
+    """从任意粘贴文本中提取 URL（兼容 B 站分享的『标题+链接』整段格式）。"""
+    m = re.search(r"https?://[^\s一-鿿【】（）()，,]+", text or "")
+    return m.group(0).rstrip("）)") if m else ""
+
+
 def _chunk_frames(frames, total_ref, samples_needed):
     """Pop samples_needed float32 samples from the deque; O(1) amortized per frame. Returns the chunk."""
     chunk = np.empty(samples_needed, dtype=np.float32)
@@ -152,7 +159,12 @@ def capture_generator(st, use_mic):
     from stream_translator_gpt.audio_getter import DeviceAudioGetter
     q = queue.SimpleQueue()
     getter = DeviceAudioGetter(device_index=None, use_mic=use_mic, interval=0.5)
-    threading.Thread(target=getter.loop, args=(q,), daemon=True).start()
+    def _safe_loop():
+        try:
+            getter.loop(q)
+        except Exception as e:  # noqa: BLE001 - 采集线程异常必须透传给人
+            q.put(("__ERROR__", f"{type(e).__name__}: {e}"))
+    threading.Thread(target=_safe_loop, daemon=True).start()
     tmpdir = tempfile.mkdtemp(prefix="livecap_")
     wave_path = os.path.join(tmpdir, "chunk.wav")
     samples_needed = CHUNK_S * SR
@@ -163,6 +175,9 @@ def capture_generator(st, use_mic):
         while not st.stop_flag:
             try:
                 f = q.get(timeout=1.0)
+                if isinstance(f, tuple) and f[0] == "__ERROR__":
+                    yield st.feed_md(), f"❌ 采集失败：{f[1]}——请检查来源后重新开始", gr.Button(interactive=True)
+                    return
                 frames.append(f.astype(np.float32))
                 total[0] += len(f)
                 waited = 0
@@ -170,7 +185,7 @@ def capture_generator(st, use_mic):
                 waited += 1
                 if waited % 5 == 0:
                     hint = "（系统声音需要电脑正在播放声音；麦克风需要正常拾音）" if not use_mic else "（等待麦克风声音…）"
-                    yield st.feed_md(), f"（采集待机中 {waited}s {hint}）", gr.Button(interactive=True)
+                    yield st.feed_md(), f"（采集待机中 {waited}s · 已缓冲 {total[0]/SR:.0f}s · {hint}）", gr.Button(interactive=True)
                 continue
             if total[0] < samples_needed:
                 continue
@@ -196,7 +211,12 @@ def url_generator(st, url):
     from stream_translator_gpt.audio_getter import StreamAudioGetter
     q = queue.SimpleQueue()
     getter = StreamAudioGetter(url, "bestaudio/best", "", "")
-    threading.Thread(target=getter.loop, args=(q,), daemon=True).start()
+    def _safe_loop():
+        try:
+            getter.loop(q)
+        except Exception as e:  # noqa: BLE001 - yt-dlp 失败必须透传给人
+            q.put(("__ERROR__", f"yt-dlp 打开链接失败：{type(e).__name__}: {e}"))
+    threading.Thread(target=_safe_loop, daemon=True).start()
     tmpdir = tempfile.mkdtemp(prefix="livecap_")
     wave_path = os.path.join(tmpdir, "chunk.wav")
     samples_needed = CHUNK_S * SR
@@ -210,13 +230,16 @@ def url_generator(st, url):
                 if f is None:          # 上游在流结束时推 None
                     yield st.feed_md(), "（流已结束）", gr.Button(interactive=True)
                     break
+                if isinstance(f, tuple) and f[0] == "__ERROR__":
+                    yield st.feed_md(), f"❌ 打开链接失败：{f[1]}——检查链接是否有效（或链接地区限制）", gr.Button(interactive=True)
+                    return
                 frames.append(f.astype(np.float32))
                 total[0] += len(f)
                 waited = 0
             except queue.Empty:
                 waited += 1
-                if waited % 8 == 0:
-                    yield st.feed_md(), f"（链接解析/缓冲中 {waited}s，首次打开直播流需要几秒~几十秒）", gr.Button(interactive=True)
+                if waited % 5 == 0:
+                    yield st.feed_md(), f"（链接解析/缓冲中 {waited}s · 已缓冲 {total[0]/SR:.0f}s 音频）", gr.Button(interactive=True)
                 continue
             if total[0] < samples_needed:
                 continue
@@ -292,10 +315,11 @@ def main():
 
         def run_feed(source, path, url):
             if source == "外部链接（直播/视频 URL）":
-                if not url.strip():
-                    yield "（请先粘贴外部链接）", "（请先粘贴外部链接）", gr.Button(interactive=True)
+                clean = extract_url(url)
+                if not clean:
+                    yield "❌ 没有识别到链接：请粘贴 B 站/YouTube 链接（可直接粘贴分享的『标题+链接』整段）", "❌ 没有识别到链接", gr.Button(interactive=True)
                     return
-                yield from url_generator(st, url.strip())
+                yield from url_generator(st, clean)
             elif source == "测试文件":
                 yield from testfile_generator(st, path.strip() or "media/clip.wav")
             else:

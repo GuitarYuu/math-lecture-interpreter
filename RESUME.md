@@ -118,6 +118,8 @@ Gradio 6 坑：launch() 无 show_api 参数；组件更新用返回组件实例�
 
 - 用户纠偏：音频来源在 UI 里必须可选（原先 interactive=False 固定 CLI）→ 已改三源可选（系统声音/麦克风/测试文件+路径框），测试文件源浏览器实测通过
 
+- **URL 源补齐（用户指出漏了上游招牌功能）**：外部链接（yt-dlp 直播/视频 URL）经上游 StreamAudioGetter 接入 live_panel；录播会全速灌帧 → 原 np.concatenate 缓冲 O(n²) 卡死 → 改 deque O(1) 分块；又修 total 计数在拆帧时少扣导致的 deque 下溢（第二块必崩）；**浏览器 E2E：贴 BV 链接 → 第 0 块上屏（Iowa→IWoAT 规则当场生效）+ 解说生成 + 停止干净**。注意：录播=全速处理整场（~230 块×2 次 GLM 调用），演示时按■停止截住；直播=实时速率
+
 ## 下一步（按课程阶段规划）
 1. 阶段二：问卷发放（问卷 v0.5 已在课程文件夹）+ 23 部讲座全量纠错率对照实验（扩 run_demo 的 term_hits 口径到全片）
 2. 阶段三：解说面板 UI（Gradio mini 窗口）+ 真·实时输入（麦克风/系统声音，借鉴 stream-translator 采集层思路）
