@@ -183,7 +183,7 @@ def main():
             from src.explain import explain
             win = "\n".join(f"{s['fixed']}" for s in boost)
             r = explain(glm, cfg["api"]["model_explain"], cfg["api"]["temperature"]["explain"],
-                        "undergrad_higher", win, "")
+                        "undergrad_lower", win, "")
             open(expl_p, "w", encoding="utf-8").write(r["text"])
             time.sleep(2)
         expl = open(expl_p, encoding="utf-8").read()
