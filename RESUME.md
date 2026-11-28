@@ -116,6 +116,8 @@ Gradio 6 坑：launch() 无 show_api 参数；组件更新用返回组件实例�
 - **谱系说明**已写进 README「谱系：基于什么，干了什么」表（Level 0 基线 / Level 1 上游+本地实例改编 / Level 2 本仓库数学层 / Level 3 live_panel 改编）+ LLM 说明 + MIT 致谢
 - 历史脉络：上游开源 → D:\stream-translator-gpt-main 本地实例（mini 置顶窗/URL 提取/双模式采集/Ollama，未纳入本仓库）→ 本仓库 fork 快照 + GLM 数学层
 
+- 用户纠偏：音频来源在 UI 里必须可选（原先 interactive=False 固定 CLI）→ 已改三源可选（系统声音/麦克风/测试文件+路径框），测试文件源浏览器实测通过
+
 ## 下一步（按课程阶段规划）
 1. 阶段二：问卷发放（问卷 v0.5 已在课程文件夹）+ 23 部讲座全量纠错率对照实验（扩 run_demo 的 term_hits 口径到全片）
 2. 阶段三：解说面板 UI（Gradio mini 窗口）+ 真·实时输入（麦克风/系统声音，借鉴 stream-translator 采集层思路）

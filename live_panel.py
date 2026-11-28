@@ -128,8 +128,26 @@ def write_chunk_wav(path, pcm_int16):
         out.writeframes(pcm_int16)
 
 
+def _chunk_frames(frames, total_ref, samples_needed):
+    """Pop samples_needed float32 samples from the deque; O(1) amortized per frame. Returns the chunk."""
+    chunk = np.empty(samples_needed, dtype=np.float32)
+    filled = 0
+    while filled < samples_needed:
+        f0 = frames[0]
+        take = min(len(f0), samples_needed - filled)
+        chunk[filled:filled + take] = f0[:take]
+        filled += take
+        if take < len(f0):
+            frames[0] = f0[take:]
+        else:
+            frames.popleft()
+        total_ref[0] -= take
+    return chunk
+
+
 def capture_generator(st, use_mic):
     """上游 DeviceAudioGetter 采集（系统声音 WASAPI loopback / 麦克风）→ 15s 块处理。"""
+    from collections import deque
     sys.path.insert(0, VENDOR)
     from stream_translator_gpt.audio_getter import DeviceAudioGetter
     q = queue.SimpleQueue()
@@ -138,13 +156,15 @@ def capture_generator(st, use_mic):
     tmpdir = tempfile.mkdtemp(prefix="livecap_")
     wave_path = os.path.join(tmpdir, "chunk.wav")
     samples_needed = CHUNK_S * SR
-    buf = np.empty(0, dtype=np.float32)
-    t0, idx, waited = 0.0, 0, 0
+    frames, total = deque(), [0]
+    t0 = 0.0
+    waited = 0
     try:
         while not st.stop_flag:
             try:
                 f = q.get(timeout=1.0)
-                buf = np.concatenate([buf, f.astype(np.float32)])
+                frames.append(f.astype(np.float32))
+                total[0] += len(f)
                 waited = 0
             except queue.Empty:
                 waited += 1
@@ -152,14 +172,58 @@ def capture_generator(st, use_mic):
                     hint = "（系统声音需要电脑正在播放声音；麦克风需要正常拾音）" if not use_mic else "（等待麦克风声音…）"
                     yield st.feed_md(), f"（采集待机中 {waited}s {hint}）", gr.Button(interactive=True)
                 continue
-            if len(buf) < samples_needed:
+            if total[0] < samples_needed:
                 continue
-            chunk, buf = buf[:samples_needed], buf[samples_needed:]
-            pcm = (np.clip(chunk, -1, 1) * 32767).astype(np.int16).tobytes()
-            write_chunk_wav(wave_path, pcm)
+            chunk = _chunk_frames(frames, total, samples_needed)
+            write_chunk_wav(wave_path, (np.clip(chunk, -1, 1) * 32767).astype(np.int16).tobytes())
             st.process_chunk(wave_path, t0)
             t0 += CHUNK_S
-            idx += 1
+            yield st.feed_md(), st.explain_now(), gr.Button(interactive=True)
+    finally:
+        try:
+            os.remove(wave_path)
+        except OSError:
+            pass
+
+
+def url_generator(st, url):
+    """上游 StreamAudioGetter（yt-dlp 直播/视频 URL）→ 15s 块处理。
+
+    直播流按实时速率出帧；录播视频会全速灌入（yt-dlp 尽快下载），本循环
+    用 deque 分块 O(1) 摊还，可全速消化并连续产出字幕。"""
+    from collections import deque
+    sys.path.insert(0, VENDOR)
+    from stream_translator_gpt.audio_getter import StreamAudioGetter
+    q = queue.SimpleQueue()
+    getter = StreamAudioGetter(url, "bestaudio/best", "", "")
+    threading.Thread(target=getter.loop, args=(q,), daemon=True).start()
+    tmpdir = tempfile.mkdtemp(prefix="livecap_")
+    wave_path = os.path.join(tmpdir, "chunk.wav")
+    samples_needed = CHUNK_S * SR
+    frames, total = deque(), [0]
+    t0 = 0.0
+    waited = 0
+    try:
+        while not st.stop_flag:
+            try:
+                f = q.get(timeout=1.0)
+                if f is None:          # 上游在流结束时推 None
+                    yield st.feed_md(), "（流已结束）", gr.Button(interactive=True)
+                    break
+                frames.append(f.astype(np.float32))
+                total[0] += len(f)
+                waited = 0
+            except queue.Empty:
+                waited += 1
+                if waited % 8 == 0:
+                    yield st.feed_md(), f"（链接解析/缓冲中 {waited}s，首次打开直播流需要几秒~几十秒）", gr.Button(interactive=True)
+                continue
+            if total[0] < samples_needed:
+                continue
+            chunk = _chunk_frames(frames, total, samples_needed)
+            write_chunk_wav(wave_path, (np.clip(chunk, -1, 1) * 32767).astype(np.int16).tobytes())
+            st.process_chunk(wave_path, t0)
+            t0 += CHUNK_S
             yield st.feed_md(), st.explain_now(), gr.Button(interactive=True)
     finally:
         try:
@@ -205,14 +269,16 @@ def main():
           f"source={'testfile' if args.testfile else args.source}", flush=True)
 
     labels = list(PROFILE_CHOICES.keys())
-    src_choices = ["系统声音（直播/播放器）", "麦克风", "测试文件"]
+    src_choices = ["外部链接（直播/视频 URL）", "系统声音（直播/播放器）", "麦克风", "测试文件"]
 
     with gr.Blocks(title="译席 · 实时面板") as demo:
         gr.Markdown("# 译席 · 实时翻译与理解\n采集（基于 stream-translator-gpt 引擎）→ 实时双语字幕（纠错+中译）→ 实时解说（按听者水平）")
         with gr.Row():
             src = gr.Radio(choices=src_choices,
-                           value="系统声音（直播/播放器）", label="音频来源")
+                           value=src_choices[0], label="音频来源")
             profile = gr.Radio(choices=labels, value=labels[0], label="听者画像（解说按此档）")
+        url_box = gr.Textbox(value="", label="外部链接（B 站/YouTube 直播或视频，粘贴后点开始）",
+                             placeholder="https://www.bilibili.com/video/BV… 或直播链接")
         testfile_path = gr.Textbox(value="media/clip.wav", label="测试文件路径（仅'测试文件'源使用）", visible=True)
         start_btn = gr.Button("● 开始实时翻译")
         stop_btn = gr.Button("■ 停止")
@@ -224,15 +290,20 @@ def main():
                 ask = gr.Textbox(placeholder="向解说员提问…", label="实时提问")
                 ask_btn = gr.Button("提问")
 
-        def run_feed(source, path):
-            if source == "测试文件":
+        def run_feed(source, path, url):
+            if source == "外部链接（直播/视频 URL）":
+                if not url.strip():
+                    yield "（请先粘贴外部链接）", "（请先粘贴外部链接）", gr.Button(interactive=True)
+                    return
+                yield from url_generator(st, url.strip())
+            elif source == "测试文件":
                 yield from testfile_generator(st, path.strip() or "media/clip.wav")
             else:
                 yield from capture_generator(st, use_mic=(source == "麦克风"))
 
         profile.change(lambda label: setattr(st, "profile_key", PROFILE_CHOICES.get(label, "undergrad_lower")),
                        inputs=profile, outputs=None)
-        start_btn.click(run_feed, inputs=[src, testfile_path], outputs=[sub_md, explain_md, start_btn])
+        start_btn.click(run_feed, inputs=[src, testfile_path, url_box], outputs=[sub_md, explain_md, start_btn])
         stop_btn.click(lambda: setattr(st, "stop_flag", True), outputs=None)
         ask_btn.click(st.ask, inputs=ask, outputs=explain_md)
 

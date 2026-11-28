@@ -1,0 +1,8 @@
+[live] backend=cuda/float16, base=stream-translator-gpt, source=system
+* Running on local URL:  http://127.0.0.1:7863
+* To create a public link, set `share=True` in `launch()`.
+[32m[INFO][0m Opening stream: https://www.bilibili.com/video/BV1xT411w7kG
+WARNING: Your yt-dlp version (2026.07.04) is older than 90 days!
+         It is strongly recommended to always use the latest version.
+         You installed yt-dlp with pip or using the wheel from PyPi; Use that to update.
+         To suppress this warning, add --no-update to your command/config.
