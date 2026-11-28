@@ -20,7 +20,6 @@
   .expl { background: #FFF9EE; border: 1px solid #E8D9B8; border-radius: 10px; padding: 14px 18px; margin-top: 12px; font-size: 15px; line-height: 1.6; display: none; }
   .expl h3 { margin: 0 0 6px; font-size: 14px; color: var(--amber); }
   .note { font-size: 12px; color: var(--mut); margin-top: 10px; }
-  .caret { display: inline-block; width: 2px; height: 1em; background: var(--amber); margin-left: 2px; vertical-align: -0.15em; animation: blink .8s infinite; }
   @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .2; } }
 </style>
 </head>
@@ -52,11 +51,10 @@ $("go").onclick = () => {
   au.play().catch(() => {});
 };
 
-function reveal(text, frac) { return text.slice(0, Math.floor(text.length * Math.min(1, Math.max(0, frac)))); }
 
 function tick() {
-  const t = au.currentTime;
-  // 当前段：start <= t < end（讲完该句后整句保留，直到下一句开始）
+  const t = au.currentTime - LAG;  // 内容时间：字幕比语音慢 5 秒
+  // 当前段：content 时间落在其区间内（整句显示，无打字机）
   let seg = null, idx = -1;
   for (let i = 0; i < segs.length; i++) {
     if (t >= segs[i].start) { seg = segs[i]; idx = i; } else break;
@@ -64,15 +62,8 @@ function tick() {
   if (!seg) { return; }
   const prev = idx > 0 ? segs[idx - 1] : null;
   $("prev").textContent = prev ? prev.en : "";
-  // 真实字幕员的节奏：比语音稍慢半拍——英文在句尾 +0.9s 补全，中文 +1.6s 补全
-  const enBegin = seg.start + 0.25, enEnd = seg.end + 0.9;
-  const cnBegin = seg.start + 0.9, cnEnd = seg.end + 1.6;
-  const inSentence = t < seg.end;
-  const efrac = (t - enBegin) / Math.max(0.5, enEnd - enBegin);
-  const cfrac = (t - cnBegin) / Math.max(0.5, cnEnd - cnBegin);
-  $("en").innerHTML = reveal(seg.en, efrac) + (efrac < 1 ? '<span class="caret"></span>' : '');
-  // 中文翻译：整句讲完之后才出现
-  $("cn").textContent = (t >= seg.end) ? seg.cn : "";
+  $("en").textContent = seg.en;   // 整句显示：该句被说出（+5s 滞后）后即整句切换
+  $("cn").textContent = seg.cn;   // 中文随句同显（识别+翻译已在预处理完成）
   // 解说：该块讲完（explain_at）之后弹出一次
   blocks.forEach((b, bi) => {
     if (t >= b.explain_at + LAG && shownExpl < bi) {

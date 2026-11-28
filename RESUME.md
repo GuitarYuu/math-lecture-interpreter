@@ -151,6 +151,18 @@ Gradio 6 坑：launch() 无 show_api 参数；组件更新用返回组件实例�
 - 踩坑：--out 相对路径 × 子进程 cwd → 产物嵌套（已强制 abspath）；yt-dlp 模板名后追加扩展名（按前缀 glob 找产物）；readframes/wave 字节数口径
 - 全量 57 分钟讲座预处理 ≈ 230 段 × 2 调用 + 解说 ≈ 500 调用，配额需规划（可分夜跑）
 
+## 知识库训练飞轮（2026-11-28 深夜7，用户方法论落地）
+用户定的四步方法论：①队员边听边标记不懂的 → ②组员人工理解翻译+配柯林斯式例句（按听者档位）入知识库 → ③AI 学习知识库 → ④AI 实操、反馈、修改，最后形成 skill。工具链全部落地并沙箱+浏览器实测通过：
+- **数据层 `src/kb.py`**：标记 `assets/marks.jsonl`（❓点下即落盘，status open/resolved/skipped）+ 词条 `assets/kb/entries.jsonl`（schema 见 `assets/kb/README.md`：term/aliases/zh/domain/def_zh 柯林斯式完整句/examples 四档例句/source_marks 溯源/status）。`match_kb` 词汇层匹配（单词边界+复数兼容）、`kb_block` 注入块（≤6 条/800 字符，整行丢弃不截半句）、`KBCache` mtime 热加载（审词页入库后直播下一句即生效，无需重启）、`add_confusion_rule`（文本插入保手工排版+写前 json 自检，来源登记 rule_sources.json 加 "KB"）
+- **面板 `src/kb_live.py` + `live_panel.py`（最小侵入 6 处）**：字幕区改 6 行固定槽位每行带 ❓（按槽位里的句 id 标，新句顶替不标错）+ 补标下拉（内容签名判变才刷新）+ 备注框 + 状态行（📚词条数/❓待处理数/最近命中词条）。注入三处：纠错器（KB_HINT_CORRECT 消歧用）、翻译器（KB_HINT_TRANSLATE 强制采用审定中译）、解说（explain(kb=) 新参数）
+- **审词页 `kb_review.py`（7864）**：待处理标记表格点行 → AI 起草（DRAFT_SYS：柯林斯式完整句定义+四档差异化例句+误听别名）→ 组员逐项改 → 批准入库（可勾选同时把别名入规则库，带全局替换误伤警示）或跳过；词条库 Tab 浏览/改/停用（disabled 保留不删）
+- **实操 `tools/practice_eval.py`**：同一句 无知识库 vs 注入知识库 各翻+解一遍（与 live_panel 共用 TRANS_SYS，避免口径漂移），A/B 对照 report.md 组员打分 → `--ingest` 回收 feedback.jsonl → summary.md 按"更好/持平/更差"给每词条结论（需修订/有效/无差别/未覆盖）；结果按 sid 缓存（词条改了自动重跑，评分重生成保留）
+- **ZCode 技能** `C:\Users\25448\.agents\skills\yixi-kb\SKILL.md`：四步流程+坑列表固化，本会话已注册生效
+- **实测中修的坑（Gradio 6.20）**：① `st.lock` 用 Lock 时 pipeline_generator 在 `with st.lock` 里调 `feed_md()`（内部再拿锁）→ 生成器线程第一次 yield 前自锁死、字幕停在第一句 → 改 **RLock**；且收尾 yield 写在锁里，暂停期间锁不释放 → run_feed 用独立泵线程+队列交接（run_seq 防叠加，finally 置 stop_flag 清后台）。② Dataframe `.select` 处理器的事件参数必须注解 `evt: gr.SelectData`（Gradio 6 只按注解注入，否则参数个数不符崩溃）；表格输入值会预处理成 pandas DataFrame（`if rows:` 触发歧义真值 ValueError）→ 改用事件自带 `row_value[0]` 查库，表格重排也拿对行。③ Dataframe 的单元格 select 绑在 **mousedown** 非 click（自动化测试派发 click 无效；人工点击不受影响）。④ build_form 是 9 个组件不是 10（FORM_N=10 曾导致返回值个数不匹配警告）。⑤ Dropdown 不给 value 默认选第一项（表单要显式 value=None）。⑥ 审批/保存处理器提前返回也要带齐输出值个数（gr.skip() 占位）
+- **验证覆盖**（沙箱重定向数据路径，独立端口 7865/7866，未动 7863 实例）：❓标记落盘+备注/来源/档位正确、同句判重、流中途入库热加载命中、补标下拉（✓前缀/选中即清空）、新句顶替后槽位点击标对句、断开客户端 30s 内推流线程收尾、停止干净；审词页 选中→AI起草（四档例句真实差异化）→改别名→批准→marks 变 resolved+entries 落盘+来源标记写入、未勾选时规则库零改动、词条库 停用/刷新/载入修改；practice --n 2 出报告→填 2 条评分→ingest→summary 正确标「需修订」→重生成保留评分。**未验证**：系统声音/麦克风实听下的 ❓ 体验（testfile 驱动已验）、真实队员标注流程
+- 状态行耐草稿：中文"⏳ 翻译中…"时点 ❓，快照里不存占位符（cn 置空）
+- 测试基建：`/tmp/yixi_kbtest/`（run_sandbox/run_review_sandbox/run_practice_sandbox 启动器把 kb 落盘路径重定向到沙箱；drive*.py 走 gradio_client 实测 UI 事件流）。**gradio_client 返回的组件更新是 {'value':…,'__type__':'update'} 字典**，要取 value；表格点行只能真浏览器触发
+
 ## 下一步（按课程阶段规划）
 1. 阶段二：问卷发放（问卷 v0.5 已在课程文件夹）+ 23 部讲座全量纠错率对照实验（扩 run_demo 的 term_hits 口径到全片）
 2. 阶段三：解说面板 UI（Gradio mini 窗口）+ 真·实时输入（麦克风/系统声音，借鉴 stream-translator 采集层思路）
