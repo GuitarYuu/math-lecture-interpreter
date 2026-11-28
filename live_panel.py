@@ -274,27 +274,12 @@ def pipeline_generator(st, source, url, path):
     else:
         source_frames(st, source, url)
 
-    # UI 轮询：每 1s 扫一次字幕流，段数有变化才 yield——不依赖任何事件队列
-    last_v = -1
-    idle = 0
+    # UI 轮询：每 1s 无条件产出当前状态（SSE 保活，绝不空窗断流）
     while not st.stop_flag:
         time.sleep(1.0)
         with st.lock:
-            v, feed, expl = st.n_segments, st.feed_md(), st.explain_slot
-        if v != last_v:
-            last_v = v
-            idle = 0
-            yield feed, expl, gr.Button(interactive=True)
-            continue
-        idle += 1
-        if v == 0 and idle % 6 == 0:
-            hint = {"外部链接（直播/视频 URL）": "链接解析/缓冲中（直播按实时出字幕，录播会连续快出）",
-                    "系统声音（直播/播放器）": "需要电脑正在播放声音",
-                    "麦克风": "需要对着麦克风说话",
-                    "测试文件": "文件驱动中"}.get(source, "")
-            yield f"⏳ {hint} · 已识别 {v} 段", expl, gr.Button(interactive=True)
-        elif v > 0 and idle % 15 == 0:
-            yield feed, expl, gr.Button(interactive=True)  # 解说后台刷新后补一次推送
+            feed, expl = st.feed_md(), st.explain_slot
+        yield feed, expl, gr.Button(interactive=True)
     with st.lock:
         yield st.feed_md(), st.explain_slot, gr.Button(interactive=True)
 

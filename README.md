@@ -36,8 +36,6 @@ python tools/practice_eval.py --n 10 # 知识库注入前后的 A/B 对照，组
 python build_listening_test.py ...   # 见听测材料文件夹
 ```
 
-**新队员/组员上手**：看 [队员指引.md](队员指引.md)（装环境 → 听课时点 ❓ → 交标记 → 可选：帮词条写"人话"定义）。
-
 config.json 含 key，已被 .gitignore 排除。
 
 ## 做了什么（里程碑）
