@@ -30,6 +30,58 @@ BLOCK_S = 40.0
 GROUP = 14  # 每次批量纠错/翻译的行数
 
 
+MANIFEST = os.path.join(ROOT, "assets", "iwoat_manifest.json")
+
+
+def detect_series(url):
+    """返回 (series, lect_label)：manifest 精确命中 > 标题关键词 > general。"""
+    m = re.search(r"BV[0-9A-Za-z]{8,10}", url or "")
+    if m:
+        try:
+            man = json.load(open(MANIFEST, encoding="utf-8"))
+            for item in man["items"]:
+                if item["bv"] == m.group(0):
+                    return item["series"], item["lect"] + "「" + item["title"] + "」"
+        except Exception:
+            pass
+    return None, None
+
+
+def title_series(title):
+    t = (title or "").lower()
+    if "chromatic" in t or "色层" in t:
+        return "chromatic"
+    if "categor" in t or "范畴" in t or "infinity" in t:
+        return "infcat"
+    if "equivariant" in t or "等变" in t:
+        return "equivariant"
+    return None
+
+
+def get_title(url):
+    try:
+        r = subprocess.run(["yt-dlp", "--print", "title", "--no-download", url],
+                           capture_output=True, text=True, timeout=90)
+        return (r.stdout or "").strip().splitlines()[-1] if r.stdout.strip() else ""
+    except Exception:
+        return ""
+
+
+def synth_prompt_from_glossary(series, topic):
+    """无现成提示词文件的系列：从术语表 EN 侧合成热词提示词（冷启动垫底层）。"""
+    path = os.path.join(ROOT, "assets", "glossary", "00_equivariant_homotopy.json") \
+        if series == "equivariant" else None
+    terms = []
+    if path and os.path.exists(path):
+        d = json.load(open(path, encoding="utf-8"))
+        terms = [en for en, _cn in d.get("terms", [])][:45]
+    head = "A graduate mathematics lecture"
+    if topic:
+        head += " on " + topic
+    return head + ". Technical terms: " + ", ".join(terms) + "." if terms else head + "."
+
+
+
 def download_audio(url, out_wav, sections=None):
     if os.path.exists(out_wav) and os.path.getsize(out_wav) > 100_000:
         print("[dl] cached", flush=True)
@@ -112,13 +164,42 @@ def main():
     os.makedirs(os.path.join(args.out, "audio"), exist_ok=True)
     cfg = load()
     glm = GLM(cfg["api"])
+    series_det, lect_label = detect_series(args.url)
+    if series_det and series_det != args.series:
+        print(f"[detect] manifest 命中：系列 {series_det}（覆盖 CLI --series {args.series}）", flush=True)
+        args.series = series_det
+    elif not series_det:
+        title = get_title(args.url)
+        series_det = title_series(title)
+        if series_det:
+            print(f"[detect] 标题关键词判定系列：{series_det}（{title[:40]}）", flush=True)
+            args.series = series_det
+        else:
+            series_det = "general"
+            lect_label = "新主题讲座"
+    if not lect_label:
+        lect_label = args.series
 
     wav = os.path.join(args.out, "audio", "talk.wav")
-    download_audio(args.url, wav, args.download_sections)
+    bv_m = re.search(r"BV[0-9A-Za-z]{8,10}", args.url or "")
+    local_full = os.path.join(ROOT, "media", "full", bv_m.group(0) + ".wav") if bv_m else None
+    need_len = args.blocks * 40.0
+    if local_full and os.path.exists(local_full):
+        print(f"[local] 整场音频已存在，ffmpeg 精确切割 {args.offset:.0f}s +{need_len:.0f}s", flush=True)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(args.offset),
+                        "-t", str(need_len), "-i", local_full,
+                        "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", wav], check=True)
+    else:
+        download_audio(args.url, wav, args.download_sections)
 
     prompt_path = os.path.join(ROOT, "assets", "prompts", f"{args.series}_asr.txt")
-    prompt = open(prompt_path, encoding="utf-8").read().strip()[:480]
+    if os.path.exists(prompt_path):
+        prompt = open(prompt_path, encoding="utf-8").read().strip()[:480]
+    else:
+        prompt = synth_prompt_from_glossary(args.series, lect_label)
+        print(f"[detect] 无现成提示词文件，已从术语表合成（{len(prompt)} 字符）", flush=True)
     segs = transcribe(wav, args.model, prompt)
+    cut0 = args.offset if (local_full and os.path.exists(local_full)) else 0.0
 
     rules_path = os.path.join(ROOT, "assets", "known_confusions.json")
     rules = json.load(open(rules_path, encoding="utf-8"))["rules"]
@@ -136,7 +217,7 @@ def main():
     # 片段下载模式：VAD 时间戳天然相对片段起点，无需归一化
     blocks, cur = [], []
     for s in segs:
-        if s["end"] <= args.offset or s["start"] < args.offset:
+        if s["end"] <= 0 or s["start"] < 0:
             continue
         cur.append(s)
         if cur and s["end"] - cur[0]["start"] >= BLOCK_S:
@@ -165,11 +246,11 @@ def main():
         r = explain(glm, cfg["api"]["model_explain"], cfg["api"]["temperature"]["explain"],
                     "undergrad_lower", win, "")
         demo_blocks.append({
-            "block": bi, "start": round(t_start - args.offset, 2), "end": round(t_end - args.offset, 2),
-            "explain_at": round(t_end - args.offset + 1.0, 2),
+            "block": bi, "start": round(t_start, 2), "end": round(t_end, 2),
+            "explain_at": round(t_end + 1.0, 2),
             "explanation": r["text"],
-            "segments": [{"start": round(s["start"] - args.offset, 2),
-                          "end": round(s["end"] - args.offset, 2),
+            "segments": [{"start": round(s["start"], 2),
+                          "end": round(s["end"], 2),
                           "en": f, "cn": c, "orig": s["text"]} for s, f, c in zip(block, fixed, cn)],
         })
         time.sleep(2)
@@ -178,7 +259,7 @@ def main():
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav, "-q:a", "4",
                     os.path.join(args.out, audio_name)], check=True)
 
-    data = {"meta": {"url": args.url, "series": args.series}, "audio": audio_name, "blocks": demo_blocks}
+    data = {"meta": {"url": args.url, "series": args.series, "lect": lect_label}, "audio": audio_name, "blocks": demo_blocks}
     js = "window.DEMO = " + json.dumps(data, ensure_ascii=False) + ";"
     open(os.path.join(args.out, "demo_data.js"), "w", encoding="utf-8").write(js)
     print(f"[done] {args.out}/demo_data.js + {audio_name} · 总时长 {demo_blocks[-1]['end']:.0f}s · "
