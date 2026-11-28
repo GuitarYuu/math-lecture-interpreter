@@ -1,0 +1,5 @@
+[live] base=stream-translator-gpt workers (VAD slicer + FasterWhisper), source=testfile
+D:\math-lecture-interpreter\live_panel.py:311: UserWarning: The parameters have been moved from the Blocks constructor to the launch() method in Gradio 6.0: css. Please pass these parameters to launch() instead.
+  with gr.Blocks(title="译席 · 实时面板", css=DEMO_CSS) as demo:
+* Running on local URL:  http://127.0.0.1:7863
+* To create a public link, set `share=True` in `launch()`.
