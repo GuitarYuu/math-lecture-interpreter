@@ -184,8 +184,8 @@ def capture_generator(st, use_mic):
             except queue.Empty:
                 waited += 1
                 if waited % 5 == 0:
-                    hint = "（系统声音需要电脑正在播放声音；麦克风需要正常拾音）" if not use_mic else "（等待麦克风声音…）"
-                    yield st.feed_md(), f"（采集待机中 {waited}s · 已缓冲 {total[0]/SR:.0f}s · {hint}）", gr.Button(interactive=True)
+                    hint = "系统声音需要电脑正在播放声音" if not use_mic else "麦克风需要正常拾音"
+                    yield f"⏳ 采集待机中：{waited}s · 已缓冲 {total[0]/SR:.0f}s · {hint}", f"⏳ 采集待机中（{waited}s）", gr.Button(interactive=True)
                 continue
             if total[0] < samples_needed:
                 continue
@@ -195,6 +195,13 @@ def capture_generator(st, use_mic):
             t0 += CHUNK_S
             yield st.feed_md(), st.explain_now(), gr.Button(interactive=True)
     finally:
+        # 停止时关闭上游的音频流，避免 pyaudio 句柄泄漏
+        try:
+            if getattr(getter, "stream", None):
+                getter.stream.stop_stream(); getter.stream.close()
+            getter.pyaudio.terminate()
+        except Exception:  # noqa: BLE001
+            pass
         try:
             os.remove(wave_path)
         except OSError:
@@ -239,7 +246,7 @@ def url_generator(st, url):
             except queue.Empty:
                 waited += 1
                 if waited % 5 == 0:
-                    yield st.feed_md(), f"（链接解析/缓冲中 {waited}s · 已缓冲 {total[0]/SR:.0f}s 音频）", gr.Button(interactive=True)
+                    yield f"⏳ 正在打开链接并缓冲：{waited}s · 已缓冲 {total[0]/SR:.0f}s 音频", f"⏳ 正在打开链接并缓冲（{waited}s）", gr.Button(interactive=True)
                 continue
             if total[0] < samples_needed:
                 continue
@@ -249,6 +256,14 @@ def url_generator(st, url):
             t0 += CHUNK_S
             yield st.feed_md(), st.explain_now(), gr.Button(interactive=True)
     finally:
+        # 停止时必须杀掉上游拉流子进程，否则它们留在后台持续拉同一视频（触发网站风控）
+        for attr in ("ffmpeg_process", "ytdlp_process"):
+            proc = getattr(getter, attr, None)
+            if proc is not None:
+                try:
+                    proc.kill()
+                except Exception:  # noqa: BLE001
+                    pass
         try:
             os.remove(wave_path)
         except OSError:
