@@ -38,3 +38,6 @@
     [translate 36-48] 重试前等待 90s（第 2 次）
     [translate 36-48] 返回格式不对，重试
     [translate 36-48] 重试前等待 180s（第 3 次）
+    [translate 36-48] 返回格式不对，重试
+    [translate 36-48] 重试前等待 300s（第 4 次）
+    [translate 36-48] 返回格式不对，重试
