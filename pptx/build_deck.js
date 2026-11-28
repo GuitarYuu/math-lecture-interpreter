@@ -119,7 +119,7 @@ function header(s, kicker, title) {
     s.addText(st[2], { x: x + 0.22, y: y0 + 1.66, w: bw - 0.44, h: 0.85, fontFace: FONT, fontSize: 12.5, color: MUTED, margin: 0, lineSpacingMultiple: 1.15 });
     if (i < 3) s.addText("→", { x: x + bw - 0.06, y: y0 + bh / 2 - 0.3, w: 0.4, h: 0.6, fontFace: FONT, fontSize: 18, color: MUTED, margin: 0, align: "center", valign: "middle" });
   });
-  s.addText("现状：前三层已做出原型（字幕按离线音频实时流处理，解说面板为缓存回放）；复盘笔记待做。", { x: M, y: 5.15, w: 11.9, h: 0.5, fontFace: FONT, fontSize: 14, color: TEXT, margin: 0 });
+  s.addText("现状：数学层已做出原型（字幕按离线音频实时流处理，解说面板为缓存回放）；成果一的实时采集管线已跑通（字幕 2–5 秒），两者的现场对接待做。", { x: M, y: 5.15, w: 11.9, h: 0.5, fontFace: FONT, fontSize: 14, color: TEXT, margin: 0 });
   s.addText("弱网降级（规划）：本地识别 + 规则纠错保底出英文字幕", { x: M, y: 5.7, w: 11.9, h: 0.4, fontFace: FONT, fontSize: 13, color: MUTED, margin: 0 });
 })();
 
@@ -150,7 +150,7 @@ function header(s, kicker, title) {
 (() => {
   const s = p.addSlide();
   s.background = { color: BG };
-  header(s, "05 · 技术", "管线：领域纠错层才是核心");
+  header(s, "05 · 技术", "在通用实时字幕基线上的两级提升");
   const nodes = [
     ["讲座音频", "B 站 / 麦克风\n实时流", "E9F0EC"],
     ["语音识别", "Whisper turbo\nGPU 本地 ×0.057 实时", "E9F0EC"],
@@ -166,15 +166,23 @@ function header(s, kicker, title) {
     s.addText(n[1], { x: x + 0.16, y: y0 + 0.62, w: bw - 0.32, h: 0.8, fontFace: FONT, fontSize: 11.5, color: MUTED, margin: 0, lineSpacingMultiple: 1.1 });
     if (i < 4) s.addText("→", { x: x + bw - 0.03, y: y0 + bh / 2 - 0.28, w: 0.4, h: 0.56, fontFace: FONT, fontSize: 17, color: MUTED, align: "center", valign: "middle", margin: 0 });
   });
-  s.addText("琥珀色 = 本项目自建（通用工具没有的部分）", { x: M, y: 3.9, w: 11, h: 0.35, fontFace: FONT, fontSize: 12.5, color: ACCENT_D, bold: true, margin: 0 });
+  s.addText([
+    { text: "Level 0 行业基线", options: { fontSize: 12.5, bold: true, color: MUTED } },
+    { text: "：YouTube / 讯飞级通用实时字幕——无数学纠错、无解释（据公开功能）", options: { fontSize: 12.5, color: MUTED } },
+  ], { x: M, y: 3.82, w: 11.5, h: 0.32, fontFace: FONT, margin: 0 });
+  s.addText([
+    { text: "绿色底座 = 成果一：实时管线", options: { fontSize: 12.5, bold: true, color: PRIMARY_L } },
+    { text: "（双模式采集+置顶双语字幕窗，字幕 2–5 秒出，已跑通）　", options: { fontSize: 12.5, color: MUTED } },
+    { text: "琥珀 = 成果二：数学纠错与解释层", options: { fontSize: 12.5, bold: true, color: ACCENT_D } },
+  ], { x: M, y: 4.14, w: 11.5, h: 0.32, fontFace: FONT, margin: 0 });
   // 底部：解说层旁路
-  s.addShape(p.shapes.ROUNDED_RECTANGLE, { x: M, y: 4.5, w: W - 2 * M, h: 1.85, rectRadius: 0.08, fill: { color: "F2F6F4" }, line: { color: "DEE8E2", width: 0.75 } });
-  s.addText("解释层（并行旁路）", { x: M + 0.3, y: 4.72, w: 4, h: 0.4, fontFace: FONT, fontSize: 15, bold: true, color: PRIMARY, margin: 0 });
+  s.addShape(p.shapes.ROUNDED_RECTANGLE, { x: M, y: 4.58, w: W - 2 * M, h: 1.78, rectRadius: 0.08, fill: { color: "F2F6F4" }, line: { color: "DEE8E2", width: 0.75 } });
+  s.addText("解释层（并行旁路，成果二的组成）", { x: M + 0.3, y: 4.76, w: 4.5, h: 0.4, fontFace: FONT, fontSize: 15, bold: true, color: PRIMARY, margin: 0 });
   s.addText([
     { text: "滚动上下文窗口 + 讲座进展摘要，解说能“呼应刚才讲过的内容”", options: { bullet: bu(), breakLine: true } },
     { text: "听者画像四档：同一句原文，按背景生成不同深度的解释", options: { bullet: bu(), breakLine: true } },
     { text: "识别与规则纠错在本地运行；LLM 纠错与翻译调用云端 API（当前用免费档）", options: { bullet: bu() } },
-  ], { x: M + 0.3, y: 5.18, w: 11.4, h: 1.05, fontFace: FONT, fontSize: 13.5, color: TEXT, margin: 0, paraSpaceAfter: 5 });
+  ], { x: M + 0.3, y: 5.2, w: 11.4, h: 1.05, fontFace: FONT, fontSize: 13.5, color: TEXT, margin: 0, paraSpaceAfter: 5 });
 })();
 
 /* ---------- 7 实验·热词证伪 ---------- */
@@ -295,21 +303,22 @@ function header(s, kicker, title) {
   s.background = { color: BG };
   header(s, "10 · 进度", "技术侧已做完，调研与答辩材料在途");
   const ph = [
-    ["阶段一", "字幕管线原型", "离线音频分块流式处理；现场拾音待做", "已完成"],
+    ["阶段一", "实时管线（成果一）", "开源基线上完成双模式采集 + 置顶双语字幕窗，字幕 2–5 秒", "已完成"],
+    ["阶段一", "数学层原型（成果二）", "106 规则 + LLM 纠错 + 四档解说；离线流式验证，现场对接待做", "已完成"],
     ["阶段二", "25 讲对照实验", "热词未见改善；纠错层同批回放清零；留出法：迁移 28.8% 实例 / 43.6% 命中", "已完成"],
-    ["阶段二", "必要性问卷", "题目就绪，待发放与回收", "待发放"],
+    ["阶段二", "必要性问卷 + 真人听测", "问卷待发放；听测工具包就绪（6–10 名高年级学生，3×3 拉丁方）", "进行中"],
     ["阶段三", "解说面板原型", "画像切换 / 点句展开 / 提问（缓存回放驱动）", "已完成"],
     ["阶段四", "项目书 + 答辩", "项目书与 PPT 初稿已出；讲稿、预录视频待做", "进行中"],
   ];
   ph.forEach((it, i) => {
-    const y = 1.85 + i * 0.95;
+    const y = 1.8 + i * 0.8;
     s.addText(it[0], { x: M, y: y + 0.06, w: 1.3, h: 0.5, fontFace: FONT, fontSize: 14, bold: true, color: ACCENT_D, margin: 0 });
     s.addText(it[1], { x: 2.1, y, w: 3.1, h: 0.6, fontFace: FONT, fontSize: 16, bold: true, color: TEXT, margin: 0, valign: "middle" });
     s.addText(it[2], { x: 5.35, y, w: 5.6, h: 0.6, fontFace: FONT, fontSize: 13, color: MUTED, margin: 0, valign: "middle" });
     const done = it[3] === "已完成";
     s.addShape(p.shapes.ROUNDED_RECTANGLE, { x: 11.25, y: y + 0.08, w: 1.45, h: 0.44, rectRadius: 0.22, fill: { color: done ? PRIMARY : "F8F1E2" }, line: { color: done ? PRIMARY : ACCENT, width: 1 } });
     s.addText(it[3], { x: 11.25, y: y + 0.08, w: 1.45, h: 0.44, fontFace: FONT, fontSize: 12, bold: true, color: done ? "FFFFFF" : "B07A1F", align: "center", valign: "middle", margin: 0 });
-    if (i < ph.length - 1) s.addShape(p.shapes.LINE, { x: M, y: y + 0.87, w: W - 2 * M, h: 0, line: { color: "E4EBE7", width: 0.75 } });
+    if (i < ph.length - 1) s.addShape(p.shapes.LINE, { x: M, y: y + 0.72, w: W - 2 * M, h: 0, line: { color: "E4EBE7", width: 0.75 } });
   });
   s.addText("还需补齐：问卷数据 · 现场拾音 · 讲稿与预录视频 · 队员分工与财务数字 · 竞品实测", { x: M, y: 6.55, w: 12.0, h: 0.45, fontFace: FONT, fontSize: 14, color: TEXT, margin: 0 });
 })();
