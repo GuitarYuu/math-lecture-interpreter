@@ -1,0 +1,13 @@
+[full] cached
+[windows] [(240.0, 510.0), (1172.8, 1442.8), (2960.6, 3230.6)]
+[seg1] base 25 lines, translate 20s
+[seg1] boost 26 lines done
+[seg1] assembled
+[seg2] base 32 lines, translate 29s
+[seg2] boost 33 lines done
+[seg2] assembled
+[seg3] base 39 lines, translate 33s
+[seg3] boost 37 lines done
+[seg3] assembled
+[done] data.js written; 3 segments
+EXIT=0

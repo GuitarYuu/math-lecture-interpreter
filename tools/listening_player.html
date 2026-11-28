@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>译席 · 听测播放器</title>
+<style>
+  :root { --ink:#1A2E26; --mut:#6F8179; --brand:#1E4D3B; --amber:#C98A1E; --line:#DEE8E2; }
+  body { font-family: "Microsoft YaHei", sans-serif; color: var(--ink); margin: 0; background: #F4F7F5; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { font-size: 20px; margin: 0 0 4px; color: var(--brand); }
+  .sub { color: var(--mut); font-size: 13px; margin-bottom: 18px; }
+  .bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+  .bar label { font-size: 14px; color: var(--mut); }
+  select { font-size: 14px; padding: 6px 8px; }
+  button { font-size: 15px; padding: 8px 18px; border: 1px solid var(--brand); background: var(--brand); color: #fff; border-radius: 6px; cursor: pointer; }
+  button.ghost { background: #fff; color: var(--brand); }
+  audio { width: 100%; margin: 8px 0 4px; }
+  .cap-box { background: #fff; border: 1px solid var(--line); border-radius: 10px; min-height: 190px; padding: 16px 20px; margin-top: 12px; }
+  .cap-prev { color: #A9B8B0; font-size: 14px; margin-bottom: 8px; }
+  .cap-en { font-size: 19px; line-height: 1.45; font-family: Cambria, Georgia, serif; }
+  .cap-cn { font-size: 17px; line-height: 1.5; margin-top: 8px; color: #234; }
+  .note { font-size: 12.5px; color: var(--mut); margin-top: 10px; }
+  .expl { background: #FFF9EE; border: 1px solid #E8D9B8; border-radius: 10px; padding: 14px 18px; margin-top: 12px; font-size: 15px; line-height: 1.6; }
+  .expl h3 { margin: 0 0 6px; font-size: 14px; color: var(--amber); }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>译席 · 听测播放器</h1>
+  <div class="sub">按指导员的指定选择【材料段】与【辅助条件】，全程只使用本页面，不要暂停回放已听过的部分。</div>
+  <div class="bar">
+    <label>材料段</label>
+    <select id="seg"></select>
+    <label>条件</label>
+    <select id="cond">
+      <option value="A">A · 纯听（无字幕）</option>
+      <option value="B">B · 字幕（原始转写）</option>
+      <option value="C">C · 字幕 + 解说（译席）</option>
+    </select>
+    <button id="load">载入</button>
+    <button id="reveal" class="ghost hidden">看解说（每段一次）</button>
+  </div>
+  <audio id="au" controls preload="none"></audio>
+  <div id="capbox" class="cap-box hidden">
+    <div id="prev" class="cap-prev"></div>
+    <div id="en" class="cap-en"></div>
+    <div id="cn" class="cap-cn"></div>
+  </div>
+  <div id="expl" class="expl hidden"><h3>译席解说（本段）</h3><div id="explbody"></div></div>
+  <div class="note" id="tip">载入后从头播放；听完立即到答题卡作答，不要重听。</div>
+</div>
+<script src="data.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let cur = null;
+const segSel = $("seg");
+LT_DATA.segments.forEach((s, i) => {
+  const o = document.createElement("option");
+  o.value = i; o.textContent = `材料段 ${i + 1}`;
+  segSel.appendChild(o);
+});
+function lineAt(lines, t) {
+  let lo = null;
+  for (const l of lines) if (t >= l.start) lo = l; else break;
+  return lo;
+}
+function tick() {
+  if (!cur || $("cond").value === "A") return;
+  const t = $("au").currentTime;
+  const lines = $("cond").value === "B" ? cur.base : cur.boost;
+  const l = lineAt(lines, t);
+  if (!l) { $("en").textContent = ""; $("cn").textContent = ""; return; }
+  const i = lines.indexOf(l);
+  $("prev").textContent = i > 0 ? lines[i - 1].en : "";
+  $("en").textContent = l.en;
+  $("cn").textContent = $("cond").value === "C" ? l.cn : (l.cn_raw || "");
+}
+function load() {
+  cur = LT_DATA.segments[+segSel.value];
+  const c = $("cond").value;
+  $("au").src = cur.audio;
+  $("au").load();
+  $("capbox").classList.toggle("hidden", c === "A");
+  $("reveal").classList.toggle("hidden", c !== "C");
+  $("expl").classList.add("hidden");
+  $("prev").textContent = ""; $("en").textContent = ""; $("cn").textContent = "";
+  $("tip").textContent = c === "A" ? "本条件无字幕：请纯听。" :
+    (c === "B" ? "本条件字幕为原始语音识别结果（未纠错）。" : "本条件为译席字幕；每段可点一次【看解说】。");
+}
+$("load").onclick = load;
+$("cond").onchange = () => { if (cur) load(); };
+$("au").ontimeupdate = tick;
+$("reveal").onclick = () => {
+  $("explbody").textContent = cur.explanation;
+  $("expl").classList.remove("hidden");
+  $("reveal").disabled = true;
+};
+</script>
+</body>
+</html>
