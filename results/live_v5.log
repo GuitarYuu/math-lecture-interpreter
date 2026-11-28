@@ -1,0 +1,45 @@
+[live] base=stream-translator-gpt workers (VAD slicer + FasterWhisper), source=testfile
+* Running on local URL:  http://127.0.0.1:7863
+* To create a public link, set `share=True` in `launch()`.
+[32m[INFO][0m Loading Faster-Whisper model: D:/math-lecture-interpreter/models/turbo
+[live] upstream slicer + FasterWhisper ready
+Exception in thread Thread-5 (loop):
+Traceback (most recent call last):
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "D:\math-lecture-interpreter\vendor\stream-translator-gpt\stream_translator_gpt\audio_slicer.py", line 155, in loop
+    self.put(audio)
+  File "D:\math-lecture-interpreter\vendor\stream-translator-gpt\stream_translator_gpt\audio_slicer.py", line 95, in put
+    speech_prob = self.vad.get_speech_prob(audio)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\math-lecture-interpreter\vendor\stream-translator-gpt\stream_translator_gpt\audio_slicer.py", line 36, in get_speech_prob
+    return self.model(audio, SAMPLE_RATE).item()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\25448\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\torch\nn\modules\module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\25448\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\torch\nn\modules\module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.jit.Error: The following operation failed in the TorchScript interpreter.
+Traceback of TorchScript, serialized code (most recent call last):
+  File "code/__torch__/vad/model/vad_annotator/___torch_mangle_0.py", line 27, in forward
+    if _2:
+      _3 = torch.format(_0, (torch.size(x0))[-1])
+      ops.prim.RaiseException(_3, "builtins.ValueError")
+      ~~~~~~~~~~~~~~~~~~~~~~~ <--- HERE
+    else:
+      pass
+
+Traceback of TorchScript, original code (most recent call last):
+  File "/home/keras/notebook/nvme1/adamnsandle/silero-models-research/vad/model/vad_annotator.py", line 563, in forward
+        num_samples = 512 if sr == 16000 else 256
+        if x.shape[-1] != num_samples:
+            raise ValueError(f"Provided number of samples is {x.shape[-1]} (Supported values: 256 for 8000 sample rate, 512 for 16000)")
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ <--- HERE
+    
+        batch_size = x.shape[0]
+builtins.ValueError: Provided number of samples is 80000 (Supported values: 256 for 8000 sample rate, 512 for 16000)
+

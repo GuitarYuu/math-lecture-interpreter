@@ -122,6 +122,16 @@ Gradio 6 坑：launch() 无 show_api 参数；组件更新用返回组件实例�
 
 - **用户实测翻车的真根因**：粘的是 B 站分享的"【标题】+链接"整段 → yt-dlp 拿到脏串失败、采集线程异常被吞、UI 永远"缓冲中"。三修复：extract_url() 自动从任意粘贴提取 URL；采集线程异常包成标记透传到面板（❌+原因+停止）；心跳显示已缓冲秒数。用用户原始粘贴 E2E 复验通过（40s 出 4 块）。教训：**AI 用理想输入验证 ≠ 人会怎么用；每个可能失败的环节必须把失败本身显示给人**
 
+- **用户二次实测卡死复盘**：停止不杀上游子进程 → 3 组 yt-dlp/ffmpeg 僵尸持续拉同一视频触发 B 站风控；yt-dlp 旧版本（4 个月）也是常因。三修：finally 里 kill yt-dlp/ffmpeg + 关 pyaudio 流；yt-dlp 升 2026.11.23；等待状态显示进字幕区（⏳+缓冲秒数）。同链接同粘贴复验通过（孤儿 ffmpeg 已清）
+
+## 新特化仓库 D:\stream-translator-math（2026-11-28，用户定方向）
+用户要求：完全基于 D:\stream-translator-gpt-main（本地实例）做特化，**不动原文件夹**，新开项目专攻数学/IWoAT 实时识别准确性。
+- **两 commit**：① provenance 快照（57 文件，原样拷贝含 mini-webui 改编）② 特化（README-MATH.md 谱系+数据）
+- 特化四件套：IWoAT 热词自动注入（--math_series chromatic/infcat，webui default.json 已预置）；**MathRuleCorrector 插入识别→翻译之间的队列**（106 规则，--math_no_rules 关）；数学翻译提示词（225 术语烘焙，math_assets/translate_prompt_math.txt）；GLM BigModel 端点支持（common.py 传 base_url【上游根本没传——翻译超时真因】+ llm_translator extra_body 关 thinking）
+- **A/B 数据**（210s 切片识别层）：axiom 0→5、a billion 误听消除、MU 18→20；残留 variants=Addictivity/aty actions（规则未收录形态，靠翻译开启时的 GLM 层）
+- 修的接线 bug：无翻译模式导出器吃的是纠错前队列（第 47 行别名在纠错插入前定死）——已补 elif 分支
+- 本仓库（math-lecture-interpreter）定位=研发实验室（实验/听测/资产源）；stream-translator-math=特化产品仓库
+
 ## 下一步（按课程阶段规划）
 1. 阶段二：问卷发放（问卷 v0.5 已在课程文件夹）+ 23 部讲座全量纠错率对照实验（扩 run_demo 的 term_hits 口径到全片）
 2. 阶段三：解说面板 UI（Gradio mini 窗口）+ 真·实时输入（麦克风/系统声音，借鉴 stream-translator 采集层思路）

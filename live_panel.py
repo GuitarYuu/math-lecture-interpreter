@@ -1,24 +1,23 @@
 # -*- coding: utf-8 -*-
-"""译席 · 实时翻译+实时理解面板（基于上游 stream-translator-gpt 采集引擎改编）。
+"""译席 · 实时翻译+实时理解面板 v3（真·实时：上游 VAD 切句 + 流式识别 + GLM 理解层）。
 
-采集（上游 DeviceAudioGetter：WASAPI loopback 系统声音 / 麦克风，或测试文件实时节奏驱动）
-→ 15s 分块 ASR → 规则+GLM 纠错 → GLM 中译 → 实时双语字幕流 + 滚动上下文
-→ 实时解说（按听者水平，每块自动刷新）+ 实时提问。
+与 7860（mini 窗口）同级的实时性：AudioSlicer 按停顿切句（非固定攒块）→
+FasterWhisper 逐段识别 → 规则+GLM 纠错 → GLM 中译 → 实时字幕流；
+每 3 段自动刷新低年级档解说，可实时提问。
 
-LLM 统一接 GLM（BigModel OpenAI 兼容端点，与 ZCode 同源模型族）：纠错/翻译/解说三用，
-thinking 强制关闭 + 429 指数退避（见 src/llm.py）。
+采集源基于上游引擎：外部链接（yt-dlp）/ 系统声音（WASAPI loopback）/ 麦克风 / 测试文件。
+LLM 统一 GLM（BigModel，ZCode 同源模型族），thinking 关闭 + 429 退避 + 非致命降级。
 
 Usage:
-  python live_panel.py --port 7863                       # 系统声音（看直播/播放器时开）
-  python live_panel.py --port 7863 --source mic          # 麦克风
-  python live_panel.py --port 7863 --testfile media/clip.wav --pacing 0.25   # 文件驱动（演示兜底）
+  python live_panel.py --port 7863                                  # 系统声音
+  python live_panel.py --port 7863 --source mic                     # 麦克风
+  python live_panel.py --port 7863 --testfile media/clip.wav        # 文件驱动（演示兜底）
 """
 import argparse
 import os
 import queue
 import re
 import sys
-import tempfile
 import threading
 import time
 import wave
@@ -30,14 +29,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from src.config import load
 from src import glossary as gl
-from src.asr_stream import StreamingASR
-from src.llm import GLM
 from src.explain import LISTENER_PROFILES, RollingContext, explain
+from src.llm import GLM
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 VENDOR = os.path.join(ROOT, "vendor", "stream-translator-gpt")
-CHUNK_S = 15
 SR = 16000
+CHUNK_TEST = 5.0
 
 PROFILE_CHOICES = {
     "低年级本科生": "undergrad_lower",
@@ -52,10 +50,19 @@ CORRECT_SYS = ("You are fixing ASR output of a graduate mathematics lecture. Fix
 TRANS_SYS = ("你是数学讲座字幕翻译。译成简体中文：术语按词汇表，人名保留英文，忠实原话。只输出译文。")
 
 
+def extract_url(text):
+    """从任意粘贴文本中提取 URL（兼容 B 站分享的『标题+链接』整段格式）。"""
+    m = re.search(r"https?://[^\s\u4e00-\u9fff【】（）()，,]+", text or "")
+    return m.group(0).rstrip("）)") if m else ""
+
+
 class LiveState:
-    def __init__(self, cfg, asr, testfile=None, pacing=1.0):
+    """GLM 理解层：规则+纠错+翻译+滚动上下文+分档解说（消费上游识别输出）。"""
+
+    def __init__(self, cfg, model_path, pacing=1.0):
         self.cfg = cfg
-        self.asr = asr
+        self.model_path = model_path
+        self.pacing = pacing
         self.glm = GLM(cfg["api"])
         self.rules = gl.load_confusions()
         self.gblock = gl.glossary_block(gl.load_domains(cfg["glossary_domains"]))
@@ -63,26 +70,45 @@ class LiveState:
                                  cfg["api"]["temperature"]["explain"], summary_every_n=10**9)
         self.profile_key = "undergrad_lower"
         self.chunks = []          # [(t0, en_fixed, cn, err)]
+        self.explain_slot = "（解说区：实时刷新）"
         self.stop_flag = False
-        self.testfile = testfile
-        self.pacing = pacing
         self.lock = threading.Lock()
-        self.n_chunks = 0
+        self.n_segments = 0
+        self.q_frames = queue.SimpleQueue()
+        self.q_ui = queue.SimpleQueue()
+        self.slicer = None
+        self.transcriber = None
 
-    def process_chunk(self, wav_path, t0):
-        try:
-            en_raw = self.asr.transcribe_chunk(wav_path)
-        except Exception as e:  # noqa: BLE001
-            with self.lock:
-                self.n_chunks += 1
-                self.chunks.append((t0, "", "", f"识别失败：{e}"))
+    def ensure_transcriber(self):
+        """懒加载上游切句+识别工人（GPU 模型 ~3-5s）。"""
+        if self.slicer is not None:
             return
-        det, _ = gl.apply_confusion_rules(en_raw, self.rules)
-        en_fixed, cn, err = det, "", ""
+        sys.path.insert(0, VENDOR)
+        from stream_translator_gpt.audio_slicer import AudioSlicer
+        from stream_translator_gpt.audio_transcriber import FasterWhisper
+        self.slicer = AudioSlicer(min_audio_length=0.5, max_audio_length=30.0,
+                                  target_audio_length=5.0, continuous_no_speech_threshold=1.0,
+                                  dynamic_no_speech_threshold=True, prefix_retention_length=0.5,
+                                  vad_threshold=0.35, dynamic_vad_threshold=True)
+        prompt_path = os.path.join(ROOT, "assets", "prompts", "chromatic_asr.txt")
+        prompt = open(prompt_path, encoding="utf-8").read().strip()
+        # FasterWhisper 通道的热词走 transcription_keywords（与历史上下文共享 500 字符预算）
+        prompt = prompt[:480]
+        self.transcriber = FasterWhisper(model=self.model_path, language="en", proxy="",
+                                         transcription_filters="emoji_filter,repetition_filter",
+                                         language_based_filter=False, print_result=True,
+                                         output_timestamps=False, use_history_context=True,
+                                         transcription_keywords=prompt)
+        print("[live] upstream slicer + FasterWhisper ready", flush=True)
+
+    def glm_understand(self, t0, seg):
+        """规则 → GLM 纠错 → GLM 翻译；写回字幕流与滚动上下文。"""
+        seg = gl.apply_confusion_rules(seg, self.rules)[0]
+        en_fixed, cn, err = seg, "", ""
         try:
             r = self.glm.chat(self.cfg["api"]["model_correct"], self.cfg["api"]["temperature"]["correct"], [
                 {"role": "system", "content": CORRECT_SYS},
-                {"role": "user", "content": f"Glossary:\n{self.gblock}\n\nASR text:\n{det}"},
+                {"role": "user", "content": f"Glossary:\n{self.gblock}\n\nASR text:\n{seg}"},
             ], max_tokens=2048)
             en_fixed = r["text"].strip().strip('"')
             rt = self.glm.chat(self.cfg["api"]["model_translate"], self.cfg["api"]["temperature"]["translate"], [
@@ -92,10 +118,50 @@ class LiveState:
             cn = rt["text"]
         except Exception as e:  # noqa: BLE001 - live pipeline must survive API hiccups
             err = f"纠错/翻译降级：{e}"
+        trigger = False
         with self.lock:
-            self.rc.add(t0, t0 + CHUNK_S, en_fixed)
-            self.n_chunks += 1
+            self.rc.add(t0, t0 + 10, en_fixed)
+            self.n_segments += 1
             self.chunks.append((t0, en_fixed, cn, err))
+            trigger = (self.n_segments % 3 == 0)
+        if trigger:  # 解说在后台线程刷新，不阻塞字幕
+            threading.Thread(target=self._explain_bg, daemon=True).start()
+
+    def _explain_bg(self):
+        try:
+            with self.lock:
+                win = list(self.rc.window)
+            win_text = "\n".join(f"[{w[0]:.0f}-{w[1]:.0f}s] {w[2]}" for w in win)
+            r = explain(self.glm, self.cfg["api"]["model_explain"],
+                        self.cfg["api"]["temperature"]["explain"], self.profile_key, win_text, "")
+            label = LISTENER_PROFILES[self.profile_key]["label"]
+            with self.lock:
+                self.explain_slot = f"**【{label}】**\n\n{r['text']}"
+        except Exception as e:  # noqa: BLE001
+            with self.lock:
+                self.explain_slot = f"（解说生成失败：{e}）"
+
+    def explain_slot_now(self):
+        with self.lock:
+            return self.explain_slot
+
+    def ask(self, question):
+        if not question.strip():
+            return self.explain_slot_now()
+        with self.lock:
+            win = list(self.rc.window) or [[0, 10, "（还没有收到音频）"]]
+        win_text = "\n".join(f"[{w[0]:.0f}-{w[1]:.0f}s] {w[2]}" for w in win)
+        try:
+            r = explain(self.glm, self.cfg["api"]["model_explain"],
+                        self.cfg["api"]["temperature"]["explain"], self.profile_key, win_text, "",
+                        focus=question.strip())
+            label = LISTENER_PROFILES[self.profile_key]["label"]
+            out = f"**【{label}】**\n\n{r['text']}"
+        except Exception as e:  # noqa: BLE001
+            out = f"（解说生成失败：{e}）"
+        with self.lock:
+            self.explain_slot = out
+        return out
 
     def feed_md(self):
         with self.lock:
@@ -103,242 +169,145 @@ class LiveState:
             for t0, fixed, cn, err in reversed(self.chunks[-6:]):
                 note = f"　<span style='color:#B07A1F'>（{err}）</span>" if err else ""
                 lines.append(f"**[{t0:.0f}s]** {fixed}{note}\n\n{cn}\n\n---")
-        return "\n".join(lines) or "（等待音频…）"
-
-    def explain_now(self, focus=None):
-        with self.lock:
-            win = list(self.rc.window) or [[0, CHUNK_S, "（还没有收到音频）"]]
-        win_text = "\n".join(f"[{w[0]:.0f}-{w[1]:.0f}s] {w[2]}" for w in win)
-        try:
-            r = explain(self.glm, self.cfg["api"]["model_explain"],
-                        self.cfg["api"]["temperature"]["explain"], self.profile_key, win_text, "", focus=focus)
-            label = LISTENER_PROFILES[self.profile_key]["label"]
-            return f"**【{label}】**\n\n{r['text']}"
-        except Exception as e:  # noqa: BLE001
-            return f"（解说生成失败：{e}）"
-
-    def ask(self, question):
-        if not question.strip():
-            return "（请输入问题）"
-        return self.explain_now(focus=question.strip())
+        return "\n".join(lines) or "⏳ 等待语音中（VAD 按停顿切句，说完一句出一句）…"
 
 
-def write_chunk_wav(path, pcm_int16):
-    with wave.open(path, "wb") as out:
-        out.setnchannels(1); out.setsampwidth(2); out.setframerate(SR)
-        out.writeframes(pcm_int16)
-
-
-def extract_url(text):
-    """从任意粘贴文本中提取 URL（兼容 B 站分享的『标题+链接』整段格式）。"""
-    m = re.search(r"https?://[^\s一-鿿【】（）()，,]+", text or "")
-    return m.group(0).rstrip("）)") if m else ""
-
-
-def _chunk_frames(frames, total_ref, samples_needed):
-    """Pop samples_needed float32 samples from the deque; O(1) amortized per frame. Returns the chunk."""
-    chunk = np.empty(samples_needed, dtype=np.float32)
-    filled = 0
-    while filled < samples_needed:
-        f0 = frames[0]
-        take = min(len(f0), samples_needed - filled)
-        chunk[filled:filled + take] = f0[:take]
-        filled += take
-        if take < len(f0):
-            frames[0] = f0[take:]
-        else:
-            frames.popleft()
-        total_ref[0] -= take
-    return chunk
-
-
-def capture_generator(st, use_mic):
-    """上游 DeviceAudioGetter 采集（系统声音 WASAPI loopback / 麦克风）→ 15s 块处理。"""
-    from collections import deque
+def source_frames(st, source, url):
+    """按来源产出 512 帧 float32 16k（上游帧格式），推入 q_frames。"""
     sys.path.insert(0, VENDOR)
-    from stream_translator_gpt.audio_getter import DeviceAudioGetter
-    q = queue.SimpleQueue()
-    getter = DeviceAudioGetter(device_index=None, use_mic=use_mic, interval=0.5)
+    from stream_translator_gpt.audio_getter import DeviceAudioGetter, StreamAudioGetter
+    if source == "外部链接（直播/视频 URL）":
+        getter = StreamAudioGetter(extract_url(url) or url, "bestaudio/best", "", "")
+    elif source == "麦克风":
+        getter = DeviceAudioGetter(device_index=None, use_mic=True, interval=0.5)
+    else:
+        getter = DeviceAudioGetter(device_index=None, use_mic=False, interval=0.5)
     def _safe_loop():
         try:
-            getter.loop(q)
-        except Exception as e:  # noqa: BLE001 - 采集线程异常必须透传给人
-            q.put(("__ERROR__", f"{type(e).__name__}: {e}"))
+            getter.loop(st.q_frames)
+        except Exception as e:  # noqa: BLE001 - 采集异常必须透传给人
+            st.q_frames.put(("__ERROR__", f"{type(e).__name__}: {e}"))
     threading.Thread(target=_safe_loop, daemon=True).start()
-    tmpdir = tempfile.mkdtemp(prefix="livecap_")
-    wave_path = os.path.join(tmpdir, "chunk.wav")
-    samples_needed = CHUNK_S * SR
-    frames, total = deque(), [0]
-    t0 = 0.0
-    waited = 0
-    try:
-        while not st.stop_flag:
+
+
+def testfile_frames(st, path):
+    """按上游帧格式（512 样本/帧 = 1024 字节，silero VAD 硬性要求）逐帧推送并按节奏模拟实时。"""
+    wf = wave.open(path, "rb")
+    total, pos = wf.getnframes(), 0
+    frame_dur = 512 / SR  # 32ms
+    while not st.stop_flag and pos < total:
+        raw = wf.readframes(512)
+        if len(raw) < 1024:  # 512 样本 × 2 字节
+            break
+        st.q_frames.put(np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0)
+        pos += 512
+        time.sleep(frame_dur * max(0.05, st.pacing))
+
+
+def pipeline_generator(st, source, url, path):
+    """启动上游工人链（getter→VAD 切句→流式识别）+ GLM 理解线程，轮询产 UI 更新。"""
+    st.ensure_transcriber()
+    st.stop_flag = False
+
+    def glm_worker(q_asr):
+        t0 = 0.0
+        while True:
+            task = q_asr.get()
+            if task is None:  # 上游在异常/收尾时可能投递 None
+                continue
+            seg = (task.transcript or "").strip()
+            if not seg:
+                continue
             try:
-                f = q.get(timeout=1.0)
-                if isinstance(f, tuple) and f[0] == "__ERROR__":
-                    yield st.feed_md(), f"❌ 采集失败：{f[1]}——请检查来源后重新开始", gr.Button(interactive=True)
-                    return
-                frames.append(f.astype(np.float32))
-                total[0] += len(f)
-                waited = 0
-            except queue.Empty:
-                waited += 1
-                if waited % 5 == 0:
-                    hint = "系统声音需要电脑正在播放声音" if not use_mic else "麦克风需要正常拾音"
-                    yield f"⏳ 采集待机中：{waited}s · 已缓冲 {total[0]/SR:.0f}s · {hint}", f"⏳ 采集待机中（{waited}s）", gr.Button(interactive=True)
-                continue
-            if total[0] < samples_needed:
-                continue
-            chunk = _chunk_frames(frames, total, samples_needed)
-            write_chunk_wav(wave_path, (np.clip(chunk, -1, 1) * 32767).astype(np.int16).tobytes())
-            st.process_chunk(wave_path, t0)
-            t0 += CHUNK_S
-            yield st.feed_md(), st.explain_now(), gr.Button(interactive=True)
-    finally:
-        # 停止时关闭上游的音频流，避免 pyaudio 句柄泄漏
-        try:
-            if getattr(getter, "stream", None):
-                getter.stream.stop_stream(); getter.stream.close()
-            getter.pyaudio.terminate()
-        except Exception:  # noqa: BLE001
-            pass
-        try:
-            os.remove(wave_path)
-        except OSError:
-            pass
+                t0 = task.time_range[0] if getattr(task, "time_range", None) else t0
+            except Exception:  # noqa: BLE001
+                pass
+            st.glm_understand(t0, seg)
+            t0 += 10
+            st.q_ui.put("seg")
 
+    # 工人链是常驻循环：整个进程只启动一次，重复点开始不叠加线程；
+    # 识别工人输出（带 transcript 的任务）必须接到 GLM 消费队列上——
+    # 接到临时队列等于整条链断流（v3 初版接错，字幕永远不出）。
+    if not getattr(st, "workers_started", False):
+        q_seg = queue.SimpleQueue()
+        q_asr = queue.SimpleQueue()
+        threading.Thread(target=st.slicer.loop,
+                         args=(st.q_frames, q_seg), daemon=True).start()
+        threading.Thread(target=st.transcriber.loop,
+                         args=(q_seg, q_asr), daemon=True).start()
+        threading.Thread(target=glm_worker, args=(q_asr,), daemon=True).start()
+        st.workers_started = True
 
-def url_generator(st, url):
-    """上游 StreamAudioGetter（yt-dlp 直播/视频 URL）→ 15s 块处理。
+    if source == "测试文件":
+        threading.Thread(target=testfile_frames, args=(st, path), daemon=True).start()
+    else:
+        source_frames(st, source, url)
 
-    直播流按实时速率出帧；录播视频会全速灌入（yt-dlp 尽快下载），本循环
-    用 deque 分块 O(1) 摊还，可全速消化并连续产出字幕。"""
-    from collections import deque
-    sys.path.insert(0, VENDOR)
-    from stream_translator_gpt.audio_getter import StreamAudioGetter
-    q = queue.SimpleQueue()
-    getter = StreamAudioGetter(url, "bestaudio/best", "", "")
-    def _safe_loop():
-        try:
-            getter.loop(q)
-        except Exception as e:  # noqa: BLE001 - yt-dlp 失败必须透传给人
-            q.put(("__ERROR__", f"yt-dlp 打开链接失败：{type(e).__name__}: {e}"))
-    threading.Thread(target=_safe_loop, daemon=True).start()
-    tmpdir = tempfile.mkdtemp(prefix="livecap_")
-    wave_path = os.path.join(tmpdir, "chunk.wav")
-    samples_needed = CHUNK_S * SR
-    frames, total = deque(), [0]
-    t0 = 0.0
     waited = 0
-    try:
-        while not st.stop_flag:
-            try:
-                f = q.get(timeout=1.0)
-                if f is None:          # 上游在流结束时推 None
-                    yield st.feed_md(), "（流已结束）", gr.Button(interactive=True)
-                    break
-                if isinstance(f, tuple) and f[0] == "__ERROR__":
-                    yield st.feed_md(), f"❌ 打开链接失败：{f[1]}——检查链接是否有效（或链接地区限制）", gr.Button(interactive=True)
-                    return
-                frames.append(f.astype(np.float32))
-                total[0] += len(f)
-                waited = 0
-            except queue.Empty:
-                waited += 1
-                if waited % 5 == 0:
-                    yield f"⏳ 正在打开链接并缓冲：{waited}s · 已缓冲 {total[0]/SR:.0f}s 音频", f"⏳ 正在打开链接并缓冲（{waited}s）", gr.Button(interactive=True)
-                continue
-            if total[0] < samples_needed:
-                continue
-            chunk = _chunk_frames(frames, total, samples_needed)
-            write_chunk_wav(wave_path, (np.clip(chunk, -1, 1) * 32767).astype(np.int16).tobytes())
-            st.process_chunk(wave_path, t0)
-            t0 += CHUNK_S
-            yield st.feed_md(), st.explain_now(), gr.Button(interactive=True)
-    finally:
-        # 停止时必须杀掉上游拉流子进程，否则它们留在后台持续拉同一视频（触发网站风控）
-        for attr in ("ffmpeg_process", "ytdlp_process"):
-            proc = getattr(getter, attr, None)
-            if proc is not None:
-                try:
-                    proc.kill()
-                except Exception:  # noqa: BLE001
-                    pass
+    while not st.stop_flag:
         try:
-            os.remove(wave_path)
-        except OSError:
-            pass
-
-
-def testfile_generator(st, path):
-    wave_path = os.path.join(tempfile.mkdtemp(prefix="livecap_"), "chunk.wav")
-    try:
-        wf = wave.open(path, "rb")
-        total_frames, pos, t0 = wf.getnframes(), 0, 0.0
-        while not st.stop_flag and pos < total_frames:
-            frames = wf.readframes(int(CHUNK_S * SR))
-            if not frames:
-                break
-            write_chunk_wav(wave_path, frames)
-            st.process_chunk(wave_path, t0)
-            t0 += CHUNK_S
-            pos += len(frames)
-            yield st.feed_md(), st.explain_now(), gr.Button(interactive=True)
-            time.sleep(CHUNK_S * max(0.05, st.pacing))
-    finally:
-        try:
-            os.remove(wave_path)
-        except OSError:
-            pass
+            st.q_ui.get(timeout=1.0)
+            with st.lock:
+                feed, expl = st.feed_md(), st.explain_slot
+            waited = 0
+            yield feed, expl, gr.Button(interactive=True)
+        except queue.Empty:
+            waited += 1
+            if waited % 5 == 0:
+                hint = {"外部链接（直播/视频 URL）": "链接解析/缓冲中（直播按实时出字幕，录播会连续快出）",
+                        "系统声音（直播/播放器）": "需要电脑正在播放声音",
+                        "麦克风": "需要对着麦克风说话",
+                        "测试文件": "文件驱动中"}.get(source, "")
+                with st.lock:
+                    feed, expl = st.feed_md(), st.explain_slot
+                yield f"⏳ {hint} · 已识别 {st.n_segments} 段", expl, gr.Button(interactive=True)
+    with st.lock:
+        yield st.feed_md(), st.explain_slot, gr.Button(interactive=True)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=7863)
-    ap.add_argument("--source", choices=["system", "mic"], default="system")
-    ap.add_argument("--testfile", default=None, help="用 wav 文件按实时节奏驱动（演示兜底/验证）")
-    ap.add_argument("--pacing", type=float, default=1.0, help="文件驱动的时间倍率（0.25=4倍速）")
+    ap.add_argument("--source", choices=["system", "mic", "url", "testfile"], default="system")
+    ap.add_argument("--testfile", default=None, help="wav 路径（--source testfile 时按实时节奏驱动）")
+    ap.add_argument("--pacing", type=float, default=1.0, help="测试文件时间倍率（0.5=2倍速）")
+    ap.add_argument("--model", default="D:/math-lecture-interpreter/models/turbo",
+                    help="Faster-Whisper 模型路径或尺寸")
     args = ap.parse_args()
 
     cfg = load()
-    asr = StreamingASR(cfg["asr"])
-    st = LiveState(cfg, asr, testfile=args.testfile, pacing=args.pacing)
-    print(f"[live] backend={asr.device_used}, base=stream-translator-gpt, "
-          f"source={'testfile' if args.testfile else args.source}", flush=True)
+    st = LiveState(cfg, model_path=args.model, pacing=args.pacing)
+    print(f"[live] base=stream-translator-gpt workers (VAD slicer + FasterWhisper), "
+          f"source={args.source}", flush=True)
 
     labels = list(PROFILE_CHOICES.keys())
     src_choices = ["外部链接（直播/视频 URL）", "系统声音（直播/播放器）", "麦克风", "测试文件"]
 
     with gr.Blocks(title="译席 · 实时面板") as demo:
-        gr.Markdown("# 译席 · 实时翻译与理解\n采集（基于 stream-translator-gpt 引擎）→ 实时双语字幕（纠错+中译）→ 实时解说（按听者水平）")
+        gr.Markdown("# 译席 · 实时翻译与理解\n上游 VAD 切句 + 流式识别 → 规则+GLM 纠错 → 中译 → 实时解说（按听者水平）")
         with gr.Row():
             src = gr.Radio(choices=src_choices,
-                           value=src_choices[0], label="音频来源")
+                           value={"system": "系统声音（直播/播放器）", "mic": "麦克风",
+                                  "url": "外部链接（直播/视频 URL）",
+                                  "testfile": "测试文件"}[args.source], label="音频来源")
             profile = gr.Radio(choices=labels, value=labels[0], label="听者画像（解说按此档）")
-        url_box = gr.Textbox(value="", label="外部链接（B 站/YouTube 直播或视频，粘贴后点开始）",
+        url_box = gr.Textbox(value="", label="外部链接（B 站/YouTube 直播或视频，可直接粘贴分享的『标题+链接』整段）",
                              placeholder="https://www.bilibili.com/video/BV… 或直播链接")
-        testfile_path = gr.Textbox(value="media/clip.wav", label="测试文件路径（仅'测试文件'源使用）", visible=True)
+        testfile_path = gr.Textbox(value=args.testfile or "media/clip.wav",
+                                   label="测试文件路径（仅'测试文件'源使用）")
         start_btn = gr.Button("● 开始实时翻译")
         stop_btn = gr.Button("■ 停止")
         sub_md = gr.Markdown(st.feed_md(), label="实时双语字幕")
         with gr.Row():
             with gr.Column(scale=3):
-                explain_md = gr.Markdown("（解说区：每块自动刷新）", label="实时解说")
+                explain_md = gr.Markdown(st.explain_slot, label="实时解说")
             with gr.Column(scale=2):
                 ask = gr.Textbox(placeholder="向解说员提问…", label="实时提问")
                 ask_btn = gr.Button("提问")
 
         def run_feed(source, path, url):
-            if source == "外部链接（直播/视频 URL）":
-                clean = extract_url(url)
-                if not clean:
-                    yield "❌ 没有识别到链接：请粘贴 B 站/YouTube 链接（可直接粘贴分享的『标题+链接』整段）", "❌ 没有识别到链接", gr.Button(interactive=True)
-                    return
-                yield from url_generator(st, clean)
-            elif source == "测试文件":
-                yield from testfile_generator(st, path.strip() or "media/clip.wav")
-            else:
-                yield from capture_generator(st, use_mic=(source == "麦克风"))
+            yield from pipeline_generator(st, source, url, path.strip() or "media/clip.wav")
 
         profile.change(lambda label: setattr(st, "profile_key", PROFILE_CHOICES.get(label, "undergrad_lower")),
                        inputs=profile, outputs=None)

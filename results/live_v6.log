@@ -1,0 +1,5 @@
+[live] base=stream-translator-gpt workers (VAD slicer + FasterWhisper), source=testfile
+* Running on local URL:  http://127.0.0.1:7863
+* To create a public link, set `share=True` in `launch()`.
+[32m[INFO][0m Loading Faster-Whisper model: D:/math-lecture-interpreter/models/turbo
+[live] upstream slicer + FasterWhisper ready

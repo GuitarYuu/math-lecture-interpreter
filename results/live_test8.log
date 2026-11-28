@@ -1,3 +1,9 @@
 [live] backend=cuda/float16, base=stream-translator-gpt, source=system
 * Running on local URL:  http://127.0.0.1:7863
 * To create a public link, set `share=True` in `launch()`.
+[32m[INFO][0m Opening stream: https://www.bilibili.com/video/BV1oC816vERg?vd_source=65f9b343b7d9b0b93a1e88c536e4bb70
+[32m[INFO][0m Opening stream: https://www.bilibili.com/video/BV1oC816vERg?vd_source=65f9b343b7d9b0b93a1e88c536e4bb70
+[32m[INFO][0m Opening stream: https://www.bilibili.com/video/BV1oC816vERg?vd_source=65f9b343b7d9b0b93a1e88c536e4bb70
+[32m[INFO][0m Opening stream: https://live.bilibili.com/22505271
+ERROR: The extracted extension ('fmp4') is unusual and will be skipped for safety reasons. If you believe this is an error, please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+[93m[WARNING][0m yt-dlp exited with code 1.
