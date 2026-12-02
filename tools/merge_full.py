@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""合并演示注册表 → D:\译席演示\demo_data.js。
+r"""合并演示注册表 → D:\译席演示\demo_data.js。
 
 内容 = 4 个分段演示（build_demo_registry 时代产物）+ demo_stage_full 下全部整讲（preprocess_full 产物）。
 - 分段音频沿用旧名：audio/<BV>.mp3、audio/<BV>_A.mp3、audio/<BV>_B.mp3（源 = 各 stage 的 audio/talk.mp3）
@@ -16,11 +16,11 @@ import shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = r"D:\译席演示"
 
-SEGMENTS = [
-    ("demo_stage/demo_data.js", "BV18B4y1B7kA", "Chromatic L3「Spectra and Smash Products」"),
-    ("demo_stage_l10/demo_data.js", "BV1rW4y1t7dr", "Chromatic L10「Nilpotence Theorem & Thick Subcategory」"),
-    ("demo_stage_kt_a/demo_data.js", "BV1yt8161Eac", "Alg. K-theory A「S-构造与加性公理」"),
-    ("demo_stage_kt_b/demo_data.js", "BV1yt8161Eac", "Alg. K-theory B「Waldhausen 范畴与几何实现」"),
+SEGMENTS = [   # (stage 相对路径, BV, 下拉标签, 包内音频文件名) —— 音频源都是该 stage 的 audio/talk.mp3
+    ("demo_stage/demo_data.js", "BV18B4y1B7kA", "Chromatic L3「Spectra and Smash Products」", "BV18B4y1B7kA.mp3"),
+    ("demo_stage_l10/demo_data.js", "BV1rW4y1t7dr", "Chromatic L10「Nilpotence Theorem & Thick Subcategory」", "BV1rW4y1t7dr.mp3"),
+    ("demo_stage_kt_a/demo_data.js", "BV1yt8161Eac", "Alg. K-theory A「S-构造与加性公理」", "BV1yt8161Eac_A.mp3"),
+    ("demo_stage_kt_b/demo_data.js", "BV1yt8161Eac", "Alg. K-theory B「Waldhausen 范畴与几何实现」", "BV1yt8161Eac_B.mp3"),
 ]
 
 
@@ -33,7 +33,7 @@ def main():
     talks, audio_map = [], {}   # audio_map: 包内相对路径 -> 源文件绝对路径
 
     # ---- 1) 分段演示 ----
-    for rel, bv, lect in SEGMENTS:
+    for rel, bv, lect, aud_name in SEGMENTS:
         fp = os.path.join(ROOT, rel)
         if not os.path.exists(fp):
             print(f"skip segment {rel}")
@@ -41,11 +41,12 @@ def main():
         d = load(fp)
         d["meta"]["bv"] = bv
         d["meta"]["lect"] = lect
-        aud_name = os.path.basename(d["audio"].replace("\\", "/"))
         d["audio"] = "audio/" + aud_name
         src = os.path.join(ROOT, os.path.dirname(rel), "audio", "talk.mp3")
         if os.path.exists(src):
             audio_map["audio/" + aud_name] = src
+        else:
+            print(f"⚠️ segment 音频源缺失：{src}（注册表仍引用 {d['audio']}）")
         talks.append(d)
         print(f"segment: {lect} ({len(d['blocks'])} blocks, {d['audio']})")
 

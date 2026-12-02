@@ -16,7 +16,10 @@
     "example": "球面谱 Σ^∞S⁰：每一层都是 Sⁿ。",
     "triggers": [
       "suspension spectrum"
-    ]
+    ],
+    "aliases": {
+      "suspension": "悬置"
+    }
   },
   "brown_representability": {
     "cn": "Brown 表示定理",

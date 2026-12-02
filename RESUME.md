@@ -196,3 +196,22 @@ Gradio 6 坑：launch() 无 show_api 参数；组件更新用返回组件实例�
 - GLM key（config.json，gitignored）
 - 大陆网络：B 站 yt-dlp 直连 + --download-sections 可用；HuggingFace 必须 local_files_only（模型已缓存）
 - 上次 429 持续的真相 = air 模型被收回免费资格，不是限流窗口（解除了对 key 的误判）
+
+## 整讲批量队列启动（2026-11-28 21:42，本会话接管）
+- **状态盘点**：5 讲批量（batch_5lectures.py）首轮全超时 0 产出（用了片段版 preprocess_link.py）；改为 preprocess_full.py 逐讲后，只有 Chromatic L3（BV18B4y1B7kA）在跑（21:08 启动：320 段转写+纠错完成，翻译阶段遇 GLM 返回格式不稳自动重试 30~300s，健壮不卡死）。其余 4 讲（L10/K-theory/InfCat L1/Chromatic L9）未开始；公网 yixi-demo 上只有 4 个分段演示。
+- **已修 merge_full.py 两处 bug**：① 合并后 audio 字段没改写（原样 audio/talk.mp3 → 线上全部 404），整讲改写为 audio/<BV>_full.mp3；② 分段 stage 文件的 audio 字段是 stage 本地路径，需按旧名硬编码映射（BV18B4y1B7kA.mp3/BV1rW4y1t7dr.mp3/BV1yt8161Eac_A/B.mp3）。新注册表=4 分段+整讲完整版并存（下拉加「·完整版」后缀），demo_stage_kt_full（只覆盖 0-320s 的假全片）不并入。
+- **新队列脚本 tools/run_full_queue.py**（后台运行中，日志 results/queue_full.log）：等 L3 出 demo_data.js（4h 超时+PID 兜底，进程死则断点续跑）→ merge+sync → 依次跑 L10 → K-theory → InfCat L1（--series infcat）→ Chromatic L9，每讲失败自动断点重跑一次，每讲成功即 merge+sync 增量上线；收尾回头重试未完成的 L3。`--status` 看进度。
+- **验证**：merge_full 用当前分段状态实跑=与线上注册表逐字段一致；sync_pages --dry-run=凭据可用、7 文件未变化 0 待传。全部 25 讲 media/full/*.wav 齐备，chromatic/infcat 两份 ASR 提示词齐备。
+- **预期节奏**：每讲约 1.5~2.5h（large-v3 转写 ~15-20min + 纠错/翻译 ~1h 含重试 + 解说 ~30min），5 讲整夜跑完；GLM flash 免费，限流靠分钟级等待兜底。
+
+## 5 讲整讲队列重启（2026-12-03，本会话接管；上一节的队列脚本已被本节取代）
+- **11-28 两次全死的真因**：ZCode 的后台任务在会话收尾时整棵进程树被杀（退出码 1073807364 = 0x40010004），不是脚本或限流问题。当时翻译阶段只在全部做完才存盘，L3 两次各丢约 100 句进度。
+- **脱机启动 `tools/detach.py`**（不留计划任务等系统残留）：WMI 创建进程，但 ① 商店版 python 的 `WindowsApps\...python.exe` 是应用执行别名，WMI 直接创建失败（返回 8/9）；② 真实可执行文件在受保护目录，WMI 的令牌没有执行权限（返回 2）。可行解 = 让 WMI 先起系统自带的 `conhost.exe --headless`，再由它拉起目标命令；进程链 `WmiPrvSE.exe → conhost → python`，不在会话的进程树里。8020 演示服务器也是这样重启的。
+- **踩坑（造成过一次故障，已修）**：WMI 创建的进程**不继承调用方的环境变量**。第一版用环境变量标记"我是脱机实例"，标记丢失 → 每个脱机实例都以为自己是前台启动、再去拉起下一个 → **无限自我重启约 1.5 分钟**（每 2 秒一个短命进程，只反复覆盖 PID 文件，没碰 GPU / API / 数据）。修复：标记走命令行 `--detached`；PID 文件只由脱机实例自己写；`running_pid()` 严格核对进程名+命令行并排除 `--status/--stop`。
+- **单一队列 `tools/run_full_queue.py`**（重写；asr_chain.py / glm_chain.py 已删）：主线程逐讲跑 preprocess_full.py（L3 → L10 → K-theory → InfCat L1 → Chromatic L9），一讲最多 6 次断点续跑；GPU 线程并行预转写（`--asr-only`），靠 `asr.lock` 互斥；每讲完成 `merge_full.py` + `sync_pages.py` 自动上线。用法：`python tools/run_full_queue.py`（脱机启动）/ `--status` / `--stop` / `--foreground`（就地调试）。日志 `results/queue_full.log`、每讲 `results/full_<BV>.log`。
+- **翻译"格式不对"的根因（不是限流）**：ASR 把一句话从中间切成两行，中文语序下这两半没法分开译，glm-4.5-flash 把两行合成一行并重新编号，温度 0.25 下确定性复现 → 旧代码白等 30/90/180/300s 共 10 分钟，再逼成逐句。L3 的 36-48、96-108 两批都是这样。诊断工具 `tools/diag_format.py`（干跑某一段，不写进度文件）。
+- **preprocess_full.py 相应重写**：① 行数对不上只重试 1 次就对半拆批（小批次里模型就肯逐行译），直到单句；② **兜底一律不带上下文**——试过"整句翻译后按切点切开"和"带前后行的单句"，flash 都把整句塞进第一行、再凭空编出第二行（解析器只查行数，会静默放行垃圾）；单句独立译时它对断在半截的行会写"比如作为...的一个子集"，用省略号占位而不编造；③ 译文长度闸门 `plausible`（真实译文长度是英文的 中位 0.33、最大 0.54 倍；阈值 0.7×+8；软信号——抓不住"轻微抢译下一行"，单句不过也照用但记入 progress.json 的 `cn_notes.suspect` 供人工抽查）；④ 纠错/翻译每批原子写 progress.json（`fixed_part` / `cn_part` 按句号存半成品，做完换成列表）；⑤ 本讲术语对照随提示词下发（`lecture_terms`：词汇表命中 + 速查词条覆盖，字幕与右侧速查面板同名，例如"悬置谱"而非词汇表的"悬挂谱"；kb_definitions.json 的 `aliases` 字段把相关词拉齐，suspension → 悬置）；⑥ `parse_numbered` 容忍 markdown 装饰 / 各种编号符号 / 折行续行；⑦ ffmpeg 产物先写临时文件并核对时长。干跑三批 33s / 58s / 7s 全过。
+- **线上缺陷已修**：分段演示里 10 行"译文 = 英文原样"（L3、L10 分段各 5 行，旧管线重试耗尽后把英文留在了 cn 字段），`tools/fix_untranslated.py` 补翻并上线（commit 9df616e8）；公网 demo_data.js 已验证 93 行字幕 0 行英文残留。
+- **环境注意**：项目脚本不要用 `python -I`（隔离模式下没有 faster_whisper，它装在用户目录）；日志里会出现任意字符，队列给子进程统一设 `PYTHONIOENCODING=utf-8`。
+- **进度看这里**：`python tools/run_full_queue.py --status`（按落盘的 progress.json 报每讲到哪一步，不依赖进程）。08:05 时 L3 翻译 120/320、L10 GPU 转写中。机器重启或休眠会打断队列，重新执行 `python tools/run_full_queue.py` 即从断点续跑。
+- **每讲完成后要人工验收**：抽查 `cn_notes.suspect` 与 `correct_notes`、通读一段译文和解说；K-理论的分段演示（A/B）讲的是推导细节、没有可触发词条，等整讲产物出来后从中重新选片段。

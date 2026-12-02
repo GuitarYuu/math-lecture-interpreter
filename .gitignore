@@ -7,3 +7,10 @@ models/
 pptx/node_modules/
 vendor/**/__pycache__/
 demo_stage/audio/
+
+# 运行期状态，不入库
+results/queue_full.pid
+results/queue_full.out
+demo_stage_full/*/asr.lock
+*.tmp
+*.tmp.*
