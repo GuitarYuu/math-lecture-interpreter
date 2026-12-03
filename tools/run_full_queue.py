@@ -125,12 +125,17 @@ def merge_and_sync(tag):
     run_logged([sys.executable, "-u", os.path.join(ROOT, "tools", "merge_full.py")],
                os.path.join(ROOT, "results", "merge_full.log"), 600)
     log(f"[{tag}] sync_pages.py 上线 GitHub Pages")
-    ret = run_logged([sys.executable, "-u", os.path.join(ROOT, "tools", "sync_pages.py")],
-                     os.path.join(ROOT, "results", "sync_pages.log"), 3600)
-    if ret == 0:
-        log(f"[{tag}] 已上线 https://guitaryuu.github.io/yixi-demo/（Pages 生效 1~3 分钟）")
-    else:
-        log(f"[{tag}] sync_pages 退出码 {ret}，未上线；详见 results/sync_pages.log")
+    for attempt in (1, 2):
+        ret = run_logged([sys.executable, "-u", os.path.join(ROOT, "tools", "sync_pages.py")],
+                         os.path.join(ROOT, "results", "sync_pages.log"), 1200)
+        if ret == 0:
+            log(f"[{tag}] 已上线 https://guitaryuu.github.io/yixi-demo/（Pages 生效 1~3 分钟）")
+            return
+        # 上线失败不该拖住后面的讲次：记一笔、隔一分钟再试一次，仍不行就等下一讲完成时一起同步
+        # （同步是按内容差异的，漏掉的会在下次补上）。
+        log(f"[{tag}] sync_pages 退出码 {ret}（第 {attempt} 次）" + ("" if attempt == 2 else "，60s 后重试"))
+        time.sleep(60)
+    log(f"[{tag}] 未上线：详见 results/sync_pages.log；下一讲完成时会再同步")
 
 
 def gpu_pretranscribe():

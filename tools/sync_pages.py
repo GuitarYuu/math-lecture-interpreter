@@ -26,8 +26,10 @@ SKIP_FILES = {'启动演示.bat', '使用说明.txt'}   # 本地使用的东西�
 
 
 def github_token():
+    # 必须带超时：这个调用没有超时的话，凭据管理器一旦卡住（比如想弹窗确认），
+    # 整个上线步骤会永远挂起，队列主线程也跟着停。
     tk = subprocess.run(['git', 'credential', 'fill'], input='protocol=https\nhost=github.com\n',
-                        capture_output=True, text=True, encoding='utf-8').stdout
+                        capture_output=True, text=True, encoding='utf-8', timeout=60).stdout
     return next(line[len('password='):] for line in tk.splitlines() if line.startswith('password='))
 
 
@@ -35,15 +37,22 @@ H = {'Authorization': 'token ' + github_token(), 'Accept': 'application/vnd.gith
      'User-Agent': 'yixi-deployer', 'Content-Type': 'application/json'}
 
 
-def api(method, path, payload=None):
+def api(method, path, payload=None, tries=1):
     req = urllib.request.Request(API + path, method=method,
                                  data=json.dumps(payload).encode('utf-8') if payload is not None else None,
                                  headers=H)
-    try:
-        with urllib.request.urlopen(req, timeout=180) as r:
-            return json.load(r)
-    except urllib.error.HTTPError as e:
-        raise RuntimeError(f'{method} {path} -> {e.code}: {e.read().decode("utf-8", "replace")[:160]}')
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            raise RuntimeError(f'{method} {path} -> {e.code}: {e.read().decode("utf-8", "replace")[:160]}')
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            # 网络卡住（连接建立了但对端不回）或超时：等一会儿再试，最后把错误抛出去
+            if i == tries - 1:
+                raise RuntimeError(f'{method} {path} -> 网络错误: {e}') from e
+            print(f'   {method} {path}: 网络错误（{str(e)[:60]}），{20 * (i + 1)}s 后重试', flush=True)
+            time.sleep(20 * (i + 1))
 
 
 def blob_sha(data):
@@ -76,7 +85,7 @@ def main():
         local[rel] = fp
 
     remote = {e['path']: e['sha'] for e in
-              api('GET', f'/repos/{REPO}/git/trees/main?recursive=1')['tree'] if e['type'] == 'blob'}
+              api('GET', f'/repos/{REPO}/git/trees/main?recursive=1', tries=4)['tree'] if e['type'] == 'blob'}
 
     to_put, unchanged = [], 0
     for p, fp in sorted(local.items()):
@@ -87,7 +96,8 @@ def main():
                 to_put.append(p)
     to_delete = sorted(p for p in remote if p not in local and p not in KEEP_REMOTE)
 
-    print(f'讲次 {len(data["talks"])} 个；文件：未变化 {unchanged}，待上传/更新 {len(to_put)}，待删除 {len(to_delete)}')
+    print(f'讲次 {len(data["talks"])} 个；文件：未变化 {unchanged}，待上传/更新 {len(to_put)}，待删除 {len(to_delete)}',
+          flush=True)   # 队列里日志是重定向来的，不 flush 就要等进程退出才看得到
     for p in to_put:
         print(f'   + {p}  ({os.path.getsize(local[p])} bytes)')
     for p in to_delete:
