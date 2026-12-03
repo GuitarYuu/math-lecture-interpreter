@@ -54,8 +54,11 @@ AUDIT_SYS = ("你在校对一场研究生数学讲座（稳定同伦论、谱、
              "（例如 an operad 被听成 Alphared，Hurewicz 被听成 Hurwitz，graded 被听成 gradient）。\n"
              "逐行检查，把仍然明显是误听的术语、人名、记号改成正确的。要求：\n"
              "1. 只改误听的词，其余原样照抄；口语、语法错误、重复、不通顺一律不动，不增删内容。\n"
-             "2. 没把握就不改：拿不准讲者说的是什么时保留原样。\n"
-             "3. 输出行数与输入相同，每行以原编号开头，如 '3. ...'。只输出这些行。")
+             "2. 改成的词必须是和讲座题目、上下文相符的数学术语或人名。不要把听错的词改成"
+             "\"读起来像英文单词\"的东西：一场讲幂零定理（nilpotence theorem）的讲座里，"
+             "被听成 Neotherian theorem 的就该是 nilpotence theorem，而不是 Noetherian theorem。\n"
+             "3. 没把握就不改：拿不准讲者说的是什么时保留原样。\n"
+             "4. 输出行数与输入相同，每行以原编号开头，如 '3. ...'。只输出这些行。")
 
 NUM_RE = re.compile(r"^\s*[*_`#>\s]*(?:\[|\(|【)?\s*(?:line\s*|第\s*)?(\d{1,3})\s*(?:行\s*)?"
                     r"(?:\.(?![\d.])|[、:：)）\]】—\-|])\s*(.*)$", re.IGNORECASE)
@@ -182,7 +185,7 @@ def word_edits(old, new):
             for tag, i1, i2, j1, j2 in sm.get_opcodes() if tag != "equal"]
 
 
-def audit_sys():
+def audit_sys(lect=""):
     """审校阶段的系统提示词：专找漏网的误听，并附上本领域的英文术语表——
     识别听错的词，正确的那个多半就在表里（operad、Hurewicz 都在，但第一轮纠错没带词表）。"""
     seen, kept = set(), []
@@ -191,7 +194,10 @@ def audit_sys():
             if re.fullmatch(r"[A-Za-z][A-Za-z0-9 \-/']*", en) and en.lower() not in seen:
                 seen.add(en.lower())
                 kept.append(en)
-    return AUDIT_SYS + "\n本领域常见术语（供参照，不限于这些）：" + ", ".join(kept)
+    # 讲座题目必须给：没有它，模型会把听错的词"修"成一个读得通的英文词
+    # （讲 nilpotence theorem 的那一讲，Neotherian theorem 被改成了 Noetherian theorem）。
+    return (AUDIT_SYS + (f"\n这场讲座的题目是：{lect}。" if lect else "")
+            + "\n本领域常见术语（供参照，不限于这些）：" + ", ".join(kept))
 
 
 def lecture_terms(texts, cap=130):
@@ -378,8 +384,26 @@ def stage(prog, prog_p, key, n, run, label):
     return result
 
 
+def invalidate_dependents(prog, blocks, changed):
+    """fixed 里的这些行变了：让依赖旧文本的译文、解说失效，之后各阶段只补这些行。
+    返回受影响的解说块号。"""
+    cn = prog.pop("cn", None)
+    part = {str(i): t for i, t in enumerate(cn) if t is not None} if isinstance(cn, list) \
+        else dict(prog.get("cn_part") or {})
+    for i in changed:
+        part.pop(str(i), None)
+    if isinstance(cn, list) or part:
+        prog["cn_part"] = part
+    start = block_starts(blocks)
+    touched = sorted({bi for bi in range(len(blocks)) for i in changed
+                      if start[bi] <= i < start[bi] + len(blocks[bi])})
+    for bi in touched:
+        prog.get("expl", {}).pop(str(bi), None)
+    return touched
+
+
 def apply_audit(prog, blocks, pre, audited):
-    """审校结果落盘：换掉 fixed，记下每处改动，并让依赖旧文本的译文、解说失效（之后各阶段只补这些行）。"""
+    """审校结果落盘：换掉 fixed，记下每处改动，并让依赖旧文本的译文、解说失效。"""
     changed = [i for i, (a, b) in enumerate(zip(pre, audited)) if a != b]
     edits = []
     for i in changed:
@@ -388,17 +412,10 @@ def apply_audit(prog, blocks, pre, audited):
     prog.update({"fixed": list(audited), "fixed_pre_audit": list(pre),
                  "audit_edits": edits, "audited": True})
     prog.pop("audit", None)
-    cn = prog.pop("cn", None)          # 译文依赖英文原文：改过的行重译，其余保留
-    if isinstance(cn, list):
-        prog["cn_part"] = {str(i): t for i, t in enumerate(cn) if t is not None and i not in changed}
-    start = block_starts(blocks)
-    touched = {bi for bi in range(len(blocks)) for i in changed if start[bi] <= i < start[bi] + len(blocks[bi])}
-    for bi in touched:
-        prog.get("expl", {}).pop(str(bi), None)
-    return changed, edits, touched
+    return changed, edits, invalidate_dependents(prog, blocks, changed)
 
 
-def glm_stages(glm, cfg, segs, blocks, prog, prog_p, audit=True):
+def glm_stages(glm, cfg, segs, blocks, prog, prog_p, audit=True, lect=""):
     """纠错 → 审校 → 翻译 → 解说，每个阶段都能断点续跑。返回 (fixed, cn)。"""
     api = cfg["api"]
     n = len(segs)
@@ -414,7 +431,7 @@ def glm_stages(glm, cfg, segs, blocks, prog, prog_p, audit=True):
         print("[audit] 审校：专找漏网的误听", flush=True)
         pre = list(fixed)
         audited = stage(prog, prog_p, "audit", n, lambda r, d: glm_batches(
-            glm, api["model_correct"], api["temperature"].get("audit", 0.3), audit_sys(), pre, "audit",
+            glm, api["model_correct"], api["temperature"].get("audit", 0.3), audit_sys(lect), pre, "audit",
             done=d, result=r, check=lambda a, b: word_edits(a, b) is not None, reject_suspect=True,
             notes=prog.setdefault("audit_notes", {})), "audit")
         changed, edits, _ = apply_audit(prog, blocks, pre, audited)
@@ -524,7 +541,7 @@ def main():
     print(f"[blocks] {len(blocks)} 块，{len(segs)} 句", flush=True)
 
     # ---- 2) 纠错 → 审校 → 翻译 → 解说 ----
-    glm_stages(glm, cfg, segs, blocks, prog, prog_p, audit=not args.no_audit)
+    glm_stages(glm, cfg, segs, blocks, prog, prog_p, audit=not args.no_audit, lect=args.lect)
 
     # ---- 3) 输出 ----
     write_demo(out, {"url": f"https://www.bilibili.com/video/{args.bv}", "series": args.series,

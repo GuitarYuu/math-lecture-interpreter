@@ -25,6 +25,7 @@ from src.config import load
 from src.llm import GLM
 import preprocess_full as pf
 from detach import detach  # noqa: E402
+from lectures import LECTURES  # noqa: E402
 
 LOG = None
 
@@ -65,6 +66,7 @@ def main():
     cfg = load()
     glm = GLM(cfg["api"])
     temp = cfg["api"]["temperature"].get("audit", 0.3)
+    lect = next((l for b, l, _s in LECTURES if b == args.bv), "")   # 题目要给审校：没有它会"修"成读得通的错词
     check = lambda a, b: pf.word_edits(a, b) is not None  # noqa: E731
     notes = prog.setdefault("audit_notes", {})
     items = prog["fixed"]
@@ -72,7 +74,7 @@ def main():
     if args.dry_run:
         lo, hi = args.lo or 0, min(args.hi or len(items), len(items))
         part = items[lo:hi]
-        res = pf.glm_batches(glm, cfg["api"]["model_correct"], temp, pf.audit_sys(), part, "audit-dry",
+        res = pf.glm_batches(glm, cfg["api"]["model_correct"], temp, pf.audit_sys(lect), part, "audit-dry",
                              check=check, reject_suspect=True, notes=notes)
         k = 0
         for i, (a, b) in enumerate(zip(part, res)):
@@ -94,7 +96,7 @@ def main():
         say("审校：专找漏网的误听")
         pre = list(items)
         audited = pf.stage(prog, prog_p, "audit", n, lambda r, d: pf.glm_batches(
-            glm, cfg["api"]["model_correct"], temp, pf.audit_sys(), pre, "audit",
+            glm, cfg["api"]["model_correct"], temp, pf.audit_sys(lect), pre, "audit",
             done=d, result=r, check=check, reject_suspect=True, notes=notes), "audit")
         changed, edits, touched = pf.apply_audit(prog, blocks, pre, audited)
         pf.save_json(prog, prog_p)
