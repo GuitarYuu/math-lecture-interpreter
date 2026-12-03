@@ -24,21 +24,16 @@ import threading
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from detach import detach  # noqa: E402
+from lectures import LECTURES as ALL  # noqa: E402
+import preprocess_full as pf  # noqa: E402
 
 LOG = os.path.join(ROOT, "results", "queue_full.log")
 PID = os.path.join(ROOT, "results", "queue_full.pid")
 MAX_TRIES = 6
 ENV = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}   # 日志里有任意字符，不能按 GBK 写
-
-ALL = [
-    ("BV18B4y1B7kA", "Chromatic L3「Spectra and Smash Products」", "chromatic"),
-    ("BV1rW4y1t7dr", "Chromatic L10「Nilpotence Theorem & Thick Subcategory」", "chromatic"),
-    ("BV1yt8161Eac", "Algebraic K-theory「Algebraic K-theory」", "chromatic"),
-    ("BV1XW4y1h78A", "InfCat L1「∞-Category Theory」", "infcat"),
-    ("BV1qN4y1F7bS", "Chromatic L9「Thick Subcategories & the Balmer Spectrum」", "chromatic"),
-]
 
 
 def log(msg):
@@ -92,13 +87,19 @@ def stage_of(bv):
     if not segs_ready(bv):
         return "待转写"
     prog = read_json(os.path.join(outdir(bv), "progress.json"), {})
-    n = len(read_json(os.path.join(outdir(bv), "segs.json"), []))
+    segs = read_json(os.path.join(outdir(bv), "segs.json"), [])
+    n = len(segs)
+    nb = len(pf.make_blocks(segs))
     expl = len(prog.get("expl", {}))
     if isinstance(prog.get("cn"), list):
-        return f"解说 {expl} 块（共约 {n // 4 + 1} 块）"
+        return f"解说 {expl}/{nb} 块"
     if prog.get("cn_part"):
         return f"翻译 {len(prog['cn_part'])}/{n} 句"
-    return "纠错中" if not isinstance(prog.get("fixed"), list) else f"翻译 0/{n} 句"
+    if prog.get("audit_part") or (isinstance(prog.get("fixed"), list) and not prog.get("audited")):
+        return f"审校 {len(prog.get('audit_part') or {})}/{n} 句"
+    if isinstance(prog.get("fixed"), list):
+        return f"翻译 0/{n} 句"
+    return f"纠错 {len(prog.get('fixed_part') or {})}/{n} 句"
 
 
 def running_pid():

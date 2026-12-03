@@ -301,10 +301,12 @@ def transcribe(wav, out, args, model_path):
         raw, _ = model.transcribe(wav, language="en", vad_filter=True,
                                   vad_parameters={"min_silence_duration_ms": 400},
                                   condition_on_previous_text=False, initial_prompt=prompt)
-        # 过滤幻觉句：音频结束后模型会凭提示词"补"出一句（如 "Thank you."），时间戳凭空捏造、
-        # 且 no_speech_prob 很高（实测 0.90，真实句约 0.05）。
-        # "超出音频时长"要留 5 秒余量：录音结尾真话的时间戳常略微溢出（L10 末句
-        # "Sorry, I'm a bit over time." 溢出 1.2 秒、no_speech=0，曾被误杀）。
+        # 过滤幻觉句：音频结束后模型会凭提示词"补"出一句（如 "Thank you."），时间戳凭空捏造
+        # （实测超出音频结尾 30 秒）、no_speech_prob 很高（0.90，多数真实句约 0.05）。两条线都放宽过：
+        #  - "超出音频时长"留 5 秒余量：录音结尾真话的时间戳常略微溢出（L10 末句溢出 1.2 秒，曾被误杀）；
+        #  - no_speech_prob 阈值从 0.5 提到 0.85：K-理论那一讲的讲者声音偏低，两段共 8 句真话
+        #    （"a definition due to…"）落在 0.54~0.65，曾被整段丢掉。
+        # 每段的 no_speech_prob 存进 segs.json（nsp），供事后分析或给低置信的字幕做标记。
         audio_dur = media_duration(wav)
         segs, dropped = [], []
         for s in raw:
@@ -312,11 +314,12 @@ def transcribe(wav, out, args, model_path):
             if not t:
                 continue
             beyond = s.end > audio_dur + 5.0
-            silent = (s.no_speech_prob or 0) > 0.5
+            silent = (s.no_speech_prob or 0) > 0.85
             if beyond or silent:
-                dropped.append((round(s.start, 1), round(s.end, 1), round(s.no_speech_prob or 0, 2), t[:50]))
+                dropped.append((round(s.start, 1), round(s.end, 1), round(s.no_speech_prob or 0, 2), t[:80]))
                 continue
-            segs.append({"start": round(min(s.start, audio_dur), 2), "end": round(min(s.end, audio_dur), 2), "text": t})
+            segs.append({"start": round(min(s.start, audio_dur), 2), "end": round(min(s.end, audio_dur), 2),
+                         "text": t, "nsp": round(s.no_speech_prob or 0, 2)})
         save_json(segs, segs_p)
         save_json(dropped, os.path.join(out, "dropped_hallucinations.json"))
         print(f"[asr] 转写完成 {len(segs)} 段，总时长 {segs[-1]['end']:.0f}s（音频 {audio_dur:.0f}s）；"
