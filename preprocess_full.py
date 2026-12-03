@@ -17,6 +17,7 @@
   加 --asr-only：只转写落盘就退出（GPU 预转写，GLM 阶段之后补跑同命令）
 """
 import argparse
+import difflib
 import json
 import os
 import re
@@ -48,6 +49,13 @@ TRANS_SYS = ("你是数学讲座的实时字幕翻译。输入是连续的字幕
              "把整句想好通顺的译法，再在对应切点的位置分开，本行只写切点之前说到的部分。相邻两行接起来读"
              "必须是一句通顺的话。绝对不能把两行合成一行，也不能把一行拆成两行。\n"
              "3. 只输出译文行，不要解释。")
+AUDIT_SYS = ("你在校对一场研究生数学讲座（稳定同伦论、谱、范畴论方向）的语音识别稿。稿子已经做过一轮纠错，"
+             "但仍有漏网的误听：讲者带口音，识别模型把数学术语、人名听成了别的英文词或不像词的音节"
+             "（例如 an operad 被听成 Alphared，Hurewicz 被听成 Hurwitz，graded 被听成 gradient）。\n"
+             "逐行检查，把仍然明显是误听的术语、人名、记号改成正确的。要求：\n"
+             "1. 只改误听的词，其余原样照抄；口语、语法错误、重复、不通顺一律不动，不增删内容。\n"
+             "2. 没把握就不改：拿不准讲者说的是什么时保留原样。\n"
+             "3. 输出行数与输入相同，每行以原编号开头，如 '3. ...'。只输出这些行。")
 
 NUM_RE = re.compile(r"^\s*[*_`#>\s]*(?:\[|\(|【)?\s*(?:line\s*|第\s*)?(\d{1,3})\s*(?:行\s*)?"
                     r"(?:\.(?![\d.])|[、:：)）\]】—\-|])\s*(.*)$", re.IGNORECASE)
@@ -121,12 +129,13 @@ def glm_batch(glm, model, temp, sys_prompt, user, n, label):
 
 
 def glm_batches(glm, model, temp, sys_prompt, items, label, done=None, result=None,
-                check=None, notes=None):
+                check=None, notes=None, reject_suspect=False):
     """对整份 items 分批处理，每批（或拆分后的子批）一成功就回调 done(i, lines) 存盘。
 
     某批行数对不上，或 check 判定其中有不可信的行 → 对半拆再试（保住上下文），直到单句。
       单句也解析不了 → 保留 items 原文，行号记进 notes["fallback"]；
-      单句只是没过 check   → 照用，行号记进 notes["suspect"]（事后人工抽查）。
+      单句只是没过 check   → 默认照用、记进 notes["suspect"]；reject_suspect=True 时保留原文、
+                             记进 notes["rejected"]（审校阶段用：改得面目全非的行不如不改）。
     """
     result = [None] * len(items) if result is None else list(result)
     notes = notes if notes is not None else {}
@@ -151,6 +160,9 @@ def glm_batches(glm, model, temp, sys_prompt, items, label, done=None, result=No
         elif out is None:
             out = [items[a]]
             notes.setdefault("fallback", []).append(a)
+        elif reject_suspect:
+            out = [items[a]]
+            notes.setdefault("rejected", []).append(a)
         else:
             notes.setdefault("suspect", []).append(a)
         result[a:b] = out
@@ -158,6 +170,28 @@ def glm_batches(glm, model, temp, sys_prompt, items, label, done=None, result=No
             done(a, out)
         print(f"    [{label}] {sum(t is not None for t in result)}/{len(items)} 句", flush=True)
     return result
+
+
+def word_edits(old, new):
+    """一行改动前后的词级差异 [(错, 对), ...]；改动面太大（词序列相似度 < 0.6）返回 None，视为不可信。"""
+    a, b = old.split(), new.split()
+    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    if sm.ratio() < 0.6:
+        return None
+    return [(" ".join(a[i1:i2]), " ".join(b[j1:j2]))
+            for tag, i1, i2, j1, j2 in sm.get_opcodes() if tag != "equal"]
+
+
+def audit_sys():
+    """审校阶段的系统提示词：专找漏网的误听，并附上本领域的英文术语表——
+    识别听错的词，正确的那个多半就在表里（operad、Hurewicz 都在，但第一轮纠错没带词表）。"""
+    seen, kept = set(), []
+    for name in ("geometry_topology", "algebra_number_theory", "common"):
+        for en, _cn in gl.load_domains([name]).get(name, {"terms": []})["terms"]:
+            if re.fullmatch(r"[A-Za-z][A-Za-z0-9 \-/']*", en) and en.lower() not in seen:
+                seen.add(en.lower())
+                kept.append(en)
+    return AUDIT_SYS + "\n本领域常见术语（供参照，不限于这些）：" + ", ".join(kept)
 
 
 def lecture_terms(texts, cap=130):
@@ -228,13 +262,31 @@ def ffmpeg_to(src, dst, opts):
     os.replace(tmp, dst)
 
 
+def pid_alive(pid):
+    r = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH", "/FO", "CSV"],
+                       capture_output=True, text=True, timeout=30)
+    return f'"{pid}"' in (r.stdout or "")
+
+
 def transcribe(wav, out, args, model_path):
     """整场转写并落盘。同一讲同时只允许一个进程占用 GPU：靠 asr.lock 互斥。"""
     segs_p = os.path.join(out, "segs.json")
     lock_p = os.path.join(out, "asr.lock")
     if os.path.exists(segs_p):
         return load_json(segs_p, None)
-    while os.path.exists(lock_p) and time.time() - os.path.getmtime(lock_p) < 3 * 3600:
+    while os.path.exists(lock_p):
+        # 锁里记着持有进程的 PID：进程还在就等它（不重复占显存）；进程已死（队列被杀）就清掉锁
+        # 自己转写，不能傻等——锁的修改时间不会随转写进度刷新。
+        try:
+            holder = int(open(lock_p).read().strip())
+        except (OSError, ValueError):
+            holder = None
+        fresh = time.time() - os.path.getmtime(lock_p) < 6 * 3600
+        busy = fresh and (holder is None or pid_alive(holder))
+        if not busy:
+            print("[asr] asr.lock 的持有进程已不在，清掉锁自己转写", flush=True)
+            os.remove(lock_p)
+            break
         print("[asr] 另一个进程正在转写这一讲，等它落盘…", flush=True)
         time.sleep(20)
         if os.path.exists(segs_p):
@@ -249,15 +301,17 @@ def transcribe(wav, out, args, model_path):
         raw, _ = model.transcribe(wav, language="en", vad_filter=True,
                                   vad_parameters={"min_silence_duration_ms": 400},
                                   condition_on_previous_text=False, initial_prompt=prompt)
-        # 过滤幻觉句：音频结束后模型会凭提示词"补"出一句（如 "Thank you."），
-        # 时间戳凭空捏造、且 no_speech_prob 很高（实测 0.90，真实句约 0.05）。
+        # 过滤幻觉句：音频结束后模型会凭提示词"补"出一句（如 "Thank you."），时间戳凭空捏造、
+        # 且 no_speech_prob 很高（实测 0.90，真实句约 0.05）。
+        # "超出音频时长"要留 5 秒余量：录音结尾真话的时间戳常略微溢出（L10 末句
+        # "Sorry, I'm a bit over time." 溢出 1.2 秒、no_speech=0，曾被误杀）。
         audio_dur = media_duration(wav)
         segs, dropped = [], []
         for s in raw:
             t = s.text.strip()
             if not t:
                 continue
-            beyond = s.end > audio_dur + 0.5
+            beyond = s.end > audio_dur + 5.0
             silent = (s.no_speech_prob or 0) > 0.5
             if beyond or silent:
                 dropped.append((round(s.start, 1), round(s.end, 1), round(s.no_speech_prob or 0, 2), t[:50]))
@@ -275,6 +329,155 @@ def transcribe(wav, out, args, model_path):
             os.remove(lock_p)
 
 
+def make_blocks(segs):
+    """~40s 一块，全片覆盖。"""
+    blocks, cur = [], []
+    for s in segs:
+        cur.append(s)
+        if s["end"] - cur[0]["start"] >= BLOCK_S:
+            blocks.append(cur)
+            cur = []
+    if cur:
+        blocks.append(cur)
+    return blocks
+
+
+def block_starts(blocks):
+    """每块首句在 segs 里的下标。"""
+    return [sum(len(b) for b in blocks[:bi]) for bi in range(len(blocks))]
+
+
+def stage(prog, prog_p, key, n, run, label):
+    """某个 GLM 阶段的结果列表：做完了直接返回；没做完就用 run(result, done) 补齐。
+
+    进度里 <key>_part 是按句号存的半成品（"36": "…"），做完整阶段才换成列表 <key>。
+    每批经 done(i, lines) 落盘，被杀后已做的不丢。
+    """
+    if isinstance(prog.get(key), list) and len(prog[key]) == n:
+        return prog[key]
+    part = prog.get(key + "_part") or {}
+    result = [part.get(str(i)) for i in range(n)]
+
+    def done(i, lines):
+        part = prog.setdefault(key + "_part", {})
+        for k, t in enumerate(lines):
+            part[str(i + k)] = t
+        prog["stage"] = label
+        save_json(prog, prog_p)
+
+    result = run(result, done)
+    prog[key] = result
+    prog.pop(key + "_part", None)
+    save_json(prog, prog_p)
+    return result
+
+
+def apply_audit(prog, blocks, pre, audited):
+    """审校结果落盘：换掉 fixed，记下每处改动，并让依赖旧文本的译文、解说失效（之后各阶段只补这些行）。"""
+    changed = [i for i, (a, b) in enumerate(zip(pre, audited)) if a != b]
+    edits = []
+    for i in changed:
+        e = word_edits(pre[i], audited[i])
+        edits.append({"line": i, "edits": e if e is not None else [[pre[i], audited[i]]]})
+    prog.update({"fixed": list(audited), "fixed_pre_audit": list(pre),
+                 "audit_edits": edits, "audited": True})
+    prog.pop("audit", None)
+    cn = prog.pop("cn", None)          # 译文依赖英文原文：改过的行重译，其余保留
+    if isinstance(cn, list):
+        prog["cn_part"] = {str(i): t for i, t in enumerate(cn) if t is not None and i not in changed}
+    start = block_starts(blocks)
+    touched = {bi for bi in range(len(blocks)) for i in changed if start[bi] <= i < start[bi] + len(blocks[bi])}
+    for bi in touched:
+        prog.get("expl", {}).pop(str(bi), None)
+    return changed, edits, touched
+
+
+def glm_stages(glm, cfg, segs, blocks, prog, prog_p, audit=True):
+    """纠错 → 审校 → 翻译 → 解说，每个阶段都能断点续跑。返回 (fixed, cn)。"""
+    api = cfg["api"]
+    n = len(segs)
+    det = [gl.apply_confusion_rules(s["text"], gl.load_confusions())[0] for s in segs]
+
+    fixed = stage(prog, prog_p, "fixed", n, lambda r, d: glm_batches(
+        glm, api["model_correct"], api["temperature"]["correct"], CORRECT_SYS, det, "correct",
+        done=d, result=r, notes=prog.setdefault("correct_notes", {})), "correct")
+
+    # 审校：第一轮纠错偏保守，讲者口音造成的新误听会漏网（L3 里 an operad 被听成 Alphared、
+    # linear isometries operad 被听成 linear isometry offered，译文照样把它们翻成了中文）。
+    if audit and not prog.get("audited"):
+        print("[audit] 审校：专找漏网的误听", flush=True)
+        pre = list(fixed)
+        audited = stage(prog, prog_p, "audit", n, lambda r, d: glm_batches(
+            glm, api["model_correct"], api["temperature"].get("audit", 0.3), audit_sys(), pre, "audit",
+            done=d, result=r, check=lambda a, b: word_edits(a, b) is not None, reject_suspect=True,
+            notes=prog.setdefault("audit_notes", {})), "audit")
+        changed, edits, _ = apply_audit(prog, blocks, pre, audited)
+        save_json(prog, prog_p)
+        print(f"[audit] 改动 {len(changed)} 行：", flush=True)
+        for e in edits:
+            print(f"    [{e['line']}] " + "；".join(f"{a!r} → {b!r}" for a, b in e["edits"]), flush=True)
+
+    trans_sys, n_terms = translate_sys(fixed)
+    if not isinstance(prog.get("cn"), list):
+        print(f"[translate] GLM 批量翻译（本讲术语对照 {n_terms} 条）", flush=True)
+    cn = stage(prog, prog_p, "cn", n, lambda r, d: glm_batches(
+        glm, api["model_translate"], api["temperature"]["translate"], trans_sys, fixed, "translate",
+        done=d, result=r, check=plausible, notes=prog.setdefault("cn_notes", {})), "translate")
+    if prog.get("cn_notes"):
+        print(f"[translate] 需要抽查的行：{prog['cn_notes']}", flush=True)
+
+    run_explain(glm, cfg, blocks, prog, prog_p, fixed)
+    return fixed, cn
+
+
+def run_explain(glm, cfg, blocks, prog, prog_p, fixed, only=None):
+    """解说（每块一次；逐块存盘）。only 给了就只重做这些块。"""
+    from src.explain import explain
+    start = block_starts(blocks)
+    expl = prog.setdefault("expl", {})
+    for bi in (range(len(blocks)) if only is None else sorted(only)):
+        if str(bi) in expl and only is None:
+            continue
+        lo, hi = start[bi], start[bi] + len(blocks[bi])
+        win = "\n".join(fixed[lo:hi])
+        text = None
+        for wait in (0, 30, 90, 180):
+            if wait:
+                time.sleep(wait)
+            try:
+                r = explain(glm, cfg["api"]["model_explain"], cfg["api"]["temperature"]["explain"],
+                            "undergrad_lower", win, "")
+                text = r["text"]
+                break
+            except Exception as e:  # noqa: BLE001
+                print(f"    [explain {bi}] {str(e)[:80]}", flush=True)
+        expl[str(bi)] = text or "（本段解说生成失败）"
+        save_json(prog, prog_p)
+        print(f"    [explain] {len(expl)}/{len(blocks)}", flush=True)
+
+
+def write_demo(out, meta, segs, blocks, prog):
+    """写出播放器用的 demo_data.js（单讲格式）。"""
+    start = block_starts(blocks)
+    expl = prog.get("expl", {})
+    demo_blocks = []
+    for bi, block in enumerate(blocks):
+        lo, hi = start[bi], start[bi] + len(block)
+        demo_blocks.append({
+            "block": bi + 1, "start": round(block[0]["start"], 2), "end": round(block[-1]["end"], 2),
+            "explain_at": round(block[-1]["end"] + 1.0, 2), "explanation": expl.get(str(bi), ""),
+            "segments": [{"start": s["start"], "end": s["end"], "en": f, "cn": c, "orig": s["text"]}
+                         for s, f, c in zip(segs[lo:hi], prog["fixed"][lo:hi], prog["cn"][lo:hi])],
+        })
+    data = {"meta": meta, "audio": "audio/talk.mp3", "blocks": demo_blocks}
+    tmp = os.path.join(out, "demo_data.js.tmp")
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write("window.DEMO = " + json.dumps(data, ensure_ascii=False) + ";")
+    os.replace(tmp, os.path.join(out, "demo_data.js"))
+    print(f"[done] {out}/demo_data.js — {len(demo_blocks)} 块 {len(segs)} 句，"
+          f"覆盖 {demo_blocks[-1]['end']:.0f}s", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bv", required=True)
@@ -285,6 +488,7 @@ def main():
     ap.add_argument("--audio", default=None, help="覆盖整场音频来源（仅测试用）")
     ap.add_argument("--asr-only", action="store_true",
                     help="只做转写落盘就退出（与 GLM 阶段错峰，GPU 空档时先跑）")
+    ap.add_argument("--no-audit", action="store_true", help="跳过审校阶段（只做第一轮纠错）")
     args = ap.parse_args()
 
     out = os.path.join(args.outdir, args.bv)
@@ -304,114 +508,21 @@ def main():
     if segs is None:
         sys.exit("转写没有产出任何句子")
     if args.asr_only:
-        print(f"[asr-only] segs.json 已就绪，退出（GLM 阶段之后补跑同命令去掉 --asr-only）", flush=True)
+        print("[asr-only] segs.json 已就绪，退出（GLM 阶段之后补跑同命令去掉 --asr-only）", flush=True)
         return
 
     cfg = load()
     glm = GLM(cfg["api"])
-    rules = gl.load_confusions()
-    n = len(segs)
     prog = load_json(prog_p, {})
+    blocks = make_blocks(segs)
+    print(f"[blocks] {len(blocks)} 块，{len(segs)} 句", flush=True)
 
-    # ---- 2) 组块（~40s 一块，全片覆盖）----
-    blocks, cur = [], []
-    for s in segs:
-        cur.append(s)
-        if s["end"] - cur[0]["start"] >= BLOCK_S:
-            blocks.append(cur)
-            cur = []
-    if cur:
-        blocks.append(cur)
-    print(f"[blocks] {len(blocks)} 块，{n} 句", flush=True)
+    # ---- 2) 纠错 → 审校 → 翻译 → 解说 ----
+    glm_stages(glm, cfg, segs, blocks, prog, prog_p, audit=not args.no_audit)
 
-    # ---- 3) 纠错 + 翻译（每批存盘，断点续跑）----
-    # 进度里 *_part 是按句号存的半成品（"36": "…"），做完整批才换成列表 fixed / cn。
-    def partial(key):
-        if isinstance(prog.get(key), list) and len(prog[key]) == n:
-            return list(prog[key])
-        part = prog.get(key + "_part") or {}
-        return [part.get(str(i)) for i in range(n)]
-
-    def ckpt(key):
-        def done(i, lines):
-            part = prog.setdefault(key + "_part", {})
-            for k, t in enumerate(lines):
-                part[str(i + k)] = t
-            prog["stage"] = key if key == "fixed" else "translating"
-            save_json(prog, prog_p)
-        return done
-
-    texts = [s["text"] for s in segs]
-    det = [gl.apply_confusion_rules(t, rules)[0] for t in texts]
-    fixed = partial("fixed")
-    if None in fixed:
-        print("[correct] GLM 批量纠错", flush=True)
-        notes = {}
-        fixed = glm_batches(glm, cfg["api"]["model_correct"], cfg["api"]["temperature"]["correct"],
-                            CORRECT_SYS, det, "correct", done=ckpt("fixed"), result=fixed, notes=notes)
-        prog.update({"stage": "corrected", "fixed": fixed, "correct_notes": notes})
-        prog.pop("fixed_part", None)
-        save_json(prog, prog_p)
-
-    cn = partial("cn")
-    if None in cn:
-        trans_sys, n_terms = translate_sys(fixed)
-        print(f"[translate] GLM 批量翻译（本讲术语对照 {n_terms} 条）", flush=True)
-        notes = {}
-        cn = glm_batches(glm, cfg["api"]["model_translate"], cfg["api"]["temperature"]["translate"],
-                         trans_sys, fixed, "translate", done=ckpt("cn"), result=cn,
-                         check=plausible, notes=notes)
-        prog.update({"stage": "translated", "cn": cn, "cn_notes": notes})
-        prog.pop("cn_part", None)
-        save_json(prog, prog_p)
-        if notes:
-            print(f"[translate] 需要抽查的行：{notes}", flush=True)
-    prog = load_json(prog_p, prog)
-
-    # ---- 4) 解说（每块一次；逐块存盘）----
-    from src.explain import explain
-    base = [sum(len(b) for b in blocks[:bi]) for bi in range(len(blocks))]   # 每块首句在 segs 里的下标
-    expl = prog.get("expl", {})
-    for bi, block in enumerate(blocks):
-        if str(bi) in expl:
-            continue
-        lo, hi = base[bi], base[bi] + len(block)
-        win = "\n".join(prog["fixed"][lo:hi])
-        text = None
-        for wait in (0, 30, 90, 180):
-            if wait:
-                time.sleep(wait)
-            try:
-                r = explain(glm, cfg["api"]["model_explain"], cfg["api"]["temperature"]["explain"],
-                            "undergrad_lower", win, "")
-                text = r["text"]
-                break
-            except Exception as e:  # noqa: BLE001
-                print(f"    [explain {bi}] {str(e)[:80]}", flush=True)
-        expl[str(bi)] = text or "（本段解说生成失败）"
-        prog["expl"] = expl
-        save_json(prog, prog_p)
-        print(f"    [explain] {bi + 1}/{len(blocks)}", flush=True)
-
-    # ---- 5) 输出 ----
-    demo_blocks = []
-    for bi, block in enumerate(blocks):
-        lo, hi = base[bi], base[bi] + len(block)
-        demo_blocks.append({
-            "block": bi + 1, "start": round(block[0]["start"], 2), "end": round(block[-1]["end"], 2),
-            "explain_at": round(block[-1]["end"] + 1.0, 2), "explanation": expl[str(bi)],
-            "segments": [{"start": s["start"], "end": s["end"], "en": f, "cn": c, "orig": s["text"]}
-                         for s, f, c in zip(segs[lo:hi], prog["fixed"][lo:hi], prog["cn"][lo:hi])],
-        })
-    data = {"meta": {"url": f"https://www.bilibili.com/video/{args.bv}", "series": args.series,
-                     "lect": args.lect},
-            "audio": "audio/talk.mp3", "blocks": demo_blocks}
-    tmp = os.path.join(out, "demo_data.js.tmp")
-    with open(tmp, "w", encoding="utf-8") as f:
-        f.write("window.DEMO = " + json.dumps(data, ensure_ascii=False) + ";")
-    os.replace(tmp, os.path.join(out, "demo_data.js"))
-    print(f"[done] {out}/demo_data.js — {len(demo_blocks)} 块 {n} 句，"
-          f"覆盖 {demo_blocks[-1]['end']:.0f}s", flush=True)
+    # ---- 3) 输出 ----
+    write_demo(out, {"url": f"https://www.bilibili.com/video/{args.bv}", "series": args.series,
+                     "lect": args.lect}, segs, blocks, prog)
 
 
 if __name__ == "__main__":
