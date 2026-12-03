@@ -35,6 +35,7 @@ from src.llm import GLM
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BLOCK_S = 40.0
 BATCH = 12          # 每次调用处理的句子数
+CTX = 3             # 续跑补译时，每段缺失的行前后各带几行上下文
 ERR_WAITS = (30, 90, 180, 300, 300, 300)   # 调用出错（限流/网络）后的等待
 
 CORRECT_SYS = ("You are fixing ASR output lines of a graduate mathematics lecture. Fix only clearly "
@@ -142,7 +143,23 @@ def glm_batches(glm, model, temp, sys_prompt, items, label, done=None, result=No
     """
     result = [None] * len(items) if result is None else list(result)
     notes = notes if notes is not None else {}
-    queue = deque((i, min(i + BATCH, len(items))) for i in range(0, len(items), BATCH))
+    # 续跑时只补缺的行：每段连续缺失的行前后各带 CTX 行上下文。按固定的整批重译既费调用，
+    # 又会让已经没问题的译文跟着变；全新开始时（全缺）等价于按 BATCH 连续切批。
+    n, spans, k = len(items), [], 0
+    while k < n:
+        if result[k] is None:
+            j = k
+            while j < n and result[j] is None:
+                j += 1
+            lo, hi = max(0, k - CTX), min(n, j + CTX)
+            if spans and lo <= spans[-1][1]:
+                spans[-1][1] = max(spans[-1][1], hi)    # 两段缺的行挨得近，连成一段
+            else:
+                spans.append([lo, hi])
+            k = j
+        else:
+            k += 1
+    queue = deque((s, min(hi, s + BATCH)) for lo, hi in spans for s in range(lo, hi, BATCH))
     while queue:
         a, b = queue.popleft()
         if all(result[k] is not None for k in range(a, b)):
