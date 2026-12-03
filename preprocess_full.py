@@ -58,8 +58,12 @@ AUDIT_SYS = ("你在校对一场研究生数学讲座（稳定同伦论、谱、
              "2. 改成的词必须是和讲座题目、上下文相符的数学术语或人名。不要把听错的词改成"
              "\"读起来像英文单词\"的东西：一场讲幂零定理（nilpotence theorem）的讲座里，"
              "被听成 Neotherian theorem 的就该是 nilpotence theorem，而不是 Noetherian theorem。\n"
-             "3. 没把握就不改：拿不准讲者说的是什么时保留原样。\n"
-             "4. 输出行数与输入相同，每行以原编号开头，如 '3. ...'。只输出这些行。")
+             "3. 这份稿子之前经过的一轮自动纠错自己也会改错——把听错的词换成了另一个错的词"
+             "（讲 nilpotents 的一句被改成了 neoproduct）。遇到不像术语的词，要回头想讲者实际说的是什么。\n"
+             "4. 人名优先从下面给出的常见人名里找，并连同上下文里的其他人名一起核对"
+             "（幂零定理是 Devinatz、Hopkins、Smith 三人的）；不在表里又拿不准的人名保留原样。\n"
+             "5. 没把握就不改：拿不准讲者说的是什么时保留原样。\n"
+             "6. 输出行数与输入相同，每行以原编号开头，如 '3. ...'。只输出这些行。")
 
 NUM_RE = re.compile(r"^\s*[*_`#>\s]*(?:\[|\(|【)?\s*(?:line\s*|第\s*)?(\d{1,3})\s*(?:行\s*)?"
                     r"(?:\.(?![\d.])|[、:：)）\]】—\-|])\s*(.*)$", re.IGNORECASE)
@@ -203,17 +207,23 @@ def word_edits(old, new):
 
 
 def audit_sys(lect=""):
-    """审校阶段的系统提示词：专找漏网的误听，并附上本领域的英文术语表——
-    识别听错的词，正确的那个多半就在表里（operad、Hurewicz 都在，但第一轮纠错没带词表）。"""
-    seen, kept = set(), []
+    """审校阶段的系统提示词：专找漏网的误听，并附上本领域的英文术语表和人名表——
+    识别听错的词，正确的那个多半就在表里（operad、Hurewicz 都在，但第一轮纠错没带词表）。
+    人名表也必须给：不给的话模型会现猜（David Nance Hopkins 被改成 Daniel Hopkins，
+    而幂零定理是 Devinatz–Hopkins–Smith 的）。"""
+    seen, kept, names = set(), [], []
     for name in ("geometry_topology", "algebra_number_theory", "common"):
-        for en, _cn in gl.load_domains([name]).get(name, {"terms": []})["terms"]:
+        for en, cn in gl.load_domains([name]).get(name, {"terms": []})["terms"]:
             if re.fullmatch(r"[A-Za-z][A-Za-z0-9 \-/']*", en) and en.lower() not in seen:
                 seen.add(en.lower())
                 kept.append(en)
+            if en == cn and re.fullmatch(r"[A-Z][A-Za-z.\- ]+", en) and en not in names:
+                names.append(en)          # 通用词表里的纯人名条目（Hurewicz、Quillen…）
+    names += [n for n in gl.NAMES + gl.AUDIT_EXTRA_NAMES if n not in names]
     # 讲座题目必须给：没有它，模型会把听错的词"修"成一个读得通的英文词
     # （讲 nilpotence theorem 的那一讲，Neotherian theorem 被改成了 Noetherian theorem）。
     return (AUDIT_SYS + (f"\n这场讲座的题目是：{lect}。" if lect else "")
+            + "\n本领域常见人名（优先从中选）：" + ", ".join(names)
             + "\n本领域常见术语（供参照，不限于这些）：" + ", ".join(kept))
 
 

@@ -6,6 +6,21 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GLOSSARY_DIR = os.path.join(ROOT, "assets", "glossary")
 
+# 这些方向的讲座里容易被听错的人名（Whisper 提示词用；保持原顺序，实验复现要用）
+NAMES = [
+    "Quillen", "Serre", "Grothendieck", "Adams", "Atiyah", "Bousfield", "Lazard",
+    "Morava", "Landweber", "Lubin", "Tate", "Conner", "Floyd", "Johnson", "Wilson",
+    "Brown", "Peterson", "Steenrod", "Eilenberg", "Mac Lane", "Balmer", "Devinatz",
+    "Hopkins", "Smith", "Ravenel", "Segal", "Lurie", "Joyal", "Rezk", "Schwede",
+    "Shipley", "Beck", "Barr", "Quillen", "Honda", "Hovey", "May",
+]
+
+# 审校阶段额外给的人名：不在上面，但 IWoAT 2022 这批讲座里出现并被听错——
+# "David Nance Hopkins and Smith" = Devinatz, Hopkins and Smith；"Claude Barwick" = Clark Barwick；
+# "Mauthausen categories" = Waldhausen categories；Hana 是这届学校里负责介绍讲者的人
+# （其他讲座的转写里有 "Thank you for the introduction, Hana"）。
+AUDIT_EXTRA_NAMES = ["Clark Barwick", "Waldhausen", "Hana"]
+
 
 def load_domains(domains=None):
     """Return {domain: {"domain": str, "terms": [[en, cn], ...]}} for the requested domains (all if None)."""
@@ -25,13 +40,7 @@ def build_hotword_prompt(glossaries, max_terms=90, topic="stable homotopy theory
 
     Whisper prompts cap around 224 tokens, so terms are truncated to the budget.
     """
-    names = [
-        "Quillen", "Serre", "Grothendieck", "Adams", "Atiyah", "Bousfield", "Lazard",
-        "Morava", "Landweber", "Lubin", "Tate", "Conner", "Floyd", "Johnson", "Wilson",
-        "Brown", "Peterson", "Steenrod", "Eilenberg", "Mac Lane", "Balmer", "Devinatz",
-        "Hopkins", "Smith", "Ravenel", "Segal", "Lurie", "Joyal", "Rezk", "Schwede",
-        "Shipley", "Beck", "Barr", "Quillen", "Honda", "Hovey", "May",
-    ]
+    names = NAMES
     seen, terms = set(), []
     for g in glossaries.values():
         for en, _cn in g["terms"]:
