@@ -22,7 +22,7 @@ SRC = r'D:\译席演示'
 API = 'https://api.github.com'
 RENAME = {'demo_player.html': 'index.html'}   # Pages 根目录的播放器必须叫 index.html
 KEEP_REMOTE = {'README.md'}
-SKIP_FILES = {'启动演示.bat', '使用说明.txt'}   # 本地使用的东西，不上传
+SKIP_FILES = {'启动演示.bat', '使用说明.txt', 'range_server.py'}   # 本地使用的东西，不上传
 
 
 def github_token():

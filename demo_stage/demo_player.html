@@ -121,7 +121,7 @@ function renderKB(key) {
 DEMO.talks.forEach((t, i) => {
   const o = document.createElement("option");
   o.value = i;
-  o.textContent = (t.meta.lect || t.meta.series) + " — " + (t.meta.title || "").slice(0, 40);
+  o.textContent = (t.meta.lect || t.meta.series) + (t.meta.title ? " — " + t.meta.title.slice(0, 40) : "");
   sel.appendChild(o);
   const div = document.createElement("div");
   div.className = "bitem";
