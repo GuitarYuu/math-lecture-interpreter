@@ -1,0 +1,2242 @@
+[
+ {
+  "start": 0.0,
+  "end": 4.6,
+  "text": "Hi everyone, thanks Hana for the introduction."
+ },
+ {
+  "start": 4.6,
+  "end": 10.05,
+  "text": "And today we'll be talking about the Neopoten theorem."
+ },
+ {
+  "start": 10.73,
+  "end": 15.73,
+  "text": "And as an application, I will prove a theorem I stated"
+ },
+ {
+  "start": 17.01,
+  "end": 22.01,
+  "text": "yesterday about the six sub-category theorem."
+ },
+ {
+  "start": 23.65,
+  "end": 32.78,
+  "text": "All right, so let's define something called a field."
+ },
+ {
+  "start": 35.38,
+  "end": 42.72,
+  "text": "We say that a ring spectrum E is a field if its homotopy groups is a graded field."
+ },
+ {
+  "start": 43.24,
+  "end": 47.96,
+  "text": "And for example, every Monroeville K-theory is a field."
+ },
+ {
+  "start": 48.18,
+  "end": 63.72,
+  "text": "So we know that pi star of Kn is isomorphic to Fp and Vn plus minus one."
+ },
+ {
+  "start": 64.9,
+  "end": 74.18,
+  "text": "and for people who haven't encountered the notion of graded field, you may feel that"
+ },
+ {
+  "start": 76.07,
+  "end": 84.79,
+  "text": "this is not a field because, for example, 1 plus v is not invertible, but in algebraic topology"
+ },
+ {
+  "start": 84.79,
+  "end": 92.47,
+  "text": "or in the graded setting, we don't consider non-homogeneous elements. This is in degree 0,"
+ },
+ {
+  "start": 92.47,
+  "end": 106.34,
+  "text": "and that is in degree n or negative n, then it's non-homogeneous. Therefore, we don't consider"
+ },
+ {
+  "start": 107.46,
+  "end": 113.22,
+  "text": "these elements. And so if you only consider homogeneous elements, you only have one vn,"
+ },
+ {
+  "start": 113.22,
+  "end": 121.06,
+  "text": "vn squared, etc., you see that all of them are invertible. Therefore, it's a field in this sense."
+ },
+ {
+  "start": 121.62,
+  "end": 130.9,
+  "text": "and therefore all Merava K-theory are fields. And conversely, if E is any field,"
+ },
+ {
+  "start": 131.89,
+  "end": 143.54,
+  "text": "then we claim that E has the structure of KN module. For some, N can be equal to infinity."
+ },
+ {
+  "start": 143.54,
+  "end": 154.4,
+  "text": "It suffices to show that E tensor KN or E smash with KN is non-zero for some N because"
+ },
+ {
+  "start": 154.4,
+  "end": 165.36,
+  "text": "of the following that the proposition is if E is any field and suppose that the smash"
+ },
+ {
+  "start": 165.36,
+  "end": 172.16,
+  "text": "product with Kn is non-zero, then it admits the structure of a Kn module."
+ },
+ {
+  "start": 174.63,
+  "end": 182.79,
+  "text": "In this talk, we are not going to prove this. If you are curious why this is true, you can"
+ },
+ {
+  "start": 184.07,
+  "end": 193.67,
+  "text": "find the proof in Jack Brewery's notes, before the notes I'm using today. So in the end, I will"
+ },
+ {
+  "start": 193.67,
+  "end": 204.0,
+  "text": "I will give you the reference. Okay, so essentially, at some point of this talk, I will prove that"
+ },
+ {
+  "start": 204.0,
+  "end": 216.14,
+  "text": "if E is any field, then E tensor k n is non-zero. Actually, to prove this, we don't require"
+ },
+ {
+  "start": 216.14,
+  "end": 225.17,
+  "text": "E to be any field, but we'll prove this. Then we will get the claim that any field admits"
+ },
+ {
+  "start": 225.17,
+  "end": 237.36,
+  "text": "structure of a KN module. Okay. Next, before we prove that, we are going to need some"
+ },
+ {
+  "start": 238.08,
+  "end": 251.22,
+  "text": "neoproton detection tool. So here, the following statements are equivalent."
+ },
+ {
+  "start": 251.94,
+  "end": 262.43,
+  "text": "so here I'm trying to use a collection of spectra to detect the neopotence."
+ },
+ {
+  "start": 263.23,
+  "end": 276.67,
+  "text": "So if you have a ring spectrum and if x is a homotopic class and whose image in the"
+ },
+ {
+  "start": 276.67,
+  "end": 281.67,
+  "text": "the e-homology is zero for all the spectrum e-alpha."
+ },
+ {
+  "start": 283.63,
+  "end": 286.67,
+  "text": "So here alpha is just an index, it's not the exponent."
+ },
+ {
+  "start": 286.67,
+  "end": 289.23,
+  "text": "It's that for each index alpha,"
+ },
+ {
+  "start": 289.23,
+  "end": 292.15,
+  "text": "you have a spectrum called e-alpha."
+ },
+ {
+  "start": 292.15,
+  "end": 297.15,
+  "text": "So if x, the Hurwitz image of x in each e-alpha homology"
+ },
+ {
+  "start": 299.17,
+  "end": 304.46,
+  "text": "is trivial, then x is near potent in the homotopy groups"
+ },
+ {
+  "start": 304.46,
+  "end": 313.0,
+  "text": "homotopy groups and the homotopic ring, because R is a ring spectrum, the homotopic groups form a ring."
+ },
+ {
+  "start": 313.0,
+  "end": 319.58,
+  "text": "OK, so that's one of the statements."
+ },
+ {
+  "start": 319.58,
+  "end": 325.26,
+  "text": "I'm claiming that all the statements are equivalent to each other."
+ },
+ {
+  "start": 325.26,
+  "end": 334.65,
+  "text": "OK, then the second alternate statement is that if R is still a ring spectrum, then..."
+ },
+ {
+  "start": 334.65,
+  "end": 335.97,
+  "text": "Sorry to interrupt."
+ },
+ {
+  "start": 335.97,
+  "end": 339.18,
+  "text": "Actually, there is a question in chat."
+ },
+ {
+  "start": 339.18,
+  "end": 343.08,
+  "text": "Does the odd degree of a graded wheel vanish?"
+ },
+ {
+  "start": 354.03,
+  "end": 361.37,
+  "text": "No, it's odd degree of a grade."
+ },
+ {
+  "start": 361.37,
+  "end": 379.47,
+  "text": "You mean when Vn is in odd degree, what happens, right?"
+ },
+ {
+  "start": 379.47,
+  "end": 386.39,
+  "text": "So if, yeah, since it's a graded ring,"
+ },
+ {
+  "start": 386.39,
+  "end": 396.16,
+  "text": "If Vn is in odd degree, then Vn squared is trivial."
+ },
+ {
+  "start": 396.16,
+  "end": 398.86,
+  "text": "But yeah, sorry."
+ },
+ {
+  "start": 398.86,
+  "end": 400.02,
+  "text": "I'm being stupid here."
+ },
+ {
+  "start": 400.02,
+  "end": 403.8,
+  "text": "So Vn here is not in degree n."
+ },
+ {
+  "start": 403.8,
+  "end": 408.41,
+  "text": "So I made a big mistake."
+ },
+ {
+  "start": 408.41,
+  "end": 409.43,
+  "text": "Not in here."
+ },
+ {
+  "start": 409.43,
+  "end": 409.93,
+  "text": "Sorry."
+ },
+ {
+  "start": 409.93,
+  "end": 411.53,
+  "text": "Sorry for the confusion."
+ },
+ {
+  "start": 411.53,
+  "end": 418.93,
+  "text": "Yeah, it's supposed to be."
+ },
+ {
+  "start": 418.93,
+  "end": 423.58,
+  "text": "Vn must be in even degree."
+ },
+ {
+  "start": 423.58,
+  "end": 425.94,
+  "text": "This is like a polynomial ring."
+ },
+ {
+  "start": 425.94,
+  "end": 427.84,
+  "text": "It's not exterior."
+ },
+ {
+  "start": 427.84,
+  "end": 430.51,
+  "text": "So yeah, so that's the answer."
+ },
+ {
+  "start": 430.51,
+  "end": 437.43,
+  "text": "Okay, let's move on."
+ },
+ {
+  "start": 437.43,
+  "end": 449.31,
+  "text": "Okay, if, so yeah, so the second,"
+ },
+ {
+  "start": 449.97,
+  "end": 452.73,
+  "text": "the difference between the second statement"
+ },
+ {
+  "start": 452.73,
+  "end": 457.26,
+  "text": "and the first statement is that"
+ },
+ {
+  "start": 457.26,
+  "end": 460.94,
+  "text": "here we are only talking about pi zero"
+ },
+ {
+  "start": 460.94,
+  "end": 464.16,
+  "text": "and the pi zero of R."
+ },
+ {
+  "start": 464.16,
+  "end": 469.73,
+  "text": "So if E alpha detects near-potence in pi zero,"
+ },
+ {
+  "start": 472.95,
+  "end": 477.95,
+  "text": "it also detects near-potence in all pi m."
+ },
+ {
+  "start": 478.97,
+  "end": 485.41,
+  "text": "So you can see that statement one to statement two"
+ },
+ {
+  "start": 485.83,
+  "end": 488.19,
+  "text": "is obvious."
+ },
+ {
+  "start": 488.19,
+  "end": 493.35,
+  "text": "So if E alpha detects near-potence in pi zero,"
+ },
+ {
+  "start": 493.39,
+  "end": 495.93,
+  "text": "then because we know all are equivalent,"
+ },
+ {
+  "start": 495.93,
+  "end": 501.5,
+  "text": "you can deduce that it takes neopotence for all."
+ },
+ {
+  "start": 503.4,
+  "end": 508.4,
+  "text": "Okay, so now let's see what it says in statement three."
+ },
+ {
+  "start": 512.46,
+  "end": 518.04,
+  "text": "So if X is just a spectrum, not a ring spectrum,"
+ },
+ {
+  "start": 520.39,
+  "end": 523.85,
+  "text": "then so what does neopotence mean?"
+ },
+ {
+  "start": 523.85,
+  "end": 528.85,
+  "text": "So if X does not have a ring structure,"
+ },
+ {
+  "start": 530.27,
+  "end": 533.69,
+  "text": "then you can consider the exterior product."
+ },
+ {
+  "start": 533.69,
+  "end": 537.7,
+  "text": "So you consider the exterior product."
+ },
+ {
+  "start": 537.7,
+  "end": 542.7,
+  "text": "You can still take the power of X, but it leaves."
+ },
+ {
+  "start": 542.7,
+  "end": 546.2,
+  "text": "Here we are talking about the exterior one."
+ },
+ {
+  "start": 546.2,
+  "end": 549.12,
+  "text": "It leaves in the homotopic groups"
+ },
+ {
+  "start": 549.12,
+  "end": 552.86,
+  "text": "of X tensor with X tensor with X."
+ },
+ {
+  "start": 552.86,
+  "end": 555.56,
+  "text": "Okay, so that's statement three."
+ },
+ {
+  "start": 555.56,
+  "end": 559.96,
+  "text": "It's kind of the exterior version of the neoprotons."
+ },
+ {
+  "start": 559.96,
+  "end": 561.48,
+  "text": "Then we have statement four."
+ },
+ {
+  "start": 563.08,
+  "end": 567.48,
+  "text": "Still, we do not require X to be a ring spectrum."
+ },
+ {
+  "start": 567.48,
+  "end": 571.46,
+  "text": "And we can see, so,"
+ },
+ {
+  "start": 571.46,
+  "end": 576.02,
+  "text": "and here we are not considering the homotopic groups."
+ },
+ {
+  "start": 576.02,
+  "end": 578.48,
+  "text": "We are, we are, I mean,"
+ },
+ {
+  "start": 578.48,
+  "end": 582.12,
+  "text": "not the traditional homotopic groups,"
+ },
+ {
+  "start": 582.12,
+  "end": 586.84,
+  "text": "which are defined by maps from sphere into the spectrum."
+ },
+ {
+  "start": 586.84,
+  "end": 591.18,
+  "text": "Here, we are considering maps"
+ },
+ {
+  "start": 591.18,
+  "end": 595.18,
+  "text": "from a finite spectrum into X."
+ },
+ {
+  "start": 595.18,
+  "end": 599.47,
+  "text": "So it must be a finite spectrum."
+ },
+ {
+  "start": 599.47,
+  "end": 608.53,
+  "text": "And then the neoprotons is stated this way."
+ },
+ {
+  "start": 610.53,
+  "end": 612.65,
+  "text": "So you can still take the power."
+ },
+ {
+  "start": 612.65,
+  "end": 614.93,
+  "text": "And again, it's kind of the exterior version"
+ },
+ {
+  "start": 614.93,
+  "end": 621.17,
+  "text": "that you need both the domain and the target"
+ },
+ {
+  "start": 621.17,
+  "end": 630.7,
+  "text": "to be the exterior, to be the tensor product with themselves."
+ },
+ {
+  "start": 630.7,
+  "end": 631.2,
+  "text": "OK."
+ },
+ {
+  "start": 631.2,
+  "end": 634.46,
+  "text": "So you can see that this is quite powerful."
+ },
+ {
+  "start": 634.46,
+  "end": 636.44,
+  "text": "The last one is powerful."
+ },
+ {
+  "start": 636.44,
+  "end": 640.1,
+  "text": "Although it looks powerful, although all the statements"
+ },
+ {
+  "start": 640.1,
+  "end": 642.94,
+  "text": "are equivalent to each other, so you"
+ },
+ {
+  "start": 642.94,
+  "end": 651.98,
+  "text": "see the proof in in in Blu-ray's notes that the first three proofs are relatively simpler or"
+ },
+ {
+  "start": 651.98,
+  "end": 657.74,
+  "text": "straightforward and then you have a proof from four to one, then all of them are equivalent."
+ },
+ {
+  "start": 658.3,
+  "end": 666.38,
+  "text": "Okay, so this is the, sorry, this is the, this is four equivalent statements. So in the future,"
+ },
+ {
+  "start": 666.38,
+  "end": 673.18,
+  "text": "if we want to prove that this collection E alpha detects neopotence, we only have to"
+ },
+ {
+  "start": 673.82,
+  "end": 683.83,
+  "text": "like check we satisfy one of the statements. Okay, so next we are going to introduce the"
+ },
+ {
+  "start": 683.83,
+  "end": 693.27,
+  "text": "neopotence theorem that for any ring spectrum, the kernel of this Hurwitz map"
+ },
+ {
+  "start": 693.27,
+  "end": 705.01,
+  "text": "from homotopy groups into the MU homology, it consists of neopotent elements. So, I mean,"
+ },
+ {
+  "start": 705.01,
+  "end": 712.61,
+  "text": "it consists of all neopotent elements. So, this means that, according to what we just talked"
+ },
+ {
+  "start": 712.61,
+  "end": 722.79,
+  "text": "about, the single cohomology theory MU detects neopotence. So, here, you might need a bunch of"
+ },
+ {
+  "start": 722.79,
+  "end": 733.56,
+  "text": "of cohomology theories, but this Neapolitan theorem says that you only need one to detect"
+ },
+ {
+  "start": 733.56,
+  "end": 744.61,
+  "text": "the Neapolitan elements, which is MU. And this is a very strong theorem. It deduced"
+ },
+ {
+  "start": 744.61,
+  "end": 753.49,
+  "text": "the Nishida Neapolitan theorem that we know that for every positive n, that the homotopic"
+ },
+ {
+  "start": 753.49,
+  "end": 764.37,
+  "text": "groups of spheres is neopotent. And why this is like a very easy corollary? Because we know that"
+ },
+ {
+  "start": 764.37,
+  "end": 770.05,
+  "text": "the MU homology of the sphere is exactly the homotopic groups of MU, which is the"
+ },
+ {
+  "start": 770.05,
+  "end": 777.73,
+  "text": "Lazar's ring. And Lazar's ring is, we know it's a polynomial ring over the integers,"
+ },
+ {
+  "start": 780.7,
+  "end": 790.1,
+  "text": "and it is torsion-free and we know that all the by a theorem of Serre, we know that the"
+ },
+ {
+  "start": 790.1,
+  "end": 797.38,
+  "text": "homotopic group of spheres are all torsion. So if you map a torsion group into the torsion-free"
+ },
+ {
+  "start": 797.38,
+  "end": 806.9,
+  "text": "group, it must be trivial. So all the elements in the homotopic group of spheres"
+ },
+ {
+  "start": 807.86,
+  "end": 816.5,
+  "text": "in positive degrees are all in the kernel. So by the Neoproton theorem of David Nance Hopkins"
+ },
+ {
+  "start": 816.5,
+  "end": 829.42,
+  "text": "and Smith, you see that all elements here are Neoproton. Okay, so that's the Neoproton theorem."
+ },
+ {
+  "start": 831.74,
+  "end": 841.02,
+  "text": "Next, we are going to introduce another interesting class, a collection of spectra"
+ },
+ {
+  "start": 841.02,
+  "end": 849.74,
+  "text": "not detect neoprotons because because sometimes we although this is powerful but it's not always"
+ },
+ {
+  "start": 849.74,
+  "end": 860.19,
+  "text": "that's that easy to compute the MU homology I mean sometimes it's more sometimes it's more"
+ },
+ {
+  "start": 860.19,
+  "end": 871.63,
+  "text": "convenient to use the KN homology because after all they are fields right and and and they also"
+ },
+ {
+  "start": 872.67,
+  "end": 883.34,
+  "text": "have some very interesting properties. So in the end, we want to prove this theorem one."
+ },
+ {
+  "start": 885.33,
+  "end": 895.87,
+  "text": "So in the end, not in the end of this talk, later in this talk, we'll prove that they satisfy"
+ },
+ {
+  "start": 895.87,
+  "end": 904.83,
+  "text": "condition three. So I mean, when I say detect neoprotons, I mean one of the four statements,"
+ },
+ {
+  "start": 904.83,
+  "end": 912.91,
+  "text": "right? All these four statements are equivalent. I'm going to prove it using the third one,"
+ },
+ {
+  "start": 915.87,
+  "end": 929.95,
+  "text": "which is the exterior version for the Neoprotons. Okay, so before I do the proof,"
+ },
+ {
+  "start": 929.95,
+  "end": 941.57,
+  "text": "I'm going to define t. Here the notation t means that it's the homotopic limit of this sequence"
+ },
+ {
+  "start": 941.57,
+  "end": 951.57,
+  "text": "of this sequence of maps that you keep multiplying x with itself and then you take the"
+ },
+ {
+  "start": 951.57,
+  "end": 964.59,
+  "text": "co-limits and uh and that that'll be that'll be a useful uh thing in the proof so so i need a"
+ },
+ {
+  "start": 964.59,
+  "end": 976.08,
+  "text": "lemma first so let e be any ring spectrum and uh then we have uh the two the two statements"
+ },
+ {
+  "start": 976.08,
+  "end": 987.12,
+  "text": "are equivalent again. So if T is acyclic, T is acyclic, it means that T is matched with E,"
+ },
+ {
+  "start": 987.84,
+  "end": 995.2,
+  "text": "or here in this talk we use the tensor product here. If T is matched with E is trivial,"
+ },
+ {
+  "start": 997.14,
+  "end": 1005.3,
+  "text": "then the second statement is true and it's actually if and only if. Then the image of X to N"
+ },
+ {
+  "start": 1005.3,
+  "end": 1019.04,
+  "text": "vanishes when n is big, when it's big enough, and y. So remember that t is defined by x,"
+ },
+ {
+  "start": 1019.04,
+  "end": 1031.6,
+  "text": "so t is the co-limit of x. I mean both the small x and the big x, it depends both on the"
+ },
+ {
+  "start": 1031.6,
+  "end": 1042.56,
+  "text": "small case x and the upper case x. Okay, so this T is acyclic. That's equivalent to a statement about"
+ },
+ {
+  "start": 1043.92,
+  "end": 1050.56,
+  "text": "both the x. Okay, so why? So here I'm going to write down the proof."
+ },
+ {
+  "start": 1052.4,
+  "end": 1060.8,
+  "text": "It's simple, kind of simple. So if the first one is true, so let's prove one to two."
+ },
+ {
+  "start": 1065.98,
+  "end": 1078.7,
+  "text": "then if so we assume the first one is true then it's obvious that it's obvious that this"
+ },
+ {
+  "start": 1078.7,
+  "end": 1091.65,
+  "text": "composition is not homotopic because the t tensor is trivial then this implies that the s to"
+ },
+ {
+  "start": 1091.65,
+  "end": 1103.57,
+  "text": "to x tensor n into x tensor n tensor e."
+ },
+ {
+  "start": 1103.57,
+  "end": 1105.7,
+  "text": "It's trivial."
+ },
+ {
+  "start": 1105.7,
+  "end": 1108.3,
+  "text": "Sorry, let me write it down."
+ },
+ {
+  "start": 1108.3,
+  "end": 1113.44,
+  "text": "This is 0."
+ },
+ {
+  "start": 1113.44,
+  "end": 1121.58,
+  "text": "Maybe let's write a nahomotopic."
+ },
+ {
+  "start": 1121.58,
+  "end": 1133.0,
+  "text": "then this is also non-homotopic for sufficiently large n."
+ },
+ {
+  "start": 1133.0,
+  "end": 1133.5,
+  "text": "Why?"
+ },
+ {
+  "start": 1133.5,
+  "end": 1141.86,
+  "text": "Because remember that we define t to be"
+ },
+ {
+  "start": 1141.86,
+  "end": 1152.61,
+  "text": "the homotopical limit of this x to n."
+ },
+ {
+  "start": 1152.61,
+  "end": 1163.79,
+  "text": "And therefore, if the co-limit, if the first diagram is now homotopic,"
+ },
+ {
+  "start": 1163.79,
+  "end": 1170.99,
+  "text": "then it's the co-limit, then at some point when n is big enough, this one is also now homotopic."
+ },
+ {
+  "start": 1170.99,
+  "end": 1178.58,
+  "text": "So that's why two is true. And the inverse statement,"
+ },
+ {
+  "start": 1178.58,
+  "end": 1192.94,
+  "text": "if we assume the second statement is true, then we use a trick that t is actually"
+ },
+ {
+  "start": 1194.38,
+  "end": 1210.38,
+  "text": "also the co-limit of s to x to n and then x to 2n. Remember that originally we use this diagram"
+ },
+ {
+  "start": 1210.38,
+  "end": 1219.5,
+  "text": "x to x to x to 2 now you can you can like uh use bigger steps that each time you use"
+ },
+ {
+  "start": 1221.02,
+  "end": 1229.23,
+  "text": "uh x to tensor n after all this is a co-limit so you can use this one uh you can use a bigger step"
+ },
+ {
+  "start": 1229.23,
+  "end": 1236.13,
+  "text": "to get the same co-limit then because this is trivial that is trivial that is trivial"
+ },
+ {
+  "start": 1236.13,
+  "end": 1243.41,
+  "text": "all are trivial, therefore, the co-limits is also the co-limits. Sorry, I think I"
+ },
+ {
+  "start": 1245.55,
+  "end": 1254.22,
+  "text": "made a mistake. Sorry, this is right. And then, sorry, I said something stupid."
+ },
+ {
+  "start": 1255.82,
+  "end": 1263.26,
+  "text": "These are not zero. We are saying that E tensor T is trivial. So this is the co-limit of"
+ },
+ {
+  "start": 1263.26,
+  "end": 1289.13,
+  "text": "of e and to, maybe I write t match with e, and this is x with e and the end with e, etc."
+ },
+ {
+  "start": 1289.13,
+  "end": 1295.49,
+  "text": "And this is the Hurwitz image, right? This is the Hurwitz image. And since we assume"
+ },
+ {
+  "start": 1295.49,
+  "end": 1304.13,
+  "text": "the second statement is true, that is exactly saying that all these maps are trivial. So"
+ },
+ {
+  "start": 1304.13,
+  "end": 1312.19,
+  "text": "this is trivial, that is trivial, and therefore that is also trivial. Okay, so that's the"
+ },
+ {
+  "start": 1312.19,
+  "end": 1319.27,
+  "text": "proof of the lemma. The lemma is saying that there is a, the lemma is claiming that there"
+ },
+ {
+  "start": 1319.27,
+  "end": 1329.44,
+  "text": "is a compact way to say that all the Hurwitz image vanishes. Sorry, not all the... I mean,"
+ },
+ {
+  "start": 1329.44,
+  "end": 1339.64,
+  "text": "it's saying that if x is near potent in this sense, then it's sufficient to say that T"
+ },
+ {
+  "start": 1339.64,
+  "end": 1349.65,
+  "text": "tensor E is trivial. So that's more convenient, right? You, instead of focusing on this element,"
+ },
+ {
+  "start": 1349.65,
+  "end": 1358.37,
+  "text": "can just say that certain certain spectra is trivial that's a more compact and convenient"
+ },
+ {
+  "start": 1359.01,
+  "end": 1366.61,
+  "text": "convenient way to to encapsulate what you want to approve okay so by this lemma"
+ },
+ {
+  "start": 1370.32,
+  "end": 1377.36,
+  "text": "we are going to prove theorem one so maybe let me review what theorem one is we are"
+ },
+ {
+  "start": 1377.36,
+  "end": 1385.12,
+  "text": "we are trying to prove that the spectra Kn, I mean the collection of all of them,"
+ },
+ {
+  "start": 1385.76,
+  "end": 1399.01,
+  "text": "including zero and infinity, they detect the neopotence. Okay, why? Let's write down the proof."
+ },
+ {
+  "start": 1399.01,
+  "end": 1415.13,
+  "text": "So, we assume that the Hurwitz image of X in K, so we assume X lives in Pi zero, and"
+ },
+ {
+  "start": 1415.13,
+  "end": 1421.53,
+  "text": "assume that their images in KN homology are all trivial."
+ },
+ {
+  "start": 1421.53,
+  "end": 1431.36,
+  "text": "Now our goal is to prove that X, the power of X in the homotopic groups is trivial."
+ },
+ {
+  "start": 1431.36,
+  "end": 1449.68,
+  "text": "n is sufficiently large, so I mean when n is big enough. Okay, so to prove this, we are going to"
+ },
+ {
+  "start": 1455.41,
+  "end": 1493.7,
+  "text": "reduce it. It suffices to maybe write in red, it suffices to prove that mu"
+ },
+ {
+  "start": 1493.7,
+  "end": 1547.98,
+  "text": "mu acyclic. So, by Lemma 1 and the Neapolitan theorem. So, by Neapolitan theorem, Neapolitan"
+ },
+ {
+  "start": 1547.98,
+  "end": 1557.52,
+  "text": "theorem is here, that we already know that MU detects the neoprotons."
+ },
+ {
+  "start": 1558.61,
+  "end": 1568.29,
+  "text": "So here we are proving that Kn also detects neoprotons. So we already assume that"
+ },
+ {
+  "start": 1569.36,
+  "end": 1576.8,
+  "text": "Hewey's image in this Kn homology are trivial. And so by the neoproton theorem, to show that"
+ },
+ {
+  "start": 1576.8,
+  "end": 1590.37,
+  "text": "x is near-potent, then it's sufficient to show that the image of x in mu is trivial."
+ },
+ {
+  "start": 1590.37,
+  "end": 1599.49,
+  "text": "And by the lemma one, to show that x is near-potent, it's sufficient to show that"
+ },
+ {
+  "start": 1599.49,
+  "end": 1611.62,
+  "text": "the T is e-acyclic, and therefore, it's suffice to show that T is mu-acyclic. Okay."
+ },
+ {
+  "start": 1614.96,
+  "end": 1623.34,
+  "text": "And how to show this? We can use the Land-Weber theorem to construct some"
+ },
+ {
+  "start": 1623.34,
+  "end": 1642.61,
+  "text": "some some spectra called high end called pn so oops it seems that our speakers cut off"
+ },
+ {
+  "start": 1644.7,
+  "end": 1767.17,
+  "text": "yeah maybe let's wait for a few minutes to see if you will be joining okay now we can continue"
+ },
+ {
+  "start": 1767.17,
+  "end": 1784.85,
+  "text": "sorry about the the interruption okay now we are going to show that"
+ },
+ {
+  "start": 1784.85,
+  "end": 1790.04,
+  "text": "that MU star key is trivial."
+ },
+ {
+  "start": 1790.04,
+  "end": 1800.17,
+  "text": "And in order to prove this, we use the Lambert wave theorem"
+ },
+ {
+  "start": 1800.17,
+  "end": 1805.15,
+  "text": "to construct a spectrum called Pn."
+ },
+ {
+  "start": 1805.15,
+  "end": 1823.84,
+  "text": "And the homotopic groups of Pn is Gp is P, and V1, V2."
+ },
+ {
+  "start": 1823.84,
+  "end": 1836.52,
+  "text": "and this is b0, b1, until bn-1. So I'm going to skip the details about, for example,"
+ },
+ {
+  "start": 1836.52,
+  "end": 1844.12,
+  "text": "how to construct Pn. That's going to be the tensor product with a bunch of something called"
+ },
+ {
+  "start": 1844.12,
+  "end": 1849.47,
+  "text": "called MK, which is the cofiber of TK."
+ },
+ {
+  "start": 1849.67,
+  "end": 1851.85,
+  "text": "I think you have seen that in"
+ },
+ {
+  "start": 1851.85,
+  "end": 1854.45,
+  "text": "talk, I believe."
+ },
+ {
+  "start": 1854.45,
+  "end": 1858.47,
+  "text": "So, you can construct such PN."
+ },
+ {
+  "start": 1858.47,
+  "end": 1860.93,
+  "text": "And P0 is going to be,"
+ },
+ {
+  "start": 1862.13,
+  "end": 1864.67,
+  "text": "is going to be the BP"
+ },
+ {
+  "start": 1866.84,
+  "end": 1869.04,
+  "text": "spectrum, the Brown-Peterson spectrum."
+ },
+ {
+  "start": 1869.04,
+  "end": 1870.62,
+  "text": "And we know that the MU"
+ },
+ {
+  "start": 1871.8,
+  "end": 1873.28,
+  "text": "localized at P is"
+ },
+ {
+  "start": 1873.28,
+  "end": 1878.28,
+  "text": "is the, is placed as a lot of expansions of BP."
+ },
+ {
+  "start": 1878.74,
+  "end": 1883.87,
+  "text": "And so, so to show that T is mu acyclic,"
+ },
+ {
+  "start": 1886.16,
+  "end": 1896.94,
+  "text": "it suffices to, it suffices to,"
+ },
+ {
+  "start": 1896.94,
+  "end": 1907.83,
+  "text": "to prove that the BP, the P0, T is trivial."
+ },
+ {
+  "start": 1908.99,
+  "end": 1912.61,
+  "text": "I mean, they're saying that T,"
+ },
+ {
+  "start": 1912.61,
+  "end": 1915.61,
+  "text": "we only have to show that T is P0 acyclic,"
+ },
+ {
+  "start": 1915.61,
+  "end": 1928.47,
+  "text": "or it's Brown-Peterson acyclic. Okay, so but now we can use the help of this Pn. Remember that"
+ },
+ {
+  "start": 1930.01,
+  "end": 1941.08,
+  "text": "P infinity is, so here I haven't defined P infinity yet, but P infinity is basically"
+ },
+ {
+  "start": 1941.08,
+  "end": 1958.78,
+  "text": "the limit of Pn and it's actually equivalent to the Allen-Burke-McLean spectrum of Fp."
+ },
+ {
+  "start": 1958.78,
+  "end": 1975.32,
+  "text": "And we already know that P infinity T is trivial. We already know this because remember that"
+ },
+ {
+  "start": 1976.2,
+  "end": 1987.22,
+  "text": "our assumption is that the Hoewy's image in the k-n homology are trivial, and it includes the"
+ },
+ {
+  "start": 1987.22,
+  "end": 1998.66,
+  "text": "k-infinity. So this is also the same as k-infinity, right? The Morava k-theory when n is infinity,"
+ },
+ {
+  "start": 1998.66,
+  "end": 2012.53,
+  "text": "it's also the the Allen-Burke-McClain spectrum and okay so we have this so now"
+ },
+ {
+  "start": 2016.63,
+  "end": 2025.36,
+  "text": "now since it's the limit and we already know that infinity one is is trivial then it should be"
+ },
+ {
+  "start": 2025.36,
+  "end": 2039.36,
+  "text": "trivial. It should be trivial for certain n. So there exists n such that Pn star t is trivial."
+ },
+ {
+  "start": 2041.08,
+  "end": 2049.96,
+  "text": "So our goal in the end, our goal is to show that this is trivial. The P0 star t is trivial."
+ },
+ {
+  "start": 2049.96,
+  "end": 2062.36,
+  "text": "So, that's our goal. Now we have Pn. So, a natural thing to consider about is proof by induction,"
+ },
+ {
+  "start": 2062.36,
+  "end": 2071.88,
+  "text": "right? Decreasingly. We use this to prove that Pn-1 is trivial, Pn-2 is trivial, etc. One by one"
+ },
+ {
+  "start": 2071.88,
+  "end": 2087.3,
+  "text": "until the p0 star t is trivial and that's our strategy in this proof. So we by proof by induction"
+ },
+ {
+  "start": 2099.44,
+  "end": 2135.54,
+  "text": "decreasingly and how we are going to use a cofiber sequence which is a map connecting"
+ },
+ {
+  "start": 2135.54,
+  "end": 2148.76,
+  "text": "between Pm and Pm plus one and remember that so we are going to use the induction so we assume"
+ },
+ {
+  "start": 2148.76,
+  "end": 2160.58,
+  "text": "that Pm plus one star t is trivial so we start from this assumption assume that then our goal"
+ },
+ {
+  "start": 2160.58,
+  "end": 2171.25,
+  "text": "is to show that this is also trivial. And since this one is,"
+ },
+ {
+  "start": 2172.77,
+  "end": 2179.17,
+  "text": "since we already assume that this is trivial, then if you consider, if you tensor this"
+ },
+ {
+  "start": 2179.17,
+  "end": 2189.43,
+  "text": "cofiber sequence with T, then you know that PM tensor with T is isomorphic to"
+ },
+ {
+  "start": 2189.43,
+  "end": 2205.51,
+  "text": "to Tm tensor with T with Vm inverted because the last one is trivial. If you tensor with"
+ },
+ {
+  "start": 2205.51,
+  "end": 2214.01,
+  "text": "T with the last one, it's trivial. Therefore, by the long exact sequence, we know that the"
+ },
+ {
+  "start": 2214.01,
+  "end": 2221.77,
+  "text": "middle one should be after tensor with T, the middle one should be an isomorphism. So it means"
+ },
+ {
+  "start": 2221.77,
+  "end": 2233.56,
+  "text": "that the VM multiplication is invertible here and therefore it's isomorphic. Since it's invertible,"
+ },
+ {
+  "start": 2234.2,
+  "end": 2245.27,
+  "text": "these two are the same. And then here is the magic. We know that PM is a module,"
+ },
+ {
+  "start": 2245.27,
+  "end": 2269.3,
+  "text": "sorry, PM is a module over MU, actually MUP, then here we are going to use, consider this"
+ },
+ {
+  "start": 2269.3,
+  "end": 2289.7,
+  "text": "one instead. This is a module over MUP with VM inverted. So, I mean, since this PM star"
+ },
+ {
+  "start": 2289.7,
+  "end": 2295.7,
+  "text": "T is isomorphic to PM star T with VM inverted."
+ },
+ {
+  "start": 2295.7,
+  "end": 2304.18,
+  "text": "So you can consider this one PM VM inverted and then star T."
+ },
+ {
+  "start": 2304.18,
+  "end": 2314.7,
+  "text": "So by using this trick, then we can consider the MU VM inverse"
+ },
+ {
+  "start": 2314.7,
+  "end": 2316.86,
+  "text": "since this spectra is a module over that."
+ },
+ {
+  "start": 2316.86,
+  "end": 2321.62,
+  "text": "So we will prove an even stronger statement"
+ },
+ {
+  "start": 2321.62,
+  "end": 2351.31,
+  "text": "that T is MUPVM inverse acyclic."
+ },
+ {
+  "start": 2351.31,
+  "end": 2357.2,
+  "text": "VM inverse star T is trivial."
+ },
+ {
+  "start": 2357.2,
+  "end": 2361.38,
+  "text": "OK, so this one is stronger because PMVM inverse"
+ },
+ {
+  "start": 2361.38,
+  "end": 2363.26,
+  "text": "is a module over that."
+ },
+ {
+  "start": 2363.26,
+  "end": 2370.88,
+  "text": "And now we know that this one has formal group,"
+ },
+ {
+  "start": 2370.88,
+  "end": 2395.06,
+  "text": "has formal group with height less or equal to m everywhere."
+ },
+ {
+  "start": 2395.06,
+  "end": 2402.56,
+  "text": "And maybe you are not still not that familiar with the"
+ },
+ {
+  "start": 2402.56,
+  "end": 2411.52,
+  "text": "the Johnson-Wilson spectrum yet, but this"
+ },
+ {
+  "start": 2411.52,
+  "end": 2422.19,
+  "text": "the fact that it has a formal group less than M everywhere, then this one can be deduced by"
+ },
+ {
+  "start": 2423.78,
+  "end": 2440.42,
+  "text": "this one. It suffices to show that T is E-M acyclic. We know that E kind of is the"
+ },
+ {
+  "start": 2441.38,
+  "end": 2453.57,
+  "text": "universal deformation. So by some property, you can show that it suffices to"
+ },
+ {
+  "start": 2454.93,
+  "end": 2466.37,
+  "text": "show this one instead. So this one is stronger than that one. And okay, so what's next?"
+ },
+ {
+  "start": 2467.81,
+  "end": 2474.45,
+  "text": "The next one is interesting that we are going to show. So remember that this will be used in the"
+ },
+ {
+  "start": 2474.45,
+  "end": 2485.55,
+  "text": "induction. So it's suffice to show this for all m, right? We have to show this for all m."
+ },
+ {
+  "start": 2485.55,
+  "end": 2491.63,
+  "text": "And now we are going to do induction the other way increasingly. So we are going to show that"
+ },
+ {
+  "start": 2492.35,
+  "end": 2504.35,
+  "text": "E1 star t, E0 star t, E1 star t, they are all trivial one by one. And if we already know this,"
+ },
+ {
+  "start": 2504.35,
+  "end": 2508.43,
+  "text": "then we can use this statement to prove this induction"
+ },
+ {
+  "start": 2508.43,
+  "end": 2511.71,
+  "text": "decreasingly. But for this one, we're going to prove that"
+ },
+ {
+  "start": 2511.71,
+  "end": 2518.27,
+  "text": "increasingly. And to prove them increasingly, that reduces to"
+ },
+ {
+  "start": 2518.27,
+  "end": 2527.71,
+  "text": "the fact that KM star key"
+ },
+ {
+  "start": 2527.71,
+  "end": 2538.96,
+  "text": "is acyclic. And that's exactly the assumption. Some people"
+ },
+ {
+  "start": 2538.96,
+  "end": 2548.69,
+  "text": "may be confused here because I skipped a lot of a lot a lot of results. There's a result in"
+ },
+ {
+  "start": 2548.69,
+  "end": 2555.71,
+  "text": "you can see that from Lurie's earlier notes. I think that's the lecture notes on"
+ },
+ {
+  "start": 2556.69,
+  "end": 2569.46,
+  "text": "lecture notes 23 on the chromatic course and that you can to analyze all the the en thing you can"
+ },
+ {
+  "start": 2570.4,
+  "end": 2577.63,
+  "text": "one by one, you can use the KM. KM is kind of like a slice of that, and you can use KM to"
+ },
+ {
+  "start": 2578.91,
+  "end": 2591.82,
+  "text": "do the induction. So that's the KMEN stuff. And this is our assumption in the very beginning,"
+ },
+ {
+  "start": 2591.82,
+  "end": 2602.08,
+  "text": "that the Hurwitz image of X in the KM homology are all trivial. Now we use this, now everything"
+ },
+ {
+  "start": 2602.88,
+  "end": 2614.34,
+  "text": "is reduced to this, and so we are done. Okay, great, I still have 15 minutes."
+ },
+ {
+  "start": 2614.34,
+  "end": 2625.78,
+  "text": "Now, we have shown that the KM homology detects the neopotence, which is great."
+ },
+ {
+  "start": 2625.78,
+  "end": 2632.54,
+  "text": "And what's even greater is that KM satisfies the Kooning theorem."
+ },
+ {
+  "start": 2632.54,
+  "end": 2639.76,
+  "text": "I think there are very few ring spectrums that satisfy the Kooning theorem."
+ },
+ {
+  "start": 2639.76,
+  "end": 2651.17,
+  "text": "I think only the KM spectra and the Allen-Bert-McLean spectra of our fields satisfy that because"
+ },
+ {
+  "start": 2651.17,
+  "end": 2660.88,
+  "text": "they are fields and they are the very rare ones."
+ },
+ {
+  "start": 2660.88,
+  "end": 2675.13,
+  "text": "So here the exterior product can look like interior because of the Kuhnian theorem."
+ },
+ {
+  "start": 2675.13,
+  "end": 2686.34,
+  "text": "We know that the KM homology of the tensor, sorry, of the SMASH product is the tensor"
+ },
+ {
+  "start": 2686.34,
+  "end": 2708.85,
+  "text": "of KM star x tensor with itself over KM star and that's because this is a field and you see that"
+ },
+ {
+  "start": 2708.85,
+  "end": 2720.56,
+  "text": "this is just like multiplication in this tensor algebra and so therefore x is x to n is trivial"
+ },
+ {
+  "start": 2720.56,
+  "end": 2730.34,
+  "text": "if and only if, x itself is trivial. so you have a kind of a more stronger result which is the"
+ },
+ {
+  "start": 2730.34,
+  "end": 2739.46,
+  "text": "proposition that this is an if and only if, that the power of x in the homotopic group is trivial"
+ },
+ {
+  "start": 2740.42,
+  "end": 2750.98,
+  "text": "for n large, if and only if the image vanishes, the image of x, I mean not x to n, it's x,"
+ },
+ {
+  "start": 2750.98,
+  "end": 2758.64,
+  "text": "vanishes for all M and this is the if and only if. Okay so that's a that's kind of very good"
+ },
+ {
+  "start": 2759.28,
+  "end": 2768.46,
+  "text": "criteria and now here's a remark from Ruiz notes that we can drop the requirement that"
+ },
+ {
+  "start": 2769.02,
+  "end": 2779.25,
+  "text": "x is p-local if we impose the same condition at the all we impose the same condition at all"
+ },
+ {
+  "start": 2779.25,
+  "end": 2788.02,
+  "text": "Merava K-theories for all primes. So we have a kind of a global or integral statement that"
+ },
+ {
+  "start": 2790.19,
+  "end": 2799.79,
+  "text": "the Merava K-theory for all primes together, they detect neopotence in the homotopic groups of"
+ },
+ {
+  "start": 2799.79,
+  "end": 2807.68,
+  "text": "any spectrum. We do not require X to be p-local, it can be any spectrum, but we need to combine"
+ },
+ {
+  "start": 2807.68,
+  "end": 2813.04,
+  "text": "all the Merava theory together including all the primes. Okay so that this is also"
+ },
+ {
+  "start": 2816.11,
+  "end": 2823.01,
+  "text": "useful. So now we have proved our claim that if E is a field then E has the structure"
+ },
+ {
+  "start": 2823.57,
+  "end": 2832.53,
+  "text": "of a k-n module for some n. So this is kind of like a classification for all the fields that"
+ },
+ {
+  "start": 2833.49,
+  "end": 2843.22,
+  "text": "that all fields are K-module for some A. Okay so that's all we talk about about neoplaton"
+ },
+ {
+  "start": 2843.22,
+  "end": 2850.5,
+  "text": "theorem. And next I'm going to apply this to the proof of the thick subcategory theorem. So"
+ },
+ {
+  "start": 2851.89,
+  "end": 2859.01,
+  "text": "recall that, so I copied this from my yesterday's talk, recall that T is a full subcategory"
+ },
+ {
+  "start": 2859.01,
+  "end": 2867.17,
+  "text": "if T satisfies three conditions. First, it contains the zero-spectral. Next, it's closed"
+ },
+ {
+  "start": 2867.17,
+  "end": 2876.29,
+  "text": "under the formation of fibers and cofibers. And lastly, it should also be closed"
+ },
+ {
+  "start": 2878.74,
+  "end": 2884.98,
+  "text": "in taking the retract. So if something belongs to T, then the retract of it, any retract of it"
+ },
+ {
+  "start": 2884.98,
+  "end": 2894.08,
+  "text": "should also belong a bit should be also belonging to T. And here is a proposition that if T is a"
+ },
+ {
+  "start": 2894.08,
+  "end": 2905.26,
+  "text": "thick subcategory of p-local spectra and Y is any other element in the finite p-local spectra,"
+ },
+ {
+  "start": 2905.26,
+  "end": 2911.98,
+  "text": "then so is the tensor product. So if only one of them is in T, then X tensor Y should be in T."
+ },
+ {
+  "start": 2911.98,
+  "end": 2920.94,
+  "text": "I remember that yesterday I talked about the Balmer spectrum. I think this must remind"
+ },
+ {
+  "start": 2920.94,
+  "end": 2929.38,
+  "text": "you about the ideal in commutative algebra, because if one of them is an ideal, then any"
+ },
+ {
+  "start": 2929.38,
+  "end": 2935.44,
+  "text": "product, if the other element is in a ring, then the product is an ideal. So that's why"
+ },
+ {
+  "start": 2935.44,
+  "end": 2943.6,
+  "text": "the thick subcategory they kind of like a ring like an ideal and you can talk about the Balmer"
+ },
+ {
+  "start": 2943.6,
+  "end": 2953.52,
+  "text": "you can define the Balmer spectrum and here is the c subcategory theorem that you can classify"
+ },
+ {
+  "start": 2953.52,
+  "end": 2960.96,
+  "text": "all the thick subcategory of p of finite p-local spectrum that it must be one of them one of the"
+ },
+ {
+  "start": 2962.21,
+  "end": 2969.68,
+  "text": "collection of finite spectra for all for type n, of type n,"
+ },
+ {
+  "start": 2970.4,
+  "end": 2976.74,
+  "text": "sorry, of type m, where m should be greater than or equal to n. Okay."
+ },
+ {
+  "start": 2980.05,
+  "end": 2990.72,
+  "text": "So I'm going to show you the proof. So that the thick subcategory is equivalent to this form"
+ },
+ {
+  "start": 2990.72,
+  "end": 3000.08,
+  "text": "that to show that to show that the theorem is suffice it suffice it to show this so if x"
+ },
+ {
+  "start": 3001.22,
+  "end": 3008.5,
+  "text": "is of type n and it is nt then you only have to show if y is any spectrum of type greater"
+ },
+ {
+  "start": 3008.5,
+  "end": 3016.18,
+  "text": "or equal to greater than or equal to n then y should be also in t so you can you can see that"
+ },
+ {
+  "start": 3016.18,
+  "end": 3020.42,
+  "text": "that these two are exactly equivalent."
+ },
+ {
+  "start": 3020.42,
+  "end": 3023.18,
+  "text": "Someone could elaborate on why."
+ },
+ {
+  "start": 3026.14,
+  "end": 3030.67,
+  "text": "Sorry, I think I'm going to answer the question later."
+ },
+ {
+  "start": 3030.67,
+  "end": 3037.4,
+  "text": "Okay, so these two are equivalent."
+ },
+ {
+  "start": 3041.27,
+  "end": 3046.21,
+  "text": "So we assume that T already contains something of type N,"
+ },
+ {
+  "start": 3046.21,
+  "end": 3049.09,
+  "text": "and Y is of type greater than N."
+ },
+ {
+  "start": 3049.09,
+  "end": 3052.39,
+  "text": "then we are going to show that Y must be in T."
+ },
+ {
+  "start": 3052.39,
+  "end": 3055.77,
+  "text": "So here we are going to need something called"
+ },
+ {
+  "start": 3058.01,
+  "end": 3060.93,
+  "text": "the Spaniel-Whitehead duo."
+ },
+ {
+  "start": 3061.79,
+  "end": 3064.39,
+  "text": "I think in the summer school,"
+ },
+ {
+  "start": 3064.39,
+  "end": 3067.39,
+  "text": "we haven't talked about this."
+ },
+ {
+  "start": 3067.39,
+  "end": 3070.29,
+  "text": "Maybe some of you may not know."
+ },
+ {
+  "start": 3070.29,
+  "end": 3075.8,
+  "text": "So basically, remember that in linear algebra,"
+ },
+ {
+  "start": 3075.96,
+  "end": 3082.43,
+  "text": "you have like, sorry,"
+ },
+ {
+  "start": 3083.16,
+  "end": 3091.16,
+  "text": "if you have a ground field k, you may have maps like this."
+ },
+ {
+  "start": 3091.16,
+  "end": 3099.79,
+  "text": "And you also have like a v to v tensor v star,"
+ },
+ {
+  "start": 3099.79,
+  "end": 3110.0,
+  "text": "tensor v into v. So you can use this map."
+ },
+ {
+  "start": 3110.0,
+  "end": 3126.33,
+  "text": "And then you have, sorry, so I'm saying that in linear algebra,"
+ },
+ {
+  "start": 3126.33,
+  "end": 3135.85,
+  "text": "can kind of pick a basis and you can construct these two maps and these two maps. I think the"
+ },
+ {
+  "start": 3135.85,
+  "end": 3146.89,
+  "text": "second one is very natural. You can pick these two maps so it satisfies the property that I think"
+ },
+ {
+  "start": 3149.5,
+  "end": 3157.78,
+  "text": "it has the property that these two composites are identity and the Spaniel Whitehead is trying to"
+ },
+ {
+  "start": 3157.78,
+  "end": 3165.56,
+  "text": "make an, it's an abstract version of this. You can define something that looks like the"
+ },
+ {
+  "start": 3165.56,
+  "end": 3174.82,
+  "text": "dual of a kind of vector of some vector space, but here it's spectral, here is the spectral"
+ },
+ {
+  "start": 3174.82,
+  "end": 3183.21,
+  "text": "that you can still define certain dual of spectrum and it looks exactly like this diagram"
+ },
+ {
+  "start": 3183.21,
+  "end": 3185.95,
+  "text": "and this is the requirement for the spanning white head."
+ },
+ {
+  "start": 3187.99,
+  "end": 3191.09,
+  "text": "That you, the dx is the dual"
+ },
+ {
+  "start": 3191.09,
+  "end": 3194.13,
+  "text": "and dx is behave like the V star here."
+ },
+ {
+  "start": 3194.13,
+  "end": 3197.2,
+  "text": "You have, you should have a map from the sphere."
+ },
+ {
+  "start": 3197.2,
+  "end": 3200.72,
+  "text": "So the sphere is like the field in the category"
+ },
+ {
+  "start": 3200.72,
+  "end": 3202.14,
+  "text": "and the ground field."
+ },
+ {
+  "start": 3202.14,
+  "end": 3206.75,
+  "text": "You should have a map from sphere into x tensor dx"
+ },
+ {
+  "start": 3206.75,
+  "end": 3209.51,
+  "text": "and you also have another map from dx tensor x"
+ },
+ {
+  "start": 3209.51,
+  "end": 3211.73,
+  "text": "into the sphere."
+ },
+ {
+  "start": 3211.73,
+  "end": 3214.73,
+  "text": "Okay, so that's what the spanning whitehead duo is."
+ },
+ {
+  "start": 3214.73,
+  "end": 3219.73,
+  "text": "You require these two data and these two statement"
+ },
+ {
+  "start": 3221.55,
+  "end": 3225.03,
+  "text": "that they should be, the composites should be identity."
+ },
+ {
+  "start": 3225.03,
+  "end": 3231.72,
+  "text": "Okay, and if you consider the map E,"
+ },
+ {
+  "start": 3233.76,
+  "end": 3236.62,
+  "text": "then you induce an injection."
+ },
+ {
+  "start": 3236.62,
+  "end": 3240.84,
+  "text": "So the injection is exactly, it looks like this,"
+ },
+ {
+  "start": 3240.84,
+  "end": 3245.28,
+  "text": "but it's not in spectra, it's in the KM homology."
+ },
+ {
+  "start": 3245.28,
+  "end": 3251.18,
+  "text": "And because KM homology satisfy the coolness theorem,"
+ },
+ {
+  "start": 3252.3,
+  "end": 3255.44,
+  "text": "then you can show that this is an injection."
+ },
+ {
+  "start": 3255.44,
+  "end": 3259.09,
+  "text": "So this is an injection."
+ },
+ {
+  "start": 3259.09,
+  "end": 3262.67,
+  "text": "And so what are we going to do with this?"
+ },
+ {
+  "start": 3262.67,
+  "end": 3265.73,
+  "text": "Since it's an injection in KM homology,"
+ },
+ {
+  "start": 3265.73,
+  "end": 3269.23,
+  "text": "then we can consider a fiber."
+ },
+ {
+  "start": 3269.23,
+  "end": 3271.77,
+  "text": "We are going to call it F."
+ },
+ {
+  "start": 3271.77,
+  "end": 3277.37,
+  "text": "So F is the fiber of E."
+ },
+ {
+  "start": 3277.37,
+  "end": 3278.57,
+  "text": "And why is it useful?"
+ },
+ {
+  "start": 3278.57,
+  "end": 3282.69,
+  "text": "Because this map is trivial."
+ },
+ {
+  "start": 3282.69,
+  "end": 3288.91,
+  "text": "We have a map from F to the sphere."
+ },
+ {
+  "start": 3288.91,
+  "end": 3293.47,
+  "text": "In K-M homology, it's trivial for M greater than N."
+ },
+ {
+  "start": 3293.47,
+  "end": 3301.45,
+  "text": "Because here, we assume that X is of type N."
+ },
+ {
+  "start": 3301.45,
+  "end": 3305.95,
+  "text": "So here, this is trivial for m greater than n."
+ },
+ {
+  "start": 3305.95,
+  "end": 3308.13,
+  "text": "And we consider the composite."
+ },
+ {
+  "start": 3308.13,
+  "end": 3310.13,
+  "text": "So here, f is the same."
+ },
+ {
+  "start": 3310.13,
+  "end": 3316.08,
+  "text": "f here is still the same, but we composite f with the math"
+ },
+ {
+  "start": 3316.08,
+  "end": 3320.22,
+  "text": "to the spaniel white hat of y."
+ },
+ {
+  "start": 3320.22,
+  "end": 3325.49,
+  "text": "And then we consider the g star."
+ },
+ {
+  "start": 3325.49,
+  "end": 3328.45,
+  "text": "It is trivial for both m greater than n"
+ },
+ {
+  "start": 3328.45,
+  "end": 3332.04,
+  "text": "and also for m smaller than n."
+ },
+ {
+  "start": 3332.04,
+  "end": 3340.04,
+  "text": "and that's because y has type greater than n. Therefore, we know that the KM homology"
+ },
+ {
+  "start": 3340.04,
+  "end": 3351.86,
+  "text": "for small m is also trivial. And so what are we trying to do here? We are constructing a map."
+ },
+ {
+  "start": 3351.86,
+  "end": 3361.16,
+  "text": "we are constructing a map from F to Y, sorry, we are considering a map"
+ },
+ {
+  "start": 3361.16,
+  "end": 3370.56,
+  "text": "from F to Y tensor dy, which is trivial, it's not homotopic"
+ },
+ {
+  "start": 3371.2,
+  "end": 3384.51,
+  "text": "because it's not homotopic in EM homology. So this is trivial"
+ },
+ {
+  "start": 3387.38,
+  "end": 3399.94,
+  "text": "in KM homology for all M. And remember that we just proved the neopotent theorem that"
+ },
+ {
+  "start": 3399.94,
+  "end": 3413.31,
+  "text": "the Km for all m, they detect the neoprotons. So there exists a power of this map. So this is G"
+ },
+ {
+  "start": 3414.03,
+  "end": 3423.71,
+  "text": "tensor K. We need to pick a K big enough so that G to K is trivial. So this is now homotopic."
+ },
+ {
+  "start": 3424.35,
+  "end": 3435.5,
+  "text": "and we compose that with the multiplication y tensor dy then we get so the span y tensor with"
+ },
+ {
+  "start": 3435.5,
+  "end": 3441.58,
+  "text": "the spanning white head itself is kind of a ring spectrum so you can you can you can multiply"
+ },
+ {
+  "start": 3442.54,
+  "end": 3453.87,
+  "text": "with itself so in the end you are going to get y tensor dy because this thing can can multiply with"
+ },
+ {
+  "start": 3453.87,
+  "end": 3465.01,
+  "text": "itself. So you can get this map. Okay, so this map is actually, it has, you can unravel it,"
+ },
+ {
+  "start": 3465.01,
+  "end": 3474.21,
+  "text": "it has, it corresponds to this composition. It's a f tensor, f to k tensor with, smashed with y,"
+ },
+ {
+  "start": 3474.21,
+  "end": 3482.96,
+  "text": "and you can keep, keep composing f, in the end you get y. So these two data are the same,"
+ },
+ {
+  "start": 3482.96,
+  "end": 3493.58,
+  "text": "because I let me maybe let me write down f tensor k and you tensor with y and then you can consider"
+ },
+ {
+  "start": 3493.58,
+  "end": 3503.63,
+  "text": "f tensor k minus one tensor f tensor y and and then here you you replace this with f"
+ },
+ {
+  "start": 3507.18,
+  "end": 3514.88,
+  "text": "with y tensor d y tensor y because because of this f can be mapped to y tensor d"
+ },
+ {
+  "start": 3515.6,
+  "end": 3525.44,
+  "text": "dy and then you map y tensor dy to the sphere and therefore the whole thing maps to y."
+ },
+ {
+  "start": 3525.44,
+  "end": 3533.2,
+  "text": "So now you have one less f here so that's why it's k here but it's k minus one here so"
+ },
+ {
+  "start": 3533.2,
+  "end": 3543.73,
+  "text": "you can use that to get the whole composite. Okay so before and remember that this is not homotopic"
+ },
+ {
+  "start": 3543.73,
+  "end": 3553.25,
+  "text": "this is non-homotopic. The whole thing is also non-homotopic. And so what's the deal about this?"
+ },
+ {
+  "start": 3554.78,
+  "end": 3561.98,
+  "text": "That you can see, since this is non-homotopic, then y is a retract of the cofiber. So you can"
+ },
+ {
+  "start": 3561.98,
+  "end": 3574.74,
+  "text": "see that the cofiber of this map, that's y over f to k tends to y. Then remember that the thick"
+ },
+ {
+  "start": 3574.74,
+  "end": 3582.42,
+  "text": "subcategory is closed under taking the retract. Therefore, it suffices to show that this cofiber"
+ },
+ {
+  "start": 3582.42,
+  "end": 3589.94,
+  "text": "is in the thick subcategory. And since it's closed under the formation of cofiber in fiber,"
+ },
+ {
+  "start": 3590.5,
+  "end": 3598.5,
+  "text": "you only have to consider the subsequent quotient here. Each time you have f to a tensor with y over"
+ },
+ {
+  "start": 3598.5,
+  "end": 3607.7,
+  "text": "F to A plus one tensor with Y and these all are in the sixth subcategory T because"
+ },
+ {
+  "start": 3608.5,
+  "end": 3621.68,
+  "text": "we remember that the Y is defined by sorry because the F is defined by the cofiber"
+ },
+ {
+  "start": 3621.68,
+  "end": 3633.41,
+  "text": "by sp over f, and therefore this quotient is the same as the following,"
+ },
+ {
+  "start": 3634.53,
+  "end": 3642.37,
+  "text": "and it is a tensor, you can decompose it, it's the tensor with x, and remember that the sixth"
+ },
+ {
+  "start": 3642.37,
+  "end": 3649.66,
+  "text": "subcategory is like an ideal, we already know x is in sixth subcategory, therefore"
+ },
+ {
+  "start": 3649.66,
+  "end": 3655.66,
+  "text": "this piece is also in the sixth subcategory so i think uh i think maybe some people is already"
+ },
+ {
+  "start": 3655.66,
+  "end": 3665.58,
+  "text": "confused uh by the proof but let me give you a not a lot maybe not not a very close analog here that"
+ },
+ {
+  "start": 3665.58,
+  "end": 3679.65,
+  "text": "uh remember that uh in the in the for example in the polynomial algebra uh g are joined with x we"
+ },
+ {
+  "start": 3679.65,
+  "end": 3683.91,
+  "text": "We know that one over X is not invertible,"
+ },
+ {
+  "start": 3683.91,
+  "end": 3689.26,
+  "text": "but we know that if someone told you that X is neoprotent,"
+ },
+ {
+  "start": 3690.08,
+  "end": 3695.4,
+  "text": "for example, if X M plus one is trivial, is neoprotent,"
+ },
+ {
+  "start": 3696.08,
+  "end": 3700.08,
+  "text": "then you'll be able to do this construction"
+ },
+ {
+  "start": 3702.5,
+  "end": 3707.5,
+  "text": "of the inverse of one minus X because X is neoprotent."
+ },
+ {
+  "start": 3707.5,
+  "end": 3715.24,
+  "text": "is near potent. I mean this is like actually 1 minus x n plus 1 over 1 minus x and you know"
+ },
+ {
+  "start": 3715.24,
+  "end": 3723.32,
+  "text": "that this is trivial then the numerator is the same with 1. So that's a little bit analogous"
+ },
+ {
+  "start": 3723.32,
+  "end": 3729.08,
+  "text": "to the construction here. So you have y, so you can compare y to 1 here. Now you know that"
+ },
+ {
+  "start": 3730.27,
+  "end": 3737.15,
+  "text": "something is near potent. The math from this into y is near potent. So you can replace y"
+ },
+ {
+  "start": 3737.15,
+  "end": 3740.18,
+  "text": "by with this."
+ },
+ {
+  "start": 3740.18,
+  "end": 3744.12,
+  "text": "I mean, actually not, yeah, you can replace that with this"
+ },
+ {
+  "start": 3744.12,
+  "end": 3747.64,
+  "text": "because why is the reach high of this?"
+ },
+ {
+  "start": 3747.64,
+  "end": 3748.92,
+  "text": "So you can replace this."
+ },
+ {
+  "start": 3748.92,
+  "end": 3750.94,
+  "text": "So we are kind of playing the,"
+ },
+ {
+  "start": 3750.94,
+  "end": 3753.86,
+  "text": "we are able to play this trick"
+ },
+ {
+  "start": 3753.86,
+  "end": 3756.26,
+  "text": "just because of the neopotent theorem."
+ },
+ {
+  "start": 3756.26,
+  "end": 3758.62,
+  "text": "We know that something is neopotent."
+ },
+ {
+  "start": 3759.82,
+  "end": 3763.4,
+  "text": "So you can, and after you replace that with this,"
+ },
+ {
+  "start": 3763.4,
+  "end": 3768.4,
+  "text": "And then you consider the sequence of the quotients here."
+ },
+ {
+  "start": 3769.06,
+  "end": 3774.06,
+  "text": "Each one of them belongs to T because of the X here"
+ },
+ {
+  "start": 3776.06,
+  "end": 3777.64,
+  "text": "by our definition of F."
+ },
+ {
+  "start": 3778.76,
+  "end": 3780.88,
+  "text": "So this looks like a magic,"
+ },
+ {
+  "start": 3780.88,
+  "end": 3783.38,
+  "text": "but we are able to do this magic"
+ },
+ {
+  "start": 3783.38,
+  "end": 3788.02,
+  "text": "just because of the help of the Neoproton's theorem."
+ },
+ {
+  "start": 3788.02,
+  "end": 3791.04,
+  "text": "So that's everything about today's talk."
+ },
+ {
+  "start": 3791.04,
+  "end": 3795.24,
+  "text": "we approved the CXRV-Cardiogram."
+ },
+ {
+  "start": 3795.24,
+  "end": 3797.62,
+  "text": "If you are interested in more detail of the proofs"
+ },
+ {
+  "start": 3797.62,
+  "end": 3802.71,
+  "text": "of some details I skipped,"
+ },
+ {
+  "start": 3802.71,
+  "end": 3806.03,
+  "text": "you can read the Lurie's lecture notes."
+ },
+ {
+  "start": 3806.03,
+  "end": 3811.03,
+  "text": "And actually I also used something from previous notes"
+ },
+ {
+  "start": 3812.29,
+  "end": 3817.03,
+  "text": "including the lecture 23, I think."
+ },
+ {
+  "start": 3817.03,
+  "end": 3820.82,
+  "text": "So yeah, it's great notes."
+ },
+ {
+  "start": 3820.82,
+  "end": 3823.52,
+  "text": "And so if you are confused at some point,"
+ },
+ {
+  "start": 3823.52,
+  "end": 3829.74,
+  "text": "you might ask the question now, or you can read the notes."
+ },
+ {
+  "start": 3829.74,
+  "end": 3832.74,
+  "text": "OK, so that's the end."
+ },
+ {
+  "start": 3832.74,
+  "end": 3837.0,
+  "text": "Thank you all for listening to this talk."
+ },
+ {
+  "start": 3837.0,
+  "end": 3838.46,
+  "text": "Sorry, I'm a bit over time."
+ }
+]

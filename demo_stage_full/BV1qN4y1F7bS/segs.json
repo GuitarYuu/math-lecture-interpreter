@@ -1,0 +1,1760 @@
+[
+ {
+  "start": 0.0,
+  "end": 9.52,
+  "text": "Wei-nan Lin from Peking University, and he will tell us about thick subcategories and Balmer spectrum.",
+  "nsp": 0.01
+ },
+ {
+  "start": 9.52,
+  "end": 15.63,
+  "text": "Hi, everyone. Make sure that you can hear me OK.",
+  "nsp": 0.01
+ },
+ {
+  "start": 15.63,
+  "end": 21.46,
+  "text": "Hi, welcome back and thanks, Yunze, for the introduction.",
+  "nsp": 0.01
+ },
+ {
+  "start": 21.46,
+  "end": 28.4,
+  "text": "So today I'll be talking about thick subcategories in Balmer spectrum.",
+  "nsp": 0.01
+ },
+ {
+  "start": 28.4,
+  "end": 37.11,
+  "text": "They are about something in chromatic theory called type n",
+  "nsp": 0.0
+ },
+ {
+  "start": 37.11,
+  "end": 38.43,
+  "text": "theory.",
+  "nsp": 0.0
+ },
+ {
+  "start": 38.43,
+  "end": 44.32,
+  "text": "So what's type n theory?",
+  "nsp": 0.0
+ },
+ {
+  "start": 44.32,
+  "end": 48.08,
+  "text": "Recall that for each n, we have Meravis k-theory,",
+  "nsp": 0.0
+ },
+ {
+  "start": 48.08,
+  "end": 53.96,
+  "text": "kn, with homotopy groups isomorphic to something",
+  "nsp": 0.0
+ },
+ {
+  "start": 53.96,
+  "end": 61.13,
+  "text": "looks like Lorentz polynomial.",
+  "nsp": 0.0
+ },
+ {
+  "start": 61.13,
+  "end": 65.98,
+  "text": "that has, that can have, and that's invertible.",
+  "nsp": 0.0
+ },
+ {
+  "start": 65.98,
+  "end": 69.94,
+  "text": "And so this looks like a bot element, but in degree n.",
+  "nsp": 0.0
+ },
+ {
+  "start": 69.94,
+  "end": 72.2,
+  "text": "So it's n periodic.",
+  "nsp": 0.0
+ },
+ {
+  "start": 72.2,
+  "end": 74.8,
+  "text": "It has height, exactly n,",
+  "nsp": 0.0
+ },
+ {
+  "start": 76.8,
+  "end": 79.04,
+  "text": "p-typical formal group law.",
+  "nsp": 0.0
+ },
+ {
+  "start": 79.04,
+  "end": 83.46,
+  "text": "And yesterday, Zhi Peng talked about this.",
+  "nsp": 0.0
+ },
+ {
+  "start": 83.46,
+  "end": 87.7,
+  "text": "And he also mentioned how to construct",
+  "nsp": 0.0
+ },
+ {
+  "start": 87.7,
+  "end": 92.7,
+  "text": "the Merava case theory from the MU,",
+  "nsp": 0.0
+ },
+ {
+  "start": 93.4,
+  "end": 97.89,
+  "text": "the complex cobordism spectrum.",
+  "nsp": 0.0
+ },
+ {
+  "start": 97.89,
+  "end": 102.89,
+  "text": "And here's a lemma, let X be a finite P-local spectrum.",
+  "nsp": 0.0
+ },
+ {
+  "start": 103.45,
+  "end": 108.25,
+  "text": "Then the KN homology of X is trivial implies",
+  "nsp": 0.0
+ },
+ {
+  "start": 108.25,
+  "end": 113.25,
+  "text": "that the KN minus one homology of X is zero.",
+  "nsp": 0.0
+ },
+ {
+  "start": 113.25,
+  "end": 127.44,
+  "text": "uh so then we can ask what's the minimal n such that it's not zero and that's the definition of",
+  "nsp": 0.03
+ },
+ {
+  "start": 127.44,
+  "end": 138.76,
+  "text": "the of the type n spectrum so we say that a p local finite spectrum x uh sorry i think i might",
+  "nsp": 0.03
+ },
+ {
+  "start": 138.76,
+  "end": 143.75,
+  "text": "I may need to, I mean, tell you what PLocal is.",
+  "nsp": 0.0
+ },
+ {
+  "start": 143.75,
+  "end": 146.17,
+  "text": "I don't think someone has covered it.",
+  "nsp": 0.0
+ },
+ {
+  "start": 146.17,
+  "end": 150.75,
+  "text": "So basically it's a localization on spectrum,",
+  "nsp": 0.0
+ },
+ {
+  "start": 150.75,
+  "end": 155.36,
+  "text": "like, so in Algebra, we have PLocal rings.",
+  "nsp": 0.0
+ },
+ {
+  "start": 155.36,
+  "end": 159.18,
+  "text": "If you do localization, it's like a prime ideals.",
+  "nsp": 0.0
+ },
+ {
+  "start": 159.18,
+  "end": 164.18,
+  "text": "But on spectrum, it's all in the spaces,",
+  "nsp": 0.0
+ },
+ {
+  "start": 164.18,
+  "end": 167.36,
+  "text": "you can do similar construction.",
+  "nsp": 0.0
+ },
+ {
+  "start": 167.36,
+  "end": 172.36,
+  "text": "So for example, if you have the sphere spectrum,",
+  "nsp": 0.0
+ },
+ {
+  "start": 173.04,
+  "end": 174.8,
+  "text": "the p-localization,",
+  "nsp": 0.0
+ },
+ {
+  "start": 174.8,
+  "end": 177.76,
+  "text": "the effect of the p-localization in the algebra",
+  "nsp": 0.0
+ },
+ {
+  "start": 177.76,
+  "end": 179.56,
+  "text": "is that if you take the homology",
+  "nsp": 0.0
+ },
+ {
+  "start": 179.56,
+  "end": 182.24,
+  "text": "of a p-local sphere spectrum,",
+  "nsp": 0.0
+ },
+ {
+  "start": 182.24,
+  "end": 186.84,
+  "text": "you get the p-local integers, and that's it.",
+  "nsp": 0.0
+ },
+ {
+  "start": 186.84,
+  "end": 190.62,
+  "text": "And for more in-depth definition,",
+  "nsp": 0.0
+ },
+ {
+  "start": 190.62,
+  "end": 195.91,
+  "text": "you can Google it,",
+  "nsp": 0.0
+ },
+ {
+  "start": 195.91,
+  "end": 202.03,
+  "text": "it or there are some references. There will be references in the end of this",
+  "nsp": 0.01
+ },
+ {
+  "start": 202.03,
+  "end": 210.51,
+  "text": "talk. Okay so we say that a p-local finite spectrum X has type n if the",
+  "nsp": 0.01
+ },
+ {
+  "start": 210.51,
+  "end": 218.36,
+  "text": "Kn homology of X is not trivial but the Kn homology of X are all trivial for",
+  "nsp": 0.01
+ },
+ {
+  "start": 218.36,
+  "end": 225.75,
+  "text": "m less than n. For example, if x has type zero, remember that the k zero,",
+  "nsp": 0.0
+ },
+ {
+  "start": 226.66,
+  "end": 236.18,
+  "text": "I don't remember if Zhiheng mentioned it, so the K theory when n is",
+  "nsp": 0.0
+ },
+ {
+  "start": 236.18,
+  "end": 248.6,
+  "text": "zero is exactly the Eilenberg-McLean spectrum of rational numbers. So if x has type zero, the",
+  "nsp": 0.0
+ },
+ {
+  "start": 248.84,
+  "end": 254.6,
+  "text": "the k0 homology of x is exactly the rational homology of x.",
+  "nsp": 0.0
+ },
+ {
+  "start": 255.16,
+  "end": 262.04,
+  "text": "So x has type 0 if the rational homology is non-trivial or equivalently if the integral",
+  "nsp": 0.0
+ },
+ {
+  "start": 262.04,
+  "end": 273.51,
+  "text": "homology is not a torsion group. I mean it has some rank, non-trivial rank. So",
+  "nsp": 0.0
+ },
+ {
+  "start": 273.51,
+  "end": 284.21,
+  "text": "So let x be a finite p-local spectrum, then the homology with coefficient fp is trivial",
+  "nsp": 0.0
+ },
+ {
+  "start": 284.21,
+  "end": 287.31,
+  "text": "if and only if x is trivial.",
+  "nsp": 0.0
+ },
+ {
+  "start": 287.31,
+  "end": 294.79,
+  "text": "So that is an effect of the p-localization, it means that we only focus on the kind of",
+  "nsp": 0.0
+ },
+ {
+  "start": 294.79,
+  "end": 303.11,
+  "text": "the p-torsion part in the algebra in some sense, and therefore if you take the homology",
+  "nsp": 0.0
+ },
+ {
+  "start": 303.11,
+  "end": 309.67,
+  "text": "coefficient p and you see nothing then it means that if it is already it's already p local then",
+  "nsp": 0.01
+ },
+ {
+  "start": 309.67,
+  "end": 319.18,
+  "text": "it means that it's it's just trivial and uh and moreover that the homology advantages for all",
+  "nsp": 0.01
+ },
+ {
+  "start": 320.06,
+  "end": 327.99,
+  "text": "most all values of k i mean if it's a finite p local spectrum uh it means you can compare this",
+  "nsp": 0.01
+ },
+ {
+  "start": 327.99,
+  "end": 336.79,
+  "text": "to finite CW spectrum. You know that if you have a finite CW spectrum, then the homology vanishes.",
+  "nsp": 0.04
+ },
+ {
+  "start": 337.59,
+  "end": 345.43,
+  "text": "When the degree is sufficiently large, we have a kind of a dimension theorem. And in the world",
+  "nsp": 0.04
+ },
+ {
+  "start": 345.43,
+  "end": 353.67,
+  "text": "of spectra, we have a similar thing. A finite spectrum means a finite CW spectrum. It's like",
+  "nsp": 0.04
+ },
+ {
+  "start": 353.67,
+  "end": 361.67,
+  "text": "spectra with finite many cells, and then of course the homology vanishes for almost all values of k.",
+  "nsp": 0.02
+ },
+ {
+  "start": 362.68,
+  "end": 369.08,
+  "text": "And then for sufficiently large n, the Atiyah-Hirsch-Baruch spectra sequence for the",
+  "nsp": 0.02
+ },
+ {
+  "start": 369.72,
+  "end": 379.0,
+  "text": "k-n homology degenerates for degree reason, I mean kind of horizontally, and if n is very large,",
+  "nsp": 0.02
+ },
+ {
+  "start": 379.0,
+  "end": 386.76,
+  "text": "then for degree reason there is no non-trivial differential. And then it's easy to compute this",
+  "nsp": 0.01
+ },
+ {
+  "start": 386.76,
+  "end": 395.64,
+  "text": "that when n is big, it must be the homology of x joined with vn to positive negative one.",
+  "nsp": 0.01
+ },
+ {
+  "start": 396.39,
+  "end": 401.51,
+  "text": "And it follows that if x is non-trivial, I mean a non-trivial p-local spectrum,",
+  "nsp": 0.01
+ },
+ {
+  "start": 402.15,
+  "end": 410.07,
+  "text": "then Knx is not trivial because this is not trivial. Therefore, I mean the",
+  "nsp": 0.01
+ },
+ {
+  "start": 411.27,
+  "end": 420.68,
+  "text": "polynomial ring is not trivial. And so it means that if x is not trivial, then you can find some",
+  "nsp": 0.01
+ },
+ {
+  "start": 420.68,
+  "end": 431.24,
+  "text": "big N such that the Knx is not zero. And therefore, every non-trivial x has type N for some",
+  "nsp": 0.01
+ },
+ {
+  "start": 431.24,
+  "end": 440.62,
+  "text": "unique n. That unique n is exactly the minimal n such that this is not zero. And by convention,",
+  "nsp": 0.0
+ },
+ {
+  "start": 441.74,
+  "end": 452.46,
+  "text": "we say that the zero spectrum has type infinity. Okay, so that's the definition of type n",
+  "nsp": 0.0
+ },
+ {
+  "start": 453.34,
+  "end": 464.71,
+  "text": "p-local finite spectrum. So if we consider finite p-local spectrum",
+  "nsp": 0.0
+ },
+ {
+  "start": 465.27,
+  "end": 472.54,
+  "text": "of type greater than or equal to n, then we can find several formal properties of this",
+  "nsp": 0.01
+ },
+ {
+  "start": 472.54,
+  "end": 481.9,
+  "text": "collection. And then we make the following definition that let T be a full subcategory",
+  "nsp": 0.01
+ },
+ {
+  "start": 481.9,
+  "end": 492.04,
+  "text": "of finite p-local spectra. We say that T is thick if it contains zero. And secondly, it is closed",
+  "nsp": 0.01
+ },
+ {
+  "start": 492.04,
+  "end": 499.72,
+  "text": "under the formation of fibers and cofibers. It means that if you have a map between two spaces,",
+  "nsp": 0.01
+ },
+ {
+  "start": 502.44,
+  "end": 509.32,
+  "text": "between two objects that's in the subcategory, then the fibers or the cofibers are",
+  "nsp": 0.01
+ },
+ {
+  "start": 513.88,
+  "end": 521.88,
+  "text": "in this category too. And that's why it means by closed under the formation of fibers and cofibers.",
+  "nsp": 0.01
+ },
+ {
+  "start": 522.52,
+  "end": 530.92,
+  "text": "And lastly, every retract of a spectrum belonging to T also belongs to T. So I mean",
+  "nsp": 0.0
+ },
+ {
+  "start": 532.52,
+  "end": 539.29,
+  "text": "this means that it's closed under taking a retract. Okay.",
+  "nsp": 0.0
+ },
+ {
+  "start": 543.61,
+  "end": 552.33,
+  "text": "So that's just a property for a full subcategory. If it satisfies these three",
+  "nsp": 0.0
+ },
+ {
+  "start": 552.33,
+  "end": 562.57,
+  "text": "properties, then we say that it's thick. So let T be a thick subcategory of finite p-local spectrum.",
+  "nsp": 0.03
+ },
+ {
+  "start": 564.87,
+  "end": 576.63,
+  "text": "If x is in T and y is any finite p-local spectrum, then the tensor product should also be in T.",
+  "nsp": 0.03
+ },
+ {
+  "start": 576.63,
+  "end": 590.55,
+  "text": "y. So indeed the collection of p-local finite spectra y for which x tensor with y is in t",
+  "nsp": 0.08
+ },
+ {
+  "start": 591.19,
+  "end": 603.37,
+  "text": "is itself thick. So I mean all y such that x tensor y is in t also forms a full subcategory",
+  "nsp": 0.08
+ },
+ {
+  "start": 603.37,
+  "end": 613.13,
+  "text": "which is thick. Since, I mean, it's not trivial, but if you think about it, it is not hard. So",
+  "nsp": 0.01
+ },
+ {
+  "start": 613.13,
+  "end": 620.84,
+  "text": "since it contains the p-local sphere, we know that the sphere is like the unit, if you smash,",
+  "nsp": 0.01
+ },
+ {
+  "start": 621.48,
+  "end": 626.92,
+  "text": "or I mean here we call it tensor here, if you take the smash product of the",
+  "nsp": 0.01
+ },
+ {
+  "start": 627.88,
+  "end": 634.92,
+  "text": "a spectrum with the sphere, then what you get is the spectrum itself. So it's like a unit.",
+  "nsp": 0.02
+ },
+ {
+  "start": 634.92,
+  "end": 646.52,
+  "text": "So if you tensor x with the sphere, then you get x. So of course x is in t. So the",
+  "nsp": 0.02
+ },
+ {
+  "start": 646.52,
+  "end": 655.1,
+  "text": "sphere is in the sixth category we mentioned here and it contains all finite p-local spectrum.",
+  "nsp": 0.02
+ },
+ {
+  "start": 656.18,
+  "end": 661.62,
+  "text": "Why? If a thick category contains the sphere, then it contains all finite p-local",
+  "nsp": 0.02
+ },
+ {
+  "start": 661.62,
+  "end": 667.78,
+  "text": "spectrum because every finite p-local spectrum admits a finite cell decomposition.",
+  "nsp": 0.02
+ },
+ {
+  "start": 668.42,
+  "end": 676.78,
+  "text": "So let me break this down. So we know that the thick category contains zero",
+  "nsp": 0.02
+ },
+ {
+  "start": 677.66,
+  "end": 686.17,
+  "text": "and it is closed under the formation of fibers and cofibers. And remember that you can form",
+  "nsp": 0.02
+ },
+ {
+  "start": 686.89,
+  "end": 694.01,
+  "text": "a cofiber of the zero of x into into the trivial spectrum then what you get is",
+  "nsp": 0.04
+ },
+ {
+  "start": 696.31,
+  "end": 703.43,
+  "text": "so you can you can kind of form suspensions and if you if you think about the CW",
+  "nsp": 0.04
+ },
+ {
+  "start": 704.23,
+  "end": 711.59,
+  "text": "spectra then you can slowly build up the CW spectra by taking cofibers so in the end you can",
+  "nsp": 0.04
+ },
+ {
+  "start": 711.59,
+  "end": 723.11,
+  "text": "you can construct all the finite p-local spectra and this is actually copied from Lurie's notes",
+  "nsp": 0.0
+ },
+ {
+  "start": 724.47,
+  "end": 731.05,
+  "text": "but I have a kind of more straightforward interpretation of the proof that",
+  "nsp": 0.0
+ },
+ {
+  "start": 732.78,
+  "end": 741.98,
+  "text": "the reason that if x is in t, x tensor y is also in t is because y is the finite spectrum",
+  "nsp": 0.0
+ },
+ {
+  "start": 741.98,
+  "end": 751.56,
+  "text": "and therefore you can slowly build up extensor Y by taking fibers kind of inductively",
+  "nsp": 0.01
+ },
+ {
+  "start": 754.86,
+  "end": 764.78,
+  "text": "according to the gluing map of Y. Because you can decompose Y by kind of skeletons, you can",
+  "nsp": 0.01
+ },
+ {
+  "start": 764.78,
+  "end": 775.5,
+  "text": "can add one cell at each time, and then you slowly build up X tends to Y. So, I mean,",
+  "nsp": 0.02
+ },
+ {
+  "start": 775.5,
+  "end": 789.06,
+  "text": "that's exactly the same idea here. Okay. And now, we have now defined the SIG subcategory,",
+  "nsp": 0.02
+ },
+ {
+  "start": 789.06,
+  "end": 797.57,
+  "text": "and then we want to give some examples. We see that the category C greater than or equal",
+  "nsp": 0.02
+ },
+ {
+  "start": 797.57,
+  "end": 805.41,
+  "text": "to n, which is the collection of finite p-local spectra which have type greater than or equal to",
+  "nsp": 0.04
+ },
+ {
+  "start": 805.41,
+  "end": 814.51,
+  "text": "n. We have defined this in the beginning about p-local spectra which have type n. Here we are",
+  "nsp": 0.04
+ },
+ {
+  "start": 814.51,
+  "end": 821.95,
+  "text": "considering all p-local spectra, I mean all finite p-local spectra which have type greater than or",
+  "nsp": 0.04
+ },
+ {
+  "start": 821.95,
+  "end": 831.09,
+  "text": "equal to n. Sorry, I want to, sorry, someone has already answered the question in the chat.",
+  "nsp": 0.01
+ },
+ {
+  "start": 831.87,
+  "end": 839.63,
+  "text": "Okay, so here we consider all finite p-local spectra with type greater than or equal to n.",
+  "nsp": 0.01
+ },
+ {
+  "start": 841.06,
+  "end": 853.15,
+  "text": "Then, I'm sorry, here is an equivalent description that x is in c greater than or equal to n even",
+  "nsp": 0.01
+ },
+ {
+  "start": 853.15,
+  "end": 862.26,
+  "text": "only if the KM homology of X are all trivial for M less than N. So using the long exact sequence",
+  "nsp": 0.0
+ },
+ {
+  "start": 862.26,
+  "end": 870.78,
+  "text": "in KM homology, we see that if we are given a cofiber sequence, X prime into X into X double",
+  "nsp": 0.0
+ },
+ {
+  "start": 870.78,
+  "end": 877.82,
+  "text": "prime, then if any two of them have type greater than or equal to N, then so does the third.",
+  "nsp": 0.0
+ },
+ {
+  "start": 878.38,
+  "end": 883.1,
+  "text": "this is easy if you if you consider long exact sequence.",
+  "nsp": 0.02
+ },
+ {
+  "start": 884.19,
+  "end": 890.99,
+  "text": "Moreover, it is clear that any retract of a spectrum of type greater than or equal to n is",
+  "nsp": 0.02
+ },
+ {
+  "start": 890.99,
+  "end": 900.78,
+  "text": "also of type greater than or equal to n. So I mean just by the fact it's a retract so that it's in",
+  "nsp": 0.02
+ },
+ {
+  "start": 900.78,
+  "end": 910.46,
+  "text": "homology is embedding. Therefore, if originally it's trivial, then the homology of the retract",
+  "nsp": 0.0
+ },
+ {
+  "start": 910.46,
+  "end": 921.12,
+  "text": "must be trivial too. Okay, so this means that it is thick. Remember that it obviously contains",
+  "nsp": 0.0
+ },
+ {
+  "start": 921.12,
+  "end": 930.08,
+  "text": "the trivial spectrum, the zero spectrum, and we just showed that c greater than or equal to n",
+  "nsp": 0.0
+ },
+ {
+  "start": 930.08,
+  "end": 938.38,
+  "text": "is closed under the retract and the fibers and cofibers. In the category of spectrum,",
+  "nsp": 0.01
+ },
+ {
+  "start": 938.94,
+  "end": 945.34,
+  "text": "cofiber sequence and fiber sequence are exactly the same thing. I mean, if this is a co- if x",
+  "nsp": 0.01
+ },
+ {
+  "start": 945.34,
+  "end": 954.82,
+  "text": "double prime is the cofiber, then x prime is the fiber of this map. I mean, okay, just in case you",
+  "nsp": 0.01
+ },
+ {
+  "start": 954.82,
+  "end": 966.78,
+  "text": "don't know that. Okay, so we just show that this category C greater than or equal to n is thick",
+  "nsp": 0.0
+ },
+ {
+  "start": 966.78,
+  "end": 973.79,
+  "text": "in the category of finite p-local spectrum. And then you may ask the question, are these,",
+  "nsp": 0.0
+ },
+ {
+  "start": 974.83,
+  "end": 984.35,
+  "text": "are there other examples of thick subcategories? And the answer is no. These are all the",
+  "nsp": 0.0
+ },
+ {
+  "start": 985.31,
+  "end": 992.94,
+  "text": "thick subcategories you can see in the category of finite p-local spectra.",
+  "nsp": 0.01
+ },
+ {
+  "start": 993.95,
+  "end": 1006.64,
+  "text": "So it's something called the thick subcategory theorem. So let t be a thick subcategory of",
+  "nsp": 0.01
+ },
+ {
+  "start": 1006.64,
+  "end": 1016.35,
+  "text": "finite p-local spectra, then t must be one of these. That's exactly what I just said.",
+  "nsp": 0.01
+ },
+ {
+  "start": 1016.35,
+  "end": 1036.17,
+  "text": "it. So today I'm not going to give the proof, but I will give it tomorrow. Okay, no question.",
+  "nsp": 0.01
+ },
+ {
+  "start": 1036.17,
+  "end": 1046.55,
+  "text": "So next, I'm going to talk about the Balmer spectrum. So if we put all the six subcategories,",
+  "nsp": 0.01
+ },
+ {
+  "start": 1046.55,
+  "end": 1055.92,
+  "text": "greater than or equal to n together. In the definition, you can see the",
+  "nsp": 0.01
+ },
+ {
+  "start": 1057.52,
+  "end": 1065.6,
+  "text": "prime p here, but it depends on the prime. So for each prime p, we can define a c greater than or",
+  "nsp": 0.01
+ },
+ {
+  "start": 1065.6,
+  "end": 1073.83,
+  "text": "equal to n. And so if you put all of them together for all n greater than or equal to 1 or all p",
+  "nsp": 0.01
+ },
+ {
+  "start": 1073.83,
+  "end": 1082.4,
+  "text": "together, then you can, we can get something called the Balmer spectrum. So more precisely,",
+  "nsp": 0.01
+ },
+ {
+  "start": 1085.16,
+  "end": 1095.75,
+  "text": "we consider, we are going to do something very similar to things in commutative algebra.",
+  "nsp": 0.01
+ },
+ {
+  "start": 1095.75,
+  "end": 1102.45,
+  "text": "So here we consider a category T, it's like a symmetric monoidal category,",
+  "nsp": 0.01
+ },
+ {
+  "start": 1102.45,
+  "end": 1109.25,
+  "text": "with the tensor product. I mean it's a category where you can take tensor product of two objects,",
+  "nsp": 0.0
+ },
+ {
+  "start": 1109.25,
+  "end": 1118.05,
+  "text": "then you can get a third object. And here you have a unit object that behaves like the unit in the",
+  "nsp": 0.0
+ },
+ {
+  "start": 1118.05,
+  "end": 1124.85,
+  "text": "ring. If you take the tensor product of the one object with another object, then it's going to",
+  "nsp": 0.0
+ },
+ {
+  "start": 1124.85,
+  "end": 1133.81,
+  "text": "isomorphic to that object and we have some coherence diagram about the properties of",
+  "nsp": 0.01
+ },
+ {
+  "start": 1133.81,
+  "end": 1144.05,
+  "text": "the tensor product like associativity, negativity, etc. And here we need something stronger. We need",
+  "nsp": 0.01
+ },
+ {
+  "start": 1144.05,
+  "end": 1155.62,
+  "text": "t to be a tensor triangulated category. I don't define it in this slide, but",
+  "nsp": 0.01
+ },
+ {
+  "start": 1157.09,
+  "end": 1163.33,
+  "text": "you can find the precise definition in the reference. So actually in the reference of",
+  "nsp": 0.01
+ },
+ {
+  "start": 1163.33,
+  "end": 1169.33,
+  "text": "the reference, the first reference I will give will directly use this. So you have to find",
+  "nsp": 0.01
+ },
+ {
+  "start": 1169.33,
+  "end": 1177.89,
+  "text": "in the reference it gives for this. But let me explain the kind of the idea that Hannah just",
+  "nsp": 0.01
+ },
+ {
+  "start": 1177.89,
+  "end": 1186.96,
+  "text": "talked about the triangulated category. So you can kind of think of the structure given by the",
+  "nsp": 0.01
+ },
+ {
+  "start": 1186.96,
+  "end": 1199.2,
+  "text": "triangulated category in terms of addition. So you can think of T as a ring and then the triangulated",
+  "nsp": 0.01
+ },
+ {
+  "start": 1199.2,
+  "end": 1207.52,
+  "text": "category structure gives the additive structure of T. And then the tensor product here is kind",
+  "nsp": 0.0
+ },
+ {
+  "start": 1207.52,
+  "end": 1218.24,
+  "text": "of the multiplication and the tensor triangulated category is like these two operations have to be",
+  "nsp": 0.0
+ },
+ {
+  "start": 1218.24,
+  "end": 1225.68,
+  "text": "well behaved and you may you may compare this to like in the commutative algebra we need",
+  "nsp": 0.0
+ },
+ {
+  "start": 1225.68,
+  "end": 1232.88,
+  "text": "the multiplication in the addition to satisfy for example the distribution law and here you",
+  "nsp": 0.01
+ },
+ {
+  "start": 1232.88,
+  "end": 1247.94,
+  "text": "you expect something similar okay there's a question in the chat uh the two out of three",
+  "nsp": 0.01
+ },
+ {
+  "start": 1247.94,
+  "end": 1265.24,
+  "text": "might not hold i think i'll i'll leave it to the end of uh of this talk i'll answer the question",
+  "nsp": 0.01
+ },
+ {
+  "start": 1265.24,
+  "end": 1281.22,
+  "text": "later. Okay and so I'm just talking about the that I'm comparing this category to a",
+  "nsp": 0.02
+ },
+ {
+  "start": 1282.53,
+  "end": 1288.85,
+  "text": "commutative ring and the tensor is the like the multiplication the triangulated categories",
+  "nsp": 0.02
+ },
+ {
+  "start": 1290.12,
+  "end": 1297.32,
+  "text": "condition is like the addition and then you can in commutative rings in commutative algebra we can",
+  "nsp": 0.02
+ },
+ {
+  "start": 1297.32,
+  "end": 1305.32,
+  "text": "we can define a spectrum, the spec. Now it is called the Balmer spectrum of this category.",
+  "nsp": 0.01
+ },
+ {
+  "start": 1306.84,
+  "end": 1314.52,
+  "text": "So I should warn you that, I mean to avoid confusion, I should warn you that the spectrum",
+  "nsp": 0.01
+ },
+ {
+  "start": 1314.52,
+  "end": 1321.56,
+  "text": "here is different from the word spectrum in the stable homotopy category. We keep talking about",
+  "nsp": 0.01
+ },
+ {
+  "start": 1321.56,
+  "end": 1326.76,
+  "text": "spectrum, spectrum, but here this spectrum means something different. It's the spectrum in the",
+  "nsp": 0.01
+ },
+ {
+  "start": 1327.32,
+  "end": 1335.8,
+  "text": "in the algebraic geometry, it's the spectrum of prime ideals. So here, the Balmer spectrum,",
+  "nsp": 0.01
+ },
+ {
+  "start": 1337.0,
+  "end": 1347.16,
+  "text": "actually I prefer the notation spec, but I mean, when I look at the SPC, I'm more think of",
+  "nsp": 0.01
+ },
+ {
+  "start": 1349.11,
+  "end": 1355.67,
+  "text": "the space, the category of space, but yeah, anyway, so it is denoted by SPCT,",
+  "nsp": 0.01
+ },
+ {
+  "start": 1355.67,
+  "end": 1363.91,
+  "text": "it's the Balmer spectrum. That's a space whose points are the prime thick tensor ideals.",
+  "nsp": 0.01
+ },
+ {
+  "start": 1364.8,
+  "end": 1371.44,
+  "text": "So that's something different from the traditional commutative algebra. You need",
+  "nsp": 0.01
+ },
+ {
+  "start": 1373.59,
+  "end": 1383.49,
+  "text": "ideals to be thick. So here is the definition, the proper thick tensor ideals.",
+  "nsp": 0.01
+ },
+ {
+  "start": 1383.49,
+  "end": 1393.12,
+  "text": "I mean here I'm defining what's prime here. It's actually very similar to a commutative algebra.",
+  "nsp": 0.02
+ },
+ {
+  "start": 1393.84,
+  "end": 1402.0,
+  "text": "So the the thick ideals are prime if it satisfies the property that if two elements,",
+  "nsp": 0.02
+ },
+ {
+  "start": 1402.0,
+  "end": 1411.12,
+  "text": "if the tensor product of two objects is in the ideal, then either one of them should",
+  "nsp": 0.02
+ },
+ {
+  "start": 1411.76,
+  "end": 1419.68,
+  "text": "should be in the ideal. So you can try to think of the ideal is like a collection of objects,",
+  "nsp": 0.02
+ },
+ {
+  "start": 1420.64,
+  "end": 1428.9,
+  "text": "but since the category is essentially small, which means it's equivalent to a small category where",
+  "nsp": 0.02
+ },
+ {
+  "start": 1428.9,
+  "end": 1436.42,
+  "text": "all objects form a set. So I mean the ideals are like sets of objects, so it's very kind of",
+  "nsp": 0.02
+ },
+ {
+  "start": 1436.42,
+  "end": 1447.41,
+  "text": "of analogous to the community algebra. So that's the parametric ideals. And we can do similar",
+  "nsp": 0.02
+ },
+ {
+  "start": 1447.41,
+  "end": 1455.73,
+  "text": "things, taking the spec of something that looks like a community algebra, but it's actually a",
+  "nsp": 0.02
+ },
+ {
+  "start": 1456.37,
+  "end": 1465.12,
+  "text": "category. Okay, so a basis of the open subsects of the spec. So remember that the spec is a space,",
+  "nsp": 0.02
+ },
+ {
+  "start": 1465.12,
+  "end": 1472.08,
+  "text": "So we have to talk about the kind of the Zaritsky topology, and the topology here is given by the",
+  "nsp": 0.0
+ },
+ {
+  "start": 1472.08,
+  "end": 1480.0,
+  "text": "complement of the subset of the form. So this is also analogous to the communicative algebra.",
+  "nsp": 0.0
+ },
+ {
+  "start": 1480.0,
+  "end": 1488.48,
+  "text": "Okay, there are two. Okay, someone answer the question. Okay, in the chat.",
+  "nsp": 0.0
+ },
+ {
+  "start": 1488.48,
+  "end": 1501.83,
+  "text": "So consider the category of finite spectra denoted by this. This is the category of",
+  "nsp": 0.01
+ },
+ {
+  "start": 1501.83,
+  "end": 1514.23,
+  "text": "finite spectra. So by the six subcategory theorem that I stated here, these are all the six",
+  "nsp": 0.01
+ },
+ {
+  "start": 1514.23,
+  "end": 1524.39,
+  "text": "subcategories. So by that theorem, we can show that the Balmer spectrum of the category of",
+  "nsp": 0.0
+ },
+ {
+  "start": 1525.11,
+  "end": 1535.56,
+  "text": "finite spectra consists of these points that you can see the c greater than or equal to n",
+  "nsp": 0.0
+ },
+ {
+  "start": 1535.56,
+  "end": 1543.01,
+  "text": "for all n greater than 1 and all t, all prime t. And the topology is given",
+  "nsp": 0.0
+ },
+ {
+  "start": 1544.45,
+  "end": 1551.91,
+  "text": "here, the Zariski topology. Okay so I mean this is kind of interesting that you can",
+  "nsp": 0.0
+ },
+ {
+  "start": 1551.91,
+  "end": 1559.08,
+  "text": "you can do kind of algebraic something similar to algebraic geometry here that you can see",
+  "nsp": 0.0
+ },
+ {
+  "start": 1559.08,
+  "end": 1572.18,
+  "text": "it put all them together and form a topological space. Okay, so what about other categories?",
+  "nsp": 0.0
+ },
+ {
+  "start": 1573.96,
+  "end": 1583.09,
+  "text": "I mean, other than the classical category of spectra and the finite spectra,",
+  "nsp": 0.0
+ },
+ {
+  "start": 1584.76,
+  "end": 1589.16,
+  "text": "it'll be interesting to consider the Balmer spectrum of the category",
+  "nsp": 0.0
+ },
+ {
+  "start": 1590.53,
+  "end": 1599.89,
+  "text": "HPG of compact genuine G-spectrum. This is something defined in the book of",
+  "nsp": 0.05
+ },
+ {
+  "start": 1599.89,
+  "end": 1609.49,
+  "text": "Louis May Steinberg. You can find the reference in the end.",
+  "nsp": 0.05
+ },
+ {
+  "start": 1611.09,
+  "end": 1619.24,
+  "text": "Actually, the title of this book is called the Equivariant Stable Homotopy Theory.",
+  "nsp": 0.05
+ },
+ {
+  "start": 1619.24,
+  "end": 1628.08,
+  "text": "So basically, I'll give you a rough idea about what this is. So some people may know",
+  "nsp": 0.01
+ },
+ {
+  "start": 1628.08,
+  "end": 1635.52,
+  "text": "these G-spaces. Basically, you consider a finite group G which acts on spaces,",
+  "nsp": 0.01
+ },
+ {
+  "start": 1635.52,
+  "end": 1643.92,
+  "text": "and you can see the kind of the category of all those. For spectra, genuine G-spectra,",
+  "nsp": 0.01
+ },
+ {
+  "start": 1645.41,
+  "end": 1654.53,
+  "text": "it's like a spectra with a g-action, but actually more than that. Remember that if you have a",
+  "nsp": 0.05
+ },
+ {
+  "start": 1654.53,
+  "end": 1665.51,
+  "text": "spectra, then you can give a cohomology theory out of that. And if you have a naive g-spectra, then",
+  "nsp": 0.05
+ },
+ {
+  "start": 1666.39,
+  "end": 1674.61,
+  "text": "you can think of that. Then it also gives a cohomology theory. But for genuine g-spectra,",
+  "nsp": 0.05
+ },
+ {
+  "start": 1675.17,
+  "end": 1685.01,
+  "text": "for ordinary cohomology theory, usually we have H0, H1, H2, which is indexed in integers.",
+  "nsp": 0.01
+ },
+ {
+  "start": 1685.01,
+  "end": 1690.61,
+  "text": "For every integer, we have an Hn. And for genuine Z-spectrum, you can have an",
+  "nsp": 0.01
+ },
+ {
+  "start": 1691.65,
+  "end": 1700.29,
+  "text": "R-Z graded cohomology theory, which means that for the H1, H2, H3 correspond to the trivial",
+  "nsp": 0.01
+ },
+ {
+  "start": 1700.29,
+  "end": 1712.29,
+  "text": "representations of the group G. And the ROG graded cohomology means that for every G representation,",
+  "nsp": 0.01
+ },
+ {
+  "start": 1712.29,
+  "end": 1719.89,
+  "text": "you have a cohomology HV. I mean, actually you have a homology and cohomology, H lower V,",
+  "nsp": 0.01
+ },
+ {
+  "start": 1719.89,
+  "end": 1728.93,
+  "text": "H upper V, and so it's kind of complicated. And that's what genuine G-spectrum gives us.",
+  "nsp": 0.01
+ },
+ {
+  "start": 1728.93,
+  "end": 1736.12,
+  "text": "it's it's a very rich uh they are very rich structure on on all those uh",
+  "nsp": 0.01
+ },
+ {
+  "start": 1737.2,
+  "end": 1746.0,
+  "text": "cohomology uh cohomology and homology groups and uh okay so if for people who are interested in",
+  "nsp": 0.01
+ },
+ {
+  "start": 1746.0,
+  "end": 1756.0,
+  "text": "in this you can uh you can go to our website and uh in we have summer school in 2000 in year 2019",
+  "nsp": 0.01
+ },
+ {
+  "start": 1756.0,
+  "end": 1764.96,
+  "text": "and uh you can find a lot of no no so so some of the summer school in that year we talked about",
+  "nsp": 0.02
+ },
+ {
+  "start": 1764.96,
+  "end": 1772.88,
+  "text": "equivariant homotopy theory and you can find a lot of things a lot of notes and and i guess they'll",
+  "nsp": 0.02
+ },
+ {
+  "start": 1773.84,
+  "end": 1779.2,
+  "text": "i don't remember if there are video recordings and and we and we were talking about the",
+  "nsp": 0.02
+ },
+ {
+  "start": 1779.2,
+  "end": 1785.6,
+  "text": "equivariant spectrum. You can kind of think that it's a spectrum with considering the",
+  "nsp": 0.01
+ },
+ {
+  "start": 1787.12,
+  "end": 1796.02,
+  "text": "G action. Okay, so this is a very interesting category. So you may ask what's the Balmer",
+  "nsp": 0.01
+ },
+ {
+  "start": 1796.02,
+  "end": 1809.51,
+  "text": "spectrum of that. So for each subgroup H of G, we have an exact symmetric monoidal",
+  "nsp": 0.01
+ },
+ {
+  "start": 1810.76,
+  "end": 1817.8,
+  "text": "fixed point factor. So I should warn you that in the category of G-spectrum,",
+  "nsp": 0.01
+ },
+ {
+  "start": 1819.12,
+  "end": 1826.8,
+  "text": "I mean in genuine G-spectrum, there are many different fixed point factors.",
+  "nsp": 0.01
+ },
+ {
+  "start": 1826.8,
+  "end": 1838.34,
+  "text": "So in classical category of spaces, we only have, actually there we also have several",
+  "nsp": 0.0
+ },
+ {
+  "start": 1839.06,
+  "end": 1846.42,
+  "text": "homotopy fixed point factors, but in spectra, in G-spectra, we have even more. We have a geometric",
+  "nsp": 0.0
+ },
+ {
+  "start": 1846.42,
+  "end": 1852.18,
+  "text": "fixed point factor, we have a homotopy fixed point factor, we also have categorical fixed",
+  "nsp": 0.0
+ },
+ {
+  "start": 1852.18,
+  "end": 1859.06,
+  "text": "point function, there are several of them, and each one of them is well behaved in kind of in",
+  "nsp": 0.03
+ },
+ {
+  "start": 1859.06,
+  "end": 1866.74,
+  "text": "different sense. Okay, so here we are considering something called the geometric fixed point",
+  "nsp": 0.03
+ },
+ {
+  "start": 1866.74,
+  "end": 1877.62,
+  "text": "function. Here it is great because it induces a continuous map of, sorry there's a typo here,",
+  "nsp": 0.03
+ },
+ {
+  "start": 1877.62,
+  "end": 1886.61,
+  "text": "a map of Balmer's spectrum, so it's kind of pulled back, it maps the",
+  "nsp": 0.01
+ },
+ {
+  "start": 1887.49,
+  "end": 1897.52,
+  "text": "the spec of this to the spec, the spectrum of that. Okay, and you might expect",
+  "nsp": 0.01
+ },
+ {
+  "start": 1897.52,
+  "end": 1906.16,
+  "text": "this to be something bigger, right? It's a genuine G-spectrum, and therefore the spectrum",
+  "nsp": 0.01
+ },
+ {
+  "start": 1907.11,
+  "end": 1913.35,
+  "text": "might be bigger, and so studying this might not be enough to study that.",
+  "nsp": 0.03
+ },
+ {
+  "start": 1914.07,
+  "end": 1920.37,
+  "text": "But keep in mind that for every subgroup, we have such a map. So you may ask,",
+  "nsp": 0.03
+ },
+ {
+  "start": 1921.12,
+  "end": 1929.52,
+  "text": "what if we consider all of these maps for all subgroups, for all subgroups of G?",
+  "nsp": 0.03
+ },
+ {
+  "start": 1930.66,
+  "end": 1942.07,
+  "text": "and Farmer and Sanders show that all these maps are jointly subjective, so it means that",
+  "nsp": 0.04
+ },
+ {
+  "start": 1944.31,
+  "end": 1950.39,
+  "text": "it means that you can consider all of them and then you consider all the images,",
+  "nsp": 0.04
+ },
+ {
+  "start": 1952.42,
+  "end": 1959.22,
+  "text": "you consider the union of all the images, then they are subjective, they cover the whole thing,",
+  "nsp": 0.04
+ },
+ {
+  "start": 1959.22,
+  "end": 1968.74,
+  "text": "And that's great, right? That kind of shows you what a set is. But one of the problems is that",
+  "nsp": 0.02
+ },
+ {
+  "start": 1968.74,
+  "end": 1976.63,
+  "text": "you have to kind of identify different images as the, I mean, you have to identify identical",
+  "nsp": 0.02
+ },
+ {
+  "start": 1977.27,
+  "end": 1988.71,
+  "text": "images. So here is what Barmer and Sanders show. They show that P and Q are matched to the same",
+  "nsp": 0.02
+ },
+ {
+  "start": 1988.71,
+  "end": 1998.77,
+  "text": "thing if and only if those two subgroups are conjugate. And then the two ideals have to be,",
+  "nsp": 0.03
+ },
+ {
+  "start": 1998.77,
+  "end": 2006.93,
+  "text": "you have to start from the same thing to hit the same target. And that's just one of the",
+  "nsp": 0.03
+ },
+ {
+  "start": 2006.93,
+  "end": 2012.13,
+  "text": "conditions. You also have to make sure that those two different groups are conjugate.",
+  "nsp": 0.03
+ },
+ {
+  "start": 2014.15,
+  "end": 2024.26,
+  "text": "Okay, so this identifies the image as a set because we know that all these maps are jointly",
+  "nsp": 0.01
+ },
+ {
+  "start": 2024.26,
+  "end": 2033.04,
+  "text": "subjected. But this is not enough. The spectrum is a topological space, it's not just a set.",
+  "nsp": 0.01
+ },
+ {
+  "start": 2033.6,
+  "end": 2042.8,
+  "text": "So to identify the topology on this Balmer spectrum, one needs to further identify",
+  "nsp": 0.01
+ },
+ {
+  "start": 2042.8,
+  "end": 2053.36,
+  "text": "all the inclusions between these prime ideals. So here we have a lot of things for each subgroup H",
+  "nsp": 0.0
+ },
+ {
+  "start": 2055.17,
+  "end": 2061.24,
+  "text": "and for each N and P. I mean basically you can say that for each prime ideals here,",
+  "nsp": 0.0
+ },
+ {
+  "start": 2063.41,
+  "end": 2073.11,
+  "text": "you consider all of them and you may ask which ideal is bigger, so what's the inclusions between",
+  "nsp": 0.0
+ },
+ {
+  "start": 2073.11,
+  "end": 2080.07,
+  "text": "them. And this is kind of complicated in the end, in the beginning, that the farmers in Sanders,",
+  "nsp": 0.07
+ },
+ {
+  "start": 2080.87,
+  "end": 2091.64,
+  "text": "they have conjectures about those, but they didn't prove that, they didn't prove that.",
+  "nsp": 0.07
+ },
+ {
+  "start": 2091.64,
+  "end": 2099.48,
+  "text": "And actually the original statement is, the original conjecture is actually not quite",
+  "nsp": 0.07
+ },
+ {
+  "start": 2099.48,
+  "end": 2108.6,
+  "text": "precise or correct enough. But later, there are six authors, sorry that I cannot, I don't know",
+  "nsp": 0.17
+ },
+ {
+  "start": 2108.6,
+  "end": 2116.44,
+  "text": "how to pronounce all those names. You can find those names in the reference. The six people",
+  "nsp": 0.17
+ },
+ {
+  "start": 2119.59,
+  "end": 2126.07,
+  "text": "they figure out the inclusion relation between them in a, I think, a beautiful form.",
+  "nsp": 0.17
+ },
+ {
+  "start": 2126.07,
+  "end": 2136.92,
+  "text": "that so when G is an abelian group and we consider two subgroups of G and",
+  "nsp": 0.02
+ },
+ {
+  "start": 2136.92,
+  "end": 2147.39,
+  "text": "consider a prime p and and n greater or equal to n then the the minimal i such",
+  "nsp": 0.02
+ },
+ {
+  "start": 2147.39,
+  "end": 2165.36,
+  "text": "that P is included in P is this i. So they figure out when this ideal is contained",
+  "nsp": 0.01
+ },
+ {
+  "start": 2165.36,
+  "end": 2175.12,
+  "text": "in that ideal. And this minimal i depends on the rank of the quotient of these two subgroups.",
+  "nsp": 0.01
+ },
+ {
+  "start": 2175.12,
+  "end": 2180.14,
+  "text": "and the rank here is defined by the P,",
+  "nsp": 0.0
+ },
+ {
+  "start": 2180.14,
+  "end": 2183.5,
+  "text": "I mean, the P rank here is defined by the dimension",
+  "nsp": 0.0
+ },
+ {
+  "start": 2183.5,
+  "end": 2186.06,
+  "text": "of the P torsion in A.",
+  "nsp": 0.0
+ },
+ {
+  "start": 2187.81,
+  "end": 2192.97,
+  "text": "For example, if the two rank of this abelian group is three,",
+  "nsp": 0.0
+ },
+ {
+  "start": 2193.73,
+  "end": 2198.73,
+  "text": "so because it has three semantics of G over a power of two,",
+  "nsp": 0.0
+ },
+ {
+  "start": 2200.31,
+  "end": 2205.34,
+  "text": "and therefore the rank is three, the two rank is three.",
+  "nsp": 0.0
+ },
+ {
+  "start": 2206.43,
+  "end": 2225.52,
+  "text": "okay so uh so i think i went it's sliced so i went a bit a little bit uh fast so here uh i i",
+  "nsp": 0.0
+ },
+ {
+  "start": 2225.52,
+  "end": 2234.76,
+  "text": "i give uh all the reference uh you you you may need in uh for this talk uh uh you have lurie's",
+  "nsp": 0.0
+ },
+ {
+  "start": 2234.76,
+  "end": 2242.52,
+  "text": "uh lecture notes covering the the six subcategories and the the theory of six",
+  "nsp": 0.0
+ },
+ {
+  "start": 2242.52,
+  "end": 2252.7,
+  "text": "subcategories or I would say the type N theory is closely related to something called",
+  "nsp": 0.01
+ },
+ {
+  "start": 2254.06,
+  "end": 2262.7,
+  "text": "VN self-maps or periodic self-maps and you can find a lot of those things in Ravenel's",
+  "nsp": 0.01
+ },
+ {
+  "start": 2262.7,
+  "end": 2271.72,
+  "text": "orange book. It's about chromatic chromatography theory and in the end you can read this",
+  "nsp": 0.01
+ },
+ {
+  "start": 2271.72,
+  "end": 2280.36,
+  "text": "This paper of six authors, I just mentioned, they also named the file by six authors.",
+  "nsp": 0.03
+ },
+ {
+  "start": 2280.36,
+  "end": 2287.48,
+  "text": "And the summer school link here, it's our summer school in 2019.",
+  "nsp": 0.03
+ },
+ {
+  "start": 2287.48,
+  "end": 2291.39,
+  "text": "And we talked about the Epivariant Homotopy Theory.",
+  "nsp": 0.03
+ },
+ {
+  "start": 2291.39,
+  "end": 2303.61,
+  "text": "So yeah, I think that's all of my talk.",
+  "nsp": 0.03
+ },
+ {
+  "start": 2303.61,
+  "end": 2312.5,
+  "text": "I think so. Let's first thank Winan for his great talk. Are",
+  "nsp": 0.03
+ },
+ {
+  "start": 2312.5,
+  "end": 2316.62,
+  "text": "there any? So yeah, you you have something to say?",
+  "nsp": 0.03
+ },
+ {
+  "start": 2319.96,
+  "end": 2329.84,
+  "text": "Yeah, I think I can make some complimentary. Okay. So, so",
+  "nsp": 0.03
+ },
+ {
+  "start": 2329.84,
+  "end": 2333.8,
+  "text": "there, I want to say something about like the self map. I",
+  "nsp": 0.03
+ },
+ {
+  "start": 2333.8,
+  "end": 2338.8,
+  "text": "think that's, that's kind of the motivation of, of all these",
+  "nsp": 0.03
+ },
+ {
+  "start": 2338.8,
+  "end": 2344.88,
+  "text": "things. For people who haven't seen those material, they might be confused about why,",
+  "nsp": 0.02
+ },
+ {
+  "start": 2344.88,
+  "end": 2353.89,
+  "text": "for example, why we care about all this type of thing. So there are something called like a",
+  "nsp": 0.02
+ },
+ {
+  "start": 2353.89,
+  "end": 2360.21,
+  "text": "periodic self-map, which is if you have a spectrum and you consider",
+  "nsp": 0.02
+ },
+ {
+  "start": 2361.24,
+  "end": 2367.64,
+  "text": "a self-map, which means that you have a map from a suspension of the spectrum into itself,",
+  "nsp": 0.02
+ },
+ {
+  "start": 2368.36,
+  "end": 2376.69,
+  "text": "and then you can kind of uh you can kind of take powers of that map and if if it's in if it's not",
+  "nsp": 0.01
+ },
+ {
+  "start": 2376.69,
+  "end": 2385.17,
+  "text": "homotopic in the end it's called neoprotent uh but if it's not trivial for all powers it's called",
+  "nsp": 0.01
+ },
+ {
+  "start": 2385.17,
+  "end": 2395.96,
+  "text": "periodic and then you'll be it look those periodic mapping it's a very interesting uh things in in",
+  "nsp": 0.01
+ },
+ {
+  "start": 2395.96,
+  "end": 2405.8,
+  "text": "chromatic theory and then the spectrum kn is a very good thing to detect all those uh periodic",
+  "nsp": 0.01
+ },
+ {
+  "start": 2405.8,
+  "end": 2414.1,
+  "text": "maps and uh in the and there's a very in and there's a very interesting uh sorry there's a very",
+  "nsp": 0.01
+ },
+ {
+  "start": 2416.69,
+  "end": 2424.77,
+  "text": "interesting question you can ask about the the type in spectrum you you can ask are there",
+  "nsp": 0.01
+ },
+ {
+  "start": 2424.77,
+  "end": 2445.21,
+  "text": "a spectrum of type n for every n. So actually, I should include this in my slides. I haven't",
+  "nsp": 0.03
+ },
+ {
+  "start": 2445.21,
+  "end": 2453.44,
+  "text": "told you that there is an example of spectrum of type n for every n, because this is just",
+  "nsp": 0.03
+ },
+ {
+  "start": 2453.44,
+  "end": 2462.0,
+  "text": "definition doesn't pair you that and the answer is yes and it's very but it's very difficult",
+  "nsp": 0.03
+ },
+ {
+  "start": 2462.64,
+  "end": 2471.97,
+  "text": "and complicated to to give a to give a spectrum of type n for a for every n and you can construct",
+  "nsp": 0.03
+ },
+ {
+  "start": 2471.97,
+  "end": 2480.61,
+  "text": "them kind of inductively if you have a spectrum of type n then to get a spectrum of type n plus one",
+  "nsp": 0.03
+ },
+ {
+  "start": 2480.61,
+  "end": 2493.31,
+  "text": "you have to construct kind of a self-map from x, from a suspension of x into x. And",
+  "nsp": 0.0
+ },
+ {
+  "start": 2495.84,
+  "end": 2503.68,
+  "text": "by the help of K-N homology, if you know enough about the K-N homology of x and what happens",
+  "nsp": 0.0
+ },
+ {
+  "start": 2503.68,
+  "end": 2513.92,
+  "text": "uh and and in the induced map between the k-n homology uh by the by the self map and then",
+  "nsp": 0.01
+ },
+ {
+  "start": 2513.92,
+  "end": 2524.16,
+  "text": "if that map satisfies uh some condition um from the k-n homology into the homology then",
+  "nsp": 0.01
+ },
+ {
+  "start": 2524.16,
+  "end": 2532.14,
+  "text": "then you can take the cofiber of that then you can get something of type n plus one so",
+  "nsp": 0.01
+ },
+ {
+  "start": 2532.14,
+  "end": 2562.14,
+  "text": "So, so that's the story. I mean, that's, that's why all these matters. Yes. Yes. Since I didn't expect I have extra time, but I actually, actually, I should like put them for those into the slides. I think they are kind of important and interesting. Are there any questions?",
+  "nsp": 0.02
+ }
+]

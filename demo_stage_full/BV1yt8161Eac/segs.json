@@ -1,0 +1,2696 @@
+[
+ {
+  "start": 0.0,
+  "end": 23.9,
+  "text": "So, so I want to take it by the anniversary of this talk on the universal property of higher algebraic papers and BGP, I mean, Mildred, Gatling, and Chabalata, and this is a marvelous paper.",
+  "nsp": 0.07
+ },
+ {
+  "start": 23.9,
+  "end": 30.96,
+  "text": "So, before that, we have learned what are those excisive",
+  "nsp": 0.23
+ },
+ {
+  "start": 30.96,
+  "end": 34.56,
+  "text": "functions that are defined on some simple algorithmic spaces.",
+  "nsp": 0.23
+ },
+ {
+  "start": 35.28,
+  "end": 40.24,
+  "text": "And now I want to share with you an idea that there is somehow",
+  "nsp": 0.23
+ },
+ {
+  "start": 40.24,
+  "end": 44.76,
+  "text": "some categorified analog of stable homogeny theory at the",
+  "nsp": 0.23
+ },
+ {
+  "start": 44.76,
+  "end": 47.2,
+  "text": "level of infinity categories.",
+  "nsp": 0.23
+ },
+ {
+  "start": 48.1,
+  "end": 53.22,
+  "text": "I don't mean that they're interested in a class of",
+  "nsp": 0.23
+ },
+ {
+  "start": 53.22,
+  "end": 59.16,
+  "text": "function as defined from that, which is a category of all the",
+  "nsp": 0.1
+ },
+ {
+  "start": 59.16,
+  "end": 62.46,
+  "text": "small state of infinity galleries, and landing,",
+  "nsp": 0.1
+ },
+ {
+  "start": 66.25,
+  "end": 71.96,
+  "text": "infinity category, which is suitably complete, say, we can",
+  "nsp": 0.1
+ },
+ {
+  "start": 74.19,
+  "end": 80.94,
+  "text": "further develop, for example, and very good in such a class of",
+  "nsp": 0.1
+ },
+ {
+  "start": 80.94,
+  "end": 88.58,
+  "text": "compass that sends some class of so-called U-Vac sequences in this category to find the",
+  "nsp": 0.1
+ },
+ {
+  "start": 88.58,
+  "end": 95.6,
+  "text": "frequency of U-Vac. So by this way, we view it as a categorical analog of excisor compass.",
+  "nsp": 0.1
+ },
+ {
+  "start": 96.95,
+  "end": 104.02,
+  "text": "So let us begin with some quick and compact category for preliminaries. We are interested",
+  "nsp": 0.1
+ },
+ {
+  "start": 104.02,
+  "end": 111.77,
+  "text": "in this category, Tata-infinity U-Vac. And there is a subcategory, and there is a full",
+  "nsp": 0.1
+ },
+ {
+  "start": 111.77,
+  "end": 120.58,
+  "text": "case for inclusion, here is cat-infinity of search. This is the category of small and",
+  "nsp": 0.17
+ },
+ {
+  "start": 120.58,
+  "end": 126.44,
+  "text": "unimportant complete search-opinion categories. This inclusion, in fact, has a letter joint,",
+  "nsp": 0.17
+ },
+ {
+  "start": 127.26,
+  "end": 134.44,
+  "text": "which is the unimportant completion, and I think we denotify it as natural. And in fact,",
+  "nsp": 0.17
+ },
+ {
+  "start": 134.5,
+  "end": 141.61,
+  "text": "this unimportant completion also has a letter joint. Sometimes it is called the minimalization",
+  "nsp": 0.17
+ },
+ {
+  "start": 141.61,
+  "end": 145.57,
+  "text": "counter, and I will explain it later. The key point is that",
+  "nsp": 0.1
+ },
+ {
+  "start": 146.53,
+  "end": 150.8,
+  "text": "you can prove that cap-infinity-perf is equivalent",
+  "nsp": 0.1
+ },
+ {
+  "start": 150.8,
+  "end": 156.67,
+  "text": "to Soarekhan localization of cap-infinity-perf, and the",
+  "nsp": 0.1
+ },
+ {
+  "start": 156.67,
+  "end": 168.82,
+  "text": "simple Morita equivalences or Karody equivalences. So what is",
+  "nsp": 0.1
+ },
+ {
+  "start": 168.82,
+  "end": 174.45,
+  "text": "a Karody equivalence? That refers to an exact counter",
+  "nsp": 0.1
+ },
+ {
+  "start": 174.45,
+  "end": 179.09,
+  "text": "between two stable infinity categories, such that it will",
+  "nsp": 0.1
+ },
+ {
+  "start": 179.09,
+  "end": 184.76,
+  "text": "to induce an equivalence after .",
+  "nsp": 0.01
+ },
+ {
+  "start": 184.76,
+  "end": 189.76,
+  "text": "And there's, I want to call a .",
+  "nsp": 0.01
+ },
+ {
+  "start": 196.81,
+  "end": 201.96,
+  "text": "Let's see the stable infinity category.",
+  "nsp": 0.01
+ },
+ {
+  "start": 201.96,
+  "end": 205.4,
+  "text": "Then there is a one-to-one correspondence.",
+  "nsp": 0.01
+ },
+ {
+  "start": 205.4,
+  "end": 207.98,
+  "text": "Wait, there's a left-hand side.",
+  "nsp": 0.01
+ },
+ {
+  "start": 207.98,
+  "end": 216.56,
+  "text": "The set of rule and repeat and depth and stable.",
+  "nsp": 0.01
+ },
+ {
+  "start": 224.85,
+  "end": 228.75,
+  "text": "And on the right-hand side, it's a subgroup.",
+  "nsp": 0.01
+ },
+ {
+  "start": 230.95,
+  "end": 238.72,
+  "text": "or the growth of the group changes that obviously. So let me explain the medium these two times.",
+  "nsp": 0.16
+ },
+ {
+  "start": 238.72,
+  "end": 243.76,
+  "text": "So you know what are closed-level subcategories, right? Then by complete, I want to mean that",
+  "nsp": 0.16
+ },
+ {
+  "start": 243.76,
+  "end": 248.8,
+  "text": "this subcategory is closed under equivalences of objects in the ambient category,",
+  "nsp": 0.16
+ },
+ {
+  "start": 250.9,
+  "end": 255.54,
+  "text": "so that this correspondence is meaningful. And then by dense, I want to mean that",
+  "nsp": 0.16
+ },
+ {
+  "start": 255.54,
+  "end": 265.32,
+  "text": "the inclusion subcategory should be a catalog of equivalents. That is, it can use an equivalents",
+  "nsp": 0.3
+ },
+ {
+  "start": 265.32,
+  "end": 276.57,
+  "text": "after an unimportant completion factor. Yeah, I think it should be a set. Or maybe you can",
+  "nsp": 0.3
+ },
+ {
+  "start": 276.57,
+  "end": 287.07,
+  "text": "use the property type of . But I think it is a set. Maybe you use the subcategory.",
+  "nsp": 0.3
+ },
+ {
+  "start": 287.07,
+  "end": 304.09,
+  "text": "Okay, here, like, hey, that is generated by object C, subject to the relation s plus z",
+  "nsp": 0.03
+ },
+ {
+  "start": 304.09,
+  "end": 321.24,
+  "text": "equal to y, as long as there is a 400 sequence from s to y to z. And then by the minimalization",
+  "nsp": 0.03
+ },
+ {
+  "start": 321.24,
+  "end": 328.41,
+  "text": "counter. The point is that for a given perfect category or unimportant complete",
+  "nsp": 0.08
+ },
+ {
+  "start": 328.41,
+  "end": 336.33,
+  "text": "stable infinity counter C, its minimalization is a full repeat and dense stable subcategory",
+  "nsp": 0.08
+ },
+ {
+  "start": 336.33,
+  "end": 344.99,
+  "text": "that corresponds to the trivial rule. So I want to mention this because that shows that this",
+  "nsp": 0.08
+ },
+ {
+  "start": 344.99,
+  "end": 350.59,
+  "text": "unimportant completion counter preserves both limits and colons. It is called the leather",
+  "nsp": 0.08
+ },
+ {
+  "start": 350.59,
+  "end": 359.52,
+  "text": "join and then by the join. And third, I want to list two other important categories. The first",
+  "nsp": 0.02
+ },
+ {
+  "start": 359.52,
+  "end": 369.29,
+  "text": "is the ubiquitous category, cat-infinity. And we know that there is a long pool of inclusion.",
+  "nsp": 0.02
+ },
+ {
+  "start": 371.04,
+  "end": 374.24,
+  "text": "Since you know that this is the category of, let's say, infinity,",
+  "nsp": 0.02
+ },
+ {
+  "start": 374.24,
+  "end": 380.03,
+  "text": "see cat-infinity together with the exact one. And in fact, it turns out to be a by the join.",
+  "nsp": 0.02
+ },
+ {
+  "start": 380.03,
+  "end": 388.57,
+  "text": "So this junction can factor through the infinity category of enriched infinity categories that",
+  "nsp": 0.03
+ },
+ {
+  "start": 388.57,
+  "end": 391.86,
+  "text": "are enriched over xp.",
+  "nsp": 0.03
+ },
+ {
+  "start": 391.86,
+  "end": 400.11,
+  "text": "So here you can view hat infinity as hat infinity anima.",
+  "nsp": 0.03
+ },
+ {
+  "start": 400.11,
+  "end": 408.38,
+  "text": "That is to say, we have mentioned this in a Monday, that the category of infinity categories",
+  "nsp": 0.03
+ },
+ {
+  "start": 408.38,
+  "end": 413.65,
+  "text": "is equivalent to the category of infinity categories are enriched over animal, or enriched",
+  "nsp": 0.03
+ },
+ {
+  "start": 413.65,
+  "end": 421.65,
+  "text": "over homotopy types. And so, since there is an adjunction between animal and a seed, here",
+  "nsp": 0.03
+ },
+ {
+  "start": 421.65,
+  "end": 429.28,
+  "text": "is suspension plus infinity, and here is only the infinity, there is also an adjunction",
+  "nsp": 0.03
+ },
+ {
+  "start": 429.28,
+  "end": 435.93,
+  "text": "between these two categories, which is the change of enrichment adjunction. Notice that",
+  "nsp": 0.03
+ },
+ {
+  "start": 435.93,
+  "end": 440.81,
+  "text": "Here, the right join, I think, is not good.",
+  "nsp": 0.05
+ },
+ {
+  "start": 440.81,
+  "end": 446.09,
+  "text": "Now, there is also another join between these two categories.",
+  "nsp": 0.05
+ },
+ {
+  "start": 446.09,
+  "end": 451.09,
+  "text": "The right join here is a fully faithful function,",
+  "nsp": 0.05
+ },
+ {
+  "start": 451.09,
+  "end": 454.47,
+  "text": "which for a given, say, for infinity category C,",
+  "nsp": 0.05
+ },
+ {
+  "start": 454.47,
+  "end": 458.86,
+  "text": "you just give it the canonical SP enrichment,",
+  "nsp": 0.05
+ },
+ {
+  "start": 458.86,
+  "end": 461.56,
+  "text": "since you know that for any two objects inside such a category",
+  "nsp": 0.05
+ },
+ {
+  "start": 461.56,
+  "end": 468.0,
+  "text": "C, there is full section next to one.",
+  "nsp": 0.05
+ },
+ {
+  "start": 468.0,
+  "end": 475.58,
+  "text": "And so the left-hand join is a localization function, and sometimes it is called the stable",
+  "nsp": 0.0
+ },
+ {
+  "start": 475.58,
+  "end": 484.48,
+  "text": "envelope function. So that is our paradigm for these categorical structures. So I want to,",
+  "nsp": 0.0
+ },
+ {
+  "start": 485.12,
+  "end": 499.26,
+  "text": "now I want to define those exact sequences in palliative ES. So a sequence of exact",
+  "nsp": 0.0
+ },
+ {
+  "start": 499.26,
+  "end": 518.46,
+  "text": "A to B to C, here F and G in E-S, is, let's say that it is inverted, it is a",
+  "nsp": 0.07
+ },
+ {
+  "start": 518.46,
+  "end": 531.71,
+  "text": "inverted sequence if and only if it is a bifibrous sequence in that infinity in S.",
+  "nsp": 0.07
+ },
+ {
+  "start": 531.71,
+  "end": 537.07,
+  "text": "So by bifibrous, I want to mean that this is called a bifibrous sequence and a",
+  "nsp": 0.07
+ },
+ {
+  "start": 537.07,
+  "end": 543.55,
+  "text": "co-virus sequence, notice that in fact there is a zero object in cat.emdini.es, which is the",
+  "nsp": 0.04
+ },
+ {
+  "start": 544.19,
+  "end": 552.74,
+  "text": "contract node. And we shall say that it is an exact sequence, or a terribly sequence,",
+  "nsp": 0.04
+ },
+ {
+  "start": 553.87,
+  "end": 562.88,
+  "text": "if and only if it's ordered for the condition, or maybe I want, maybe I need to write here,",
+  "nsp": 0.04
+ },
+ {
+  "start": 562.88,
+  "end": 590.87,
+  "text": "to say that it is an exact sequence if an O of M and G is by-fiber in a non-remarked",
+  "nsp": 0.38
+ },
+ {
+  "start": 590.87,
+  "end": 597.97,
+  "text": "delta term. The NBN category is important here. That is because the",
+  "nsp": 0.38
+ },
+ {
+  "start": 597.97,
+  "end": 603.01,
+  "text": "eigenpolar completion preserves both limits and colibs, but the writer",
+  "nsp": 0.38
+ },
+ {
+  "start": 603.01,
+  "end": 609.67,
+  "text": "join only preserves the limits and the filter colibs. So if you want to compute",
+  "nsp": 0.38
+ },
+ {
+  "start": 609.67,
+  "end": 620.21,
+  "text": "co-limits or co-fibers in cat-perv, then you must be careful. That is different with the",
+  "nsp": 0.26
+ },
+ {
+  "start": 620.21,
+  "end": 629.41,
+  "text": "computation in cat-ex. Sorry, I want to write out a third definition here. We shall say that such a",
+  "nsp": 0.26
+ },
+ {
+  "start": 629.41,
+  "end": 653.4,
+  "text": "sequence is right split and exact. If it is exact and both n and g have divided joint, we shall",
+  "nsp": 0.26
+ },
+ {
+  "start": 653.4,
+  "end": 668.08,
+  "text": "So, in regards such a sequence as a categorifying and analog of that sequence, then here are",
+  "nsp": 0.13
+ },
+ {
+  "start": 668.08,
+  "end": 669.08,
+  "text": "some remarks.",
+  "nsp": 0.13
+ },
+ {
+  "start": 669.08,
+  "end": 682.84,
+  "text": "The first one is that in the Verdiere sequence, you can prove that G is essentially surjective.",
+  "nsp": 0.13
+ },
+ {
+  "start": 682.84,
+  "end": 691.06,
+  "text": "And in fact, G exhibits C as a direct localization, B, I think we may talk about localization",
+  "nsp": 0.13
+ },
+ {
+  "start": 691.06,
+  "end": 700.28,
+  "text": "of categories tomorrow. An interesting result is that in fact, we can compute the home spectra",
+  "nsp": 0.06
+ },
+ {
+  "start": 700.28,
+  "end": 710.04,
+  "text": "or home spaces in C as in this formula. So NavC protein X GY where F and Y belongs to",
+  "nsp": 0.06
+ },
+ {
+  "start": 710.04,
+  "end": 724.97,
+  "text": "B is equivalent to a full limit of here NavB here we put. And here is a profile of a morphism",
+  "nsp": 0.06
+ },
+ {
+  "start": 724.97,
+  "end": 736.81,
+  "text": "from F A to Y U. Here the full limit is taken with respect to this moccasin, that is, the",
+  "nsp": 0.04
+ },
+ {
+  "start": 736.81,
+  "end": 747.3,
+  "text": "data stated A and U belongs to the slice category A over Y. And this is the result of the moccasin",
+  "nsp": 0.04
+ },
+ {
+  "start": 747.3,
+  "end": 753.66,
+  "text": "lead to nickel credentials. And you can find it in the article on the subluxable cyclic",
+  "nsp": 0.04
+ },
+ {
+  "start": 753.66,
+  "end": 764.7,
+  "text": "And you can also replace this with math, with form, and the resulting formula would be a",
+  "nsp": 0.1
+ },
+ {
+  "start": 764.7,
+  "end": 767.97,
+  "text": "truth.",
+  "nsp": 0.1
+ },
+ {
+  "start": 767.97,
+  "end": 775.37,
+  "text": "Okay, here I want to leave it as an easy exercise for you to analyze this case, so please consider",
+  "nsp": 0.1
+ },
+ {
+  "start": 775.37,
+  "end": 784.72,
+  "text": "the function j that is defined on the category of the finance today, etc., and lands in the",
+  "nsp": 0.1
+ },
+ {
+  "start": 784.72,
+  "end": 797.34,
+  "text": "error category defines, which is informally described by sending an object x to the arrow",
+  "nsp": 0.04
+ },
+ {
+  "start": 797.34,
+  "end": 808.31,
+  "text": "from zero to x. And maybe you can try to compute its vertical quotient and extend j to a split",
+  "nsp": 0.04
+ },
+ {
+  "start": 808.31,
+  "end": 817.66,
+  "text": "vertical sequence. And believe me, that is a bit interesting. So now let's find the",
+  "nsp": 0.04
+ },
+ {
+  "start": 817.66,
+  "end": 826.22,
+  "text": "invariance for state-of-the-infinity categories, we say that such a concept, if you add it",
+  "nsp": 0.54
+ },
+ {
+  "start": 826.22,
+  "end": 833.76,
+  "text": "to the category of presentable state-of-the-infinity categories, we say that this concept is half-acquired",
+  "nsp": 0.54
+ },
+ {
+  "start": 833.76,
+  "end": 834.76,
+  "text": "for this.",
+  "nsp": 0.54
+ },
+ {
+  "start": 834.76,
+  "end": 855.75,
+  "text": "If and only if E deserves a throughput of 10 seconds, we say that E is non-return invariant",
+  "nsp": 0.54
+ },
+ {
+  "start": 855.75,
+  "end": 872.7,
+  "text": "If and only if E sends the inclusion into the identotonic distribution complex of C to an equivalence.",
+  "nsp": 0.14
+ },
+ {
+  "start": 872.7,
+  "end": 886.64,
+  "text": "Or in other words, in the case where E is more involved, you can factor E through after.",
+  "nsp": 0.14
+ },
+ {
+  "start": 886.64,
+  "end": 890.64,
+  "text": "Our third definition is that we say that E is earlier.",
+  "nsp": 0.14
+ },
+ {
+  "start": 890.64,
+  "end": 904.15,
+  "text": "if and only if it sends vernier sequences to further sequences in X.",
+  "nsp": 0.3
+ },
+ {
+  "start": 904.15,
+  "end": 919.18,
+  "text": "And we say that E is additive, for example, perfect sleeping.",
+  "nsp": 0.3
+ },
+ {
+  "start": 919.18,
+  "end": 931.27,
+  "text": "If and only if E can sleep exact sequences to further sequences in X,",
+  "nsp": 0.3
+ },
+ {
+  "start": 931.27,
+  "end": 937.07,
+  "text": "and at the same time, it is veritative.",
+  "nsp": 0.3
+ },
+ {
+  "start": 937.07,
+  "end": 951.9,
+  "text": "And if we say that E is localizing, then only if E sends general exact sequences,",
+  "nsp": 0.05
+ },
+ {
+  "start": 951.9,
+  "end": 965.82,
+  "text": "fiber sequences in S and at the same time E is more the inherent.",
+  "nsp": 0.05
+ },
+ {
+  "start": 965.82,
+  "end": 974.3,
+  "text": "And I want to note that our definitions here may be slightly different from the literature,",
+  "nsp": 0.05
+ },
+ {
+  "start": 974.3,
+  "end": 982.07,
+  "text": "But I think it would be more clear if you split the definitions into finer...",
+  "nsp": 0.06
+ },
+ {
+  "start": 982.07,
+  "end": 997.03,
+  "text": "Later, we will talk about some examples of localizing invariants or additive invariants.",
+  "nsp": 0.06
+ },
+ {
+  "start": 997.03,
+  "end": 1004.25,
+  "text": "And some important invariants include algebraic k-theory,",
+  "nsp": 0.06
+ },
+ {
+  "start": 1004.25,
+  "end": 1008.33,
+  "text": "homological Husserl homology, and homological cyclic homology.",
+  "nsp": 0.06
+ },
+ {
+  "start": 1008.33,
+  "end": 1016.03,
+  "text": "But now I want to first give a collection of invariants",
+  "nsp": 0.06
+ },
+ {
+  "start": 1016.03,
+  "end": 1025.71,
+  "text": "that's gathered in the literature. Our theory is about the construction of universal invariants.",
+  "nsp": 0.07
+ },
+ {
+  "start": 1027.1,
+  "end": 1039.12,
+  "text": "And okay, first there are two functors, defined on cat, exact, and its name is u,",
+  "nsp": 0.07
+ },
+ {
+  "start": 1040.06,
+  "end": 1046.86,
+  "text": "and, which is the universal additive invariant, and here is the universal locomotive invariant.",
+  "nsp": 0.07
+ },
+ {
+  "start": 1046.86,
+  "end": 1056.26,
+  "text": "And the target of these two counters are, we noted that, multi-head, which is the abbreviation",
+  "nsp": 0.08
+ },
+ {
+  "start": 1056.26,
+  "end": 1062.44,
+  "text": "for additive non-computated voltage-stored stable categories.",
+  "nsp": 0.08
+ },
+ {
+  "start": 1062.44,
+  "end": 1073.98,
+  "text": "And we noticed that this is in fact a presentable stable category that is compactly generating.",
+  "nsp": 0.08
+ },
+ {
+  "start": 1073.98,
+  "end": 1080.46,
+  "text": "And in our second case of universal localizing invariant, the target category is present",
+  "nsp": 0.04
+ },
+ {
+  "start": 1080.46,
+  "end": 1086.52,
+  "text": "or stable, but it is only all of one compactly generated.",
+  "nsp": 0.04
+ },
+ {
+  "start": 1086.52,
+  "end": 1096.76,
+  "text": "And there's a very interesting thing that at first I do not know if lot is only compactly",
+  "nsp": 0.04
+ },
+ {
+  "start": 1096.76,
+  "end": 1098.59,
+  "text": "generated or not.",
+  "nsp": 0.04
+ },
+ {
+  "start": 1098.59,
+  "end": 1105.75,
+  "text": "But yesterday, Madison and Branson had started to post an article on Archive, saying that",
+  "nsp": 0.02
+ },
+ {
+  "start": 1105.75,
+  "end": 1115.34,
+  "text": "it cannot be only a compiler in general, so I think I'm very fortunate.",
+  "nsp": 0.02
+ },
+ {
+  "start": 1115.34,
+  "end": 1126.26,
+  "text": "Now we have an equivalence of categories, which shows the universality of such a construction.",
+  "nsp": 0.02
+ },
+ {
+  "start": 1126.26,
+  "end": 1134.94,
+  "text": "That is, by pre-composing with such a counter, you obtain an equivalence between the categories.",
+  "nsp": 0.07
+ },
+ {
+  "start": 1134.94,
+  "end": 1151.73,
+  "text": "Here is the category of letter-joint counters from bot to such a category.",
+  "nsp": 0.07
+ },
+ {
+  "start": 1151.73,
+  "end": 1154.15,
+  "text": "Here is the categorical equivalence.",
+  "nsp": 0.07
+ },
+ {
+  "start": 1154.15,
+  "end": 1165.87,
+  "text": "Here is the category of only the category additive or localizing invariants with impacts",
+  "nsp": 0.07
+ },
+ {
+  "start": 1165.87,
+  "end": 1168.94,
+  "text": "to the target category X.",
+  "nsp": 0.07
+ },
+ {
+  "start": 1168.94,
+  "end": 1172.53,
+  "text": "This shows that they're indeed universal.",
+  "nsp": 0.01
+ },
+ {
+  "start": 1172.53,
+  "end": 1177.95,
+  "text": "And here is a small remark that there is a final result",
+  "nsp": 0.01
+ },
+ {
+  "start": 1177.95,
+  "end": 1180.11,
+  "text": "about the localizing case.",
+  "nsp": 0.01
+ },
+ {
+  "start": 1180.11,
+  "end": 1182.49,
+  "text": "So in the localizing case,",
+  "nsp": 0.01
+ },
+ {
+  "start": 1182.49,
+  "end": 1186.85,
+  "text": "you can change this condition to be exact",
+  "nsp": 0.01
+ },
+ {
+  "start": 1186.85,
+  "end": 1190.98,
+  "text": "and alert the one find three.",
+  "nsp": 0.01
+ },
+ {
+  "start": 1190.98,
+  "end": 1198.66,
+  "text": "And here you adjusted to alert the one find three.",
+  "nsp": 0.01
+ },
+ {
+  "start": 1198.66,
+  "end": 1201.98,
+  "text": "So that u log is indeed also",
+  "nsp": 0.01
+ },
+ {
+  "start": 1201.98,
+  "end": 1206.98,
+  "text": "and so-called out-of-the-line fun-and-free localizing invariants and the three-versus-lock",
+  "nsp": 0.19
+ },
+ {
+  "start": 1206.98,
+  "end": 1207.98,
+  "text": "functions.",
+  "nsp": 0.19
+ },
+ {
+  "start": 1208.5,
+  "end": 1219.1,
+  "text": "And our second part of this theorem tells us that, in fact, U-lock exhibits a bot-lock",
+  "nsp": 0.19
+ },
+ {
+  "start": 1219.1,
+  "end": 1237.26,
+  "text": "that, during a localization, or during a localization, can have effects.",
+  "nsp": 0.19
+ },
+ {
+  "start": 1237.26,
+  "end": 1244.98,
+  "text": "This localization is different, in fact, due to the so-called multiplicity equivalence",
+  "nsp": 0.19
+ },
+ {
+  "start": 1244.98,
+  "end": 1253.18,
+  "text": "And the function between, say, an exact function between stable categories is said to be a",
+  "nsp": 0.04
+ },
+ {
+  "start": 1253.18,
+  "end": 1260.0,
+  "text": "non-civilic equivalence, that is, it is not to separate them off, if and only if, for",
+  "nsp": 0.04
+ },
+ {
+  "start": 1260.0,
+  "end": 1274.52,
+  "text": "any, only the final query, localizing invariants, E of f is an equivalent.",
+  "nsp": 0.04
+ },
+ {
+  "start": 1274.52,
+  "end": 1280.66,
+  "text": "So that tells us that, in fact, we're not from, at ES2, what lock is, is exactly the",
+  "nsp": 0.04
+ },
+ {
+  "start": 1280.66,
+  "end": 1287.49,
+  "text": "But I don't know if it's actually subjective or not.",
+  "nsp": 0.16
+ },
+ {
+  "start": 1287.49,
+  "end": 1297.73,
+  "text": "Okay, let me give a very brief instruction of such a contour.",
+  "nsp": 0.16
+ },
+ {
+  "start": 1297.73,
+  "end": 1309.47,
+  "text": "Public speaking, the technique is that first we have a category of exact contours and several categories.",
+  "nsp": 0.16
+ },
+ {
+  "start": 1309.47,
+  "end": 1316.5,
+  "text": "Then we apply the unimportant completion contour to arrive at an infinite curve.",
+  "nsp": 0.16
+ },
+ {
+  "start": 1316.5,
+  "end": 1329.82,
+  "text": "Then, we can use a slightly modified version of Yonide Viretto to map it to the category",
+  "nsp": 0.26
+ },
+ {
+  "start": 1329.82,
+  "end": 1338.42,
+  "text": "of a spinny battery with a shape over half-infinity for only that.",
+  "nsp": 0.26
+ },
+ {
+  "start": 1338.42,
+  "end": 1342.42,
+  "text": "Notice that this compass is a faster preserved scope of performance.",
+  "nsp": 0.26
+ },
+ {
+  "start": 1342.42,
+  "end": 1351.77,
+  "text": "Then, to make it into an additive or localized invariant, we only need to localize this category",
+  "nsp": 0.26
+ },
+ {
+  "start": 1351.77,
+  "end": 1363.45,
+  "text": "do you expect to solve a class of small business?",
+  "nsp": 0.13
+ },
+ {
+  "start": 1363.45,
+  "end": 1367.54,
+  "text": "Here you have a fully-fledged book of concepts,",
+  "nsp": 0.13
+ },
+ {
+  "start": 1367.54,
+  "end": 1382.65,
+  "text": "and you get more and more luck for saving those",
+  "nsp": 0.13
+ },
+ {
+  "start": 1382.65,
+  "end": 1387.22,
+  "text": "something that doesn't have structural sense, then you keep doing",
+  "nsp": 0.13
+ },
+ {
+  "start": 1387.22,
+  "end": 1391.22,
+  "text": "some examples of invariants. And the most important one",
+  "nsp": 0.13
+ },
+ {
+  "start": 1391.22,
+  "end": 1410.58,
+  "text": "is the algebraic behavior concepts.",
+  "nsp": 0.13
+ },
+ {
+  "start": 1410.58,
+  "end": 1414.62,
+  "text": "There are many versions of algebraic behavior concepts,",
+  "nsp": 0.13
+ },
+ {
+  "start": 1414.62,
+  "end": 1425.02,
+  "text": "and I will start on a definition due to Claude Barwick, which is generalized from the Mauthausen",
+  "nsp": 0.65
+ },
+ {
+  "start": 1425.02,
+  "end": 1431.8,
+  "text": "definition of a... in the original article of Mauthausen, he defined algebraic k-theories",
+  "nsp": 0.65
+ },
+ {
+  "start": 1431.8,
+  "end": 1439.63,
+  "text": "on a class of categories, which are later called Mauthausen categories. But now we're",
+  "nsp": 0.65
+ },
+ {
+  "start": 1439.63,
+  "end": 1445.03,
+  "text": "interested in the higher category of the case, so let me just give you the definition of",
+  "nsp": 0.65
+ },
+ {
+  "start": 1445.03,
+  "end": 1458.72,
+  "text": "what has an infinity calories calories. It means hair, I don't",
+  "nsp": 0.14
+ },
+ {
+  "start": 1458.72,
+  "end": 1463.29,
+  "text": "believe we're seeing is the ambient boundary and car see",
+  "nsp": 0.14
+ },
+ {
+  "start": 1463.47,
+  "end": 1474.18,
+  "text": "baseball. Why sometimes we might stop Henry, I mean, see, as all",
+  "nsp": 0.14
+ },
+ {
+  "start": 1474.2,
+  "end": 1479.22,
+  "text": "objects in the sea. And for those mortals in the light of",
+  "nsp": 0.14
+ },
+ {
+  "start": 1479.22,
+  "end": 1485.45,
+  "text": "policy, we call it we call it co vibrations. And co vibrations",
+  "nsp": 0.14
+ },
+ {
+  "start": 1485.45,
+  "end": 1492.94,
+  "text": "are depicted, that are the arrows. So the FPMs for what happens in the infinity category,",
+  "nsp": 0.12
+ },
+ {
+  "start": 1492.94,
+  "end": 1507.74,
+  "text": "if we hold the first, so first there is a general object in C, and the second for any",
+  "nsp": 0.12
+ },
+ {
+  "start": 1507.74,
+  "end": 1516.52,
+  "text": "morphism from general to X, here X is an arbitrarily chosen object in C, that should be",
+  "nsp": 0.12
+ },
+ {
+  "start": 1516.52,
+  "end": 1525.95,
+  "text": "of cofibration. And the third condition for any cofibration from X to Y, and our strategy",
+  "nsp": 0.12
+ },
+ {
+  "start": 1525.95,
+  "end": 1537.28,
+  "text": "is chosen for different from X to W, there should be a push out in this category C. And moreover,",
+  "nsp": 0.12
+ },
+ {
+  "start": 1538.22,
+  "end": 1546.19,
+  "text": "the push out of this cofibration would be a sphere cofibration. So that is our definition",
+  "nsp": 0.12
+ },
+ {
+  "start": 1546.19,
+  "end": 1551.15,
+  "text": "for both house and infinity categories, and for those counters between both house and infinity",
+  "nsp": 0.15
+ },
+ {
+  "start": 1551.15,
+  "end": 1558.27,
+  "text": "categories that preserve the structures, which are called exact counters. And both house and infinity",
+  "nsp": 0.15
+ },
+ {
+  "start": 1558.27,
+  "end": 1565.63,
+  "text": "categories and exact counters settle into a category of both house and infinity categories,",
+  "nsp": 0.15
+ },
+ {
+  "start": 1565.63,
+  "end": 1574.03,
+  "text": "and that's denoted as both infinity. So we are now interested in the case of sale of categories,",
+  "nsp": 0.15
+ },
+ {
+  "start": 1574.03,
+  "end": 1597.18,
+  "text": "So, I just remarked that if C is stable, then the pair C and C itself is a more house than infinity.",
+  "nsp": 0.24
+ },
+ {
+  "start": 1597.18,
+  "end": 1614.81,
+  "text": "Now, let me recall the definition of the algebraic K-theory function for stable categories or more house than infinity categories.",
+  "nsp": 0.24
+ },
+ {
+  "start": 1614.81,
+  "end": 1624.9,
+  "text": "So, our goal is in fact to find a state whose this homotomy should be the algebraic K-theory function.",
+  "nsp": 0.24
+ },
+ {
+  "start": 1624.9,
+  "end": 1633.17,
+  "text": "And instead of that, the error amount of such a space should be from the p-zero group.",
+  "nsp": 0.12
+ },
+ {
+  "start": 1633.17,
+  "end": 1642.56,
+  "text": "But we know that p-zero is a group, but the pi-zero set for a general space is only a set.",
+  "nsp": 0.12
+ },
+ {
+  "start": 1642.56,
+  "end": 1647.56,
+  "text": "So we may want to construct such a space as a loop space or something,",
+  "nsp": 0.12
+ },
+ {
+  "start": 1647.56,
+  "end": 1656.07,
+  "text": "because then the pi-zero group turns out to be pi-1 or something, and it automatically is a group.",
+  "nsp": 0.12
+ },
+ {
+  "start": 1656.07,
+  "end": 1666.1,
+  "text": "So, we want to find such a reasonable space A such that, first, it is a basic space,",
+  "nsp": 0.01
+ },
+ {
+  "start": 1666.1,
+  "end": 1678.6,
+  "text": "and then A should be equivalent to a zero of C, and A should be some reasonable space. So,",
+  "nsp": 0.01
+ },
+ {
+  "start": 1680.07,
+  "end": 1689.72,
+  "text": "let us just introduce it in a very formal way. So, first, for the zero object in C,",
+  "nsp": 0.01
+ },
+ {
+  "start": 1689.72,
+  "end": 1699.51,
+  "text": "C, there should be a base point corresponding to D. And then, for any object at C, there",
+  "nsp": 0.17
+ },
+ {
+  "start": 1699.51,
+  "end": 1709.42,
+  "text": "should be a loop, a base loop, corresponding to X, so that such a loop will be a generator",
+  "nsp": 0.17
+ },
+ {
+  "start": 1709.42,
+  "end": 1720.04,
+  "text": "in a derivative. And then, for any co-vibration from X to Y, we know that we need an equality",
+  "nsp": 0.17
+ },
+ {
+  "start": 1720.04,
+  "end": 1732.9,
+  "text": "that x plus y over x equals y. So the solution is that we construct a triangle. Here this edge is x",
+  "nsp": 0.11
+ },
+ {
+  "start": 1732.9,
+  "end": 1741.46,
+  "text": "and here is y. Here we mark y and y. So this triangle just gives us the equality that",
+  "nsp": 0.11
+ },
+ {
+  "start": 1742.36,
+  "end": 1753.14,
+  "text": "this edge plus this edge equals to this edge. So that is pi 1 will be 0. But we won't stop here",
+  "nsp": 0.11
+ },
+ {
+  "start": 1754.12,
+  "end": 1759.8,
+  "text": "because we want to give a reasonable space and then define higher phase groups",
+  "nsp": 0.08
+ },
+ {
+  "start": 1761.3,
+  "end": 1773.22,
+  "text": "as the homotopy groups of such a space. So for a consented pair of cofibration x to y and y to z,",
+  "nsp": 0.08
+ },
+ {
+  "start": 1774.21,
+  "end": 1787.08,
+  "text": "let us extend this diagram to a 10th region. Now we put that and this is in general the y",
+  "nsp": 0.08
+ },
+ {
+  "start": 1787.08,
+  "end": 1793.86,
+  "text": "and then here is the next.",
+  "nsp": 0.02
+ },
+ {
+  "start": 1793.86,
+  "end": 1797.32,
+  "text": "And you can even construct higher and higher cells",
+  "nsp": 0.02
+ },
+ {
+  "start": 1797.32,
+  "end": 1799.9,
+  "text": "to business both higher and higher,",
+  "nsp": 0.02
+ },
+ {
+  "start": 1799.9,
+  "end": 1803.19,
+  "text": "some like coherent place.",
+  "nsp": 0.02
+ },
+ {
+  "start": 1803.19,
+  "end": 1806.53,
+  "text": "So we can pack up all these considerations",
+  "nsp": 0.02
+ },
+ {
+  "start": 1806.53,
+  "end": 1810.59,
+  "text": "into a single definition.",
+  "nsp": 0.02
+ },
+ {
+  "start": 1810.59,
+  "end": 1812.91,
+  "text": "Our definition is that you can define",
+  "nsp": 0.02
+ },
+ {
+  "start": 1812.91,
+  "end": 1817.99,
+  "text": "a category called gap and exceed.",
+  "nsp": 0.02
+ },
+ {
+  "start": 1817.99,
+  "end": 1822.2,
+  "text": "And it is defined as a full subcategory,",
+  "nsp": 0.02
+ },
+ {
+  "start": 1822.2,
+  "end": 1823.7,
+  "text": "this category.",
+  "nsp": 0.02
+ },
+ {
+  "start": 1824.31,
+  "end": 1831.65,
+  "text": "this function category and the domain is the parallel category of the cache name n. Codename",
+  "nsp": 0.05
+ },
+ {
+  "start": 1831.65,
+  "end": 1841.17,
+  "text": "equals c. Objects inside of this category can be regarded as upper triangular diagrams a, i, j.",
+  "nsp": 0.05
+ },
+ {
+  "start": 1842.82,
+  "end": 1851.72,
+  "text": "Here i is not a word bigger than j and for such a diagram you can depict it as a follow.",
+  "nsp": 0.05
+ },
+ {
+  "start": 1851.72,
+  "end": 1861.23,
+  "text": "For example, if n goes to 2, the diagram is going to be here, a00, a01, a12.",
+  "nsp": 0.0
+ },
+ {
+  "start": 1861.23,
+  "end": 1867.45,
+  "text": "Here's a91, a13, here's a22.",
+  "nsp": 0.0
+ },
+ {
+  "start": 1867.45,
+  "end": 1871.08,
+  "text": "It is such a diagram.",
+  "nsp": 0.0
+ },
+ {
+  "start": 1871.08,
+  "end": 1878.88,
+  "text": "And our condition for aij to be in this subcategory is that,",
+  "nsp": 0.0
+ },
+ {
+  "start": 1878.88,
+  "end": 1885.36,
+  "text": "first, the objects that lie on the diagonal should be zero objects, that is, a5i.",
+  "nsp": 0.0
+ },
+ {
+  "start": 1885.36,
+  "end": 1891.3,
+  "text": "i is equivalent to zero for any i.",
+  "nsp": 0.16
+ },
+ {
+  "start": 1891.3,
+  "end": 1895.1,
+  "text": "And our second condition is that for any sub-square",
+  "nsp": 0.16
+ },
+ {
+  "start": 1895.1,
+  "end": 1900.1,
+  "text": "from this square, here we generally write a, i, k,",
+  "nsp": 0.16
+ },
+ {
+  "start": 1902.55,
+  "end": 1907.61,
+  "text": "a, i, l, a, j, k, a, j, q, i, j, a, l,",
+  "nsp": 0.16
+ },
+ {
+  "start": 1912.75,
+  "end": 1917.37,
+  "text": "all in a linear order.",
+  "nsp": 0.16
+ },
+ {
+  "start": 1917.37,
+  "end": 1923.16,
+  "text": "And for this square, it should be a push-out square.",
+  "nsp": 0.02
+ },
+ {
+  "start": 1923.16,
+  "end": 1926.06,
+  "text": "And the horizontal morphism should be co-vibration.",
+  "nsp": 0.02
+ },
+ {
+  "start": 1926.06,
+  "end": 1927.8,
+  "text": "And this is our collision problem",
+  "nsp": 0.02
+ },
+ {
+  "start": 1929.57,
+  "end": 1933.88,
+  "text": "between the object, like the gap N of C.",
+  "nsp": 0.02
+ },
+ {
+  "start": 1933.88,
+  "end": 1943.56,
+  "text": "Here are some observations.",
+  "nsp": 0.02
+ },
+ {
+  "start": 1943.56,
+  "end": 1948.56,
+  "text": "The key insight is that there is a spin ratio object",
+  "nsp": 0.02
+ },
+ {
+  "start": 1949.28,
+  "end": 1957.25,
+  "text": "at the torch of C, which is located on delta of P,",
+  "nsp": 0.02
+ },
+ {
+  "start": 1957.25,
+  "end": 1970.77,
+  "text": "to the fourth house of infinity, such that the underlying category, the nth level, as nc,",
+  "nsp": 0.22
+ },
+ {
+  "start": 1970.77,
+  "end": 1975.76,
+  "text": "is equivalent to gamma.",
+  "nsp": 0.22
+ },
+ {
+  "start": 1975.76,
+  "end": 1985.76,
+  "text": "Implicitly, here, gamma nc means gamma, and c is called phi.",
+  "nsp": 0.22
+ },
+ {
+  "start": 1985.76,
+  "end": 1992.12,
+  "text": "Now we can define our K-theory concept.",
+  "nsp": 0.22
+ },
+ {
+  "start": 1992.12,
+  "end": 2006.33,
+  "text": "First, let's define the K-theory space concept.",
+  "nsp": 0.22
+ },
+ {
+  "start": 2006.33,
+  "end": 2018.43,
+  "text": "a space and we see is defined to be the loop space of the geometric relation from the",
+  "nsp": 0.24
+ },
+ {
+  "start": 2019.23,
+  "end": 2036.89,
+  "text": "maximal subspace of s0 or gato okay then there is an important remark okay from the",
+  "nsp": 0.24
+ },
+ {
+  "start": 2036.89,
+  "end": 2056.95,
+  "text": "the genetic derivation, we can construct a map from i to the 0 of C, sorry, from S1 to i to the 0 of C to this geometric derivation.",
+  "nsp": 0.2
+ },
+ {
+  "start": 2056.95,
+  "end": 2063.3,
+  "text": "And this map is what we call the inclusion of the first scale, and it becomes like that.",
+  "nsp": 0.2
+ },
+ {
+  "start": 2063.3,
+  "end": 2071.56,
+  "text": "Okay. In fact, we can then iterate the construction of s, unfortunately, and obtain a more complicated",
+  "nsp": 0.03
+ },
+ {
+  "start": 2071.56,
+  "end": 2089.84,
+  "text": "amount from higher zero, n, or c. Okay. Here, let us use the attribution to release s1 here,",
+  "nsp": 0.03
+ },
+ {
+  "start": 2089.84,
+  "end": 2097.81,
+  "text": "and 2, so that it turned out to be our favorite base. And that's, you know, a little bit of an",
+  "nsp": 0.03
+ },
+ {
+  "start": 2097.81,
+  "end": 2108.5,
+  "text": "epsilon zero. And now the iterated confessor-structed phase can construct a net epsilon n to the",
+  "nsp": 0.14
+ },
+ {
+  "start": 2108.5,
+  "end": 2119.92,
+  "text": "space of r times zero, n plus one. And a crucial fact provided by the so-called additive",
+  "nsp": 0.14
+ },
+ {
+  "start": 2119.92,
+  "end": 2127.81,
+  "text": "entity theory for play theory is that this map is an equivalence as long as n is a positive",
+  "nsp": 0.14
+ },
+ {
+  "start": 2127.81,
+  "end": 2137.8,
+  "text": "So, as a consequence, we found that the space space of C is in fact an infinity loop space,",
+  "nsp": 0.28
+ },
+ {
+  "start": 2137.8,
+  "end": 2145.29,
+  "text": "so there is a connected spectrum underlying it, and then you can divide the phase field",
+  "nsp": 0.28
+ },
+ {
+  "start": 2145.29,
+  "end": 2152.12,
+  "text": "of the positive infinity category to a speed function.",
+  "nsp": 0.28
+ },
+ {
+  "start": 2152.12,
+  "end": 2166.59,
+  "text": "Now let us just restrict it to the phase of the positive infinity category and the spectrum.",
+  "nsp": 0.28
+ },
+ {
+  "start": 2166.59,
+  "end": 2180.23,
+  "text": "Now I want to give a table, please wait for half a minute.",
+  "nsp": 0.02
+ },
+ {
+  "start": 2189.44,
+  "end": 2194.3,
+  "text": "Remember that we have listed five properties.",
+  "nsp": 0.02
+ },
+ {
+  "start": 2194.3,
+  "end": 2196.62,
+  "text": "The first is omega-financerase,",
+  "nsp": 0.02
+ },
+ {
+  "start": 2198.58,
+  "end": 2201.44,
+  "text": "the second is Thymian-Maritza invariance,",
+  "nsp": 0.02
+ },
+ {
+  "start": 2201.44,
+  "end": 2206.46,
+  "text": "the third is Bergier, and the fourth is Additive,",
+  "nsp": 0.02
+ },
+ {
+  "start": 2206.46,
+  "end": 2209.99,
+  "text": "and the fifth is Low-lightness.",
+  "nsp": 0.02
+ },
+ {
+  "start": 2209.99,
+  "end": 2214.19,
+  "text": "Now let us consider our first example of invariance",
+  "nsp": 0.02
+ },
+ {
+  "start": 2214.19,
+  "end": 2216.49,
+  "text": "that isn't a connective k-theoretic session,",
+  "nsp": 0.04
+ },
+ {
+  "start": 2216.49,
+  "end": 2223.39,
+  "text": "to find that the consequence is that",
+  "nsp": 0.04
+ },
+ {
+  "start": 2224.43,
+  "end": 2229.21,
+  "text": "you can prove that k is only a finite theory.",
+  "nsp": 0.04
+ },
+ {
+  "start": 2229.21,
+  "end": 2231.85,
+  "text": "And a good thing is that k sends",
+  "nsp": 0.04
+ },
+ {
+  "start": 2231.85,
+  "end": 2236.21,
+  "text": "various sequences to fiber sequence.",
+  "nsp": 0.04
+ },
+ {
+  "start": 2236.21,
+  "end": 2239.03,
+  "text": "But unfortunately, certain constructs in the algebra k-theory",
+  "nsp": 0.04
+ },
+ {
+  "start": 2239.03,
+  "end": 2242.67,
+  "text": "is not a more re-threading event.",
+  "nsp": 0.04
+ },
+ {
+  "start": 2242.67,
+  "end": 2246.55,
+  "text": "That is because by the toposome theorem",
+  "nsp": 0.04
+ },
+ {
+  "start": 2246.55,
+  "end": 2249.55,
+  "text": "that we had listed before,",
+  "nsp": 0.04
+ },
+ {
+  "start": 2249.55,
+  "end": 2255.27,
+  "text": "We know that those dense subcategories of a given symbol categories can be detected",
+  "nsp": 0.01
+ },
+ {
+  "start": 2255.27,
+  "end": 2258.37,
+  "text": "by those subgroups of a K0 group.",
+  "nsp": 0.01
+ },
+ {
+  "start": 2258.37,
+  "end": 2268.34,
+  "text": "So as a result, unimportant completions sometimes do not preserve the connectivity of K0 respectors.",
+  "nsp": 0.01
+ },
+ {
+  "start": 2268.34,
+  "end": 2271.9,
+  "text": "So this is not true.",
+  "nsp": 0.01
+ },
+ {
+  "start": 2271.9,
+  "end": 2280.24,
+  "text": "And for our definition of additive activity being localizing, we know that there are no",
+  "nsp": 0.01
+ },
+ {
+  "start": 2280.24,
+  "end": 2291.14,
+  "text": "additive or not local. So, a slight modification would be to compose k with the idempotency",
+  "nsp": 0.23
+ },
+ {
+  "start": 2291.14,
+  "end": 2306.61,
+  "text": "function. Now, you know that it is still omega-3, but it is apparently more than invariant.",
+  "nsp": 0.23
+ },
+ {
+  "start": 2306.61,
+  "end": 2313.08,
+  "text": "And the good news is that it is additive, but it is not localizing and not invariant.",
+  "nsp": 0.23
+ },
+ {
+  "start": 2313.08,
+  "end": 2321.36,
+  "text": "So these two invariants that somehow are not, not so second-standard.",
+  "nsp": 0.06
+ },
+ {
+  "start": 2321.36,
+  "end": 2344.07,
+  "text": "We need another invariant, the non-connected algebraic KTU.",
+  "nsp": 0.06
+ },
+ {
+  "start": 2344.07,
+  "end": 2347.07,
+  "text": "Let C be a stable infinity category.",
+  "nsp": 0.06
+ },
+ {
+  "start": 2347.07,
+  "end": 2353.09,
+  "text": "So first we can identify the complete C.",
+  "nsp": 0.06
+ },
+ {
+  "start": 2353.09,
+  "end": 2362.62,
+  "text": "Notice that it is equivalent to int C and retains the compact object inside int C.",
+  "nsp": 0.06
+ },
+ {
+  "start": 2362.62,
+  "end": 2373.06,
+  "text": "So you can embed it into in the C and then take all of one contact object.",
+  "nsp": 0.03
+ },
+ {
+  "start": 2373.06,
+  "end": 2388.9,
+  "text": "And finally, you use Q. The point is that in general, this term is not identically complete.",
+  "nsp": 0.03
+ },
+ {
+  "start": 2388.9,
+  "end": 2398.78,
+  "text": "So you can map it to its identically completion and we denote it by a topping category of",
+  "nsp": 0.03
+ },
+ {
+  "start": 2398.78,
+  "end": 2399.78,
+  "text": "C.",
+  "nsp": 0.03
+ },
+ {
+  "start": 2399.78,
+  "end": 2411.68,
+  "text": "We know that capping is reminiscent from the operating algebra and functional analysis.",
+  "nsp": 0.01
+ },
+ {
+  "start": 2411.68,
+  "end": 2415.81,
+  "text": "Now let us apply the K-figure sum term to this sequence.",
+  "nsp": 0.01
+ },
+ {
+  "start": 2415.81,
+  "end": 2423.05,
+  "text": "So since this row is a vernier sequence, now we can get a finer sequence.",
+  "nsp": 0.01
+ },
+ {
+  "start": 2423.05,
+  "end": 2428.43,
+  "text": "A key point is that the middle term turned out to be trivial because of the Eulander",
+  "nsp": 0.01
+ },
+ {
+  "start": 2428.43,
+  "end": 2436.75,
+  "text": "swing. So, as a result, the first term is equivalent to the loop of the third term. So,",
+  "nsp": 0.07
+ },
+ {
+  "start": 2438.03,
+  "end": 2452.43,
+  "text": "you can leave a map from C macro to, so, yeah, it is equivalent to loop, the loop of this one,",
+  "nsp": 0.07
+ },
+ {
+  "start": 2452.43,
+  "end": 2463.82,
+  "text": "and then you map it to the loop of this one that is omega C. And then you can iterate this process",
+  "nsp": 0.07
+ },
+ {
+  "start": 2463.82,
+  "end": 2469.02,
+  "text": "just connect it to the W, A, the whole tower.",
+  "nsp": 0.12
+ },
+ {
+  "start": 2475.44,
+  "end": 2478.04,
+  "text": "To get the tower of the four pieces.",
+  "nsp": 0.12
+ },
+ {
+  "start": 2478.04,
+  "end": 2481.26,
+  "text": "And then let us take the homonyms.",
+  "nsp": 0.12
+ },
+ {
+  "start": 2481.26,
+  "end": 2485.96,
+  "text": "And this is defined, and this is in the definition",
+  "nsp": 0.12
+ },
+ {
+  "start": 2485.96,
+  "end": 2488.32,
+  "text": "of non-connected delta vacations of C.",
+  "nsp": 0.12
+ },
+ {
+  "start": 2491.09,
+  "end": 2496.51,
+  "text": "The key feature that I think, okay,",
+  "nsp": 0.12
+ },
+ {
+  "start": 2496.51,
+  "end": 2501.03,
+  "text": "we have mentioned that this map from K of C",
+  "nsp": 0.12
+ },
+ {
+  "start": 2501.03,
+  "end": 2504.95,
+  "text": "to K and C natural, in general not an equivalent,",
+  "nsp": 0.1
+ },
+ {
+  "start": 2504.95,
+  "end": 2509.95,
+  "text": "but it will induce an equivalent if we apply",
+  "nsp": 0.1
+ },
+ {
+  "start": 2510.17,
+  "end": 2513.33,
+  "text": "the one connected chunk here, right?",
+  "nsp": 0.1
+ },
+ {
+  "start": 2513.33,
+  "end": 2520.36,
+  "text": "One, one connected chunk here, yeah.",
+  "nsp": 0.1
+ },
+ {
+  "start": 2520.36,
+  "end": 2526.51,
+  "text": "So now here, let us try non-connected K here.",
+  "nsp": 0.1
+ },
+ {
+  "start": 2527.55,
+  "end": 2531.11,
+  "text": "And it turns out that it is a very good invariant.",
+  "nsp": 0.1
+ },
+ {
+  "start": 2531.11,
+  "end": 2538.86,
+  "text": "It satisfies all these five, yeah.",
+  "nsp": 0.1
+ },
+ {
+  "start": 2538.86,
+  "end": 2544.38,
+  "text": "So are there any more good adherence?",
+  "nsp": 0.01
+ },
+ {
+  "start": 2544.38,
+  "end": 2546.52,
+  "text": "Now, maybe it is a continuation",
+  "nsp": 0.01
+ },
+ {
+  "start": 2546.52,
+  "end": 2549.45,
+  "text": "of the last talk from this morning.",
+  "nsp": 0.01
+ },
+ {
+  "start": 2549.45,
+  "end": 2551.61,
+  "text": "That is, we can generalize our definition",
+  "nsp": 0.01
+ },
+ {
+  "start": 2551.61,
+  "end": 2553.53,
+  "text": "of topological for sure homology",
+  "nsp": 0.01
+ },
+ {
+  "start": 2553.53,
+  "end": 2559.68,
+  "text": "to stable affinity categories.",
+  "nsp": 0.01
+ },
+ {
+  "start": 2559.68,
+  "end": 2562.26,
+  "text": "So there's,",
+  "nsp": 0.01
+ },
+ {
+  "start": 2568.87,
+  "end": 2572.16,
+  "text": "so we call that in this,",
+  "nsp": 0.01
+ },
+ {
+  "start": 2572.16,
+  "end": 2573.38,
+  "text": "the topological for sure homology",
+  "nsp": 0.01
+ },
+ {
+  "start": 2573.38,
+  "end": 2575.6,
+  "text": "of the ring can be computed by",
+  "nsp": 0.01
+ },
+ {
+  "start": 2575.6,
+  "end": 2577.95,
+  "text": "something like a bar of construction.",
+  "nsp": 0.01
+ },
+ {
+  "start": 2577.95,
+  "end": 2588.77,
+  "text": "now for stable category c it can be completed with the genetic",
+  "nsp": 0.1
+ },
+ {
+  "start": 2588.77,
+  "end": 2593.98,
+  "text": "visualization that's all right here you have the",
+  "nsp": 0.1
+ },
+ {
+  "start": 2593.98,
+  "end": 2600.14,
+  "text": "category n to this formula here is a mesh",
+  "nsp": 0.1
+ },
+ {
+  "start": 2600.14,
+  "end": 2604.59,
+  "text": "x del 1 2 x n",
+  "nsp": 0.1
+ },
+ {
+  "start": 2604.59,
+  "end": 2610.46,
+  "text": "here is a here is mesh for cancer",
+  "nsp": 0.1
+ },
+ {
+  "start": 2610.46,
+  "end": 2614.22,
+  "text": "then the device says p belongs to the",
+  "nsp": 0.1
+ },
+ {
+  "start": 2614.22,
+  "end": 2620.94,
+  "text": "a person who then all m plus one. So here is the font, the font",
+  "nsp": 0.09
+ },
+ {
+  "start": 2620.94,
+  "end": 2632.83,
+  "text": "setter of C is x t, x t plus one. So if you just replace this",
+  "nsp": 0.09
+ },
+ {
+  "start": 2632.87,
+  "end": 2638.07,
+  "text": "font C by the ring art, then you will get the formula for T",
+  "nsp": 0.09
+ },
+ {
+  "start": 2638.07,
+  "end": 2644.37,
+  "text": "integer form. And you can choose the latest can be viewed as a",
+  "nsp": 0.09
+ },
+ {
+  "start": 2644.37,
+  "end": 2647.79,
+  "text": "but also as a factorization homology.",
+  "nsp": 0.18
+ },
+ {
+  "start": 2647.79,
+  "end": 2653.46,
+  "text": "But this time you can draw a circle",
+  "nsp": 0.18
+ },
+ {
+  "start": 2653.46,
+  "end": 2656.4,
+  "text": "and you put it with a series of points,",
+  "nsp": 0.18
+ },
+ {
+  "start": 2656.4,
+  "end": 2662.15,
+  "text": "if x is zero, x one, x two,",
+  "nsp": 0.18
+ },
+ {
+  "start": 2662.15,
+  "end": 2669.04,
+  "text": "each separate, x n minus one.",
+  "nsp": 0.18
+ },
+ {
+  "start": 2669.04,
+  "end": 2673.25,
+  "text": "And for every segment you label it with a morphing,",
+  "nsp": 0.18
+ },
+ {
+  "start": 2673.25,
+  "end": 2684.43,
+  "text": "x zero, x one, x two, n minus one.",
+  "nsp": 0.18
+ },
+ {
+  "start": 2684.53,
+  "end": 2686.69,
+  "text": "So in this sense you may interpret it",
+  "nsp": 0.18
+ },
+ {
+  "start": 2686.69,
+  "end": 2704.46,
+  "text": "as a homology over X1. So, the result is that thin A-threads also satisfy these five conditions.",
+  "nsp": 0.17
+ },
+ {
+  "start": 2705.82,
+  "end": 2724.75,
+  "text": "Okay, and I think I'm not going to go into the detail for the thin A-threads. And there is also",
+  "nsp": 0.17
+ },
+ {
+  "start": 2724.75,
+  "end": 2732.42,
+  "text": "a therein, the closed values of the thin A-threads called the topological cyclic homology.",
+  "nsp": 0.17
+ },
+ {
+  "start": 2732.42,
+  "end": 2741.39,
+  "text": "and this type is satisfied this four condition but for the first line it is only other one",
+  "nsp": 0.33
+ },
+ {
+  "start": 2742.51,
+  "end": 2751.79,
+  "text": "part of three so i think maybe that is why it needs to prove the theorem that new lock is a",
+  "nsp": 0.33
+ },
+ {
+  "start": 2751.79,
+  "end": 2763.54,
+  "text": "universal other one look like an appearance okay so now let's say or collect a second",
+  "nsp": 0.33
+ },
+ {
+  "start": 2763.54,
+  "end": 2775.37,
+  "text": "And part of it is due to Bloomberg and Tabloida, and part of it is due to Apple and maybe not so much Apple.",
+  "nsp": 0.4
+ },
+ {
+  "start": 2775.37,
+  "end": 2785.35,
+  "text": "Okay. So, suppose that C and D are identically complete, say, within any category.",
+  "nsp": 0.4
+ },
+ {
+  "start": 2785.35,
+  "end": 2796.78,
+  "text": "Now, if C is compact, then you have compute.",
+  "nsp": 0.4
+ },
+ {
+  "start": 2796.78,
+  "end": 2813.95,
+  "text": "the mapping spectra on bot F of U, F, U, F, B, and U, B.",
+  "nsp": 0.27
+ },
+ {
+  "start": 2813.95,
+  "end": 2824.84,
+  "text": "The K-theory spectrum is that here on C, B, and C.",
+  "nsp": 0.27
+ },
+ {
+  "start": 2827.75,
+  "end": 2832.87,
+  "text": "And as a special case, if you replace the C-theory",
+  "nsp": 0.27
+ },
+ {
+  "start": 2832.87,
+  "end": 2835.77,
+  "text": "to be the category of finite spectra,",
+  "nsp": 0.27
+ },
+ {
+  "start": 2836.83,
+  "end": 2840.85,
+  "text": "then it turns out that the result is K or B.",
+  "nsp": 0.27
+ },
+ {
+  "start": 2840.85,
+  "end": 2849.74,
+  "text": "So, in other words, algebraic k-theoretic, to say it explicitly, the conductive algebraic",
+  "nsp": 0.0
+ },
+ {
+  "start": 2849.74,
+  "end": 2858.29,
+  "text": "k-theoretic spectra is co-representable in all apps.",
+  "nsp": 0.0
+ },
+ {
+  "start": 2858.29,
+  "end": 2869.14,
+  "text": "So similarly, we can try to compute the whole spectra involved in the model.",
+  "nsp": 0.0
+ },
+ {
+  "start": 2869.14,
+  "end": 2888.34,
+  "text": "Now, the second point is that if C is, say, dualizable in the symmetric renoidal category,",
+  "nsp": 0.0
+ },
+ {
+  "start": 2890.21,
+  "end": 2898.48,
+  "text": "or small, are important to these several variables.",
+  "nsp": 0.13
+ },
+ {
+  "start": 2898.48,
+  "end": 2907.09,
+  "text": "Then, on, long, long,",
+  "nsp": 0.13
+ },
+ {
+  "start": 2907.09,
+  "end": 2912.76,
+  "text": "u, long, c, m, u, long, t.",
+  "nsp": 0.13
+ },
+ {
+  "start": 2913.46,
+  "end": 2916.14,
+  "text": "This has a equivalent to the non-connected output",
+  "nsp": 0.13
+ },
+ {
+  "start": 2916.14,
+  "end": 2921.93,
+  "text": "that you're using, so, t.",
+  "nsp": 0.13
+ },
+ {
+  "start": 2921.93,
+  "end": 2923.91,
+  "text": "Okay, in fact, by dualizability,",
+  "nsp": 0.13
+ },
+ {
+  "start": 2923.91,
+  "end": 2927.4,
+  "text": "it is also the proper identity.",
+  "nsp": 0.13
+ },
+ {
+  "start": 2927.4,
+  "end": 2932.1,
+  "text": "Ugh, okay, okay, good.",
+  "nsp": 0.13
+ },
+ {
+  "start": 2932.1,
+  "end": 2947.57,
+  "text": "And also, that may give a characteristic",
+  "nsp": 0.13
+ },
+ {
+  "start": 2947.57,
+  "end": 2977.68,
+  "text": "the first statement. Here, the left-hand side is equivalent to this address. Notice that this map,",
+  "nsp": 0.16
+ },
+ {
+  "start": 2981.43,
+  "end": 2993.76,
+  "text": "this morphism is defined by definition. This is U . So, in order to compute the left-hand side,",
+  "nsp": 0.16
+ },
+ {
+  "start": 2997.19,
+  "end": 3015.01,
+  "text": "we can use the address as the form of T . First, here, here, notice that this",
+  "nsp": 0.16
+ },
+ {
+  "start": 3015.01,
+  "end": 3027.96,
+  "text": "from this. This is the variance of the variation of your element. So there's J and C, and you have C.",
+  "nsp": 0.25
+ },
+ {
+  "start": 3027.96,
+  "end": 3038.4,
+  "text": "Notice that the definition of C is compact. And here, it is the machine over compact categories.",
+  "nsp": 0.25
+ },
+ {
+  "start": 3038.4,
+  "end": 3047.99,
+  "text": "So you can use your element to compute that ASQ add a B and the value add C.",
+  "nsp": 0.25
+ },
+ {
+  "start": 3047.99,
+  "end": 3062.37,
+  "text": "So, the main task is to compute u hat of d, and the u hat of d is the value of rand to j of d.",
+  "nsp": 0.24
+ },
+ {
+  "start": 3062.37,
+  "end": 3067.98,
+  "text": "So, the key point is that j of d is not a loop.",
+  "nsp": 0.24
+ },
+ {
+  "start": 3067.98,
+  "end": 3096.19,
+  "text": "Notice that there is a split from d to here.",
+  "nsp": 0.24
+ },
+ {
+  "start": 3096.19,
+  "end": 3103.75,
+  "text": "First concept, max j of d to this rand.",
+  "nsp": 0.24
+ },
+ {
+  "start": 3103.75,
+  "end": 3128.23,
+  "text": "but the main part they are all and you can choose the right points same gathering you",
+  "nsp": 0.45
+ },
+ {
+  "start": 3128.23,
+  "end": 3136.02,
+  "text": "add some little like the universal has it in there and you can prove that you can apply it",
+  "nsp": 0.45
+ },
+ {
+  "start": 3137.35,
+  "end": 3143.94,
+  "text": "you add people's sequence to get a fiber sequence change the battery of not only",
+  "nsp": 0.45
+ },
+ {
+  "start": 3143.94,
+  "end": 3166.48,
+  "text": "There's s n plus one, d, here, now here in the third, so you know that this is a sequence,",
+  "nsp": 0.46
+ },
+ {
+  "start": 3166.48,
+  "end": 3181.15,
+  "text": "now let's do the dice, and there is, you guessed it, it's a visual object.",
+  "nsp": 0.46
+ },
+ {
+  "start": 3181.15,
+  "end": 3191.88,
+  "text": "So here, the first term becomes the constant, and the second term is here s dot d, but now",
+  "nsp": 0.46
+ },
+ {
+  "start": 3191.88,
+  "end": 3205.32,
+  "text": "Now you take the path object, and the third term is just u and b, then we can apply the",
+  "nsp": 0.08
+ },
+ {
+  "start": 3205.32,
+  "end": 3213.51,
+  "text": "geometric realization function to arrive at most paths.",
+  "nsp": 0.08
+ },
+ {
+  "start": 3213.51,
+  "end": 3225.14,
+  "text": "So as a result, the geometric realization of the first term covers u and b, and then",
+  "nsp": 0.08
+ },
+ {
+  "start": 3225.14,
+  "end": 3235.18,
+  "text": "the geometric realization of the second term is contractible because it is a path object.",
+  "nsp": 0.08
+ },
+ {
+  "start": 3235.18,
+  "end": 3239.29,
+  "text": "And we have a generalization of the third time.",
+  "nsp": 0.07
+ },
+ {
+  "start": 3239.29,
+  "end": 3247.47,
+  "text": "So in most app, we know that the first time here is the loop of the third time.",
+  "nsp": 0.07
+ },
+ {
+  "start": 3247.47,
+  "end": 3255.63,
+  "text": "So it is, I think it is the default.",
+  "nsp": 0.07
+ },
+ {
+  "start": 3255.63,
+  "end": 3266.17,
+  "text": "Then that is must iterate this equivalence together, to get the new of the first.",
+  "nsp": 0.07
+ },
+ {
+  "start": 3266.17,
+  "end": 3269.73,
+  "text": "It is equivalent to the loop of this one.",
+  "nsp": 0.07
+ },
+ {
+  "start": 3269.73,
+  "end": 3275.0,
+  "text": "So then we can show that it is equivalent to this column here.",
+  "nsp": 0.02
+ },
+ {
+  "start": 3275.0,
+  "end": 3292.36,
+  "text": "And then on the cabinet, there's only a geometric realization of you or me.",
+  "nsp": 0.02
+ },
+ {
+  "start": 3292.36,
+  "end": 3296.96,
+  "text": "So by definition, let us expand it out.",
+  "nsp": 0.02
+ },
+ {
+  "start": 3296.96,
+  "end": 3299.32,
+  "text": "There's columns and infinity.",
+  "nsp": 0.02
+ },
+ {
+  "start": 3299.32,
+  "end": 3305.34,
+  "text": "There is only a geometric realization.",
+  "nsp": 0.02
+ },
+ {
+  "start": 3305.34,
+  "end": 3306.34,
+  "text": "So what do you have?",
+  "nsp": 0.02
+ },
+ {
+  "start": 3306.34,
+  "end": 3316.82,
+  "text": "We call the viewing angles such a composition, so we can write it as lambda f.",
+  "nsp": 0.24
+ },
+ {
+  "start": 3316.82,
+  "end": 3324.59,
+  "text": "So, the momentum was infinity, i to the zeroes, counter, exactly.",
+  "nsp": 0.24
+ },
+ {
+  "start": 3324.59,
+  "end": 3333.02,
+  "text": "It is not something to s or s to the n's, or b.",
+  "nsp": 0.24
+ },
+ {
+  "start": 3333.02,
+  "end": 3341.52,
+  "text": "Now we observe that first lambda f is a left-of-joint function.",
+  "nsp": 0.24
+ },
+ {
+  "start": 3341.52,
+  "end": 3344.7,
+  "text": "that these two categories are both",
+  "nsp": 0.04
+ },
+ {
+  "start": 3344.7,
+  "end": 3346.54,
+  "text": "imaginable and stable categories",
+  "nsp": 0.04
+ },
+ {
+  "start": 3346.54,
+  "end": 3355.02,
+  "text": "and then the amp is set exactly.",
+  "nsp": 0.04
+ },
+ {
+  "start": 3355.02,
+  "end": 3360.03,
+  "text": "You can switch amp and amp here",
+  "nsp": 0.04
+ },
+ {
+  "start": 3360.03,
+  "end": 3363.25,
+  "text": "because the data join commutes with all the music",
+  "nsp": 0.04
+ },
+ {
+  "start": 3363.25,
+  "end": 3365.26,
+  "text": "and it is exact.",
+  "nsp": 0.04
+ },
+ {
+  "start": 3365.26,
+  "end": 3367.98,
+  "text": "Similarly, let us put",
+  "nsp": 0.04
+ },
+ {
+  "start": 3367.98,
+  "end": 3372.16,
+  "text": "suspension of infinity here.",
+  "nsp": 0.04
+ },
+ {
+  "start": 3372.16,
+  "end": 3374.03,
+  "text": "And later you can show that",
+  "nsp": 0.04
+ },
+ {
+  "start": 3374.03,
+  "end": 3376.67,
+  "text": "the S-construction commutes",
+  "nsp": 0.04
+ },
+ {
+  "start": 3376.67,
+  "end": 3381.06,
+  "text": "with the sub-instructor and you put it here.",
+  "nsp": 0.04
+ },
+ {
+  "start": 3381.06,
+  "end": 3390.05,
+  "text": "So, as a result, this is equivalent to the limit n tends to force infinity omega n",
+  "nsp": 0.07
+ },
+ {
+  "start": 3390.77,
+  "end": 3406.13,
+  "text": "geometric realization. Oh, sorry, there is a large gap. Here, expansion of infinity and then geometric",
+  "nsp": 0.07
+ },
+ {
+  "start": 3406.13,
+  "end": 3417.92,
+  "text": "relative to the i to the zero of f dot to the n here from the exact from something to",
+  "nsp": 0.37
+ },
+ {
+  "start": 3417.92,
+  "end": 3433.58,
+  "text": "here. Now it turns out that this is exactly the formula for a connected heterosemite.",
+  "nsp": 0.37
+ },
+ {
+  "start": 3433.58,
+  "end": 3449.5,
+  "text": "What do you mean that this is equivalent to lambda m? It is equivalent to lambda of k",
+  "nsp": 0.37
+ },
+ {
+  "start": 3449.5,
+  "end": 3461.03,
+  "text": "A, E, X, Z, and at last we can get the result,",
+  "nsp": 0.03
+ },
+ {
+  "start": 3461.03,
+  "end": 3464.75,
+  "text": "because we can prove by the additivity of K,",
+  "nsp": 0.03
+ },
+ {
+  "start": 3464.75,
+  "end": 3470.39,
+  "text": "that K of such a thing is a local object.",
+  "nsp": 0.03
+ },
+ {
+  "start": 3471.56,
+  "end": 3478.9,
+  "text": "So finally, we just get this formative, okay.",
+  "nsp": 0.03
+ },
+ {
+  "start": 3488.74,
+  "end": 3493.16,
+  "text": "And finally, I also want to be very precise,",
+  "nsp": 0.03
+ },
+ {
+  "start": 3493.16,
+  "end": 3497.57,
+  "text": "because destruction is natural transformation",
+  "nsp": 0.03
+ },
+ {
+  "start": 3497.57,
+  "end": 3524.04,
+  "text": "So for any, all of the one, five, three localizing in there, he, he has here, because it's through",
+  "nsp": 0.22
+ },
+ {
+  "start": 3524.04,
+  "end": 3534.22,
+  "text": "new law to get a bunker to find all the walls, not here, but let us write against you further.",
+  "nsp": 0.22
+ },
+ {
+  "start": 3534.22,
+  "end": 3549.4,
+  "text": "So then you have to keep the mapping space in front of the template from ES to E.",
+  "nsp": 0.05
+ },
+ {
+  "start": 3549.4,
+  "end": 3555.94,
+  "text": "The mapping space from the non-physical non-connective K-theory to E,",
+  "nsp": 0.05
+ },
+ {
+  "start": 3555.94,
+  "end": 3565.43,
+  "text": "it is equivalent to this mapping space, here is the template,",
+  "nsp": 0.05
+ },
+ {
+  "start": 3565.43,
+  "end": 3572.64,
+  "text": "log log K-theory to E by our universal property.",
+  "nsp": 0.05
+ },
+ {
+  "start": 3572.64,
+  "end": 3576.99,
+  "text": "Here, it should be k tilde, e tilde.",
+  "nsp": 0.15
+ },
+ {
+  "start": 3576.99,
+  "end": 3582.04,
+  "text": "Then by the universal content by the formula that we solved,",
+  "nsp": 0.15
+ },
+ {
+  "start": 3582.04,
+  "end": 3586.19,
+  "text": "which has just been erased.",
+  "nsp": 0.15
+ },
+ {
+  "start": 3586.19,
+  "end": 3589.86,
+  "text": "Okay, so this is equivalent here.",
+  "nsp": 0.15
+ },
+ {
+  "start": 3589.86,
+  "end": 3598.44,
+  "text": "Okay, all we can do is be on the log, log of sb.",
+  "nsp": 0.15
+ },
+ {
+  "start": 3600.35,
+  "end": 3604.58,
+  "text": "But now, k tilde turns out to be,",
+  "nsp": 0.15
+ },
+ {
+  "start": 3604.58,
+  "end": 3605.93,
+  "text": "how do you know that?",
+  "nsp": 0.15
+ },
+ {
+  "start": 3605.93,
+  "end": 3615.03,
+  "text": "In r, sb, five, here.",
+  "nsp": 0.15
+ },
+ {
+  "start": 3615.03,
+  "end": 3618.75,
+  "text": "so high that you don't have here,",
+  "nsp": 0.09
+ },
+ {
+  "start": 3618.75,
+  "end": 3623.95,
+  "text": "but we know that this is equivalent to only the ability",
+  "nsp": 0.09
+ },
+ {
+  "start": 3623.95,
+  "end": 3626.99,
+  "text": "of E, E tilde, sorry,",
+  "nsp": 0.09
+ },
+ {
+  "start": 3626.99,
+  "end": 3634.28,
+  "text": "there should be U naught of the speed balance.",
+  "nsp": 0.09
+ },
+ {
+  "start": 3634.28,
+  "end": 3642.28,
+  "text": "So as a result, it turned out to be this one.",
+  "nsp": 0.09
+ },
+ {
+  "start": 3642.28,
+  "end": 3645.58,
+  "text": "So for example, if you choose E",
+  "nsp": 0.09
+ },
+ {
+  "start": 3645.58,
+  "end": 3648.22,
+  "text": "to be the multiple pursuit homology,",
+  "nsp": 0.09
+ },
+ {
+  "start": 3648.22,
+  "end": 3651.08,
+  "text": "then the result will be only the infinity",
+  "nsp": 0.09
+ },
+ {
+  "start": 3651.08,
+  "end": 3652.78,
+  "text": "of the multiple pursuit homology",
+  "nsp": 0.09
+ },
+ {
+  "start": 3652.78,
+  "end": 3657.86,
+  "text": "of the category finance sector. And by Morita Inderes, that is",
+  "nsp": 0.02
+ },
+ {
+  "start": 3657.86,
+  "end": 3662.98,
+  "text": "just only the infinity of the sphere system, which tells you",
+  "nsp": 0.02
+ },
+ {
+  "start": 3663.04,
+  "end": 3668.06,
+  "text": "that that there is a network of natural transformations from k",
+  "nsp": 0.02
+ },
+ {
+  "start": 3668.14,
+  "end": 3673.24,
+  "text": "to the logic to the technology. And there is a very special",
+  "nsp": 0.02
+ },
+ {
+  "start": 3673.24,
+  "end": 3677.32,
+  "text": "element that corresponds to the symbol of the net state. So I",
+  "nsp": 0.02
+ },
+ {
+  "start": 3677.32,
+  "end": 3680.46,
+  "text": "think I may just stop here. Thank you very much for listening.",
+  "nsp": 0.02
+ }
+]

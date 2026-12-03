@@ -14,3 +14,6 @@ results/queue_full.out
 demo_stage_full/*/asr.lock
 *.tmp
 *.tmp.*
+
+# 整讲的 talk.wav / talk.mp3 是从 media/full 转出来的中间产物（wav 上百 MB，超过 GitHub 单文件上限），不入库
+demo_stage_full/*/audio/
