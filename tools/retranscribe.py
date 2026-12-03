@@ -37,7 +37,7 @@ def someone_transcribing():
             holder = int(open(lock).read().strip())
         except (OSError, ValueError):
             holder = None
-        if holder and pf.pid_alive(holder):
+        if holder and pf.holder_transcribing(holder):
             return os.path.dirname(lock)
     return None
 

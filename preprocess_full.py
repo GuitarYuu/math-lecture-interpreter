@@ -262,10 +262,13 @@ def ffmpeg_to(src, dst, opts):
     os.replace(tmp, dst)
 
 
-def pid_alive(pid):
-    r = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH", "/FO", "CSV"],
-                       capture_output=True, text=True, timeout=30)
-    return f'"{pid}"' in (r.stdout or "")
+def holder_transcribing(pid):
+    """锁的持有者是否还活着、而且确实在跑 preprocess_full。
+    只查 PID 存不存在不够：机器重启后 PID 可能被别的进程复用。查询本身失败按"还在"处理（宁可多等）。"""
+    r = subprocess.run(["powershell", "-NoProfile", "-Command",
+                        f"(Get-CimInstance Win32_Process -Filter 'ProcessId={pid}').CommandLine"],
+                       capture_output=True, text=True, timeout=60)
+    return r.returncode != 0 or "preprocess_full" in (r.stdout or "")
 
 
 def transcribe(wav, out, args, model_path):
@@ -282,7 +285,7 @@ def transcribe(wav, out, args, model_path):
         except (OSError, ValueError):
             holder = None
         fresh = time.time() - os.path.getmtime(lock_p) < 6 * 3600
-        busy = fresh and (holder is None or pid_alive(holder))
+        busy = fresh and (holder is None or holder_transcribing(holder))
         if not busy:
             print("[asr] asr.lock 的持有进程已不在，清掉锁自己转写", flush=True)
             os.remove(lock_p)
