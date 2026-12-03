@@ -46,13 +46,17 @@ def main():
     ap.add_argument("--bv", required=True)
     ap.add_argument("--dry-run", action="store_true", help="只预览改动，不写文件")
     ap.add_argument("--detach", action="store_true", help="脱机执行")
+    ap.add_argument("--round", type=int, default=1,
+                    help="1=首次审校；>=2 表示已审校过的讲再审一轮（用当前的提示词重审当前文本）")
     ap.add_argument("--lo", type=int, default=None)
     ap.add_argument("--hi", type=int, default=None)
     args = ap.parse_args()
     out = os.path.join(ROOT, "demo_stage_full", args.bv)
     LOG = os.path.join(ROOT, "results", f"audit_{args.bv}.log")
     if args.detach:
-        pid, parent = detach([sys.executable, "-u", os.path.abspath(__file__), "--bv", args.bv], cwd=ROOT)
+        extra = ["--round", str(args.round)] if args.round >= 2 else []
+        pid, parent = detach([sys.executable, "-u", os.path.abspath(__file__), "--bv", args.bv, *extra],
+                             cwd=ROOT)
         print(f"补审已脱机启动（中转进程 PID {pid}，父进程 {parent}），日志 {LOG}")
         return
     if not args.dry_run:
@@ -90,9 +94,13 @@ def main():
         sys.exit("这一讲还没出 demo_data.js（可能正在被队列处理），等它完成后再补审")
     n = len(items)
     blocks = pf.make_blocks(segs)
-    if prog.get("audited"):
-        say(f"已经审校过（{len(prog.get('audit_edits', []))} 处改动），只补齐后续的译文、解说和输出")
-    else:
+
+    def report(edits, changed, touched):
+        for e in edits:
+            say(f"    [{e['line']}] " + "；".join(f"{a!r} → {b!r}" for a, b in e["edits"]))
+        say(f"审校改动 {len(changed)} 行，涉及 {len(touched)} 块解说；notes={notes}")
+
+    if not prog.get("audited"):
         say("审校：专找漏网的误听")
         pre = list(items)
         audited = pf.stage(prog, prog_p, "audit", n, lambda r, d: pf.glm_batches(
@@ -100,9 +108,27 @@ def main():
             done=d, result=r, check=check, reject_suspect=True, notes=notes), "audit")
         changed, edits, touched = pf.apply_audit(prog, blocks, pre, audited)
         pf.save_json(prog, prog_p)
-        for e in edits:
-            say(f"    [{e['line']}] " + "；".join(f"{a!r} → {b!r}" for a, b in e["edits"]))
-        say(f"审校改动 {len(changed)} 行，涉及 {len(touched)} 块解说；notes={notes}")
+        report(edits, changed, touched)
+    elif args.round >= 2:
+        # 再审一轮：第一轮有一部分是在提示词还没带讲座题目时审的，成片的误听会漏网
+        # （L10 里 neoproduct / Neoproton theorem 那一族），用现在的提示词对当前文本重审。
+        key = f"audit{args.round}"
+        say(f"第 {args.round} 轮审校：对当前文本重审")
+        pre = list(items)
+        audited = pf.stage(prog, prog_p, key, n, lambda r, d: pf.glm_batches(
+            glm, cfg["api"]["model_correct"], temp, pf.audit_sys(lect), pre, key,
+            done=d, result=r, check=check, reject_suspect=True, notes=notes), key)
+        changed = [i for i, (a, b) in enumerate(zip(pre, audited)) if a != b]
+        edits = [{"line": i, "edits": pf.word_edits(pre[i], audited[i]) or [[pre[i], audited[i]]]}
+                 for i in changed]
+        prog["fixed"] = list(audited)
+        prog.setdefault(f"audit_edits_round{args.round}", []).extend(edits)
+        prog.pop(key, None)
+        touched = pf.invalidate_dependents(prog, blocks, changed)
+        pf.save_json(prog, prog_p)
+        report(edits, changed, touched)
+    else:
+        say(f"已经审校过（{len(prog.get('audit_edits', []))} 处改动），只补齐后续的译文、解说和输出")
 
     fixed = prog["fixed"]
     if not isinstance(prog.get("cn"), list):
