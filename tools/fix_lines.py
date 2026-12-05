@@ -9,7 +9,8 @@
 line 是该句在整讲里的序号（用 tools/inspect_progress.py --bv <BV> 查，方括号里就是）。
 已经修过的行（当前文本已等于 en）会跳过，所以这个清单重复执行是安全的，也留作修订记录。
 
-用法：python tools/fix_lines.py --bv BV1rW4y1t7dr
+用法：python tools/fix_lines.py --bv BV1rW4y1t7dr [--detach]
+      --detach 脱机执行（修订多时重译、重做解说要跑几十分钟），日志 results/fix_<BV>.log。
 注意：这一讲正被队列处理时不能跑（两边会同时写 progress.json），等它出了 demo_data.js 再修。
       修完跑 tools/merge_full.py + tools/sync_pages.py 上线（队列里下一讲完成时也会自动带上）。
 """
@@ -20,6 +21,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from src.config import load
 from src.llm import GLM
@@ -29,9 +31,17 @@ import preprocess_full as pf
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bv", required=True)
+    ap.add_argument("--detach", action="store_true", help="脱机执行，日志 results/fix_<BV>.log")
     args = ap.parse_args()
     out = os.path.join(ROOT, "demo_stage_full", args.bv)
     prog_p = os.path.join(out, "progress.json")
+    if args.detach:
+        from detach import detach
+        pid, parent = detach([sys.executable, "-u", os.path.abspath(__file__), "--bv", args.bv], cwd=ROOT)
+        print(f"人工修订已脱机启动（中转进程 PID {pid}，父进程 {parent}），日志 results/fix_{args.bv}.log")
+        return
+    sys.stdout = sys.stderr = open(os.path.join(ROOT, "results", f"fix_{args.bv}.log"), "a", encoding="utf-8",
+                                   buffering=1)
     fixes = pf.load_json(os.path.join(out, "manual_fixes.json"), None)
     prog = pf.load_json(prog_p, None)
     if fixes is None:
