@@ -1,0 +1,107 @@
+[
+ {
+  "line": 3,
+  "en": "yesterday about the thick subcategory theorem.",
+  "note": "第一轮审校（无讲座题目）漏改：six sub-category theorem 应为 thick subcategory theorem（讲座题目）"
+ },
+ {
+  "line": 7,
+  "en": "So we know that pi star of K(n) is isomorphic to Fp and Vn plus minus one.",
+  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
+ },
+ {
+  "line": 15,
+  "en": "then we claim that E has the structure of K(n) module. For some, N can be equal to infinity.",
+  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
+ },
+ {
+  "line": 16,
+  "en": "It suffices to show that E tensor K(n) or E smash with K(n) is non-zero for some N because",
+  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
+ },
+ {
+  "line": 18,
+  "en": "product with K(n) is non-zero, then it admits the structure of a K(n) module.",
+  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
+ },
+ {
+  "line": 22,
+  "en": "if E is any field, then E tensor K(n) is non-zero. Actually, to prove this, we don't require",
+  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
+ },
+ {
+  "line": 176,
+  "en": "we are trying to prove that the spectra K(n), I mean the collection of all of them,",
+  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
+ },
+ {
+  "line": 179,
+  "en": "assume that their images in K(n) homology are all trivial.",
+  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
+ },
+ {
+  "line": 185,
+  "en": "So here we are proving that K(n) also detects phantom classes. So we already assume that",
+  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
+ },
+ {
+  "line": 186,
+  "en": "Hurewicz's image in this K(n) homology are trivial. And so by the phantom theorem, to show that",
+  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
+ },
+ {
+  "line": 265,
+  "en": "the fact that K(m) star key",
+  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
+ },
+ {
+  "line": 270,
+  "en": "one by one, you can use the K(m). K(m) is kind of like a slice of that, and you can use K(m) to",
+  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
+ },
+ {
+  "line": 272,
+  "en": "that the Hurewicz image of X in the K(m) homology are all trivial. Now we use this, now everything",
+  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
+ },
+ {
+  "line": 274,
+  "en": "Now, we have shown that the K(m) homology detects the nilpotence, which is great.",
+  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
+ },
+ {
+  "line": 275,
+  "en": "And what's even greater is that K(m) satisfies the Kunneth theorem.",
+  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
+ },
+ {
+  "line": 277,
+  "en": "I think only the K(m) spectra and the Allen-Bert-McLean spectra of our fields satisfy that because",
+  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
+ },
+ {
+  "line": 280,
+  "en": "We know that the K(m) homology of the tensor, sorry, of the SMASH product is the tensor",
+  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
+ },
+ {
+  "line": 281,
+  "en": "of K(m) star x tensor with itself over K(m) star and that's because this is a field and you see that",
+  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
+ },
+ {
+  "line": 377,
+  "en": "and that's because y has dimension greater than n. Therefore, we know that the K(m) homology",
+  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
+ },
+ {
+  "line": 382,
+  "en": "in K(m) homology for all M. And remember that we just proved the nilpotence theorem that",
+  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
+ },
+ {
+  "line": 383,
+  "en": "the K(m) for all m, they detect the nilpotents. So there exists a power of this map. So this is G",
+  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
+ }
+]
