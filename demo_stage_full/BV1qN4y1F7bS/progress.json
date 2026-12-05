@@ -1,0 +1,1734 @@
+{
+ "fixed": [
+  "Wei-nan Lin from Peking University, and he will tell us about thick subcategories and Balmer spectrum.",
+  "Hi, everyone. Make sure that you can hear me OK.",
+  "Hi, welcome back and thanks, Yunze, for the introduction.",
+  "So today I'll be talking about thick subcategories and the Balmer spectrum.",
+  "They are about something in chromatic theory called type n",
+  "theory.",
+  "So what's type n theory?",
+  "Recall that for each n, we have Morava K-theory,",
+  "K_n, with homotopy groups isomorphic to something",
+  "looks like Laurent polynomial.",
+  "that has, that can have, and that's invertible.",
+  "And so this looks like a unit element, but in degree n.",
+  "So it's n periodic.",
+  "It has height, exactly n,",
+  "p-typical formal group law.",
+  "And yesterday, Zhi Peng talked about this.",
+  "And he also mentioned how to construct",
+  "the Morava K-theory from the MU,",
+  "the complex cobordism spectrum.",
+  "And here's a lemma, let X be a finite p-local spectrum.",
+  "Then the K(n) homology of X is trivial implies",
+  "that the K(n) minus one homology of X is zero.",
+  "uh so then we can ask what's the minimal n such that it's not zero and that's the definition of",
+  "the of the type n spectrum so we say that a p local finite spectrum x uh sorry i think i might",
+  "I may need to, I mean, tell you what p-local is.",
+  "I don't think someone has covered it.",
+  "So basically it's a localization on spectrum,",
+  "like, so in Algebra, we have p-local rings.",
+  "If you do localization, it's like a prime ideals.",
+  "But on spectrum, it's all in the spaces,",
+  "you can do similar construction.",
+  "So for example, if you have the sphere spectrum,",
+  "the p-localization,",
+  "the effect of the p-localization in the algebra",
+  "is that if you take the homology",
+  "of a p-local sphere spectrum,",
+  "you get the p-local integers, and that's it.",
+  "And for more in-depth definition,",
+  "you can Google it,",
+  "it or there are some references. There will be references in the end of this",
+  "talk. Okay so we say that a p-local finite spectrum X has type n if the",
+  "K_n homology of X is not trivial but the K_n homology of X are all trivial for",
+  "m less than n. For example, if x has type zero, remember that the K zero,",
+  "I don't remember if Zhiheng mentioned it, so the K theory when n is",
+  "zero is exactly the Eilenberg-Mac Lane spectrum of rational numbers. So if x has type zero, the",
+  "the K_0 homology of x is exactly the rational homology of x.",
+  "So x has type 0 if the rational homology is non-trivial or equivalently if the integral",
+  "homology is not a torsion group. I mean it has some rank, non-trivial rank. So",
+  "So let x be a finite p-local spectrum, then the homology with coefficient F_p is trivial",
+  "if and only if x is trivial.",
+  "So that is an effect of the p-localization, it means that we only focus on the kind of",
+  "the p-torsion part in the algebra in some sense, and therefore if you take the homology",
+  "coefficient p and you see nothing then it means that if it is already it's already p local then",
+  "it means that it's it's just trivial and uh and moreover that the homology vanishes for almost",
+  "all values of k i mean if it's a finite p local spectrum uh it means you can compare this",
+  "to finite CW spectrum. You know that if you have a finite CW spectrum, then the homology vanishes.",
+  "When the degree is sufficiently large, we have a kind of a dimension theorem. And in the world",
+  "of spectra, we have a similar thing. A finite spectrum means a finite CW spectrum. It's like",
+  "spectra with finite many cells, and then of course the homology vanishes for almost all values of k.",
+  "And then for sufficiently large n, the Atiyah-Hirzebruch spectral sequence for the",
+  "K_n homology degenerates for degree reason, I mean kind of horizontally, and if n is very large,",
+  "then for degree reason there is no non-trivial differential. And then it's easy to compute this",
+  "that when n is big, it must be the homology of X smashed with v_n to the power negative one.",
+  "And it follows that if X is non-trivial, I mean a non-trivial p-local spectrum,",
+  "then K_n X is not trivial because this is not trivial. Therefore, I mean the",
+  "polynomial ring is not trivial. And so it means that if X is not trivial, then you can find some",
+  "big N such that the K_n X is not zero. And therefore, every non-trivial X has type N for some",
+  "unique n. That unique n is exactly the minimal n such that this is not zero. And by convention,",
+  "we say that the zero spectrum has type infinity. Okay, so that's the definition of type n",
+  "p-local finite spectrum. So if we consider finite p-local spectrum",
+  "of type greater than or equal to n, then we can find several formal properties of this",
+  "collection. And then we make the following definition that let T be a full subcategory",
+  "of finite p-local spectra. We say that T is thick if it contains zero. And secondly, it is closed",
+  "under the formation of fibers and cofibers. It means that if you have a map between two spaces,",
+  "between two objects that's in the subcategory, then the fibers or the cofibers are",
+  "in this category too. And that's why it means by closed under the formation of fibers and cofibers.",
+  "And lastly, every retract of a spectrum belonging to T also belongs to T. So I mean",
+  "this means that it's closed under taking a retract. Okay.",
+  "So that's just a property for a full subcategory. If it satisfies these three",
+  "properties, then we say that it's thick. So let T be a thick subcategory of finite p-local spectra.",
+  "If x is in T and y is any finite p-local spectrum, then the smash product should also be in T.",
+  "y. So indeed the collection of p-local finite spectra y for which x smash with y is in T",
+  "is itself thick. So I mean all y such that x smash y is in T also forms a full subcategory",
+  "which is thick. Since, I mean, it's not trivial, but if you think about it, it is not hard. So",
+  "since it contains the p-local sphere, we know that the sphere is like the unit, if you smash,",
+  "or I mean here we call it tensor here, if you take the smash product of the",
+  "a spectrum with the sphere, then what you get is the spectrum itself. So it's like a unit.",
+  "So if you tensor x with the sphere, then you get x. So of course x is in T. So the",
+  "sphere is in the thick category we mentioned here and it contains all finite p-local spectrum.",
+  "Why? If a thick category contains the sphere, then it contains all finite p-local",
+  "spectrum because every finite p-local spectrum admits a finite cell decomposition.",
+  "So let me break this down. So we know that the thick category contains zero",
+  "and it is closed under the formation of fibers and cofibers. And remember that you can form",
+  "a cofiber of the zero of x into into the trivial spectrum then what you get is",
+  "so you can you can kind of form suspensions and if you if you think about the CW",
+  "spectra then you can slowly build up the CW spectra by taking cofibers so in the end you can",
+  "you can construct all the finite p-local spectra and this is actually copied from Lurie's notes",
+  "but I have a kind of more straightforward interpretation of the proof that",
+  "the reason that if x is in T, x tensor y is also in T is because y is the finite spectrum",
+  "and therefore you can slowly build up x tensor Y by taking fibers kind of inductively",
+  "according to the gluing map of Y. Because you can decompose Y by kind of skeletons, you can",
+  "can add one cell at each time, and then you slowly build up X tensor Y. So, I mean,",
+  "that's exactly the same idea here. Okay. And now, we have now defined the thick subcategory,",
+  "and then we want to give some examples. We see that the category C greater than or equal",
+  "to n, which is the collection of finite p-local spectra which have type greater than or equal to",
+  "n. We have defined this in the beginning about p-local spectra which have type n. Here we are",
+  "considering all p-local spectra, I mean all finite p-local spectra which have type greater than or",
+  "equal to n. Sorry, I want to, sorry, someone has already answered the question in the chat.",
+  "Okay, so here we consider all finite p-local spectra with type greater than or equal to n.",
+  "Then, I'm sorry, here is an equivalent description that x is in c greater than or equal to n even",
+  "only if the K(n)-homology of X are all trivial for m less than n. So using the long exact sequence",
+  "in K(n)-homology, we see that if we are given a cofiber sequence, X prime into X into X double",
+  "prime, then if any two of them have type greater than or equal to N, then so does the third.",
+  "this is easy if you if you consider long exact sequence.",
+  "Moreover, it is clear that any retract of a spectrum of type greater than or equal to n is",
+  "also of type greater than or equal to n. So I mean just by the fact it's a retract so that it's in",
+  "homology is embedding. Therefore, if originally it's trivial, then the homology of the retract",
+  "must be trivial too. Okay, so this means that it is thick. Remember that it obviously contains",
+  "the trivial spectrum, the zero spectrum, and we just showed that c greater than or equal to n",
+  "is closed under the retract and the fibers and cofibers. In the category of spectrum,",
+  "cofiber sequence and fiber sequence are exactly the same thing. I mean, if this is a co- if x",
+  "double prime is the cofiber, then x prime is the fiber of this map. I mean, okay, just in case you",
+  "don't know that. Okay, so we just show that this category C greater than or equal to n is thick",
+  "in the category of finite p-local spectrum. And then you may ask the question, are these,",
+  "are there other examples of thick subcategories? And the answer is no. These are all the",
+  "thick subcategories you can see in the category of finite p-local spectra.",
+  "So it's something called the thick subcategory theorem. So let t be a thick subcategory of",
+  "finite p-local spectra, then t must be one of these. That's exactly what I just said.",
+  "it. So today I'm not going to give the proof, but I will give it tomorrow. Okay, no question.",
+  "So next, I'm going to talk about the Balmer spectrum. So if we put all the thick subcategories,",
+  "greater than or equal to n together. In the definition, you can see the",
+  "prime p here, but it depends on the prime. So for each prime p, we can define a c greater than or",
+  "equal to n. And so if you put all of them together for all n greater than or equal to 1 or all p",
+  "together, then you can, we can get something called the Balmer spectrum. So more precisely,",
+  "we consider, we are going to do something very similar to things in commutative algebra.",
+  "So here we consider a category T, it's like a symmetric monoidal category,",
+  "with the tensor product. I mean it's a category where you can take tensor product of two objects,",
+  "then you can get a third object. And here you have a unit object that behaves like the unit in the",
+  "ring. If you take the tensor product of the one object with another object, then it's going to",
+  "isomorphic to that object and we have some coherence diagram about the properties of",
+  "the tensor product like associativity, unitarity, etc. And here we need something stronger. We need",
+  "T to be a tensor triangulated category. I don't define it in this slide, but",
+  "you can find the precise definition in the reference. So actually in the reference of",
+  "the reference, the first reference I will give will directly use this. So you have to find",
+  "in the reference it gives for this. But let me explain the kind of the idea that Hana just",
+  "talked about the triangulated category. So you can kind of think of the structure given by the",
+  "triangulated category in terms of addition. So you can think of T as a ring and then the triangulated",
+  "category structure gives the additive structure of T. And then the tensor product here is kind",
+  "of the multiplication and the tensor triangulated category is like these two operations have to be",
+  "well behaved and you may you may compare this to like in the commutative algebra we need",
+  "the multiplication in the addition to satisfy for example the distribution law and here you",
+  "you expect something similar okay there's a question in the chat uh the two out of three",
+  "might not hold i think i'll i'll leave it to the end of uh of this talk i'll answer the question",
+  "later. Okay and so I'm just talking about the that I'm comparing this category to a",
+  "commutative ring and the tensor is the like the multiplication the triangulated categories",
+  "condition is like the addition and then you can in commutative rings in commutative algebra we can",
+  "we can define a spectrum, the spec. Now it is called the Balmer spectrum of this category.",
+  "So I should warn you that, I mean to avoid confusion, I should warn you that the spectrum",
+  "here is different from the word spectrum in the stable homotopy category. We keep talking about",
+  "spectrum, spectrum, but here this spectrum means something different. It's the spectrum in the",
+  "in the algebraic geometry, it's the spectrum of prime ideals. So here, the Balmer spectrum,",
+  "actually I prefer the notation spec, but I mean, when I look at the SPC, I'm more think of",
+  "the space, the category of space, but yeah, anyway, so it is denoted by SPCT,",
+  "it's the Balmer spectrum. That's a space whose points are the prime thick tensor ideals.",
+  "So that's something different from the traditional commutative algebra. You need",
+  "ideals to be thick. So here is the definition, the prime thick tensor ideals.",
+  "I mean here I'm defining what's prime here. It's actually very similar to a commutative algebra.",
+  "So the the thick ideals are prime if it satisfies the property that if two elements,",
+  "if the tensor product of two objects is in the ideal, then either one of them should",
+  "should be in the ideal. So you can try to think of the ideal is like a collection of objects,",
+  "but since the category is essentially small, which means it's equivalent to a small category where",
+  "all objects form a set. So I mean the ideals are like sets of objects, so it's very kind of",
+  "of analogous to the commutative algebra. So that's the parametric ideals. And we can do similar",
+  "things, taking the spec of something that looks like a commutative algebra, but it's actually a",
+  "category. Okay, so a basis of the open subsets of the spec. So remember that the spec is a space,",
+  "So we have to talk about the kind of the Zariski topology, and the topology here is given by the",
+  "complement of the subset of the form. So this is also analogous to the commutative algebra.",
+  "Okay, there are two. Okay, someone answer the question. Okay, in the chat.",
+  "So consider the category of finite spectra denoted by this. This is the category of",
+  "finite spectra. So by the thick subcategory theorem that I stated here, these are all the thick",
+  "subcategories. So by that theorem, we can show that the Balmer spectrum of the category of",
+  "finite spectra consists of these points that you can see the c greater than or equal to n",
+  "for all n greater than 1 and all p, all prime p. And the topology is given",
+  "here, the Zariski topology. Okay so I mean this is kind of interesting that you can",
+  "you can do kind of algebraic something similar to algebraic geometry here that you can see",
+  "it put all them together and form a topological space. Okay, so what about other categories?",
+  "I mean, other than the classical category of spectra and the finite spectra,",
+  "it'll be interesting to consider the Balmer spectrum of the category",
+  "HPG of compact genuine G-spectrum. This is something defined in the book of",
+  "Lewis and Steinberger. You can find the reference in the end.",
+  "Actually, the title of this book is called the Equivariant Stable Homotopy Theory.",
+  "So basically, I'll give you a rough idea about what this is. So some people may know",
+  "these G-spaces. Basically, you consider a finite group G which acts on spaces,",
+  "and you can see the kind of the category of all those. For spectra, genuine G-spectra,",
+  "it's like a spectra with a g-action, but actually more than that. Remember that if you have a",
+  "spectra, then you can give a cohomology theory out of that. And if you have a naive g-spectra, then",
+  "you can think of that. Then it also gives a cohomology theory. But for genuine g-spectra,",
+  "for ordinary cohomology theory, usually we have H0, H1, H2, which is indexed in integers.",
+  "For every integer, we have an Hn. And for genuine G-spectra, you can have an",
+  "RO(G)-graded cohomology theory, which means that for the H1, H2, H3 correspond to the trivial",
+  "representations of the group G. And the ROG graded cohomology means that for every G representation,",
+  "you have a cohomology HV. I mean, actually you have a homology and cohomology, H lower V,",
+  "H upper V, and so it's kind of complicated. And that's what genuine G-spectrum gives us.",
+  "it's it's a very rich uh they are very rich structure on on all those uh",
+  "cohomology uh cohomology and homology groups and uh okay so if for people who are interested in",
+  "in this you can uh you can go to our website and uh in we have summer school in 2000 in year 2019",
+  "and uh you can find a lot of no no so so some of the summer school in that year we talked about",
+  "equivariant homotopy theory and you can find a lot of things a lot of notes and and i guess they'll",
+  "i don't remember if there are video recordings and and we and we were talking about the",
+  "equivariant spectrum. You can kind of think that it's a spectrum with considering the",
+  "G action. Okay, so this is a very interesting category. So you may ask what's the Balmer",
+  "spectrum of that. So for each subgroup H of G, we have an exact symmetric monoidal",
+  "fixed point functor. So I should warn you that in the category of G-spectrum,",
+  "I mean in genuine G-spectrum, there are many different fixed point functors.",
+  "So in classical category of spaces, we only have, actually there we also have several",
+  "homotopy fixed point functors, but in spectra, in G-spectra, we have even more. We have a geometric",
+  "fixed point functor, we have a homotopy fixed point functor, we also have categorical fixed",
+  "point functor, there are several of them, and each one of them is well behaved in kind of in",
+  "different sense. Okay, so here we are considering something called the geometric fixed point",
+  "functor. Here it is great because it induces a continuous map of, sorry there's a typo here,",
+  "a map of Balmer's spectrum, so it's kind of pulled back, it maps the",
+  "the spec of this to the spec, the spectrum of that. Okay, and you might expect",
+  "this to be something bigger, right? It's a genuine G-spectrum, and therefore the spectrum",
+  "might be bigger, and so studying this might not be enough to study that.",
+  "But keep in mind that for every subgroup, we have such a map. So you may ask,",
+  "what if we consider all of these maps for all subgroups, for all subgroups of G?",
+  "and Balmer and Sanders show that all these maps are jointly surjective, so it means that",
+  "it means that you can consider all of them and then you consider all the images,",
+  "you consider the union of all the images, then they are surjective, they cover the whole thing,",
+  "And that's great, right? That kind of shows you what a set is. But one of the problems is that",
+  "you have to kind of identify different images as the, I mean, you have to identify identical",
+  "images. So here is what Balmer and Sanders show. They show that P and Q are matched to the same",
+  "thing if and only if those two subgroups are conjugate. And then the two ideals have to be,",
+  "you have to start from the same thing to hit the same target. And that's just one of the",
+  "conditions. You also have to make sure that those two different groups are conjugate.",
+  "Okay, so this identifies the image as a set because we know that all these maps are jointly",
+  "surjective. But this is not enough. The spectrum is a topological space, it's not just a set.",
+  "So to identify the topology on this Balmer spectrum, one needs to further identify",
+  "all the inclusions between these prime ideals. So here we have a lot of things for each subgroup H",
+  "and for each N and P. I mean basically you can say that for each prime ideals here,",
+  "you consider all of them and you may ask which ideal is bigger, so what's the inclusions between",
+  "them. And this is kind of complicated in the end, in the beginning, that Balmer and Sanders,",
+  "they have conjectures about those, but they didn't prove that, they didn't prove that.",
+  "And actually the original statement is, the original conjecture is actually not quite",
+  "precise or correct enough. But later, there are six authors, sorry that I cannot, I don't know",
+  "how to pronounce all those names. You can find those names in the reference. The six people",
+  "they figure out the inclusion relation between them in a, I think, a beautiful form.",
+  "that so when G is an abelian group and we consider two subgroups of G and",
+  "consider a prime p and and n greater or equal to n then the the minimal i such",
+  "that P is included in P is this i. So they figure out when this ideal is contained",
+  "in that ideal. And this minimal i depends on the rank of the quotient of these two subgroups.",
+  "and the rank here is defined by the P,",
+  "I mean, the p-rank here is defined by the dimension",
+  "of the p-torsion in A.",
+  "For example, if the 2-rank of this abelian group is three,",
+  "so because it has three semantics of G over a power of two,",
+  "and therefore the rank is three, the 2-rank is three.",
+  "okay so uh so i think i went it's sliced so i went a bit a little bit uh fast so here uh i i",
+  "i give uh all the reference uh you you you may need in uh for this talk uh uh you have Lurie's",
+  "uh lecture notes covering the the thick subcategories and the the theory of thick",
+  "subcategories or I would say the type N theory is closely related to something called",
+  "v_n self-maps or periodic self-maps and you can find a lot of those things in Ravenel's",
+  "orange book. It's about chromatic theory and in the end you can read this",
+  "This paper of six authors, I just mentioned, they also named the file by six authors.",
+  "And the summer school link here, it's our summer school in 2019.",
+  "And we talked about the Equivariant Homotopy Theory.",
+  "So yeah, I think that's all of my talk.",
+  "I think so. Let's first thank Weinan for his great talk. Are",
+  "there any? So yeah, you you have something to say?",
+  "Yeah, I think I can make some comments. Okay. So, so",
+  "there, I want to say something about like the self map. I",
+  "think that's, that's kind of the motivation of, of all these",
+  "things. For people who haven't seen those material, they might be confused about why,",
+  "for example, why we care about all this type of thing. So there are something called like a",
+  "periodic self-map, which is if you have a spectrum and you consider",
+  "a self-map, which means that you have a map from a suspension of the spectrum into itself,",
+  "and then you can kind of uh you can kind of take powers of that map and if if it's in if it's not",
+  "homotopic in the end it's called nilpotent uh but if it's not trivial for all powers it's called",
+  "periodic and then you'll be it look those periodic mapping it's a very interesting uh things in in",
+  "chromatic theory and then the spectrum K(n) is a very good thing to detect all those uh periodic",
+  "maps and uh in the and there's a very in and there's a very interesting uh sorry there's a very",
+  "interesting question you can ask about the the type n spectrum you you can ask are there",
+  "a spectrum of type n for every n. So actually, I should include this in my slides. I haven't",
+  "told you that there is an example of spectrum of type n for every n, because this is just",
+  "definition doesn't pair you that and the answer is yes and it's very but it's very difficult",
+  "and complicated to to give a to give a spectrum of type n for a for every n and you can construct",
+  "them kind of inductively if you have a spectrum of type n then to get a spectrum of type n plus one",
+  "you have to construct kind of a self-map from x, from a suspension of x into x. And",
+  "by the help of K(n) homology, if you know enough about the K(n) homology of x and what happens",
+  "uh and and in the induced map between the K(n) homology uh by the by the self map and then",
+  "if that map satisfies uh some condition um from the K(n) homology into the homology then",
+  "then you can take the cofiber of that then you can get something of type n plus one so",
+  "So, so that's the story. I mean, that's, that's why all these matters. Yes. Yes. Since I didn't expect I have extra time, but I actually, actually, I should like put them for those into the slides. I think they are kind of important and interesting. Are there any questions?"
+ ],
+ "fixed_source": "rules+audit",
+ "audit_notes": {},
+ "stage": "translate",
+ "fixed_pre_audit": [
+  "Wei-nan Lin from Peking University, and he will tell us about thick subcategories and Balmer spectrum.",
+  "Hi, everyone. Make sure that you can hear me OK.",
+  "Hi, welcome back and thanks, Yunze, for the introduction.",
+  "So today I'll be talking about thick subcategories in Balmer spectrum.",
+  "They are about something in chromatic theory called type n",
+  "theory.",
+  "So what's type n theory?",
+  "Recall that for each n, we have Meravis k-theory,",
+  "kn, with homotopy groups isomorphic to something",
+  "looks like Lorentz polynomial.",
+  "that has, that can have, and that's invertible.",
+  "And so this looks like a bot element, but in degree n.",
+  "So it's n periodic.",
+  "It has height, exactly n,",
+  "p-typical formal group law.",
+  "And yesterday, Zhi Peng talked about this.",
+  "And he also mentioned how to construct",
+  "the Merava case theory from the MU,",
+  "the complex cobordism spectrum.",
+  "And here's a lemma, let X be a finite P-local spectrum.",
+  "Then the KN homology of X is trivial implies",
+  "that the KN minus one homology of X is zero.",
+  "uh so then we can ask what's the minimal n such that it's not zero and that's the definition of",
+  "the of the type n spectrum so we say that a p local finite spectrum x uh sorry i think i might",
+  "I may need to, I mean, tell you what PLocal is.",
+  "I don't think someone has covered it.",
+  "So basically it's a localization on spectrum,",
+  "like, so in Algebra, we have PLocal rings.",
+  "If you do localization, it's like a prime ideals.",
+  "But on spectrum, it's all in the spaces,",
+  "you can do similar construction.",
+  "So for example, if you have the sphere spectrum,",
+  "the p-localization,",
+  "the effect of the p-localization in the algebra",
+  "is that if you take the homology",
+  "of a p-local sphere spectrum,",
+  "you get the p-local integers, and that's it.",
+  "And for more in-depth definition,",
+  "you can Google it,",
+  "it or there are some references. There will be references in the end of this",
+  "talk. Okay so we say that a p-local finite spectrum X has type n if the",
+  "Kn homology of X is not trivial but the Kn homology of X are all trivial for",
+  "m less than n. For example, if x has type zero, remember that the k zero,",
+  "I don't remember if Zhiheng mentioned it, so the K theory when n is",
+  "zero is exactly the Eilenberg-McLean spectrum of rational numbers. So if x has type zero, the",
+  "the k0 homology of x is exactly the rational homology of x.",
+  "So x has type 0 if the rational homology is non-trivial or equivalently if the integral",
+  "homology is not a torsion group. I mean it has some rank, non-trivial rank. So",
+  "So let x be a finite p-local spectrum, then the homology with coefficient fp is trivial",
+  "if and only if x is trivial.",
+  "So that is an effect of the p-localization, it means that we only focus on the kind of",
+  "the p-torsion part in the algebra in some sense, and therefore if you take the homology",
+  "coefficient p and you see nothing then it means that if it is already it's already p local then",
+  "it means that it's it's just trivial and uh and moreover that the homology advantages for all",
+  "most all values of k i mean if it's a finite p local spectrum uh it means you can compare this",
+  "to finite CW spectrum. You know that if you have a finite CW spectrum, then the homology vanishes.",
+  "When the degree is sufficiently large, we have a kind of a dimension theorem. And in the world",
+  "of spectra, we have a similar thing. A finite spectrum means a finite CW spectrum. It's like",
+  "spectra with finite many cells, and then of course the homology vanishes for almost all values of k.",
+  "And then for sufficiently large n, the Atiyah-Hirsch-Baruch spectra sequence for the",
+  "k-n homology degenerates for degree reason, I mean kind of horizontally, and if n is very large,",
+  "then for degree reason there is no non-trivial differential. And then it's easy to compute this",
+  "that when n is big, it must be the homology of x joined with vn to positive negative one.",
+  "And it follows that if x is non-trivial, I mean a non-trivial p-local spectrum,",
+  "then Knx is not trivial because this is not trivial. Therefore, I mean the",
+  "polynomial ring is not trivial. And so it means that if x is not trivial, then you can find some",
+  "big N such that the Knx is not zero. And therefore, every non-trivial x has type N for some",
+  "unique n. That unique n is exactly the minimal n such that this is not zero. And by convention,",
+  "we say that the zero spectrum has type infinity. Okay, so that's the definition of type n",
+  "p-local finite spectrum. So if we consider finite p-local spectrum",
+  "of type greater than or equal to n, then we can find several formal properties of this",
+  "collection. And then we make the following definition that let T be a full subcategory",
+  "of finite p-local spectra. We say that T is thick if it contains zero. And secondly, it is closed",
+  "under the formation of fibers and cofibers. It means that if you have a map between two spaces,",
+  "between two objects that's in the subcategory, then the fibers or the cofibers are",
+  "in this category too. And that's why it means by closed under the formation of fibers and cofibers.",
+  "And lastly, every retract of a spectrum belonging to T also belongs to T. So I mean",
+  "this means that it's closed under taking a retract. Okay.",
+  "So that's just a property for a full subcategory. If it satisfies these three",
+  "properties, then we say that it's thick. So let T be a thick subcategory of finite p-local spectrum.",
+  "If x is in T and y is any finite p-local spectrum, then the tensor product should also be in T.",
+  "y. So indeed the collection of p-local finite spectra y for which x tensor with y is in t",
+  "is itself thick. So I mean all y such that x tensor y is in t also forms a full subcategory",
+  "which is thick. Since, I mean, it's not trivial, but if you think about it, it is not hard. So",
+  "since it contains the p-local sphere, we know that the sphere is like the unit, if you smash,",
+  "or I mean here we call it tensor here, if you take the smash product of the",
+  "a spectrum with the sphere, then what you get is the spectrum itself. So it's like a unit.",
+  "So if you tensor x with the sphere, then you get x. So of course x is in t. So the",
+  "sphere is in the sixth category we mentioned here and it contains all finite p-local spectrum.",
+  "Why? If a thick category contains the sphere, then it contains all finite p-local",
+  "spectrum because every finite p-local spectrum admits a finite cell decomposition.",
+  "So let me break this down. So we know that the thick category contains zero",
+  "and it is closed under the formation of fibers and cofibers. And remember that you can form",
+  "a cofiber of the zero of x into into the trivial spectrum then what you get is",
+  "so you can you can kind of form suspensions and if you if you think about the CW",
+  "spectra then you can slowly build up the CW spectra by taking cofibers so in the end you can",
+  "you can construct all the finite p-local spectra and this is actually copied from Lurie's notes",
+  "but I have a kind of more straightforward interpretation of the proof that",
+  "the reason that if x is in t, x tensor y is also in t is because y is the finite spectrum",
+  "and therefore you can slowly build up extensor Y by taking fibers kind of inductively",
+  "according to the gluing map of Y. Because you can decompose Y by kind of skeletons, you can",
+  "can add one cell at each time, and then you slowly build up X tends to Y. So, I mean,",
+  "that's exactly the same idea here. Okay. And now, we have now defined the SIG subcategory,",
+  "and then we want to give some examples. We see that the category C greater than or equal",
+  "to n, which is the collection of finite p-local spectra which have type greater than or equal to",
+  "n. We have defined this in the beginning about p-local spectra which have type n. Here we are",
+  "considering all p-local spectra, I mean all finite p-local spectra which have type greater than or",
+  "equal to n. Sorry, I want to, sorry, someone has already answered the question in the chat.",
+  "Okay, so here we consider all finite p-local spectra with type greater than or equal to n.",
+  "Then, I'm sorry, here is an equivalent description that x is in c greater than or equal to n even",
+  "only if the KM homology of X are all trivial for M less than N. So using the long exact sequence",
+  "in KM homology, we see that if we are given a cofiber sequence, X prime into X into X double",
+  "prime, then if any two of them have type greater than or equal to N, then so does the third.",
+  "this is easy if you if you consider long exact sequence.",
+  "Moreover, it is clear that any retract of a spectrum of type greater than or equal to n is",
+  "also of type greater than or equal to n. So I mean just by the fact it's a retract so that it's in",
+  "homology is embedding. Therefore, if originally it's trivial, then the homology of the retract",
+  "must be trivial too. Okay, so this means that it is thick. Remember that it obviously contains",
+  "the trivial spectrum, the zero spectrum, and we just showed that c greater than or equal to n",
+  "is closed under the retract and the fibers and cofibers. In the category of spectrum,",
+  "cofiber sequence and fiber sequence are exactly the same thing. I mean, if this is a co- if x",
+  "double prime is the cofiber, then x prime is the fiber of this map. I mean, okay, just in case you",
+  "don't know that. Okay, so we just show that this category C greater than or equal to n is thick",
+  "in the category of finite p-local spectrum. And then you may ask the question, are these,",
+  "are there other examples of thick subcategories? And the answer is no. These are all the",
+  "thick subcategories you can see in the category of finite p-local spectra.",
+  "So it's something called the thick subcategory theorem. So let t be a thick subcategory of",
+  "finite p-local spectra, then t must be one of these. That's exactly what I just said.",
+  "it. So today I'm not going to give the proof, but I will give it tomorrow. Okay, no question.",
+  "So next, I'm going to talk about the Balmer spectrum. So if we put all the thick subcategories,",
+  "greater than or equal to n together. In the definition, you can see the",
+  "prime p here, but it depends on the prime. So for each prime p, we can define a c greater than or",
+  "equal to n. And so if you put all of them together for all n greater than or equal to 1 or all p",
+  "together, then you can, we can get something called the Balmer spectrum. So more precisely,",
+  "we consider, we are going to do something very similar to things in commutative algebra.",
+  "So here we consider a category T, it's like a symmetric monoidal category,",
+  "with the tensor product. I mean it's a category where you can take tensor product of two objects,",
+  "then you can get a third object. And here you have a unit object that behaves like the unit in the",
+  "ring. If you take the tensor product of the one object with another object, then it's going to",
+  "isomorphic to that object and we have some coherence diagram about the properties of",
+  "the tensor product like associativity, negativity, etc. And here we need something stronger. We need",
+  "t to be a tensor triangulated category. I don't define it in this slide, but",
+  "you can find the precise definition in the reference. So actually in the reference of",
+  "the reference, the first reference I will give will directly use this. So you have to find",
+  "in the reference it gives for this. But let me explain the kind of the idea that Hannah just",
+  "talked about the triangulated category. So you can kind of think of the structure given by the",
+  "triangulated category in terms of addition. So you can think of T as a ring and then the triangulated",
+  "category structure gives the additive structure of T. And then the tensor product here is kind",
+  "of the multiplication and the tensor triangulated category is like these two operations have to be",
+  "well behaved and you may you may compare this to like in the commutative algebra we need",
+  "the multiplication in the addition to satisfy for example the distribution law and here you",
+  "you expect something similar okay there's a question in the chat uh the two out of three",
+  "might not hold i think i'll i'll leave it to the end of uh of this talk i'll answer the question",
+  "later. Okay and so I'm just talking about the that I'm comparing this category to a",
+  "commutative ring and the tensor is the like the multiplication the triangulated categories",
+  "condition is like the addition and then you can in commutative rings in commutative algebra we can",
+  "we can define a spectrum, the spec. Now it is called the Balmer spectrum of this category.",
+  "So I should warn you that, I mean to avoid confusion, I should warn you that the spectrum",
+  "here is different from the word spectrum in the stable homotopy category. We keep talking about",
+  "spectrum, spectrum, but here this spectrum means something different. It's the spectrum in the",
+  "in the algebraic geometry, it's the spectrum of prime ideals. So here, the Balmer spectrum,",
+  "actually I prefer the notation spec, but I mean, when I look at the SPC, I'm more think of",
+  "the space, the category of space, but yeah, anyway, so it is denoted by SPCT,",
+  "it's the Balmer spectrum. That's a space whose points are the prime thick tensor ideals.",
+  "So that's something different from the traditional commutative algebra. You need",
+  "ideals to be thick. So here is the definition, the proper thick tensor ideals.",
+  "I mean here I'm defining what's prime here. It's actually very similar to a commutative algebra.",
+  "So the the thick ideals are prime if it satisfies the property that if two elements,",
+  "if the tensor product of two objects is in the ideal, then either one of them should",
+  "should be in the ideal. So you can try to think of the ideal is like a collection of objects,",
+  "but since the category is essentially small, which means it's equivalent to a small category where",
+  "all objects form a set. So I mean the ideals are like sets of objects, so it's very kind of",
+  "of analogous to the community algebra. So that's the parametric ideals. And we can do similar",
+  "things, taking the spec of something that looks like a community algebra, but it's actually a",
+  "category. Okay, so a basis of the open subsects of the spec. So remember that the spec is a space,",
+  "So we have to talk about the kind of the Zaritsky topology, and the topology here is given by the",
+  "complement of the subset of the form. So this is also analogous to the communicative algebra.",
+  "Okay, there are two. Okay, someone answer the question. Okay, in the chat.",
+  "So consider the category of finite spectra denoted by this. This is the category of",
+  "finite spectra. So by the six subcategory theorem that I stated here, these are all the six",
+  "subcategories. So by that theorem, we can show that the Balmer spectrum of the category of",
+  "finite spectra consists of these points that you can see the c greater than or equal to n",
+  "for all n greater than 1 and all t, all prime t. And the topology is given",
+  "here, the Zariski topology. Okay so I mean this is kind of interesting that you can",
+  "you can do kind of algebraic something similar to algebraic geometry here that you can see",
+  "it put all them together and form a topological space. Okay, so what about other categories?",
+  "I mean, other than the classical category of spectra and the finite spectra,",
+  "it'll be interesting to consider the Balmer spectrum of the category",
+  "HPG of compact genuine G-spectrum. This is something defined in the book of",
+  "Louis May Steinberg. You can find the reference in the end.",
+  "Actually, the title of this book is called the Equivariant Stable Homotopy Theory.",
+  "So basically, I'll give you a rough idea about what this is. So some people may know",
+  "these G-spaces. Basically, you consider a finite group G which acts on spaces,",
+  "and you can see the kind of the category of all those. For spectra, genuine G-spectra,",
+  "it's like a spectra with a g-action, but actually more than that. Remember that if you have a",
+  "spectra, then you can give a cohomology theory out of that. And if you have a naive g-spectra, then",
+  "you can think of that. Then it also gives a cohomology theory. But for genuine g-spectra,",
+  "for ordinary cohomology theory, usually we have H0, H1, H2, which is indexed in integers.",
+  "For every integer, we have an Hn. And for genuine Z-spectrum, you can have an",
+  "R-Z graded cohomology theory, which means that for the H1, H2, H3 correspond to the trivial",
+  "representations of the group G. And the ROG graded cohomology means that for every G representation,",
+  "you have a cohomology HV. I mean, actually you have a homology and cohomology, H lower V,",
+  "H upper V, and so it's kind of complicated. And that's what genuine G-spectrum gives us.",
+  "it's it's a very rich uh they are very rich structure on on all those uh",
+  "cohomology uh cohomology and homology groups and uh okay so if for people who are interested in",
+  "in this you can uh you can go to our website and uh in we have summer school in 2000 in year 2019",
+  "and uh you can find a lot of no no so so some of the summer school in that year we talked about",
+  "equivariant homotopy theory and you can find a lot of things a lot of notes and and i guess they'll",
+  "i don't remember if there are video recordings and and we and we were talking about the",
+  "equivariant spectrum. You can kind of think that it's a spectrum with considering the",
+  "G action. Okay, so this is a very interesting category. So you may ask what's the Balmer",
+  "spectrum of that. So for each subgroup H of G, we have an exact symmetric monoidal",
+  "fixed point factor. So I should warn you that in the category of G-spectrum,",
+  "I mean in genuine G-spectrum, there are many different fixed point factors.",
+  "So in classical category of spaces, we only have, actually there we also have several",
+  "homotopy fixed point factors, but in spectra, in G-spectra, we have even more. We have a geometric",
+  "fixed point factor, we have a homotopy fixed point factor, we also have categorical fixed",
+  "point function, there are several of them, and each one of them is well behaved in kind of in",
+  "different sense. Okay, so here we are considering something called the geometric fixed point",
+  "function. Here it is great because it induces a continuous map of, sorry there's a typo here,",
+  "a map of Balmer's spectrum, so it's kind of pulled back, it maps the",
+  "the spec of this to the spec, the spectrum of that. Okay, and you might expect",
+  "this to be something bigger, right? It's a genuine G-spectrum, and therefore the spectrum",
+  "might be bigger, and so studying this might not be enough to study that.",
+  "But keep in mind that for every subgroup, we have such a map. So you may ask,",
+  "what if we consider all of these maps for all subgroups, for all subgroups of G?",
+  "and Farmer and Sanders show that all these maps are jointly subjective, so it means that",
+  "it means that you can consider all of them and then you consider all the images,",
+  "you consider the union of all the images, then they are subjective, they cover the whole thing,",
+  "And that's great, right? That kind of shows you what a set is. But one of the problems is that",
+  "you have to kind of identify different images as the, I mean, you have to identify identical",
+  "images. So here is what Barmer and Sanders show. They show that P and Q are matched to the same",
+  "thing if and only if those two subgroups are conjugate. And then the two ideals have to be,",
+  "you have to start from the same thing to hit the same target. And that's just one of the",
+  "conditions. You also have to make sure that those two different groups are conjugate.",
+  "Okay, so this identifies the image as a set because we know that all these maps are jointly",
+  "subjected. But this is not enough. The spectrum is a topological space, it's not just a set.",
+  "So to identify the topology on this Balmer spectrum, one needs to further identify",
+  "all the inclusions between these prime ideals. So here we have a lot of things for each subgroup H",
+  "and for each N and P. I mean basically you can say that for each prime ideals here,",
+  "you consider all of them and you may ask which ideal is bigger, so what's the inclusions between",
+  "them. And this is kind of complicated in the end, in the beginning, that the farmers in Sanders,",
+  "they have conjectures about those, but they didn't prove that, they didn't prove that.",
+  "And actually the original statement is, the original conjecture is actually not quite",
+  "precise or correct enough. But later, there are six authors, sorry that I cannot, I don't know",
+  "how to pronounce all those names. You can find those names in the reference. The six people",
+  "they figure out the inclusion relation between them in a, I think, a beautiful form.",
+  "that so when G is an abelian group and we consider two subgroups of G and",
+  "consider a prime p and and n greater or equal to n then the the minimal i such",
+  "that P is included in P is this i. So they figure out when this ideal is contained",
+  "in that ideal. And this minimal i depends on the rank of the quotient of these two subgroups.",
+  "and the rank here is defined by the P,",
+  "I mean, the P rank here is defined by the dimension",
+  "of the P torsion in A.",
+  "For example, if the two rank of this abelian group is three,",
+  "so because it has three semantics of G over a power of two,",
+  "and therefore the rank is three, the two rank is three.",
+  "okay so uh so i think i went it's sliced so i went a bit a little bit uh fast so here uh i i",
+  "i give uh all the reference uh you you you may need in uh for this talk uh uh you have lurie's",
+  "uh lecture notes covering the the thick subcategories and the the theory of six",
+  "subcategories or I would say the type N theory is closely related to something called",
+  "VN self-maps or periodic self-maps and you can find a lot of those things in Ravenel's",
+  "orange book. It's about chromatic chromatography theory and in the end you can read this",
+  "This paper of six authors, I just mentioned, they also named the file by six authors.",
+  "And the summer school link here, it's our summer school in 2019.",
+  "And we talked about the Epivariant Homotopy Theory.",
+  "So yeah, I think that's all of my talk.",
+  "I think so. Let's first thank Winan for his great talk. Are",
+  "there any? So yeah, you you have something to say?",
+  "Yeah, I think I can make some complimentary. Okay. So, so",
+  "there, I want to say something about like the self map. I",
+  "think that's, that's kind of the motivation of, of all these",
+  "things. For people who haven't seen those material, they might be confused about why,",
+  "for example, why we care about all this type of thing. So there are something called like a",
+  "periodic self-map, which is if you have a spectrum and you consider",
+  "a self-map, which means that you have a map from a suspension of the spectrum into itself,",
+  "and then you can kind of uh you can kind of take powers of that map and if if it's in if it's not",
+  "homotopic in the end it's called neoprotent uh but if it's not trivial for all powers it's called",
+  "periodic and then you'll be it look those periodic mapping it's a very interesting uh things in in",
+  "chromatic theory and then the spectrum kn is a very good thing to detect all those uh periodic",
+  "maps and uh in the and there's a very in and there's a very interesting uh sorry there's a very",
+  "interesting question you can ask about the the type in spectrum you you can ask are there",
+  "a spectrum of type n for every n. So actually, I should include this in my slides. I haven't",
+  "told you that there is an example of spectrum of type n for every n, because this is just",
+  "definition doesn't pair you that and the answer is yes and it's very but it's very difficult",
+  "and complicated to to give a to give a spectrum of type n for a for every n and you can construct",
+  "them kind of inductively if you have a spectrum of type n then to get a spectrum of type n plus one",
+  "you have to construct kind of a self-map from x, from a suspension of x into x. And",
+  "by the help of K-N homology, if you know enough about the K-N homology of x and what happens",
+  "uh and and in the induced map between the k-n homology uh by the by the self map and then",
+  "if that map satisfies uh some condition um from the k-n homology into the homology then",
+  "then you can take the cofiber of that then you can get something of type n plus one so",
+  "So, so that's the story. I mean, that's, that's why all these matters. Yes. Yes. Since I didn't expect I have extra time, but I actually, actually, I should like put them for those into the slides. I think they are kind of important and interesting. Are there any questions?"
+ ],
+ "audit_edits": [
+  {
+   "line": 7,
+   "edits": [
+    [
+     "Meravis",
+     "Morava"
+    ]
+   ]
+  },
+  {
+   "line": 9,
+   "edits": [
+    [
+     "Lorentz",
+     "Laurent"
+    ]
+   ]
+  },
+  {
+   "line": 17,
+   "edits": [
+    [
+     "Merava",
+     "Morava"
+    ]
+   ]
+  },
+  {
+   "line": 24,
+   "edits": [
+    [
+     "PLocal",
+     "p-local"
+    ]
+   ]
+  },
+  {
+   "line": 27,
+   "edits": [
+    [
+     "PLocal",
+     "p-local"
+    ]
+   ]
+  },
+  {
+   "line": 41,
+   "edits": [
+    [
+     "Kn",
+     "K_n"
+    ],
+    [
+     "Kn",
+     "K_n"
+    ]
+   ]
+  },
+  {
+   "line": 42,
+   "edits": [
+    [
+     "k",
+     "K"
+    ]
+   ]
+  },
+  {
+   "line": 44,
+   "edits": [
+    [
+     "Eilenberg-McLean",
+     "Eilenberg-Mac Lane"
+    ]
+   ]
+  },
+  {
+   "line": 45,
+   "edits": [
+    [
+     "k0",
+     "K_0"
+    ]
+   ]
+  },
+  {
+   "line": 59,
+   "edits": [
+    [
+     "Atiyah-Hirsch-Baruch spectra",
+     "Atiyah-Hirzebruch spectral"
+    ]
+   ]
+  },
+  {
+   "line": 60,
+   "edits": [
+    [
+     "k-n",
+     "K_n"
+    ]
+   ]
+  },
+  {
+   "line": 62,
+   "edits": [
+    [
+     "x",
+     "X"
+    ],
+    [
+     "vn",
+     "v_n"
+    ]
+   ]
+  },
+  {
+   "line": 63,
+   "edits": [
+    [
+     "x",
+     "X"
+    ]
+   ]
+  },
+  {
+   "line": 64,
+   "edits": [
+    [
+     "Knx",
+     "K_n X"
+    ]
+   ]
+  },
+  {
+   "line": 65,
+   "edits": [
+    [
+     "x",
+     "X"
+    ]
+   ]
+  },
+  {
+   "line": 66,
+   "edits": [
+    [
+     "Knx",
+     "K_n X"
+    ],
+    [
+     "x",
+     "X"
+    ]
+   ]
+  },
+  {
+   "line": 79,
+   "edits": [
+    [
+     "spectrum.",
+     "spectra."
+    ]
+   ]
+  },
+  {
+   "line": 81,
+   "edits": [
+    [
+     "t",
+     "T"
+    ]
+   ]
+  },
+  {
+   "line": 82,
+   "edits": [
+    [
+     "t",
+     "T"
+    ]
+   ]
+  },
+  {
+   "line": 102,
+   "edits": [
+    [
+     "SIG",
+     "thick"
+    ]
+   ]
+  },
+  {
+   "line": 110,
+   "edits": [
+    [
+     "KM homology",
+     "K(n)-homology"
+    ]
+   ]
+  },
+  {
+   "line": 111,
+   "edits": [
+    [
+     "KM homology,",
+     "K(n)-homology,"
+    ]
+   ]
+  },
+  {
+   "line": 140,
+   "edits": [
+    [
+     "negativity,",
+     "unitarity,"
+    ]
+   ]
+  },
+  {
+   "line": 141,
+   "edits": [
+    [
+     "t",
+     "T"
+    ]
+   ]
+  },
+  {
+   "line": 172,
+   "edits": [
+    [
+     "community",
+     "commutative"
+    ]
+   ]
+  },
+  {
+   "line": 173,
+   "edits": [
+    [
+     "community",
+     "commutative"
+    ]
+   ]
+  },
+  {
+   "line": 174,
+   "edits": [
+    [
+     "subsects",
+     "subsets"
+    ]
+   ]
+  },
+  {
+   "line": 175,
+   "edits": [
+    [
+     "Zaritsky",
+     "Zariski"
+    ]
+   ]
+  },
+  {
+   "line": 176,
+   "edits": [
+    [
+     "communicative",
+     "commutative"
+    ]
+   ]
+  },
+  {
+   "line": 179,
+   "edits": [
+    [
+     "six",
+     "thick"
+    ],
+    [
+     "six",
+     "thick"
+    ]
+   ]
+  },
+  {
+   "line": 216,
+   "edits": [
+    [
+     "factor,",
+     "functor,"
+    ],
+    [
+     "factor,",
+     "functor,"
+    ]
+   ]
+  },
+  {
+   "line": 217,
+   "edits": [
+    [
+     "function,",
+     "functor,"
+    ]
+   ]
+  },
+  {
+   "line": 219,
+   "edits": [
+    [
+     "function.",
+     "functor."
+    ]
+   ]
+  },
+  {
+   "line": 226,
+   "edits": [
+    [
+     "Farmer",
+     "Ravenel"
+    ]
+   ]
+  },
+  {
+   "line": 231,
+   "edits": [
+    [
+     "Barmer",
+     "Balmer"
+    ]
+   ]
+  },
+  {
+   "line": 236,
+   "edits": [
+    [
+     "subjected.",
+     "surjective."
+    ]
+   ]
+  },
+  {
+   "line": 259,
+   "edits": [
+    [
+     "six",
+     "thick"
+    ]
+   ]
+  },
+  {
+   "line": 262,
+   "edits": [
+    [
+     "chromatography",
+     "chromatic"
+    ]
+   ]
+  },
+  {
+   "line": 277,
+   "edits": [
+    [
+     "neoprotent",
+     "nilpotent"
+    ]
+   ]
+  }
+ ],
+ "audited": true,
+ "audit_handoff": "fixed",
+ "audited_round2": true,
+ "audit_edits_round2": [
+  {
+   "line": 7,
+   "edits": [
+    [
+     "k-theory,",
+     "K-theory,"
+    ]
+   ]
+  },
+  {
+   "line": 8,
+   "edits": [
+    [
+     "kn,",
+     "K_n,"
+    ]
+   ]
+  },
+  {
+   "line": 11,
+   "edits": [
+    [
+     "bot",
+     "unit"
+    ]
+   ]
+  },
+  {
+   "line": 17,
+   "edits": [
+    [
+     "case theory",
+     "K-theory"
+    ]
+   ]
+  },
+  {
+   "line": 20,
+   "edits": [
+    [
+     "KN",
+     "K(n)"
+    ]
+   ]
+  },
+  {
+   "line": 21,
+   "edits": [
+    [
+     "KN",
+     "K(n)"
+    ]
+   ]
+  },
+  {
+   "line": 80,
+   "edits": [
+    [
+     "tensor",
+     "smash"
+    ]
+   ]
+  },
+  {
+   "line": 81,
+   "edits": [
+    [
+     "tensor",
+     "smash"
+    ]
+   ]
+  },
+  {
+   "line": 82,
+   "edits": [
+    [
+     "tensor",
+     "smash"
+    ]
+   ]
+  },
+  {
+   "line": 189,
+   "edits": [
+    [
+     "Louis",
+     "J.P."
+    ],
+    [
+     "",
+     "and"
+    ]
+   ]
+  }
+ ],
+ "cn_notes": {},
+ "manual_fixes": [
+  {
+   "line": 3,
+   "old": "So today I'll be talking about thick subcategories in Balmer spectrum.",
+   "new": "So today I'll be talking about thick subcategories and the Balmer spectrum.",
+   "old_cn": "所以今天我将讲述 Balmer 谱中的厚子范畴。",
+   "new_cn": null,
+   "note": "'thick subcategories in Balmer spectrum'→'thick subcategories and the Balmer spectrum'"
+  },
+  {
+   "line": 19,
+   "old": "And here's a lemma, let X be a finite P-local spectrum.",
+   "new": "And here's a lemma, let X be a finite p-local spectrum.",
+   "old_cn": "这里有一个引理，设 X 是一个有限的 P 局部谱。",
+   "new_cn": null,
+   "note": "'P-local'→'p-local'"
+  },
+  {
+   "line": 48,
+   "old": "So let x be a finite p-local spectrum, then the homology with coefficient fp is trivial",
+   "new": "So let x be a finite p-local spectrum, then the homology with coefficient F_p is trivial",
+   "old_cn": "所以设 x 是一个有限的 p 局部谱，那么系数为 fp 的同调是平凡的",
+   "new_cn": null,
+   "note": "'coefficient fp'→'coefficient F_p'"
+  },
+  {
+   "line": 53,
+   "old": "it means that it's it's just trivial and uh and moreover that the homology advantages for all",
+   "new": "it means that it's it's just trivial and uh and moreover that the homology vanishes for almost",
+   "old_cn": "它就是平凡的，而且对于所有",
+   "new_cn": null,
+   "note": "'the homology advantages for all'→'the homology vanishes for almost'"
+  },
+  {
+   "line": 54,
+   "old": "most all values of k i mean if it's a finite p local spectrum uh it means you can compare this",
+   "new": "all values of k i mean if it's a finite p local spectrum uh it means you can compare this",
+   "old_cn": "几乎所有的 k 值，同调都是优势的，我的意思是，如果它是一个有限的 p 局部谱，那么你可以将此与有限的",
+   "new_cn": null,
+   "note": "'most all values of k'→'all values of k'"
+  },
+  {
+   "line": 62,
+   "old": "that when n is big, it must be the homology of X joined with v_n to positive negative one.",
+   "new": "that when n is big, it must be the homology of X smashed with v_n to the power negative one.",
+   "old_cn": "当 n 很大时，它必须是 X 与 v_n 结合到正负一的同调。",
+   "new_cn": null,
+   "note": "'joined with v_n to positive negative one'→'smashed with v_n to the power negative one'"
+  },
+  {
+   "line": 87,
+   "old": "So if you tensor x with the sphere, then you get x. So of course x is in t. So the",
+   "new": "So if you tensor x with the sphere, then you get x. So of course x is in T. So the",
+   "old_cn": "所以如果你将 x 与球谱进行张量积，那么你得到的就是 x。因此当然 x 在 t 中。所以",
+   "new_cn": null,
+   "note": "'in t'→'in T'"
+  },
+  {
+   "line": 88,
+   "old": "sphere is in the sixth category we mentioned here and it contains all finite p-local spectrum.",
+   "new": "sphere is in the thick category we mentioned here and it contains all finite p-local spectrum.",
+   "old_cn": "球谱在我们这里提到的第六个范畴中，并且它包含所有有限的 p 局部谱。",
+   "new_cn": null,
+   "note": "'sixth category'→'thick category'"
+  },
+  {
+   "line": 98,
+   "old": "the reason that if x is in t, x tensor y is also in t is because y is the finite spectrum",
+   "new": "the reason that if x is in T, x tensor y is also in T is because y is the finite spectrum",
+   "old_cn": "如果 x 属于 t，那么 x 张量 y 也属于 t 的原因是因为 y 是有限谱",
+   "new_cn": null,
+   "note": "'in t'→'in T'"
+  },
+  {
+   "line": 99,
+   "old": "and therefore you can slowly build up extensor Y by taking fibers kind of inductively",
+   "new": "and therefore you can slowly build up x tensor Y by taking fibers kind of inductively",
+   "old_cn": "因此你可以通过归纳性地取纤维来逐步构建扩张子 Y",
+   "new_cn": null,
+   "note": "'build up extensor Y'→'build up x tensor Y'"
+  },
+  {
+   "line": 101,
+   "old": "can add one cell at each time, and then you slowly build up X tends to Y. So, I mean,",
+   "new": "can add one cell at each time, and then you slowly build up X tensor Y. So, I mean,",
+   "old_cn": "每次添加一个胞腔，然后逐步构建 X 到 Y 的映射。所以，我的意思是，",
+   "new_cn": null,
+   "note": "'build up X tends to Y'→'build up X tensor Y'"
+  },
+  {
+   "line": 110,
+   "old": "only if the K(n)-homology of X are all trivial for M less than N. So using the long exact sequence",
+   "new": "only if the K(n)-homology of X are all trivial for m less than n. So using the long exact sequence",
+   "old_cn": "当M小于N时，X的K(n)-同调都是平凡的。因此利用K(n)-同调中的长正合序列，",
+   "new_cn": null,
+   "note": "'for M less than N'→'for m less than n'"
+  },
+  {
+   "line": 144,
+   "old": "in the reference it gives for this. But let me explain the kind of the idea that Hannah just",
+   "new": "in the reference it gives for this. But let me explain the kind of the idea that Hana just",
+   "old_cn": "在参考文献中给出了这一点。但让我解释一下Hannah刚刚",
+   "new_cn": null,
+   "note": "'that Hannah just'→'that Hana just'"
+  },
+  {
+   "line": 165,
+   "old": "ideals to be thick. So here is the definition, the proper thick tensor ideals.",
+   "new": "ideals to be thick. So here is the definition, the prime thick tensor ideals.",
+   "old_cn": "理想是厚的。所以这里是定义，真厚张量理想。",
+   "new_cn": null,
+   "note": "'the proper thick tensor ideals'→'the prime thick tensor ideals'"
+  },
+  {
+   "line": 182,
+   "old": "for all n greater than 1 and all t, all prime t. And the topology is given",
+   "new": "for all n greater than 1 and all p, all prime p. And the topology is given",
+   "old_cn": "对于所有大于 1 的 n 和所有的 t，所有素数 t。并且拓扑是给定的",
+   "new_cn": null,
+   "note": "'all t, all prime t'→'all p, all prime p'"
+  },
+  {
+   "line": 189,
+   "old": "J.P. May and Steinberg. You can find the reference in the end.",
+   "new": "Lewis and Steinberger. You can find the reference in the end.",
+   "old_cn": "J.P. May 和 Steinberg。你可以在末尾找到参考文献。",
+   "new_cn": null,
+   "note": "'J.P. May and Steinberg'→'Lewis and Steinberger'"
+  },
+  {
+   "line": 198,
+   "old": "For every integer, we have an Hn. And for genuine Z-spectrum, you can have an",
+   "new": "For every integer, we have an Hn. And for genuine G-spectra, you can have an",
+   "old_cn": "对于每个整数，我们有一个 Hn。对于真正的 Z-谱，你可以有一个",
+   "new_cn": null,
+   "note": "'for genuine Z-spectrum'→'for genuine G-spectra'"
+  },
+  {
+   "line": 199,
+   "old": "R-Z graded cohomology theory, which means that for the H1, H2, H3 correspond to the trivial",
+   "new": "RO(G)-graded cohomology theory, which means that for the H1, H2, H3 correspond to the trivial",
+   "old_cn": "R-Z 分级上同调理论，这意味着 H1、H2、H3 对应于群 G 的平凡",
+   "new_cn": null,
+   "note": "'R-Z graded'→'RO(G)-graded'"
+  },
+  {
+   "line": 212,
+   "old": "fixed point factor. So I should warn you that in the category of G-spectrum,",
+   "new": "fixed point functor. So I should warn you that in the category of G-spectrum,",
+   "old_cn": "不动点因子 我应该提醒你 在G谱的范畴中",
+   "new_cn": null,
+   "note": "'fixed point factor'→'fixed point functor'"
+  },
+  {
+   "line": 213,
+   "old": "I mean in genuine G-spectrum, there are many different fixed point factors.",
+   "new": "I mean in genuine G-spectrum, there are many different fixed point functors.",
+   "old_cn": "我是说在真正的G谱中 有许多不同的不动点因子",
+   "new_cn": null,
+   "note": "'fixed point factors'→'fixed point functors'"
+  },
+  {
+   "line": 215,
+   "old": "homotopy fixed point factors, but in spectra, in G-spectra, we have even more. We have a geometric",
+   "new": "homotopy fixed point functors, but in spectra, in G-spectra, we have even more. We have a geometric",
+   "old_cn": "同伦不动点因子 但在谱中 在G谱中 我们有更多 我们有一个几何",
+   "new_cn": null,
+   "note": "'fixed point factors'→'fixed point functors'"
+  },
+  {
+   "line": 226,
+   "old": "and Ravenel and Sanders show that all these maps are jointly subjective, so it means that",
+   "new": "and Balmer and Sanders show that all these maps are jointly surjective, so it means that",
+   "old_cn": "而 Ravenel 和 Sanders 证明了所有这些映射是联合满射的，这意味着",
+   "new_cn": null,
+   "note": "'and Ravenel and Sanders show'→'and Balmer and Sanders show'；'jointly subjective'→'jointly surjective'"
+  },
+  {
+   "line": 228,
+   "old": "you consider the union of all the images, then they are subjective, they cover the whole thing,",
+   "new": "you consider the union of all the images, then they are surjective, they cover the whole thing,",
+   "old_cn": "你考虑所有像的并集，那么它们是满射的，它们覆盖了整个东西，",
+   "new_cn": null,
+   "note": "'then they are subjective'→'then they are surjective'"
+  },
+  {
+   "line": 241,
+   "old": "them. And this is kind of complicated in the end, in the beginning, that the farmers in Sanders,",
+   "new": "them. And this is kind of complicated in the end, in the beginning, that Balmer and Sanders,",
+   "old_cn": null,
+   "new_cn": null,
+   "note": "'the farmers in Sanders'→'Balmer and Sanders'"
+  },
+  {
+   "line": 252,
+   "old": "I mean, the P rank here is defined by the dimension",
+   "new": "I mean, the p-rank here is defined by the dimension",
+   "old_cn": null,
+   "new_cn": null,
+   "note": "'the P rank'→'the p-rank'"
+  },
+  {
+   "line": 253,
+   "old": "of the P torsion in A.",
+   "new": "of the p-torsion in A.",
+   "old_cn": null,
+   "new_cn": null,
+   "note": "'the P torsion'→'the p-torsion'"
+  },
+  {
+   "line": 254,
+   "old": "For example, if the two rank of this abelian group is three,",
+   "new": "For example, if the 2-rank of this abelian group is three,",
+   "old_cn": null,
+   "new_cn": null,
+   "note": "'the two rank'→'the 2-rank'"
+  },
+  {
+   "line": 256,
+   "old": "and therefore the rank is three, the two rank is three.",
+   "new": "and therefore the rank is three, the 2-rank is three.",
+   "old_cn": null,
+   "new_cn": null,
+   "note": "'the two rank'→'the 2-rank'"
+  },
+  {
+   "line": 258,
+   "old": "i give uh all the reference uh you you you may need in uh for this talk uh uh you have lurie's",
+   "new": "i give uh all the reference uh you you you may need in uh for this talk uh uh you have Lurie's",
+   "old_cn": null,
+   "new_cn": null,
+   "note": "\"lurie's\"→\"Lurie's\""
+  },
+  {
+   "line": 261,
+   "old": "VN self-maps or periodic self-maps and you can find a lot of those things in Ravenel's",
+   "new": "v_n self-maps or periodic self-maps and you can find a lot of those things in Ravenel's",
+   "old_cn": null,
+   "new_cn": null,
+   "note": "'VN self-maps'→'v_n self-maps'"
+  },
+  {
+   "line": 262,
+   "old": "orange book. It's about chromatic chromatic theory and in the end you can read this",
+   "new": "orange book. It's about chromatic theory and in the end you can read this",
+   "old_cn": null,
+   "new_cn": null,
+   "note": "'chromatic chromatic theory'→'chromatic theory'"
+  },
+  {
+   "line": 265,
+   "old": "And we talked about the Epivariant Homotopy Theory.",
+   "new": "And we talked about the Equivariant Homotopy Theory.",
+   "old_cn": null,
+   "new_cn": null,
+   "note": "'Epivariant Homotopy Theory'→'Equivariant Homotopy Theory'"
+  },
+  {
+   "line": 267,
+   "old": "I think so. Let's first thank Winan for his great talk. Are",
+   "new": "I think so. Let's first thank Weinan for his great talk. Are",
+   "old_cn": null,
+   "new_cn": null,
+   "note": "'thank Winan'→'thank Weinan'"
+  },
+  {
+   "line": 269,
+   "old": "Yeah, I think I can make some complimentary. Okay. So, so",
+   "new": "Yeah, I think I can make some comments. Okay. So, so",
+   "old_cn": null,
+   "new_cn": null,
+   "note": "'make some complimentary.'→'make some comments.'"
+  },
+  {
+   "line": 279,
+   "old": "chromatic theory and then the spectrum kn is a very good thing to detect all those uh periodic",
+   "new": "chromatic theory and then the spectrum K(n) is a very good thing to detect all those uh periodic",
+   "old_cn": null,
+   "new_cn": null,
+   "note": "'the spectrum kn'→'the spectrum K(n)'"
+  },
+  {
+   "line": 281,
+   "old": "interesting question you can ask about the the type in spectrum you you can ask are there",
+   "new": "interesting question you can ask about the the type n spectrum you you can ask are there",
+   "old_cn": null,
+   "new_cn": null,
+   "note": "'type in spectrum'→'type n spectrum'"
+  },
+  {
+   "line": 288,
+   "old": "by the help of K-N homology, if you know enough about the K-N homology of x and what happens",
+   "new": "by the help of K(n) homology, if you know enough about the K(n) homology of x and what happens",
+   "old_cn": null,
+   "new_cn": null,
+   "note": "'K-N homology'→'K(n) homology'"
+  },
+  {
+   "line": 289,
+   "old": "uh and and in the induced map between the k-n homology uh by the by the self map and then",
+   "new": "uh and and in the induced map between the K(n) homology uh by the by the self map and then",
+   "old_cn": null,
+   "new_cn": null,
+   "note": "'k-n homology'→'K(n) homology'"
+  },
+  {
+   "line": 290,
+   "old": "if that map satisfies uh some condition um from the k-n homology into the homology then",
+   "new": "if that map satisfies uh some condition um from the K(n) homology into the homology then",
+   "old_cn": null,
+   "new_cn": null,
+   "note": "'k-n homology'→'K(n) homology'"
+  }
+ ],
+ "cn": [
+  "北京大学的魏楠林，他将为我们介绍厚子范畴和 Balmer 谱。",
+  "大家好。确保你们能听清楚我的声音。",
+  "大家好，欢迎回来，感谢云泽的介绍。",
+  "所以今天我将要谈论厚子范畴和 Balmer 谱。",
+  "它们与色层理论中被称为类型 n 的理论有关。",
+  "理论。",
+  "那么什么是类型 n 理论呢？",
+  "回顾一下，对于每个 n，我们有 Morava K 理论，",
+  "K_n，其同伦群同构于某种看起来像",
+  "洛朗多项式的东西。",
+  "它有，它可以有，并且它是可逆的。",
+  "所以这看起来像一个单位元素，但在 n 度上。",
+  "所以它是 n 周期的。",
+  "它有高度，恰好是 n，",
+  "p 典型形式群律。",
+  "昨天，Zhi Peng 谈到了这个。",
+  "他还提到了如何从 MU，",
+  "复配边谱，",
+  "构造 Morava K 理论。",
+  "这里有一个引理，设 X 是一个有限的 p 局部谱。",
+  "那么 X 的 K(n) 同调是平凡的意味着",
+  "X 的 K(n) 减一同调是零。",
+  "呃，那么我们可以问最小的 n 是什么，使得它不是零，这就是的定义",
+  "类型 n 谱的定义，所以我们说一个 p 局部有限谱 x 呃 抱歉我想我可能",
+  "我可能需要，我的意思是，告诉你们什么是 p 局部的。",
+  "我觉得没人讲过这个。",
+  "所以基本上它是在谱上的局部化，",
+  "比如，在代数中，我们有 p 局部环。",
+  "如果你做局部化，就像素理想一样。",
+  "但在谱上，一切都是空间，",
+  "你可以做类似的构造。",
+  "所以例如，如果你有球谱，",
+  "p 局部化，",
+  "p 局部化在代数中的效果是",
+  "如果你取同调",
+  "一个 p 局部球谱的，",
+  "你得到的是 p 局部的整数，仅此而已。",
+  "而对于更深入的定义，",
+  "你可以谷歌搜索它。",
+  "它或者有一些参考文献。这次讲座的末尾会有参考文献。",
+  "好的，我们说一个 p 局部有限谱 X 有类型 n，如果 X 的 K_n 同调",
+  "不是平凡的，但 X 的 K_m 同调对于所有 m>n 都是平凡的。",
+  "m 小于 n。例如，如果 x 的类型为零，回顾一下，K 零，",
+  "我不记得 Zhiheng 是否提到过，所以当 n 为",
+  "零时的 K 理论恰好是有理数的 Eilenberg–Mac Lane 谱。因此如果 x 的类型为零，那么",
+  "x 的 K_0 同调恰好是 x 的有理同调。",
+  "因此，如果 x 的有理同调是非平凡的，或者等价地，如果整数",
+  "同调不是挠群，那么 x 的类型为 0。我的意思是它有一些秩，非平凡的秩。所以",
+  "设 x 为有限 p 局部谱，那么系数为 F_p 的同调是平凡的",
+  "当且仅当 x 是平凡的。",
+  "这就是 p 局部化的一个效果，它意味着我们只关注这类",
+  "p 扭曲部分，因此如果你取同调",
+  "系数 p 并且你看不到任何东西，那么这意味着如果它已经是 p 局部的，那么",
+  "这意味着它就是平凡的，而且，此外同调几乎消失",
+  "我指的是所有的 k 值，如果它是一个有限的 p 局部谱，那么你可以将它与有限的 CW 谱进行比较。",
+  "你知道，如果你有一个有限的 CW 谱，那么当阶数足够大时，同调就会消失。",
+  "我们有一种维数定理。在这个领域中",
+  "世界里，我们有类似的东西。有限谱指的是有限的 CW 谱。它就像",
+  "有有限多个胞腔的谱，当然，对于几乎所有的 k 值，同调都会消失。",
+  "然后，对于足够大的 n，Atiyah–Hirzebruch 谱序列对于 K_n 同调由于度数原因退化，",
+  "我是说某种程度上是水平退化，而且如果 n 非常大，",
+  "那么由于度数原因，没有非平凡的微分。然后很容易计算，",
+  "当 n 很大时，它必须是 X 与 v_n 的负一次方的压积的同调。",
+  "由此得出，如果 X 是非平凡的，我是说一个非平凡的 p 局部谱，",
+  "那么 K_n X 不是平凡的，因为这个不是平凡的。因此，我是说",
+  "多项式环不是平凡的。所以这意味着，如果 X 不是平凡的，那么你可以找到一些",
+  "存在一个大数N，使得K_n X不为零。因此，每个非平凡X都有某个N的类型",
+  "唯一n. 那个唯一n恰好是最小的n，使得这个不为零。按照约定，",
+  "我们说零谱具有无穷类型。好的，这就是类型n的定义",
+  "p 局部有限谱。所以如果我们考虑 p 局部有限谱",
+  "类型大于或等于 n，那么我们可以找到这个的若干形式性质",
+  "集合。然后我们做出如下定义：设 T 是一个满子范畴",
+  "有限的 p 局部谱。我们称 T 为厚子范畴，如果它包含零对象。其次，它",
+  "在纤维和余纤维的构成下是封闭的。这意味着如果你有一个映射在两个空间之间，",
+  "在两个属于该子范畴的对象之间，那么纤维或余纤维也",
+  "属于这个范畴。这就是为什么在纤维和余纤维的构成下封闭的含义。",
+  "最后，属于 T 的谱的每个收缩核也属于 T。所以我的意思是",
+  "这意味着它在取收缩核下是封闭的。好的。",
+  "这只是一个满子范畴的性质。如果它满足这三个",
+  "性质，那么我们称它为厚子范畴。设 T 为有限 p 局部谱的一个厚子范畴。",
+  "如果 x 属于 T 且 y 是任何有限 p 局部谱，那么压积也应该在 T 中。",
+  "y。因此，确实，p 局部有限谱 y 的集合，使得 x 与 y 的压积在 T 中",
+  "它本身也是厚子范畴。所以我的意思是，所有满足 x 与 y 压积在 T 中的 y",
+  "也构成一个厚子范畴。因为，我的意思是，这并不平凡，但如果你思考一下，这并不难。所以",
+  "由于它包含 p 局部球谱，我们知道球谱就像单位元，如果你进行压积，",
+  "或者我在这里称它为张量积，如果你取一个",
+  "谱与球谱的压积，那么你得到的就是该谱本身。所以它就像一个单位元。",
+  "所以如果你将 x 与球谱张量积，那么你得到的就是 x。所以当然 x 在 T 中。因此",
+  "球谱在我们提到的厚子范畴中，并且它包含所有有限的 p 局部谱。",
+  "为什么？如果一个厚子范畴包含球谱，那么它包含所有有限的 p 局部",
+  "谱，因为每个有限的 p 局部谱都具有有限的胞腔分解。",
+  "让我详细解释一下。我们知道这个厚子范畴包含零",
+  "并且它在纤维和余纤维的形成下是封闭的。记住你可以形成",
+  "零到 x 的余纤维，然后进入平凡谱，那么你得到的是",
+  "所以你可以形成悬置，如果你如果你考虑 CW",
+  "谱，然后你可以通过取余纤维逐步构建 CW 谱，这样最终你就可以",
+  "你可以构造所有的有限 p 局部谱，这实际上是从 Lurie 的笔记中复制的",
+  "但我对证明有一种更直接的解释，即",
+  "如果 x 在 T 中，x 张量 y 也在 T 中的原因是因为 y 是有限谱",
+  "因此你可以通过归纳性地取纤维来逐步构建 x 张量 Y",
+  "根据Y的粘合映射。因为你可以通过骨架来分解Y，你可以",
+  "每次添加一个胞腔，然后逐步构建X张量积Y。所以，我的意思是，",
+  "这里的想法完全相同。好的。现在，我们已经定义了厚子范畴，",
+  "然后我们想给出一些例子。我们看到 C 大于或等于 n 的范畴，",
+  "它是由类型大于或等于的有限 p 局部谱组成的集合，",
+  "n. 我们在开头已经定义了具有类型 n 的 p 局部谱。我们在这里",
+  "考虑所有 p 局部的谱，我是指所有类型大于或等于",
+  "等于n。抱歉，我想，抱歉，已经有人在聊天中回答了这个问题。",
+  "好的，所以我们这里考虑所有类型大于或等于n的有限p局部谱。",
+  "那么，抱歉，这里有一个等价的描述，即x属于c大于或等于n当且仅当",
+  "X的K(n)-同调在m小于n时都是平凡的。所以利用K(n)-同调中的长正合列",
+  "我们看到，如果我们给定一个余纤维序列，X'到X到X''",
+  "那么，如果其中任意两个的类型大于或等于N，第三个也是。",
+  "如果你考虑长正合列，这是很容易的。",
+  "此外，很明显，任何类型大于等于n的谱的收缩核",
+  "也类型大于等于n。我的意思是，仅仅因为它是一个收缩核，所以它在",
+  "同调中是嵌入的。因此，如果原本它是平凡的，那么收缩核的",
+  "同调也必须是平凡的。好的，这意味着它是厚的。记住它显然包含",
+  "平凡谱，零谱，而我们刚刚证明了c大于等于n",
+  "对收缩核、纤维和余纤维是封闭的。在谱的范畴中，",
+  "余纤维序列和纤维序列是完全相同的东西。我的意思是，如果这是一个余-如果x",
+  "双撇号是余纤维，那么x撇号是这个映射的纤维。我的意思是，好吧，以防你",
+  "不知道这个。好的，所以我们只是证明这个范畴C大于等于n是厚的",
+  "在有限p局部谱的范畴中。然后你可能会问，这些，",
+  "是否有其他厚子范畴的例子？答案是 没有。这些是所有",
+  "你可以在有限p局部谱范畴中看到的厚子范畴。",
+  "所以它被称为厚子范畴定理。所以设t是有限p局部谱的",
+  "厚子范畴，那么t必须是这些中的一个。这正是我刚才说的。",
+  "它。所以今天我不打算给出证明，但我明天会给出。好的，没问题。",
+  "所以接下来，我要讲Balmer谱。所以如果我们把所有厚子范畴，",
+  "大于等于n放在一起。在定义中，你可以看到",
+  "素数p这里，但它依赖于这个素数。所以对于每个素数p，我们可以定义一个c大于等于",
+  "等于 n。因此，如果你把所有 n 大于等于 1 或所有 p 的这些",
+  "放在一起，那么你可以，我们可以得到一个叫做 Balmer 谱的东西。更精确地说，",
+  "我们考虑，我们要做的事情与交换代数中的事情非常相似。",
+  "所以这里我们考虑一个范畴 T，它像一个对称幺半群范畴，",
+  "具有张量积。我的意思是这是一个你可以对两个对象取张量积的范畴，",
+  "然后你可以得到第三个对象。这里你有一个单位对象，它的行为类似于环中的",
+  "单位。如果你把一个对象与另一个对象取张量积，那么它将",
+  "同构于那个对象，并且我们有一些关于张量积性质的",
+  "相干图表，比如结合性、单位性等。这里我们需要更强的条件。我们需要",
+  "T 是一个张量三角范畴。我不在这张幻灯片中定义它，但",
+  "你可以在参考文献中找到精确定义。所以实际上在参考文献的",
+  "参考文献中，我将给出的第一个参考文献会直接使用这个定义。所以你必须找到",
+  "它为此提供的参考文献。但让我解释一下 Hana 刚才",
+  "谈到的三角范畴的那种想法。所以你可以把三角范畴",
+  "给出的结构理解为加法。所以你可以把 T 看作一个环，然后三角范畴",
+  "的结构给出了 T 的加法结构，而这里的张量积有点",
+  "乘法，张量三角范畴就像是这两个操作必须表现良好，你可以",
+  "将此与交换代数中的情况作比较，我们需要",
+  "乘法在加法中满足例如分配律，而这里你",
+  "你期望类似的东西，好的，聊天中有个问题，三分之二",
+  "可能不成立，我想我会留到这个讲座的末尾，我会在之后回答这个问题",
+  "好的，所以我只是在谈论我正在将这个范畴与一个",
+  "交换环进行比较，张量积就像是乘法，三角范畴的",
+  "条件就像是加法，然后在交换环中，在交换代数中我们可以",
+  "我们可以定义一个谱，即 spec。现在它被称为这个范畴的 Balmer 谱。",
+  "所以我应该提醒你们，我是为了避免混淆，我应该提醒你们这个谱",
+  "与稳定同伦范畴中的词 spectrum 不同。我们一直在谈论",
+  "spectrum，spectrum，但这里的 spectrum 意味着不同的东西。它是代数几何中的谱，",
+  "是素理想的谱。所以这里的 Balmer 谱，",
+  "实际上我更喜欢记号 spec，但我的意思是，当我看 SPC 时，我更倾向于",
+  "空间，空间的范畴，但是的，无论如何，它被记为 SPCT，",
+  "它是 Balmer 谱。这是一个空间，其点是素厚张量理想。",
+  "所以这与传统的交换代数有所不同。你需要",
+  "理想是厚的。所以这里是定义，素厚张量理想。",
+  "我的意思是我在这里定义什么是素理想。它实际上与交换代数非常相似。",
+  "所以厚的理想是素的，如果它满足这样的性质：如果两个元素，",
+  "如果两个对象的张量积在该理想中，那么其中一个应该在理想中",
+  "在理想中。所以你可以把理想想象成对象的集合，",
+  "但由于范畴本质上是小的，这意味着它等价于一个小范畴，其中",
+  "所有对象形成一个集合。我的意思是理想就像对象的集合，所以它非常",
+  "类似于交换代数。这就是参数理想。我们可以做类似的",
+  "事情，取某个看起来像交换代数的东西的谱，但它实际上是一个",
+  "范畴。好的，谱的开子集的一个基。记住谱是一个空间，",
+  "所以我们必须讨论某种Zariski拓扑，这里的拓扑由",
+  "形如这样的子集的补集给出。这也类似于交换代数。",
+  "好的，有两个。好的，有人回答问题。好的，在聊天里。",
+  "考虑有限谱的范畴，用这个表示。这是",
+  "有限谱的范畴。根据我这里陈述的厚子范畴定理，这些都是所有的厚",
+  "子范畴。根据那个定理，我们可以证明该范畴的 Balmer 谱的",
+  "有限谱由这些点组成，你可以看到 c 大于或等于 n",
+  "对于所有大于1的n和所有的p，所有素数p。并且拓扑是给定的",
+  "这里，是Zariski拓扑。好的，我的意思是这有点有趣，你可以",
+  "你可以做一些类似代数几何的代数操作，你可以看到",
+  "它将它们全部放在一起形成一个拓扑空间。好的，那么其他范畴呢？",
+  "我是说，除了经典的谱范畴和有限谱范畴，",
+  "考虑范畴 HPG 的紧致真实 G-谱的 Balmer 谱将会很有趣。",
+  "这是 Lewis 和 Steinberger 的书中定义的内容。",
+  "你可以在末尾找到参考文献。",
+  "实际上，这本书的标题是《等变稳定同伦理论》。",
+  "所以基本上，我会给你们一个关于这是什么的大致概念。所以有些人可能知道",
+  "这些 G-空间。基本上，你考虑一个作用于空间的有限群 G，",
+  "你可以看到所有这些空间的范畴。对于谱，真正的 G-谱，",
+  "它就像是带有 g-作用的谱，但实际上不止于此。记住，如果你有一个",
+  "谱，那么你可以从中得出一个上同调理论。如果你有一个朴素 g-谱，那么",
+  "你可以思考它。然后它也给出了一个上同调理论。但对于真正的 g-谱，",
+  "对于普通的上同调理论，通常我们有 H0、H1、H2，它们由整数索引。",
+  "对于每个整数，我们都有一个 Hn。对于真正的 G-谱，你可以有一个",
+  "RO(G)-分级的上同调理论，这意味着 H1、H2、H3 对应于群 G 的平凡",
+  "表示。而 ROG 分级的上同调意味着对于每个 G 表示，",
+  "你都有一个上同调 HV。我的意思是，实际上你有一个同调和上同调，H 下 V，",
+  "H 上 V，所以它有点复杂。这就是真正的 G-谱给我们的东西。",
+  "它它是一个非常丰富的 uh 它们是非常丰富的结构在所有那些 uh",
+  "上同调 呢 上同调和同调群 以及 呢 好的 所以 如果 对这个感兴趣的人",
+  "可以 呢 你可以访问我们的网站 而且 呢 我们在2019年举办了暑期学校",
+  "而且 呢 你能找到很多 不 不 所以 那一年的暑期学校我们讨论了",
+  "等变同伦理论 而且你能找到很多东西 很多笔记 而且 我猜它们会",
+  "我不记得是否有视频录像 而且 呀 我们当时在讨论",
+  "等变谱。你可以把它看作是一个考虑了 G 作用的谱。",
+  "好的，这是一个非常有趣的范畴。所以你可能会问它的 Balmer 谱是什么。",
+  "所以对于 G 的每个子群 H，我们都有一个精确的对称幺半群不动点函子。",
+  "我应该提醒你，在 G 谱范畴中，",
+  "我是指在本真 G 谱中，有许多不同的不动点函子。",
+  "所以在经典的空间范畴中，我们实际上只有，在那里我们也有几个",
+  "同伦不动点函子，但在谱中，在G-谱中，我们甚至有更多。我们有一个几何",
+  "不动点函子，我们有一个同伦不动点函子，我们也有范畴的不动点",
+  "点函子，有几种这样的函子，每一种在某种程度上都表现良好",
+  "不同的意义。好的，所以这里我们考虑的是一种叫做几何不动点的",
+  "函子。这里很好，因为它诱导了一个连续映射，抱歉这里有个拼写错误，",
+  "一个 Balmer 谱的映射，所以它有点被拉回，它把",
+  "这个的谱映射到那个的谱。好的，你可能期望",
+  "这会是一个更大的东西，对吧？它是一个真正的 G-谱，因此这个谱",
+  "可能会更大，因此研究这个可能不足以研究那个。",
+  "但请记住，对于每个子群，我们都有这样的映射。所以你可能会问，",
+  "如果我们考虑所有子群的所有这些映射，对于G的所有子群呢？",
+  "并且Balmer和Sanders表明所有这些映射是联合满射的，这意味着",
+  "这意味着你可以考虑所有这些映射，然后考虑所有像，",
+  "你考虑所有像的并集，那么它们是满射的，它们覆盖了整个东西，",
+  "这很棒，对吧？这某种程度上向你展示了一个集合是什么。但其中一个问题是",
+  "你必须识别不同的像是相同的，我的意思是，你必须识别相同的",
+  "像。所以这就是Balmer和Sanders所展示的。他们表明P和Q被匹配到相同的",
+  "东西当且仅当这两个子群是共轭的。然后这两个理想必须是，",
+  "你必须从同一个东西开始才能击中同一个目标。而这只是其中一个",
+  "条件。你还必须确保这两个不同的群是共轭的。",
+  "好的，这识别了像作为一个集合，因为我们知道所有这些映射是联合",
+  "满射的。但这还不够。谱是一个拓扑空间，它不仅仅是一个集合。",
+  "因此，要确定这个 Balmer 谱上的拓扑，需要进一步确定",
+  "这些素理想之间的所有包含关系。所以这里我们有很多关于每个子群 H",
+  "以及每个 N 和 P 的内容。我的意思是基本上你可以说对于这里的每个素理想，",
+  "你考虑所有这些理想，然后你可以问哪个理想更大，所以它们之间的",
+  "包含关系是什么。这最终相当复杂，一开始，Balmer 和 Sanders",
+  "对这些有猜想，但他们没有证明这一点，他们没有证明。",
+  "实际上，原始的陈述，原始的猜想实际上不够",
+  "精确或正确。但后来，有六位作者，抱歉我无法，我不知道",
+  "如何正确发音所有这些名字。你可以在参考文献中找到这些名字。这六个人",
+  "以一种我认为很漂亮的形式确定了它们之间的包含关系。",
+  "当 G 是一个交换群且我们考虑 G 的两个子群并",
+  "考虑一个素数 p 和大于或等于 n 的 n，那么最小的 i 使得",
+  "那个 P 包含在 P 中就是这个 i。所以他们弄清楚了这个理想何时包含",
+  "在那个理想中。而这个最小的 i 取决于这两个子群的商的秩。",
+  "这里的秩是由 P 定义的，",
+  "我是说，这里的 p 秩是由维数",
+  "在 A 中的 p-扭元定义的。",
+  "例如，如果这个交换群的 2-秩是三，",
+  "因为它在 2 的幂上有三个 G 的语义，",
+  "因此秩是三，2-秩是三。",
+  "好的，所以呃，我想我讲得太快了，所以我稍微快了一点，所以这里呃，我",
+  "我会给出呃所有参考文献呃，呃，呃，你可能需要呃，呃，在这场讲座中呃，呃，你有 Lurie 的",
+  "呃，讲义涵盖了呃，厚子范畴以及呃，厚子范畴的理论",
+  "或者我会说类型 N 理论与某种叫做",
+  "v_n 的自映射或周期性自映射，你可以在 Ravenel 的",
+  "橙色书中找到很多这类内容。这是关于色层理论的，最后你可以阅读这篇",
+  "我刚才提到的六位作者的论文，他们也将文件以六位作者命名。",
+  "这里的暑期学校链接，是我们 2019 年的暑期学校。",
+  "我们讨论了等变同伦理论。",
+  "所以，我想这就是我演讲的全部内容。",
+  "我认为是这样的。首先感谢Weinan的精彩演讲。有",
+  "什么吗？是的，你有话要说吗？",
+  "是的，我想我可以发表一些评论。好的。所以，所以",
+  "在那里，我想说一些关于自映射的事情。我",
+  "我认为这，这有点像是所有这些的动机",
+  "事情。对于没有看过那些材料的人，他们可能会困惑为什么，",
+  "例如，为什么我们关心所有这类事情。所以有一些被称为",
+  "周期自映射的东西，如果你有一个谱并且你考虑",
+  "一个自映射，这意味着你有一个从该谱的悬置到自身的映射，",
+  "然后你可以 kind of uh 你可以 kind of 对该映射取幂，如果如果它如果它不是",
+  "同伦的，最终它被称为幂零的 uh 但如果它对所有幂都不是平凡的，它被称为",
+  "周期的，然后你会看到那些周期映射是非常有趣的 uh 事情 在在",
+  "色层理论然后谱 K(n) 是检测所有那些 uh 周期性映射的一个非常好的东西",
+  "并且 uh 在并且有一个非常在并且有一个非常有趣的 uh 抱歉有一个非常",
+  "有趣的问题你可以问关于类型 n 谱的你你可以问是否存在",
+  "每个n的类型n谱。所以实际上，我应该把这个包含在我的幻灯片中。我还没有",
+  "告诉你每个n都有类型n谱的例子，因为这只是",
+  "定义并没有告诉你并且答案是是的而且它非常但它非常困难",
+  "并且复杂，要为每一个 n 给出一个类型为 n 的谱，你可以",
+  "以归纳的方式构造它们，如果你有一个类型为 n 的谱，那么要得到一个类型为 n 加一的谱",
+  "你必须构造一种从 x 的一个自映射，从 x 的一个悬挂到 x。并且",
+  "借助于 K(n) 同调，如果你对 x 的 K(n) 同调以及",
+  "嗯，嗯，由自映射诱导的 K(n) 同调映射之间的映射足够了解，并且",
+  "如果那个映射满足嗯，某个条件，从 K(n) 同调到同调，那么",
+  "那么你可以取它的余纤维，然后你可以得到类型为 n 加一的东西，所以",
+  "所以，这就是整个故事。我的意思是，这就是为什么所有这些都很重要。是的。是的。既然我没有预料到会有额外的时间，但实际上，实际上，我应该把它们放到幻灯片里。我认为它们相当重要且有趣。有什么问题吗？"
+ ],
+ "expl": {
+  "0": "这段讲座主要介绍厚子范畴和巴默谱的概念，它们与色层理论中的类型n理论相关。\n\n首先，\"厚子范畴\"可以理解为在某个范畴中，那些对有限直和和取厚子闭包运算都封闭的子集合。简单来说，就像在一个大盒子中，有一些特殊的\"小盒子\"，它们不仅能装东西，还能把这些小盒子组合起来形成新的小盒子。\n\n\"巴默谱\"则是将一个范畴中的某种结构映射到拓扑空间的一种方法，类似于把一个代数对象\"翻译\"成几何对象。\n\n\"色层理论\"是现代代数几何中的一个重要理论，它研究如何用不同\"颜色\"来分类几何对象。这里的\"类型n理论\"就像是色层理论中的不同颜色等级，n越大表示\"颜色\"越复杂。这些概念将帮助我们更好地理解代数结构之间的深层联系。",
+  "1": "这段讲座在介绍Morava K-理论的基本性质，特别是它的同伦群结构和周期性。\n\nMorava K-理论是一种特殊的同伦论工具，可以想象成研究空间\"形状\"的一种放大镜。对于每个n，K_n的同伦群看起来像洛朗多项式（即包含正负幂次的多项式）。它有一个特殊的元素，在度数为n的位置，就像单位元一样，这使得整个理论具有n周期性。这种理论与高度为n的p-典型形式群律紧密相关，昨天Zhi Peng已经介绍了这些概念，并提到了如何构造这种理论。简单来说，Morava K-理论是代数拓扑中一个强大的工具，它通过周期性和形式群律来研究空间的深层结构。",
+  "2": "这段讲座在介绍莫拉瓦K理论(Morava K-theory)及其在谱论中的应用。简单来说，这是研究拓扑空间的一种特殊不变量。\n\n莫拉瓦K理论是从复配边谱(MU)构造出来的一种同伦论工具。对于一个有限p局部谱X，如果它的K(n)同调群是平凡的，那么它的K(n-1)同调群也必然为零。我们可以寻找最小的n使得同调群不为零，这个n就定义了谱的\"type n\"。\n\n这里可能有个小口误，讲者说\"p local finite spectrum x\"应该是想表达\"p-local finite spectrum X\"，即p局部有限谱X。这种谱论概念是代数拓扑中研究空间分类的重要工具，但你现在还不需要担心这些细节，先理解基本框架就好。",
+  "3": "这段在解释p-局部化的概念，这是代数拓扑中的一种构造方法。p-局部化本质上是谱上的局部化操作，类似于代数中对环的局部化。在代数中，局部化是针对素理想进行的；而在谱上，这种构造作用于空间。例如，对于球面谱，p-局部化会影响其同群结构。p-局部化可以理解为\"只关注与素数p相关的信息\"，就像在整数中只考虑p的倍数一样。这种操作使得我们可以研究拓扑空间在特定素数性质下的行为，简化复杂问题。在同调层面，p-局部化会保留与p相关的同调信息，而忽略其他部分。",
+  "4": "这段讲座在介绍p局部球谱和p局部整数的基本概念，以及定义了p局部有限谱的\"型\"的概念。\n\n首先，\"谱\"是代数拓扑中的一个基本概念，你可以把它理解为拓扑空间的一种推广。这里的\"p局部\"是指我们只关注素数p的性质。\"p局部球谱\"是一个特殊的数学对象，当我们研究它时，会得到\"p局部整数\"，也就是只考虑与p相关的整数性质。\n\n讲座接着定义了\"型\"的概念：一个p局部有限谱X具有型n，当且仅当它的第n个K同调群不平凡，而所有小于n的K同调群都平凡。例如，如果X具有0型，意味着它的第0个K同调群不平凡，而更低维的同调群都是平凡的。这里的\"K同调\"是一种特殊的同调理论，用于研究空间的拓扑性质。",
+  "5": "这段讲座在解释K理论中n=0时的情形及其与同调群的关系。\n\nK理论是代数拓扑中的一个重要工具，可以把它看成是研究空间\"洞\"的结构的一种推广方法。当n=0时，K₀理论对应于有理数的Eilenberg-MacLane谱。如果一个空间x的K₀同调群非零，或者说它的整数同调群不是挠群（即含有自由部分），那么我们就说x具有0型。简单来说，这表示空间x的某些同调群有\"无限大\"的部分，就像整数群中除了有限阶元素外还有无限阶元素一样。这种性质帮助我们区分不同拓扑空间的结构特征。",
+  "6": "这段讲座在解释p局部谱的一个重要性质：一个有限的p局部谱，当系数取F_p时同调群为零当且仅当这个谱本身是平凡的。\n\n简单来说，\"p局部谱\"可以想象成我们只关注对象中与p相关的\"部分\"，就像把一个数分解质因数后只看p的幂次部分。而\"同调群\"是一种测量空间\"洞\"的工具，这里用F_p作为系数意味着我们只关心p阶的洞。\n\n讲者提到，如果一个p局部谱的F_p同调消失了，那么这个谱就是平凡的。这类似于如果一个只含p因子的数，它的p-adic绝对值为零，那么这个数只能是零。最后一句似乎不完整，可能想表达\"同调几乎处处消失\"的意思。",
+  "7": "这段讲座在讲解有限谱（finite spectrum）的同调性质，特别是当维度足够大时同调群会消失这一现象。\n\n首先，\"谱\"（spectrum）可以想象成一种比拓扑空间更复杂的对象，它是由许多\"胞腔\"（cells）组成的。有限谱就像是只有有限个胞腔的谱，类似于有限CW复形。当你计算这种有限谱的同调群时，会发现一个有趣的性质：当维度k足够大时，同调群会变成零。这类似于有限CW复形中的\"维数定理\"，即在高维时同调会消失。简单来说，有限谱在高维时\"没有洞\"，所以同调信息为零。",
+  "8": "这段讲座在讨论Atiyah-Hirzebruch谱序列在大n值时的退化性质及其对K-同调的影响。\n\n首先，谱序列是一种计算同调的工具，就像一把\"计算尺\"，可以逐步逼近复杂空间的同调群。Atiyah-Hirzebruch谱序列特别用于计算K-同调，这是拓扑学中的一种不变量。当n足够大时，这个谱序列会\"水平退化\"，意味着微分（谱序列中的某种运算）会消失。这是因为随着度数增加，没有足够的空间让非零微分存在。因此，K_n同调就简化为空间X与某个代数对象v_n^{-1}的\" smash积\"（一种拓扑空间的乘法）。如果X是一个非平凡的p局部谱，那么K_n同调就不会平凡，这说明K-同调能够区分不同的拓扑结构。",
+  "9": "这段在讲解拓扑空间类型的定义。简单来说，就是给拓扑空间\"分类\"。\n\n在代数拓扑中，我们用同调群来研究拓扑空间。同调群是一系列群K_n(X)，它们能告诉我们空间的\"洞\"的信息。如果一个空间X不是平凡的（不是单点集），那么存在某个最小的整数N，使得K_N(X)不等于零。这个最小的N就被称为X的\"type\"。按照惯例，平凡空间（单点集）的type被定义为无穷大。\n\n这里有个小问题，讲者说\"every non-trivial X has type N for some unique n\"，应该更准确地说成\"every non-trivial connected X\"（每个非平凡的连通空间X），因为不连通的空间可能有多个非零的同调群。",
+  "10": "这段讲座在介绍p局部有限谱的厚子范畴概念。首先，\"p-local finite spectrum\"指的是在素数p局部化下的有限拓扑空间对象，可以理解为只关注与p相关的拓扑性质。当我们考虑类型大于等于n的这类对象时，它们有一些共同性质。接下来，定义了\"thick subcategory\"（厚子范畴）：这是有限p局部谱的一个满子范畴，满足两个条件：一是包含零对象（即平凡空间），二是对\"纤维\"和\"余纤维\"运算封闭。这里的\"纤维\"和\"余纤维\"可以分别想象为映射的\"逆像\"和\"商空间\"，即如果有一个空间之间的映射，那么这个范畴应该包含映射的纤维和余纤维。这些概念是稳定同调代数中的基础构造，用于研究拓扑空间的代数不变量。",
+  "11": "这段讲座在讲解一个满子类别的三个重要性质。首先，这个子类别在核与上核的构造下是封闭的，这意味着如果两个对象在这个子类别中，它们的\"核\"与\"上核\"也属于这个子类别。其次，这个子类别在纤维与余纤维的构造下也是封闭的，可以理解为\"把纤维和余纤维也包含在内\"。最后，这个子类别在\" retract\"（可收缩对象）的构造下也是封闭的，即如果一个谱属于这个子类别，那么它的所有可收缩对象也属于这个子类别。这三个性质共同定义了一个特殊的满子类别，是后续讨论的基础。",
+  "12": "这段讲座在讲解厚子范畴(thick subcategory)的定义和性质。在稳定同伦论中，厚子范畴是指一类特殊的子范畴，它对某些操作封闭。具体来说，如果T是一个有限p局部谱的厚子范畴，那么对于T中的任意对象x和任意有限p局部谱y，它们的 smash 积(一种拓扑空间的乘法运算)也必须在T中。这意味着，所有与x的smash积仍在T中的y构成的集合本身也形成一个厚子范畴。简单来说，厚子范畴就像是代数结构中的\"理想\"，在保持某些性质的前提下对特定运算封闭。这里的\"full subcategory\"表示这个子范畴保留了原范畴中的所有态射关系。",
+  "13": "这段在讲解谱的球面单位元性质。在代数拓扑中，谱类似于空间，而球面谱扮演着单位元的角色。如果把一个谱X与球面谱做\"张量积\"(在谱理论中称为\" smash积\")，结果仍然是X本身，就像1乘以任何数还是那个数一样。这类似于环论中的单位元性质。由于T包含p局部球面谱，而球面谱具有这种单位元性质，所以任何谱X与球面谱张量后还是X，因此X自然属于T。这个性质虽然初看不显然，但仔细思考其实不难理解。",
+  "14": "这段讲座在解释为什么厚子范畴包含球谱就必然包含所有有限p局部谱。首先，\"厚子范畴\"是一种特殊的范畴，它包含零对象，并且在纤维化上封闭。这里的\"球谱\"可以想象成代数拓扑中的基本构建块，就像整数环中的1一样重要。当厚子范畴包含球谱后，由于每个有限p局部谱都有有限的胞腔分解，就像可以用有限个基本砖块搭建复杂结构一样，因此厚子范畴必然包含所有这样的谱。这里把\"trivial spectrum\"误听为\"trivial\"，正确说法应是\"平凡谱\"，即零对象。通过构造映射的余纤维，我们可以从球谱出发生成更多谱对象。",
+  "15": "这段讲座在讲解如何通过构造余纤维(cofibers)来建立CW谱(CW spectra)，最终构造所有有限p局部谱。\n\n我们可以把\"谱\"想象成一种特殊的拓扑空间集合，而\"CW谱\"则是用一种分层次的方式构建这些空间。\"余纤维\"是把一个空间粘接到另一个空间上得到的新结构，就像把两个积木拼接起来。通过不断进行这种操作，我们可以逐步构建出复杂的结构。\n\n这里提到的\"有限p局部谱\"是指那些在特定素数p附近具有良好性质的空间。讲者提到这个方法借鉴了Lurie的笔记，但他给出了更直观的解释：如果x属于某个集合T，那么x与y的张量积也属于T，这是因为y本身就是一个有限谱。",
+  "16": "这段在讲解如何通过归纳方法构造张量积X⊗Y，利用Y的骨架分解逐个添加胞腔来构建。简单来说，就是把复杂的张量积分解成简单步骤来理解。\n\n当我们说\"纤维\"(fibers)时，可以想象成空间的\"切片\"或\"横截面\"。而\"骨架分解\"(skeleton decomposition)是把空间想象成由越来越复杂的部分逐步搭建而成，就像先搭框架再填墙。通过Y的粘合映射(gluing map)，我们可以一个胞胞(cell)地添加，逐步构建整个张量积空间。\n\n这种构造方法展示了代数拓扑中如何将复杂问题分解为可管理的部分。注意，这里的\"thick subcategory\"应该是指\"厚子范畴\"，这是同调代数中的一个重要概念，指满足某些特殊条件的子范畴。",
+  "17": "这段讲座在介绍具有大于等于n类型的p局部谱的例子。首先，\"谱\"可以理解为某种数学对象的集合，就像向量空间是向量的集合一样。\"p局部谱\"是经过某种局部化处理后的谱，类似于在数论中考虑模p的性质。\"类型\"是谱的一个数值不变量，可以理解为谱的复杂度指标。这里考虑的是所有有限p局部谱中类型大于等于n的那部分，就像我们在整数中考虑所有大于等于5的数一样。讲座者提到之前已经定义过类型为n的p局部谱，现在将其推广到类型大于等于n的情况。注意讲座中提到的\"category C greater than or equal to n\"应该理解为\"类型大于等于n的p局部谱的范畴\"，而不是字面上的\"大于等于n的范畴C\"。",
+  "18": "这段讲座在讨论p局部谱的类型及其K(n)同调性质。\n\n首先，\"有限p局部谱\"可以理解为只在素数p处有信息的拓扑空间。\"类型大于等于n\"意味着这个谱具有某种特定的复杂度。K(n)同调是一种代数拓扑工具，用来测量空间的性质。\n\n讲座指出，一个谱X的类型≥n的等价条件是：当m<n时，X的K(m)同调群都是平凡的。这类似于说一个空间足够\"复杂\"当且仅当它的某些简单\"影子\"都消失了。\n\n最后，讲座展示了类型在纤维序列中的稳定性：如果在一个序列X'→X→X''中，任意两个对象的类型≥N，那么第三个对象的类型也≥N。这表明类型性质在某种变换下保持稳定。",
+  "19": "这段在讲谱的同调性质与厚子谱的关系。简单来说，讲者正在解释如果一个谱是某个类型的 retract（ retract 可以理解为\"子结构\"，就像子空间一样），那么它的同调性质也会被保留。具体来说，如果一个谱的类型大于等于n，它的 retract 也保持这个类型。这是因为同调群是一种\"嵌入\"关系，如果原谱的同调是平凡的，那么它的 retract 的同调也必然是平凡的。这证明了这类谱是厚的（thick，代数拓扑中指具有良好封闭性的子谱）。需要注意的是，\"spectrum\"在这里不是指物理中的光谱，而是代数拓扑中的\"谱\"对象，可以想象成一系列空间的集合。",
+  "20": "这段主讲谱范畴中闭子范畴的性质，特别是\"c≥n\"这一范畴在收缩、纤维和余纤维运算下的封闭性。\n\n在谱范畴中，纤维序列和余纤维序列实际上是同一回事。举个例子，如果我们有一个映射，其余纤维是X''，那么X'就是这个映射的纤维。这类似于拓扑学中，一个映射的纤维和余纤维可以互相确定。\n\n我们刚证明了\"c≥n\"范畴是厚的(thick)，这意味着它对某些重要的运算封闭。简单来说，厚子范畴就像是一个\"坚固\"的子结构，能在谱的复杂网络中保持稳定性，这对于研究谱的性质非常有用。",
+  "21": "这段在讲解厚子分类定理，即在有限p局部谱范畴中，所有厚子类别的具体分类。\n\n首先，我们需要理解几个基本概念。谱是一种拓扑对象，可以看作是空间的推广。p局部谱是指与素数p相关的一类特殊谱。厚子类别是指在这个谱范畴中，满足某些特殊性质的子类别，比如对某些操作（如拉回）是封闭的。\n\n这个定理告诉我们，在有限p局部谱的范畴中，厚子类别实际上只有有限的几种可能，没有其他例子。这类似于说，在某种特定的数学结构中，满足某些条件的子结构已经被完全分类，不会有意外的新类型出现。这个分类结果在代数拓扑中非常重要，因为它帮助我们理解这类谱的结构。",
+  "22": "这段讲座主要介绍Balmer谱的概念，这是张量三角范畴中关于厚子范畴的分类理论。\n\n首先，\"厚子范畴\"指的是张量三角范畴中满足某些封闭性质的特殊子范畴，可以理解为在范畴中\"足够大\"的子结构。当我们把所有\"厚度大于等于n\"的厚子范畴放在一起，就构成了Balmer谱的基础。\n\n这里提到的\"素数p\"表明这个定义依赖于所选的素数，这是因为在不同素数下，厚子范畴的性质可能会有所不同。对于每个素数p，我们可以定义一个\"大于等于n\"的范畴，这些构成了Balmer谱的基本单元。\n\n这个理论将抽象的范畴结构与数论中的素数概念联系起来，是现代代数几何与表示理论中的重要工具。",
+  "23": "这段讲座在介绍Balmer谱的概念，并准备将其与交换代数中的概念联系起来。Balmer谱是一种将某种结构中的\"素理想\"或\"不可约子对象\"组织起来的方法。我们考虑一个对称幺半范畴T，它是一种特殊的数学结构，其中对象之间可以进行张量积运算。简单来说，范畴就像一个包含数学对象的\"集合\"，而张量积则像是这个集合中的\"乘法\"操作，允许我们将两个对象\"组合\"成一个新的对象。这种结构在代数几何和表示论中很常见，可以帮助我们研究更复杂的数学关系。",
+  "24": "这段讲座在介绍张量三角范畴(tensor triangulated category)的基本概念。首先，\"unit object\"指的是单位对象，就像环中的单位元素1一样，当你把它与任何其他对象做张量积(tensor product)时，结果会与那个对象同构。张量积有一些良好性质，比如结合律(associativity)和单位律(unitarity)，这些性质可以用一些交换图表(coherence diagram)来表示。不过，这里我们需要更强的结构，即T是一个张量三角范畴。虽然幻灯片上没有给出定义，但简单来说，这是一种同时具备三角范畴结构和张量结构的范畴，其中三角结构允许我们处理\"短正合序列\"的类似物，而张量结构则让我们能像在向量空间中那样\"相乘\"对象。",
+  "25": "这段讲座是在介绍三角范畴的基本概念，我们可以把它想象成一种特殊的\"代数结构\"。三角范畴是现代数学中用来研究复杂对象关系的一种工具，就像你学过的向量空间一样，但更抽象一些。简单来说，它允许我们把数学对象之间的关系看作一种\"加法\"运算。讲者建议把三角范畴T想象成一个环，这样更容易理解它的结构。不过要注意，这里的\"加法\"不是普通的数字相加，而是一种更抽象的组合方式。对于刚接触这个概念的同学来说，可以先把它类比为你熟悉的线性代数中的向量空间，只是这里的\"向量\"变成了更复杂的数学对象。",
+  "26": "这段在讲解张量三角范畴的基本结构，说明它如何通过范畴结构获得加法结构，而张量积则扮演乘法的角色。\n\n可以把张量三角范畴想象成一个\"代数世界\"，其中加法结构对应普通加法，张量积就像乘法运算。就像在交换代数中，我们需要加法和乘法满足分配律一样，在张量三角范畴中，这两种运算也需要有良好的协调关系。这类似于你学过的向量空间，那里加法和数乘也有特定规则。当讲者提到\"two out of three\"时，应该是指\"短五引理\"中的\"三中取二\"性质，这是范畴论中的一个基本定理。",
+  "27": "这段讲座正在比较三角范畴与交换环，其中张量积类似于乘法运算。\n\n作为数学系低年级本科生，你可以把范畴想象成一个\"数学对象的集合加上它们之间的关系\"。三角范畴是一种特殊的范畴，其中除了对象和态射（关系）外，还配备了某种\"三角结构\"，这可以看作是一种\"有顺序的组合方式\"。\n\n讲者提到将三角范畴与交换环类比，这是因为在交换环中，乘法运算满足交换律和结合律等性质。类似地，在三角范畴中，张量积（一种二元运算）也扮演着类似乘法的角色，但可能不满足交换性。不过讲者在这里似乎有些犹豫，表示关于某些性质可能不成立的问题会在讲座最后回答。",
+  "28": "这段讲座在介绍代数几何中的\"谱\"(spectrum)概念，特别是巴默谱(Balmer spectrum)。\n\n在交换代数中，我们可以定义一个环的谱，它指的是这个环的所有素理想组成的集合。这里的\"谱\"概念与稳定同伦论中的\"谱\"(spectrum)是不同的，后者是拓扑学中的概念。简单来说，把一个交换环的谱想象成是这个代数对象的\"几何空间\"，就像把一个集合看成它的所有子集一样。巴默谱是这种概念在特定范畴中的推广，它将代数结构与几何空间联系起来，帮助我们从代数角度理解几何问题。",
+  "29": "这段讲座在介绍Balmer谱空间的概念，这是交换代数中的一种新结构。在传统交换代数中，我们研究素理想，而这里我们需要的是\"厚张量理想\"，这些理想具有特殊的闭包性质。Balmer谱空间是一个拓扑空间，它的点是这些素厚张量理想。这与传统代数几何中的谱空间类似，但这里的理想需要满足\"厚\"的条件，这是一种比普通理想更强的封闭性要求。简单来说，我们可以把Balmer谱空间看成是一个\"增强版的谱空间\"，其中只包含那些特别\"结实\"的理想点。",
+  "30": "这段讲座在定义什么是\"素理想\"，这是交换代数中的一个重要概念。\n\n素理想可以想象成一个\"理想的过滤器\"：如果把两个对象的\"张量积\"（可以理解为一种特殊的组合）放进这个理想中，那么至少其中一个对象必须已经在这个理想里。这类似于整数中，如果两个数的乘积能被某个素数整除，那么至少有一个数能被这个素数整除。\n\n这里提到的\"范畴是本质小的\"意味着这个范畴可以看作是一个\"小范畴\"，即它的对象集合不会太大，这样我们可以更安全地讨论它。素理想的概念在代数几何和同调代数中都很基础，是理解更高级结构的第一步。",
+  "31": "这段讲座是在介绍如何将交换代数中的谱(Spec)概念推广到范畴论中。\n\n首先，\"all objects form a set\"这句话不太准确，在范畴论中，对象通常不构成一个集合(避免罗素悖论)。讲师想表达的是我们可以将所有对象视为一个整体来讨论。\n\n在交换代数中，我们研究理想(Ideals)的集合，类似于研究对象的子集。现在我们可以对类似交换代数的结构(实际上是范畴)做类似的事情。我们可以取某个\"看起来像交换代数但实际上是范畴\"的东西的谱(Spec)。\n\n接下来，我们需要讨论谱上的拓扑结构，特别是Zariski拓扑。这个拓扑是由开子集的基(basis)定义的，而谱本身被看作一个拓扑空间。这让我们可以用几何的方式来研究代数结构。",
+  "32": "这段讲座在介绍有限谱范畴及其厚子范畴的分类。\n\n\"有限谱\"可以想象成拓扑空间的一种特殊类型，就像你学过的集合，但带有更多结构。当我们谈论\"范畴\"时，实际上是在研究这些对象之间的\"关系网络\"，就像群论中研究群同态一样。\n\n这里提到的\"厚子范畴定理\"是一个重要结果，它告诉我们如何把这些有限谱按照某种规则分类成不同的\"厚子范畴\"。厚子范畴就像是这些谱的一个\"封闭家族\"，在这个家族里进行某些操作后，结果仍然在这个家族中。\n\n请注意，\"thick subcategory\"应翻译为\"厚子范畴\"，这是同调代数中的标准术语，指的是在某种意义下\"封闭\"的子范畴。这个定理为后续讨论提供了分类框架，类似于线性代数中对向量空间子空间的分类。",
+  "33": "这段讲座在介绍Balmer谱的概念，展示了如何在同调代数中应用类似代数几何的方法。\n\n简单来说，Balmer谱是将某个代数结构中的\"素谱\"可视化的一种方式。这里提到的\"有限谱范畴\"是指由拓扑空间中某种特殊对象构成的集合。我们可以把Balmer谱想象成一张地图，上面标记了所有可能的\"几何点\"，这些点对应于范畴中的某种特殊子结构。讲座指出，当n大于1且p为任意素数时，这些点满足c≥n的条件，并且赋予了这个谱空间一个特殊的拓扑结构——Zariski拓扑。这种拓扑在代数几何中很常见，它定义了一种\"闭集\"的概念，使我们能够研究这些代数对象的几何性质。这展示了代数拓扑与代数几何之间的深刻联系。",
+  "34": "这段讲座在讨论如何将不同对象组合成拓扑空间，并引入了谱范畴的概念。\n\n首先，\"拓扑空间\"可以想象成一张橡皮膜，你可以随意拉伸扭曲它，但不能撕裂或粘合。之前我们讨论了经典的谱范畴和有限谱，现在我们要考虑更复杂的对象——紧致真实G-谱范畴的Balmer谱。这个概念在数学中用来研究交换环的谱空间，类似于把一个代数结构\"几何化\"。对于低年级同学来说，可以把它理解为把抽象的代数性质可视化成几何形状的过程。不过这里提到的\"HPG\"应该是\"HG\"的笔误，通常表示紧致真实G-谱范畴。",
+  "35": "这段讲座在介绍等变稳定同伦理论的基本概念。首先，\"G-空间\"是指一个有限群G作用在拓扑空间上，就像旋转群作用在球面上那样。而\"G-谱\"则是这一概念在更高层次的推广，可以看作是带有G作用的\"空间序列\"。我们正在学习的是Lewis和Steinberger的《等变稳定同伦理论》，这本书研究的就是这些带有群作用的结构如何形成范畴，以及它们之间的联系。简单来说，就是研究群如何\"对称地\"作用于各种数学对象，并理解这种对称性如何影响它们的性质。",
+  "36": "这段讲座在介绍带有G-作用的光谱(g-spectra)及其与上同调理论的关系。光谱是一种特殊的数学对象，可以用来构建上同调理论。当我们有一个带有G-作用的光谱时，它不仅能给出上同调理论，还能提供更丰富的结构。对于普通上同调理论，我们有H0、H1、H2等，这些是由整数索引的。而对于真正的G-光谱，你可以有...（这里讲座中断了）。简单来说，光谱就像是数学中的\"工具箱\"，而上同调理论则是用这个工具箱可以构建的各种\"测量工具\"。G-作用意味着这个工具箱带有某种对称性结构，使得我们能研究更复杂的数学对象。",
+  "37": "这段讲座在介绍一种特殊的上同调理论，称为RO(G)分次上同调理论，它将群G的不同表示与不同的上同调群联系起来。\n\n简单来说，我们可以把这种理论想象成给群G的每个\"表示\"(即G如何作用在向量空间上)都配备了一套\"测量工具\"(上同调群)。当表示是平凡表示时，对应的就是普通的H1、H2、H3上同调群。实际上，对于每个表示V，我们既有同调群H_*(V)也有上同调群H^*(V)，这种结构相当复杂。真正的G-谱理论能为我们提供这些丰富的结构，让我们能够更深入地研究群作用和拓扑空间的性质。",
+  "38": "这段讲座主要介绍上同调(cohomology)与同调(homology)群的基本概念。上同调和同调是代数拓扑中的核心工具，用来研究空间的\"洞\"的结构。把同调群想象成给空间中的洞\"计数\"的方法，而上同调群则是它的\"对偶\"概念。虽然你们还没学拓扑，但可以类比线性代数中的向量空间和其对偶空间。讲师提到2019年的暑期学校讨论了等变同伦理论(equivariant homotopy theory)，这是在同伦理论基础上添加对称性考虑的研究方向。你们可以在网站上找到相关讲义，但不确定是否有视频记录。目前讲座正在回顾这些内容。",
+  "39": "这段讲座在介绍G-等变谱及其Balmer谱的基本概念。等变谱可以理解为带有群G作用的谱，这是一个非常有趣的数学对象。当我们考虑G-谱的Balmer谱时，对于G的每个子群H，都有一个精确的对称单点固定点函子。需要提醒大家的是，在真正的G-谱范畴中，存在许多不同的固定点函子。这里的\"exact symmetric monoidal\"指的是这个函子保持精确序列和对称单点结构，这类似于线性代数中保持向量空间结构的线性映射。",
+  "40": "这段讲座主要是在介绍谱理论中的不同不动点函子及其性质。在经典空间范畴中，我们有几个同伦不动点函子，但在G-谱中，我们拥有更多类型的不动点函子，包括几何不动点函子、同伦不动点函子和范畴论不动点函子等。每种不动点函子在不同意义上都有良好的性质。目前我们正在考虑几何不动点函子，它能够诱导一个连续映射。这里有个笔误需要修正。简单来说，不动点函子就像是给数学对象\"找不动点\"的工具，而几何不动点函子特别适用于谱理论，帮助我们研究更复杂的代数拓扑结构。",
+  "41": "这段讲座在讲通过谱映射研究代数结构之间的关系。我们可以把\"谱\"想象成一个集合，其中包含了某个代数结构的所有\"可能状态\"。这里的\"G-谱\"是指带有G群作用的谱结构。讲者提到，从一个谱到另一个谱的映射可能会\"拉回\"信息，但这个映射后的谱可能比原来的更大，所以只研究这个映射可能不足以完全理解原来的结构。不过，由于每个子群都有这样的映射，我们可以通过研究所有这些映射来获得更全面的信息。这里的\"spec\"应该是\"spectrum\"(谱)的缩写，指的是代数几何中的谱空间概念，它类似于一个包含了所有可能\"点\"的空间，每个点代表一种特定的代数结构状态。",
+  "42": "这段讲座在介绍Balmer和Sanders的一个结论，即关于群G的所有子群映射的联合满射性质。\n\n简单来说，当我们考虑群G的所有子群时，每个子群都对应一个映射。Balmer和Sanders发现，如果把所有这些映射的像（即映射后的结果）取并集，这个并集会覆盖整个目标集合，就像许多盏灯一起照亮整个房间一样。这告诉我们这些映射作为整体是\"满射\"的，即它们共同覆盖了所有可能的目标元素。\n\n不过，这里有一个需要注意的地方：讲座中\"they cover the whole thing\"的表述不够精确，更准确的说法应该是\"the union of all their images covers the whole target set\"（所有映射的像的并集覆盖整个目标集合）。",
+  "43": "这段讲座在解释如何识别两个对象是否对应到相同目标，以及它们需要满足的条件。\n\n首先，我们需要理解\"共轭\"这个概念。简单来说，两个子群共轭就像两个物体可以通过某种\"旋转\"或\"变换\"变得完全一样。例如，在三维空间中，一个立方体的不同面可以通过旋转互相重合，这些面就是\"共轭\"的。\n\nBalmer和Sanders的研究表明，两个对象P和Q对应到相同目标，当且仅当它们的两个子群是共轭的。这就像两个从同一点出发的箭，要射中同一个靶子，不仅需要起点相同，还需要方向一致（共轭）。\n\n此外，讲座中提到的\"两个理想\"应该是\"两个子群\"的口误，因为前文讨论的是子群的共轭关系。",
+  "44": "这段讲座主要在解释如何确定Balmer谱上的拓扑结构，而不仅仅是将其视为一个集合。\n\n首先，\"image\"指的是某个映射的像集，可以理解为所有可能的输出结果组成的集合。讲者提到这些映射是\"jointly surjective\"（联合满射），意思是这些映射合在一起能够覆盖整个目标空间。\n\n接着，讲者指出谱（spectrum）不仅是一个集合，更是一个拓扑空间，这需要我们确定其中元素之间的包含关系。这里的\"prime ideals\"（素理想）是代数中的一个基本概念，可以理解为具有特殊性质的子集。\n\n对于每个子群H和每个N、P，我们需要确定这些素理想之间的包含关系，这样才能构建出谱上的拓扑结构。这段内容是代数几何和表示理论的基础，后续可能会进一步探讨如何用这些结构来研究更深的数学性质。",
+  "45": "这段讲座在讨论不同理想之间的包含关系以及相关的猜想。在交换代数中，我们经常需要比较不同理想的大小，这实际上就是看它们之间的包含关系。早期，Balmer和Sanders提出了关于这些包含关系的猜想，但他们并未证明。实际上，最初的猜想表述不够精确或正确。后来，有六位作者（抱歉，我不记得他们的名字）对这些猜想进行了修正和完善。对于初学者来说，可以把理想看作是集合，包含关系就是\"一个集合完全包含在另一个集合中\"的关系，这类似于子集的概念，但在代数结构中更加复杂。",
+  "46": "这段讲座在讨论子群包含关系与素数幂次的最小指数问题。当我们把G看作一个交换群（即加法可交换的群），并考虑G的两个子群P和Q，给定一个素数p和正整数n，我们需要找出满足P包含在Q的p^n次幂中的最小指数i。这类似于在整数中寻找满足某个包含关系的最小幂次。例如，如果把G看作整数加法群，P和Q看作某些整数集合，那么就是在寻找满足条件的最小n值。这段内容应该是为后续讨论更复杂的代数结构做铺垫。",
+  "47": "这段讲座在讲解p-秩的概念及其与阿贝尔群的关系。\n\np-秩是指阿贝尔群中p-扭子群的维数。举个例子，如果一个阿贝尔群的2-秩是3，意味着它有3个独立的2-幂次元素。这里的\"秩\"可以理解为线性空间中基的个数，只不过是在p-扭子群这个特殊结构下。讲者刚才讲得有点快，需要慢一点解释：当我们说\"p-扭子群\"时，指的是所有满足p倍元素等于零的元素集合。这个概念类似于向量空间，但适用于更一般的阿贝尔群结构。",
+  "48": "这段讲座主要介绍了与厚子范畴理论相关的参考资料，特别是Lurie的讲义和Ravenel的\"橙皮书\"中的内容。\n\n首先，\"厚子范畴\"可以理解为在某个范畴中满足特定条件的特殊子集合，就像在一个大盒子中放了一些特殊的玩具，这些玩具之间有特定的组合规则。而\"type N理论\"则与一种叫做\"v_n自映射\"或\"周期自映射\"的概念密切相关，这可以想象成某种重复出现的变换模式。\n\nRavenel的\"橙皮书\"是关于\"色度理论\"的重要著作，色度理论就像是研究彩虹中不同颜色的层次关系，但在数学中它研究的是代数结构中的不同层次性质。这些参考资料将帮助你更深入理解讲座中将要讨论的内容。",
+  "49": "这段讲座主要介绍了作者团队和暑期学校的情况，并提及了等变同伦理论这一主题。等变同伦理论是研究在群作用下的空间及其连续变形的数学分支，可以通俗理解为\"研究对称性如何影响空间形状变化的理论\"。作为数学系低年级学生，你可能接触过拓扑学中的基本概念，如连续性和同伦等，而等变同伦理论则是在此基础上增加了群作用的视角。讲座中提到的六位作者共同署名，表明这是一个合作研究成果，而2019年的暑期学校则可能是这一领域的重要学术活动。这段内容可能是讲座的引言部分，为后续深入讨论等变同伦理论做铺垫。",
+  "50": "这段讲座在解释为什么要研究\"自映射\"这一概念，这是整个讨论的核心动机。\n\n自映射简单来说就是一个空间到自身的映射，比如把一个圆周旋转一定角度，或者把一个球面进行拉伸变形。对于刚学数学分析的同学，可以把它类比为一个函数f:R→R，但这里的\"空间\"可以更抽象，比如几何图形或代数结构。\n\n讲者提到对于没有接触过这些材料的听众可能会困惑，为什么我们要关心这类问题。实际上，自映射的研究能帮助我们理解空间的结构性质，比如一个球面能否通过连续变形变成一个环面。这是拓扑学的基本问题之一，也是后续更高级理论的起点。",
+  "51": "这段讲座在讲解谱论中的周期自映射概念。简单来说，当我们有一个谱空间，并考虑一个从该谱的悬空间到自身的映射时，如果这个映射的某个幂次是零映射（即同伦于零），就称为幂零映射；而如果所有幂次都不平凡（即不等于零映射），则称为周期自映射。周期自映射在谱论中是非常有趣的研究对象，它们揭示了谱空间上的重要结构性质。这里的\"谱\"可以想象成一种特殊的拓扑空间，\"自映射\"则是这个空间到自身的映射，而\"周期性\"则描述了这种映射的特殊行为模式。",
+  "52": "这段讲座在介绍色理论(Chromatic theory)中的谱(Spectrum)K(n)，它是一种用来探测周期映射的有力工具。简单来说，\"谱\"就像是数学中的探测器，专门用来寻找某些特定性质的数学对象。\n\n讲座者提出了一个有趣的问题：对于每一个自然数n，是否存在类型为n的谱？这个问题涉及到同伦论中的高级概念。作为数学系低年级学生，你可以把\"谱\"想象成一种特殊的数学空间，而\"类型n\"则像是给这些空间贴上的标签，帮助我们分类和研究它们。虽然这些概念现在听起来可能有些抽象，但它们是现代代数拓扑研究的重要工具，后续讲座可能会逐步展开解释这些术语的具体含义。",
+  "53": "这段讲座在讲解如何构造n型谱的例子及其递归方法。\n\n简单来说，谱是拓扑学中的一种结构，可以看作是一系列拓扑空间的序列，每个空间都是前一个空间的\"悬置\"。对于每个自然数n，确实存在n型谱的例子，但构造起来非常困难和复杂。构造方法是递归的：如果你已经有了n型谱，要构造n+1型谱，你需要找到一个从该谱的悬置空间到它自身的自映射。这种构造需要深入的同伦论知识，目前对你来说可能有些抽象，可以暂时理解为在寻找一种特殊的\"变换\"，它能把空间的\"悬置版本\"映射回原空间本身。",
+  "54": "这段讲座在介绍如何利用K(n)同调理论来构建更高维的对象。简单来说，如果我们知道一个空间X的K(n)同调信息，以及自映射诱导的同调映射满足某些条件，我们就可以取这个映射的余纤维(cofiber)，从而得到一个类型为n+1的新对象。\n\nK(n)同调是一种特殊的同调理论，可以把它看作是研究空间某种特定性质的工具。自映射是指从一个空间到自身的映射，而余纤维则是拓扑学中构造新空间的一种方法。这些构造在稳定同调代数中非常重要，可以帮助我们理解不同类型同调理论之间的关系。"
+ }
+}
