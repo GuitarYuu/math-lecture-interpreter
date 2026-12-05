@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
-"""tools/fix_lines.py 的离线测试（不联网）：英文修订、人工给定译文、重复执行安全。
+"""tools/fix_lines.py 的离线测试（不联网）：英文修订、人工给定译文、重复执行安全、--early。
 
 在临时目录里拿 K-理论那一讲的真实进度文件做实验（不动原文件），GLM 换成一调用就报错的桩：
 这几种修订都不需要再调用模型。没有那讲的进度文件时跳过。
 
 用法：python tools/test_fix_lines.py
 """
+import contextlib
 import json
 import os
 import shutil
@@ -30,6 +31,10 @@ class NoGLM:
         raise AssertionError("这些修订不应调用 GLM")
 
 
+def load(path):
+    return json.load(open(path, encoding="utf-8"))
+
+
 def main():
     src = os.path.join(ROOT, "demo_stage_full", BV)
     if not os.path.exists(os.path.join(src, "demo_data.js")):
@@ -42,63 +47,116 @@ def main():
         print(("PASS  " if cond else "FAIL  ") + name)
         ok = ok and cond
 
-    with tempfile.TemporaryDirectory() as tmp:
-        dst = os.path.join(tmp, "demo_stage_full", BV)
-        os.makedirs(os.path.join(tmp, "results"))
+    real = (fl.ROOT, fl.GLM, pf.run_explain, fl.pipeline_busy, sys.argv)
+    explain_calls = []
+
+    def fake_explain(glm_, cfg_, blocks_, prog_, prog_p_, fixed_, only=None):
+        explain_calls.append(only)
+
+    def setup(root, with_demo=True):
+        """把那一讲复制到 root 下（fix_lines 以 root 为仓库根目录），返回 (讲目录, 进度文件, 日志文件)。"""
+        dst = os.path.join(root, "demo_stage_full", BV)
+        os.makedirs(os.path.join(root, "results"))
         shutil.copytree(src, dst, ignore=shutil.ignore_patterns("audio"))
-        prog_p = os.path.join(dst, "progress.json")
-        demo_p = os.path.join(dst, "demo_data.js")
-        log_p = os.path.join(tmp, "results", f"fix_{BV}.log")
-        prog0 = json.load(open(prog_p, encoding="utf-8"))
-        fixed0, cn0 = list(prog0["fixed"]), list(prog0["cn"])
-        json.dump([
-            {"line": 23, "en": fixed0[23].replace("an exact category", "an exact functor"),
-             "cn": "人工译文（第 23 句）", "note": "英文和译文都改"},
-            {"line": 136, "en": fixed0[136], "cn": "关于局部化情形。", "note": "只改译文"},
-            {"line": 297, "en": fixed0[297], "cn": "C 的非连通 K-理论的定义之中。", "note": "只改译文"},
-            {"line": 0, "en": fixed0[0], "note": "已生效，应跳过"},
-        ], open(os.path.join(dst, "manual_fixes.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        if not with_demo:
+            os.remove(os.path.join(dst, "demo_data.js"))
+        return dst, os.path.join(dst, "progress.json"), os.path.join(root, "results", f"fix_{BV}.log")
 
-        explain_calls = []
-        real = (fl.ROOT, fl.GLM, pf.run_explain, sys.argv)
+    def run(root, argv):
+        """跑一次 fix_lines，返回它的输出（它把标准输出、标准错误都换成日志文件，所以读日志）。"""
+        fl.ROOT, fl.GLM, pf.run_explain, fl.pipeline_busy, sys.argv = root, NoGLM, fake_explain, (lambda bv: False), \
+            ["fix_lines.py", *argv]
+        log = os.path.join(root, "results", f"fix_{BV}.log")
+        before = os.path.getsize(log) if os.path.exists(log) else 0
+        try:
+            fl.main()
+        finally:
+            sys.stdout, sys.stderr = sys.__stdout__, sys.__stderr__
+            fl.ROOT, fl.GLM, pf.run_explain, fl.pipeline_busy, sys.argv = real
+        with open(log, "rb") as fh:          # 按字节偏移切再解码（日志里有中文）
+            fh.seek(before)
+            return fh.read().decode("utf-8", errors="replace")
 
-        def run():
-            def fake_explain(glm_, cfg_, blocks_, prog_, prog_p_, fixed_, only=None):
-                explain_calls.append(only)
-
-            fl.ROOT, fl.GLM, pf.run_explain, sys.argv = tmp, NoGLM, fake_explain, ["fix_lines.py", "--bv", BV]
-            try:
+    def run_refused(root, argv, busy):
+        """跑一次应当被拒绝（退出）的 fix_lines，返回退出信息。"""
+        fl.ROOT, fl.GLM, pf.run_explain, fl.pipeline_busy, sys.argv = root, NoGLM, fake_explain, (lambda bv: busy), \
+            ["fix_lines.py", *argv]
+        try:
+            with contextlib.redirect_stderr(sys.__stderr__):
                 fl.main()
-            finally:
-                sys.stdout, sys.stderr = sys.__stdout__, sys.__stderr__   # fix_lines 把两者都换成了日志
-                fl.ROOT, fl.GLM, pf.run_explain, sys.argv = real
+        except SystemExit as e:
+            return str(e.code)
+        finally:
+            sys.stdout, sys.stderr = sys.__stdout__, sys.__stderr__
+            fl.ROOT, fl.GLM, pf.run_explain, fl.pipeline_busy, sys.argv = real
+        return ""
 
-        run()
-        log1 = open(log_p, encoding="utf-8").read()
-        prog1 = json.load(open(prog_p, encoding="utf-8"))
-        demo = json.loads(open(demo_p, encoding="utf-8").read()[len("window.DEMO = "):].rstrip(";\r\n "))
+    prog0 = load(os.path.join(src, "progress.json"))
+    fixed0, cn0 = list(prog0["fixed"]), list(prog0["cn"])
+    # 英文改动用"在原句后加标记"的方式构造，不依赖这一讲当时第 23 句的内容（它的真实修订可能已经生效）
+    en23 = fixed0[23] + " (修订)"
+    cn136, cn297 = "人工译文（第 136 句）", "人工译文（第 297 句）"
+    fixes = [
+        {"line": 23, "en": en23, "cn": "人工译文（第 23 句）", "note": "英文和译文都改"},
+        {"line": 136, "en": fixed0[136], "cn": cn136, "note": "只改译文"},
+        {"line": 297, "en": fixed0[297], "cn": cn297, "note": "只改译文"},
+        {"line": 0, "en": fixed0[0], "note": "已生效，应跳过"},
+    ]
+    blocks = pf.make_blocks(load(os.path.join(src, "segs.json")))
+    start = pf.block_starts(blocks)
+    b23 = next(bi for bi in range(len(blocks)) if start[bi] <= 23 < start[bi] + len(blocks[bi]))
+
+    with tempfile.TemporaryDirectory() as tmp:
+        # ---- 已上线的讲：完整流程（不调用 GLM，因为这几行都不需要重译）----
+        root = os.path.join(tmp, "done")
+        dst, prog_p, _ = setup(root)
+        json.dump(fixes, open(os.path.join(dst, "manual_fixes.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        log1 = run(root, ["--bv", BV])
+        prog1 = load(prog_p)
+        demo = json.loads(open(os.path.join(dst, "demo_data.js"), encoding="utf-8").read()
+                         [len("window.DEMO = "):].rstrip(";\r\n "))
         segs = [s for b in demo["blocks"] for s in b["segments"]]
-        run()
-        log2 = open(log_p, encoding="utf-8").read()[len(log1):]
-        prog2 = json.load(open(prog_p, encoding="utf-8"))
+        log2 = run(root, ["--bv", BV])
+        prog2 = load(prog_p)
 
         want_cn = list(cn0)
-        want_cn[23], want_cn[136], want_cn[297] = "人工译文（第 23 句）", "关于局部化情形。", "C 的非连通 K-理论的定义之中。"
+        want_cn[23], want_cn[136], want_cn[297] = "人工译文（第 23 句）", cn136, cn297
         check("英文改了指定的一行，其余行不动",
-              prog1["fixed"][23].endswith("an exact functor")
+              prog1["fixed"][23] == en23
               and [i for i, (a, b) in enumerate(zip(prog1["fixed"], fixed0)) if a != b] == [23]
               and len(prog1["fixed"]) == len(fixed0))
         check("译文：改了的三行用人工给定的，其余行原样保留", prog1["cn"] == want_cn)
         check("译文重新合成了完整列表", isinstance(prog1["cn"], list) and "cn_part" not in prog1)
-        blocks = pf.make_blocks(pf.load_json(os.path.join(dst, "segs.json"), []))
-        start = pf.block_starts(blocks)
-        b23 = next(bi for bi in range(len(blocks)) if start[bi] <= 23 < start[bi] + len(blocks[bi]))
         check("英文没变的行不触发解说重做（只有第 23 句所在的块需要重做）",
               explain_calls == [None] and sorted(int(k) for k in prog0["expl"] if k not in prog1["expl"]) == [b23])
         check("已生效的条目被跳过", "没有需要改的行" not in log1 and log1.count("旧 ") == 3)
-        check("demo_data.js 已重写", segs[23]["cn"] == "人工译文（第 23 句）" and segs[136]["cn"] == "关于局部化情形。")
+        check("demo_data.js 已重写", segs[23]["cn"] == "人工译文（第 23 句）" and segs[136]["cn"] == cn136)
         check("重复执行安全：第二次没有改动，进度不变",
               "没有需要改的行" in log2 and prog2["fixed"] == prog1["fixed"] and prog2["cn"] == prog1["cn"])
+
+        # ---- 还没出 demo_data.js 的讲：默认被拒绝；管线在跑时 --early 也被拒绝 ----
+        root = os.path.join(tmp, "early")
+        dst, prog_p, _ = setup(root, with_demo=False)
+        json.dump(fixes, open(os.path.join(dst, "manual_fixes.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        msg = run_refused(root, ["--bv", BV], busy=False)
+        check("没出 demo_data.js 又没加 --early：拒绝，并提示怎么做", "还没出 demo_data.js" in msg and "--early" in msg)
+        msg = run_refused(root, ["--bv", BV, "--early"], busy=True)
+        check("管线进程还在跑：--early 也拒绝", "还在跑" in msg)
+        check("被拒绝时进度文件没被碰", load(prog_p)["fixed"] == fixed0)
+
+        # ---- 管线已停下：--early 只改进度文件，不写 demo、不调用模型 ----
+        n_calls = len(explain_calls)
+        log3 = run(root, ["--bv", BV, "--early"])
+        prog3 = load(prog_p)
+        check("--early：英文和人工译文写进了进度，待管线补齐",
+              "等管线续跑时按新文本补齐" in log3 and prog3["fixed"][23] == en23
+              and prog3.get("cn_part", {}).get("136") == cn136)
+        check("--early：英文没改的行只是译文被覆盖；改了英文的行带人工译文、不再重译，对应的解说块失效",
+              not isinstance(prog3.get("cn"), list) and prog3["cn_part"].get("23") == "人工译文（第 23 句）"
+              and prog3["cn_part"].get("297") == cn297 and str(b23) not in prog3.get("expl", {})
+              and sum(k not in prog3["cn_part"] for k in map(str, range(len(fixed0)))) == 0)
+        check("--early：不写 demo_data.js、不调用解说", not os.path.exists(os.path.join(dst, "demo_data.js"))
+              and len(explain_calls) == n_calls)
     print("ALL PASS" if ok else "有失败项")
     sys.exit(0 if ok else 1)
 

@@ -14,12 +14,16 @@ line 是该句在整讲里的序号（用 tools/inspect_progress.py --bv <BV> �
 
 用法：python tools/fix_lines.py --bv BV1rW4y1t7dr [--detach]
       --detach 脱机执行（修订多时重译、重做解说要跑几十分钟），日志 results/fix_<BV>.log。
+      --early  这一讲还没出 demo_data.js 时用（管线正在跑或刚停下）：只改英文和译文半成品就返回，
+               译文、解说等管线续跑时按新文本补齐（python tools/run_full_queue.py）。
+               必须先 python tools/run_full_queue.py --stop，管线进程还在跑会被拒绝。
 注意：这一讲正被队列处理时不能跑（两边会同时写 progress.json），等它出了 demo_data.js 再修。
       修完跑 tools/merge_full.py + tools/sync_pages.py 上线（队列里下一讲完成时也会自动带上）。
 """
 import argparse
 import json
 import os
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -31,10 +35,20 @@ from src.llm import GLM
 import preprocess_full as pf
 
 
+def pipeline_busy(bv):
+    """这一讲的管线子进程（preprocess_full.py … --bv <bv>）还在跑就返回 True。"""
+    r = subprocess.run(["powershell", "-NoProfile", "-Command",
+                        "Get-CimInstance Win32_Process -Filter \"Name like 'python%'\" | "
+                        "ForEach-Object { $_.CommandLine }"],
+                       capture_output=True, text=True, timeout=60)
+    return any("preprocess_full" in line and bv in line for line in (r.stdout or "").splitlines())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bv", required=True)
     ap.add_argument("--detach", action="store_true", help="脱机执行，日志 results/fix_<BV>.log")
+    ap.add_argument("--early", action="store_true", help="这一讲还没出 demo_data.js：只改进度文件，译文解说等管线续跑时补")
     args = ap.parse_args()
     out = os.path.join(ROOT, "demo_stage_full", args.bv)
     prog_p = os.path.join(out, "progress.json")
@@ -51,8 +65,12 @@ def main():
         sys.exit(f"没有 {out}\\manual_fixes.json")
     if not prog or not isinstance(prog.get("fixed"), list):
         sys.exit("这一讲的纠错阶段还没做完")
-    if os.path.exists(os.path.join(out, "asr.lock")) or not os.path.exists(os.path.join(out, "demo_data.js")):
-        sys.exit("这一讲还没出 demo_data.js（可能正在被队列处理），等它完成后再修")
+    if args.early:
+        if pipeline_busy(args.bv):
+            sys.exit("这一讲的管线进程还在跑（先 python tools/run_full_queue.py --stop），否则两边会同时写 progress.json")
+    elif os.path.exists(os.path.join(out, "asr.lock")) or not os.path.exists(os.path.join(out, "demo_data.js")):
+        sys.exit("这一讲还没出 demo_data.js（可能正在被队列处理），等它完成后再修；"
+                 "确要现在修，先停队列再加 --early")
     segs = pf.load_json(os.path.join(out, "segs.json"), [])
     blocks = pf.make_blocks(segs)
     fixed = list(prog["fixed"])
@@ -93,6 +111,10 @@ def main():
     for i, t in cn_over.items():
         prog.setdefault("cn_part", {})[str(i)] = t
     pf.save_json(prog, prog_p)
+    if args.early:
+        print(f"改动 {len(log)} 行（英文 {len(en_changed)} 行，译文人工给定 {len(cn_over)} 行）；"
+              f"这一讲还没出 demo_data.js，译文和解说等管线续跑时按新文本补齐", flush=True)
+        return
     print(f"改动 {len(log)} 行（英文 {len(en_changed)} 行，译文人工给定 {len(cn_over)} 行），"
           f"涉及 {len(touched)} 块解说；重译、重做解说…", flush=True)
 

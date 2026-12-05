@@ -1,0 +1,197 @@
+[
+ {
+  "line": 3,
+  "en": "So today I'll be talking about thick subcategories and the Balmer spectrum.",
+  "note": "'thick subcategories in Balmer spectrum'→'thick subcategories and the Balmer spectrum'"
+ },
+ {
+  "line": 19,
+  "en": "And here's a lemma, let X be a finite p-local spectrum.",
+  "note": "'P-local'→'p-local'"
+ },
+ {
+  "line": 48,
+  "en": "So let x be a finite p-local spectrum, then the homology with coefficient F_p is trivial",
+  "note": "'coefficient fp'→'coefficient F_p'"
+ },
+ {
+  "line": 53,
+  "en": "it means that it's it's just trivial and uh and moreover that the homology vanishes for almost",
+  "note": "'the homology advantages for all'→'the homology vanishes for almost'"
+ },
+ {
+  "line": 54,
+  "en": "all values of k i mean if it's a finite p local spectrum uh it means you can compare this",
+  "note": "'most all values of k'→'all values of k'"
+ },
+ {
+  "line": 62,
+  "en": "that when n is big, it must be the homology of X smashed with v_n to the power negative one.",
+  "note": "'joined with v_n to positive negative one'→'smashed with v_n to the power negative one'"
+ },
+ {
+  "line": 87,
+  "en": "So if you tensor x with the sphere, then you get x. So of course x is in T. So the",
+  "note": "'in t'→'in T'"
+ },
+ {
+  "line": 88,
+  "en": "sphere is in the thick category we mentioned here and it contains all finite p-local spectrum.",
+  "note": "'sixth category'→'thick category'"
+ },
+ {
+  "line": 98,
+  "en": "the reason that if x is in T, x tensor y is also in T is because y is the finite spectrum",
+  "note": "'in t'→'in T'"
+ },
+ {
+  "line": 99,
+  "en": "and therefore you can slowly build up x tensor Y by taking fibers kind of inductively",
+  "note": "'build up extensor Y'→'build up x tensor Y'"
+ },
+ {
+  "line": 101,
+  "en": "can add one cell at each time, and then you slowly build up X tensor Y. So, I mean,",
+  "note": "'build up X tends to Y'→'build up X tensor Y'"
+ },
+ {
+  "line": 110,
+  "en": "only if the K(n)-homology of X are all trivial for m less than n. So using the long exact sequence",
+  "note": "'for M less than N'→'for m less than n'"
+ },
+ {
+  "line": 144,
+  "en": "in the reference it gives for this. But let me explain the kind of the idea that Hana just",
+  "note": "'that Hannah just'→'that Hana just'"
+ },
+ {
+  "line": 165,
+  "en": "ideals to be thick. So here is the definition, the prime thick tensor ideals.",
+  "note": "'the proper thick tensor ideals'→'the prime thick tensor ideals'"
+ },
+ {
+  "line": 182,
+  "en": "for all n greater than 1 and all p, all prime p. And the topology is given",
+  "note": "'all t, all prime t'→'all p, all prime p'"
+ },
+ {
+  "line": 189,
+  "en": "Lewis and Steinberger. You can find the reference in the end.",
+  "note": "'J.P. May and Steinberg'→'Lewis and Steinberger'"
+ },
+ {
+  "line": 198,
+  "en": "For every integer, we have an Hn. And for genuine G-spectra, you can have an",
+  "note": "'for genuine Z-spectrum'→'for genuine G-spectra'"
+ },
+ {
+  "line": 199,
+  "en": "RO(G)-graded cohomology theory, which means that for the H1, H2, H3 correspond to the trivial",
+  "note": "'R-Z graded'→'RO(G)-graded'"
+ },
+ {
+  "line": 212,
+  "en": "fixed point functor. So I should warn you that in the category of G-spectrum,",
+  "note": "'fixed point factor'→'fixed point functor'"
+ },
+ {
+  "line": 213,
+  "en": "I mean in genuine G-spectrum, there are many different fixed point functors.",
+  "note": "'fixed point factors'→'fixed point functors'"
+ },
+ {
+  "line": 215,
+  "en": "homotopy fixed point functors, but in spectra, in G-spectra, we have even more. We have a geometric",
+  "note": "'fixed point factors'→'fixed point functors'"
+ },
+ {
+  "line": 226,
+  "en": "and Balmer and Sanders show that all these maps are jointly surjective, so it means that",
+  "note": "'and Ravenel and Sanders show'→'and Balmer and Sanders show'；'jointly subjective'→'jointly surjective'"
+ },
+ {
+  "line": 228,
+  "en": "you consider the union of all the images, then they are surjective, they cover the whole thing,",
+  "note": "'then they are subjective'→'then they are surjective'"
+ },
+ {
+  "line": 241,
+  "en": "them. And this is kind of complicated in the end, in the beginning, that Balmer and Sanders,",
+  "note": "'the farmers in Sanders'→'Balmer and Sanders'"
+ },
+ {
+  "line": 252,
+  "en": "I mean, the p-rank here is defined by the dimension",
+  "note": "'the P rank'→'the p-rank'"
+ },
+ {
+  "line": 253,
+  "en": "of the p-torsion in A.",
+  "note": "'the P torsion'→'the p-torsion'"
+ },
+ {
+  "line": 254,
+  "en": "For example, if the 2-rank of this abelian group is three,",
+  "note": "'the two rank'→'the 2-rank'"
+ },
+ {
+  "line": 256,
+  "en": "and therefore the rank is three, the 2-rank is three.",
+  "note": "'the two rank'→'the 2-rank'"
+ },
+ {
+  "line": 258,
+  "en": "i give uh all the reference uh you you you may need in uh for this talk uh uh you have Lurie's",
+  "note": "\"lurie's\"→\"Lurie's\""
+ },
+ {
+  "line": 261,
+  "en": "v_n self-maps or periodic self-maps and you can find a lot of those things in Ravenel's",
+  "note": "'VN self-maps'→'v_n self-maps'"
+ },
+ {
+  "line": 262,
+  "en": "orange book. It's about chromatic theory and in the end you can read this",
+  "note": "'chromatic chromatic theory'→'chromatic theory'"
+ },
+ {
+  "line": 265,
+  "en": "And we talked about the Equivariant Homotopy Theory.",
+  "note": "'Epivariant Homotopy Theory'→'Equivariant Homotopy Theory'"
+ },
+ {
+  "line": 267,
+  "en": "I think so. Let's first thank Weinan for his great talk. Are",
+  "note": "'thank Winan'→'thank Weinan'"
+ },
+ {
+  "line": 269,
+  "en": "Yeah, I think I can make some comments. Okay. So, so",
+  "note": "'make some complimentary.'→'make some comments.'"
+ },
+ {
+  "line": 279,
+  "en": "chromatic theory and then the spectrum K(n) is a very good thing to detect all those uh periodic",
+  "note": "'the spectrum kn'→'the spectrum K(n)'"
+ },
+ {
+  "line": 281,
+  "en": "interesting question you can ask about the the type n spectrum you you can ask are there",
+  "note": "'type in spectrum'→'type n spectrum'"
+ },
+ {
+  "line": 288,
+  "en": "by the help of K(n) homology, if you know enough about the K(n) homology of x and what happens",
+  "note": "'K-N homology'→'K(n) homology'"
+ },
+ {
+  "line": 289,
+  "en": "uh and and in the induced map between the K(n) homology uh by the by the self map and then",
+  "note": "'k-n homology'→'K(n) homology'"
+ },
+ {
+  "line": 290,
+  "en": "if that map satisfies uh some condition um from the K(n) homology into the homology then",
+  "note": "'k-n homology'→'K(n) homology'"
+ }
+]
