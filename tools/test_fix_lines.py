@@ -31,6 +31,19 @@ class NoGLM:
         raise AssertionError("这些修订不应调用 GLM")
 
 
+class WindowGLM(NoGLM):
+    """补译窗口用的桩：每行译成"机译<行号>"（带上下文的那些行也会被它盖掉）。"""
+
+    def __init__(self, calls):
+        self.calls = calls
+
+    def chat(self, model, temperature, messages, max_tokens=None, thinking="disabled"):
+        user = messages[1]["content"]
+        lines = [l for l in user.splitlines() if ". " in l]
+        self.calls.append(len(lines))
+        return {"text": "\n".join(f"{k + 1}. 机译{k + 1}" for k in range(len(lines))), "usage": {}}
+
+
 def load(path):
     return json.load(open(path, encoding="utf-8"))
 
@@ -157,6 +170,36 @@ def main():
               and sum(k not in prog3["cn_part"] for k in map(str, range(len(fixed0)))) == 0)
         check("--early：不写 demo_data.js、不调用解说", not os.path.exists(os.path.join(dst, "demo_data.js"))
               and len(explain_calls) == n_calls)
+
+        # ---- 补译窗口会连带重译上下各行：人工给定的译文不能被盖掉 ----
+        root = os.path.join(tmp, "window")
+        dst, prog_p, _ = setup(root)
+        prog = load(prog_p)
+        for k in (22, 23, 24, 25):              # 这几行当作没译过的（英文刚改过）
+            prog["cn"][k] = None
+        json.dump(prog, open(prog_p, "w", encoding="utf-8"), ensure_ascii=False)
+        json.dump([
+            {"line": 23, "en": en23, "note": "英文改了，要重译"},
+            {"line": 24, "en": fixed0[24], "cn": "人工译文（第 24 句，紧挨着被改的行）", "note": "只改译文"},
+        ], open(os.path.join(dst, "manual_fixes.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        calls = []
+        fl.ROOT, fl.GLM, pf.run_explain, fl.pipeline_busy, sys.argv = root, (lambda api: WindowGLM(calls)), \
+            fake_explain, (lambda bv: False), ["fix_lines.py", "--bv", BV]
+        try:
+            with contextlib.redirect_stderr(sys.__stderr__):
+                fl.main()
+        finally:
+            sys.stdout, sys.stderr = sys.__stdout__, sys.__stderr__
+            fl.ROOT, fl.GLM, pf.run_explain, fl.pipeline_busy, sys.argv = real
+        prog4 = load(prog_p)
+        demo = json.loads(open(os.path.join(dst, "demo_data.js"), encoding="utf-8").read()
+                         [len("window.DEMO = "):].rstrip(";\r\n "))
+        segs4 = [s for b in demo["blocks"] for s in b["segments"]]
+        check("英文改了的行被重译（缺失的行前后各带 3 行，这里就是第 19–28 句一批）",
+              calls == [10] and all(str(prog4["cn"][k]).startswith("机译") for k in (19, 22, 23, 25, 28))
+              and all(prog4["cn"][k] is not None for k in (22, 23, 24, 25)))
+        check("紧挨着的人工译文没有被窗口重译盖掉", prog4["cn"][24] == "人工译文（第 24 句，紧挨着被改的行）"
+              and segs4[24]["cn"] == "人工译文（第 24 句，紧挨着被改的行）")
     print("ALL PASS" if ok else "有失败项")
     sys.exit(0 if ok else 1)
 

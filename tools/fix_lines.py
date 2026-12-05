@@ -127,6 +127,12 @@ def main():
             glm, cfg["api"]["model_translate"], cfg["api"]["temperature"]["translate"], trans_sys, fixed,
             "translate", done=d, result=r, check=pf.plausible,
             notes=prog.setdefault("cn_notes", {})), "translate")
+    # 补译是按"缺失的行前后各带 3 行"开窗口的，窗口里已有译文的行也会被重译，人工给定的译文可能被盖掉：
+    # 翻译阶段结束后再写回一次（解说只依赖英文，不受影响）。
+    for i, t in cn_over.items():
+        if prog["cn"][i] != t:
+            prog["cn"][i] = t
+    pf.save_json(prog, prog_p)
     pf.run_explain(glm, cfg, blocks, prog, prog_p, fixed)
     demo = os.path.join(out, "demo_data.js")
     meta = json.loads(open(demo, encoding="utf-8").read()[len("window.DEMO = "):].rstrip(";\r\n "))["meta"]

@@ -5,24 +5,6 @@
   "note": "'Introduction to Quillen Categories'→'Introduction to Quasi-categories'"
  },
  {
-  "line": 10,
-  "en": "So you should check back in from time to time, so he might have done a major upgrade since",
-  "note": "译文人工修订（机器译文被相邻行带跑）",
-  "cn": "所以你应该时不时回来看看，自从"
- },
- {
-  "line": 11,
-  "en": "the last time you visited. So I wouldn't know anything about the infinity categories without",
-  "note": "译文人工修订（机器译文被相邻行带跑）",
-  "cn": "你上次访问以来，他可能已经做了重大升级。所以如果没有"
- },
- {
-  "line": 12,
-  "en": "my other child. So another major reference for my talk is obviously private communications.",
-  "note": "译文人工修订（机器译文被相邻行带跑）",
-  "cn": "我的另一个孩子，我不会了解任何关于 ∞-范畴的东西。所以我讲座的另一个主要参考资料显然是私人交流。"
- },
- {
   "line": 14,
   "en": "So tomorrow, David Gepner is going to give an opening talk that's supposed to motivate why we",
   "note": "'Gaffner'→'Gepner'"
@@ -368,33 +350,9 @@
   "note": "'a two cell'→'a 2-cell'"
  },
  {
-  "line": 351,
-  "en": "So the third edge is just gonna be the composition",
-  "note": "译文人工修订（机器译文被相邻行带跑）",
-  "cn": "所以第三条边就将是复合"
- },
- {
-  "line": 352,
-  "en": "of the two maps.",
-  "note": "译文人工修订（机器译文被相邻行带跑）",
-  "cn": "这两个映射的复合。"
- },
- {
   "line": 355,
   "en": "So since the nerve functor goes from categories",
   "note": "'function'→'functor'"
- },
- {
-  "line": 364,
-  "en": "between the n-cells in X with a length and sequence",
-  "note": "'n cells'→'n-cells'",
-  "cn": "X 中的 n-胞腔，与"
- },
- {
-  "line": 365,
-  "en": "of composable edges.",
-  "note": "译文人工修订（机器译文被相邻行带跑）",
-  "cn": "可复合边序列之间。"
  },
  {
   "line": 378,
@@ -460,18 +418,6 @@
   "line": 435,
   "en": "morphisms are going to be the 1-cells, and we have these operations I mentioned previously.",
   "note": "'one cells'→'1-cells'"
- },
- {
-  "line": 441,
-  "en": "So that means you can't do the opposite category",
-  "note": "译文人工修订（机器译文被相邻行带跑）",
-  "cn": "所以这意味着你不能做对偶范畴"
- },
- {
-  "line": 442,
-  "en": "for a simplicial set.",
-  "note": "译文人工修订（机器译文被相邻行带跑）",
-  "cn": "对于单纯集。"
  },
  {
   "line": 444,
@@ -604,19 +550,9 @@
   "note": "'the category of infinity categories'→'the ∞-category of ∞-categories'"
  },
  {
-  "line": 569,
-  "en": "so that the induced function on hom sets",
-  "note": "'the induced function or home sets'→'the induced function on hom sets'"
- },
- {
   "line": 594,
   "en": "one. So that's this vertex one here. So 0, 1, 2, 3, 4. So this 2-cell here, it exhibits this",
   "note": "'this two cell'→'this 2-cell'"
- },
- {
-  "line": 603,
-  "en": "they define an equivalence relation for each of the hom sets.",
-  "note": "'half sets'→'hom sets'"
  },
  {
   "line": 606,
@@ -647,5 +583,89 @@
   "line": 670,
   "en": "in the standard simplex, the standard 2-simplex,",
   "note": "'in the standard syntax, the standard two syntax,'→'in the standard simplex, the standard 2-simplex,'"
+ },
+ {
+  "line": 10,
+  "en": "So you should check back in from time to time, so he might have done a major upgrade since",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "所以你应该时不时回来看看，自从"
+ },
+ {
+  "line": 11,
+  "en": "the last time you visited. So I wouldn't know anything about the infinity categories without",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "你上次访问以来，他可能已经做了重大升级。所以如果没有"
+ },
+ {
+  "line": 12,
+  "en": "my other child. So another major reference for my talk is obviously private communications.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "我的另一个孩子，我不会了解任何关于 ∞-范畴的东西。所以我讲座的另一个主要参考资料显然是私人交流。"
+ },
+ {
+  "line": 248,
+  "en": "So now, pi naught x is a set of all the equivalence classes",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "所以现在，π₀x 是所有等价类"
+ },
+ {
+  "line": 249,
+  "en": "under this equivalence relation,",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "在这个等价关系下构成的集合，"
+ },
+ {
+  "line": 323,
+  "en": "this is a hom set. So the value of the nerve functor on an ordinary functor is just given",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "这是一个 Hom-集。所以神经函子在一个普通函子上的值就是由"
+ },
+ {
+  "line": 351,
+  "en": "So the third edge is just gonna be the composition",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "所以第三条边就将是复合"
+ },
+ {
+  "line": 352,
+  "en": "of the two maps.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "这两个映射的复合。"
+ },
+ {
+  "line": 364,
+  "en": "between the n-cells in X with a length and sequence",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "X 中的 n-胞腔，与"
+ },
+ {
+  "line": 365,
+  "en": "of composable edges.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "可复合边序列之间。"
+ },
+ {
+  "line": 441,
+  "en": "So that means you can't do the opposite category",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "所以这意味着你不能做对偶范畴"
+ },
+ {
+  "line": 442,
+  "en": "for a simplicial set.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "对于单纯集。"
+ },
+ {
+  "line": 569,
+  "en": "so that the induced function on hom sets",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "所以诱导的 Hom-集上的函数"
+ },
+ {
+  "line": 603,
+  "en": "they define an equivalence relation for each of the hom sets.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "它们为每个 Hom-集定义了一个等价关系。"
  }
 ]
