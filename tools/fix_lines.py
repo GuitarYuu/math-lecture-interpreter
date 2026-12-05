@@ -4,10 +4,13 @@
 修订清单写在该讲目录下的 manual_fixes.json（UTF-8）：
   [
     {"line": 1, "en": "And today we'll be talking about the nilpotence theorem.",
-     "note": "审校把 nilpotence 改成了 Noetherian；按讲座题目应为幂零定理"}
+     "note": "审校把 nilpotence 改成了 Noetherian；按讲座题目应为幂零定理"},
+    {"line": 136, "en": "about the localizing case.", "cn": "关于局部化情形。",
+     "note": "机器译文只剩一个句号（被上一行带跑）"}
   ]
 line 是该句在整讲里的序号（用 tools/inspect_progress.py --bv <BV> 查，方括号里就是）。
-已经修过的行（当前文本已等于 en）会跳过，所以这个清单重复执行是安全的，也留作修订记录。
+可选的 cn 是人工给定的译文：有它的行不再调用 GLM，直接采用。清单可以用 tools/family_fixes.py 按词族生成。
+已经修过的行（当前英文已等于 en，且给了 cn 时译文也相同）会跳过，所以这个清单重复执行是安全的，也留作修订记录。
 
 用法：python tools/fix_lines.py --bv BV1rW4y1t7dr [--detach]
       --detach 脱机执行（修订多时重译、重做解说要跑几十分钟），日志 results/fix_<BV>.log。
@@ -53,26 +56,45 @@ def main():
     segs = pf.load_json(os.path.join(out, "segs.json"), [])
     blocks = pf.make_blocks(segs)
     fixed = list(prog["fixed"])
-    changed, log = [], []
+    cn = prog.get("cn")
+    cn_part = dict(prog.get("cn_part") or {})
+
+    def cur_cn(i):
+        return cn[i] if isinstance(cn, list) else cn_part.get(str(i))
+
+    en_changed, cn_over, log = [], {}, []
     for f in fixes:
         i = f["line"]
         if not 0 <= i < len(fixed):
             sys.exit(f"line {i} 越界（共 {len(fixed)} 行）")
-        if fixed[i] == f["en"]:
+        cn_new = f.get("cn")              # 给了 cn 就直接采用这份译文，不调用 GLM
+        if fixed[i] == f["en"] and (cn_new is None or cur_cn(i) == cn_new):
             continue                      # 已经修过
-        log.append({"line": i, "old": fixed[i], "new": f["en"], "note": f.get("note", "")})
-        fixed[i] = f["en"]
-        changed.append(i)
-    if not changed:
+        log.append({"line": i, "old": fixed[i], "new": f["en"],
+                    "old_cn": cur_cn(i), "new_cn": cn_new, "note": f.get("note", "")})
+        if fixed[i] != f["en"]:
+            fixed[i] = f["en"]
+            en_changed.append(i)
+        if cn_new is not None:
+            cn_over[i] = cn_new
+    if not log:
         print("没有需要改的行（清单里的修订都已生效）")
         return
     for e in log:
         print(f"[{e['line']}]\n   旧 {e['old']}\n   新 {e['new']}")
+        if e["new_cn"] is not None:
+            print(f"   译文 {e['old_cn']!r} → {e['new_cn']!r}")
     prog["fixed"] = fixed
     prog.setdefault("manual_fixes", []).extend(log)
-    touched = pf.invalidate_dependents(prog, blocks, changed)
+    touched = pf.invalidate_dependents(prog, blocks, en_changed)
+    # 英文没变的行不在 en_changed 里，要让译文生效就把完整列表拆回半成品，再写入人工给定的译文
+    if cn_over and isinstance(prog.get("cn"), list):
+        prog["cn_part"] = {str(k): t for k, t in enumerate(prog.pop("cn")) if t is not None}
+    for i, t in cn_over.items():
+        prog.setdefault("cn_part", {})[str(i)] = t
     pf.save_json(prog, prog_p)
-    print(f"改动 {len(changed)} 行，涉及 {len(touched)} 块解说；重译、重做解说…", flush=True)
+    print(f"改动 {len(log)} 行（英文 {len(en_changed)} 行，译文人工给定 {len(cn_over)} 行），"
+          f"涉及 {len(touched)} 块解说；重译、重做解说…", flush=True)
 
     cfg = load()
     glm = GLM(cfg["api"])
