@@ -77,6 +77,22 @@ SPECIAL = {
     620: [(r"and the one category of categories", "and the ∞-category of categories", "∞-category")],
     670: [(r"in the standard syntax, the standard two syntax,", "in the standard simplex, the standard 2-simplex,",
            "simplex")],
+    603: [(r"half sets", "hom sets", "hom sets")],
+    615: [(r"as a cyclic set", "as a simplicial set",
+           "simplicial set（这一讲里 simplicial 的误听有十几种写法，cyclical 是又一处；一轮改成了 cyclic）")],
+}
+
+# 机器译文被相邻行带跑、改为人工给定的译文（英文不一定改）
+CN = {
+    10: "所以你应该时不时回来看看，自从",
+    11: "你上次访问以来，他可能已经做了重大升级。所以如果没有",
+    12: "我的另一个孩子，我不会了解任何关于 ∞-范畴的东西。所以我讲座的另一个主要参考资料显然是私人交流。",
+    351: "所以第三条边就将是复合",
+    352: "这两个映射的复合。",
+    364: "X 中的 n-胞腔，与",
+    365: "可复合边序列之间。",
+    441: "所以这意味着你不能做对偶范畴",
+    442: "对于单纯集。",
 }
 
 # 逐行指定（同一句里 "function" 有时确实是"函数"，所以不给全讲一刀切的规则）
@@ -105,4 +121,13 @@ RULES = [
     (r"\bN cell\b", "n cell", "n-胞腔"),
     (r"\bM cells\b", "m cells", "m-胞腔"),
     (r"the category of infinity categories\b", "the ∞-category of ∞-categories", "∞-categories"),
+    # n cells / two cells / zero cells 是维数（n-胞腔、2-胞腔、0-胞腔），连字符写法译文才不会译成"n 个胞腔"
+    (r"\bn cells\b", "n-cells", "n-cells（维数，不是个数）"),
+    (r"\bm cells\b", "m-cells", "m-cells"),
+    (r"\bzero cells\b", "0-cells", "0-cells"),
+    (r"\bone cells\b", "1-cells", "1-cells"),
+    (r"\btwo cells\b", "2-cells", "2-cells"),
+    (r"\ba two cell\b", "a 2-cell", "2-cell"),
+    (r"this two cell\b", "this 2-cell", "2-cell"),
+    (r"\b(Gettner|Geffner|Gaffner)\b", "Gepner", "David Gepner（三种误听拼写：第 14、119、129 句）"),
 ]

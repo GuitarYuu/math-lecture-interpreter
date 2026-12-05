@@ -1,0 +1,651 @@
+[
+ {
+  "line": 6,
+  "en": "So it's called Introduction to Quasi-categories and available here.",
+  "note": "'Introduction to Quillen Categories'→'Introduction to Quasi-categories'"
+ },
+ {
+  "line": 10,
+  "en": "So you should check back in from time to time, so he might have done a major upgrade since",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "所以你应该时不时回来看看，自从"
+ },
+ {
+  "line": 11,
+  "en": "the last time you visited. So I wouldn't know anything about the infinity categories without",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "你上次访问以来，他可能已经做了重大升级。所以如果没有"
+ },
+ {
+  "line": 12,
+  "en": "my other child. So another major reference for my talk is obviously private communications.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "我的另一个孩子，我不会了解任何关于 ∞-范畴的东西。所以我讲座的另一个主要参考资料显然是私人交流。"
+ },
+ {
+  "line": 14,
+  "en": "So tomorrow, David Gepner is going to give an opening talk that's supposed to motivate why we",
+  "note": "'Gaffner'→'Gepner'"
+ },
+ {
+  "line": 32,
+  "en": "in a 1-category has dimension one, so objects kind of have dimension zero. So in higher",
+  "note": "'in one category has dimension one'→'in a 1-category has dimension one'"
+ },
+ {
+  "line": 47,
+  "en": "So the example is, let's say, if we have a topological space X, right, and we might wonder about a sheaf on X valued in groupoid.",
+  "note": "'group weight'→'groupoid'"
+ },
+ {
+  "line": 61,
+  "en": "like these groupoids you don't understand the school groupoid themselves right so uh the a",
+  "note": "'group weights'→'groupoids'；'group weight'→'groupoid'"
+ },
+ {
+  "line": 78,
+  "en": "denote as BG here. So I claim that now that it's a 1-truncated space because pi1 of BG",
+  "note": "'one-truncated'→'1-truncated'"
+ },
+ {
+  "line": 79,
+  "en": "is equivalent to G and also the higher homotopy groups vanish. So what's called a 1-truncated",
+  "note": "'one-truncated'→'1-truncated'"
+ },
+ {
+  "line": 84,
+  "en": "But in the infinity categorical setting, those what you want to call the homotopy colimits and limits are just honest colimits and limits.",
+  "note": "'co-limits'→'colimits'"
+ },
+ {
+  "line": 96,
+  "en": "the ∞-category of (∞,1)-categories.",
+  "note": "'the infinity category of infinity one categories'→'the ∞-category of (∞,1)-categories'"
+ },
+ {
+  "line": 100,
+  "en": "are called quasi-categories.",
+  "note": "'are called quality categories.'→'are called quasi-categories.'"
+ },
+ {
+  "line": 104,
+  "en": "So understanding QCat.",
+  "note": "'So understanding ∞-category.'→'So understanding QCat.'"
+ },
+ {
+  "line": 107,
+  "en": "So this Cat itself just means the ∞-category",
+  "note": "'this cap itself just means the one category'→'this Cat itself just means the ∞-category'"
+ },
+ {
+  "line": 110,
+  "en": "And then Cat₁, I'm gonna talk about it briefly",
+  "note": "'And then cat one,'→'And then Cat₁,'"
+ },
+ {
+  "line": 112,
+  "en": "The infinity category of small (∞,1)-categories.",
+  "note": "'small one categories'→'small (∞,1)-categories'"
+ },
+ {
+  "line": 113,
+  "en": "And then q-pad, that's what I'm writing here.",
+  "note": "'And then operad,'→'And then q-pad,'"
+ },
+ {
+  "line": 114,
+  "en": "it's the ∞-category of ∞-categories.",
+  "note": "\"it's a one category of infinity categories\"→\"it's the ∞-category of ∞-categories\""
+ },
+ {
+  "line": 116,
+  "en": "of the ∞-category of what's called",
+  "note": "\"of the one category of what's called\"→\"of the ∞-category of what's called\""
+ },
+ {
+  "line": 117,
+  "en": "simplicial set to be defined sooner version.",
+  "note": "'synthetic set'→'simplicial set'"
+ },
+ {
+  "line": 119,
+  "en": "but I assume David Gepner is going to talk about it.",
+  "note": "'Gettner'→'Gepner'"
+ },
+ {
+  "line": 129,
+  "en": "Gepner is going to cover some of them because I don't feel that comfortable with them. So right,",
+  "note": "'Geffner'→'Gepner'"
+ },
+ {
+  "line": 136,
+  "en": "are going to be totally ordered finite sets. So [n] has like n plus one elements,",
+  "note": "'bracket n'→'[n]'"
+ },
+ {
+  "line": 139,
+  "en": "[m] to [n]. And then we give names for two specific types of simplicial operators.",
+  "note": "'bracket m'→'[m]'；'bracket n'→'[n]'"
+ },
+ {
+  "line": 141,
+  "en": "the notation. So a face operator d i goes from [n minus one] to [n]. So",
+  "note": "'bracket n minus one to bracket n'→'[n minus one] to [n]'"
+ },
+ {
+  "line": 148,
+  "en": "So now the simplicial set is just a perceived delta value instead, right. That's just the",
+  "note": "'synthesizer set'→'simplicial set'"
+ },
+ {
+  "line": 149,
+  "en": "definition of a simplicial set. So I'm going to use the notation x sub n to denote the value of",
+  "note": "'synthesizer set'→'simplicial set'"
+ },
+ {
+  "line": 150,
+  "en": "a simplicial set at [n]. So this is a particular set, right. So I'm going to refer",
+  "note": "'synthesizer set'→'simplicial set'；'bracket n'→'[n]'"
+ },
+ {
+  "line": 151,
+  "en": "to this xn as n-cells or synthesis index. So I'm going to say a cell in dimension m is degenerate",
+  "note": "'n cells'→'n-cells'"
+ },
+ {
+  "line": 152,
+  "en": "if it's the image of some other cell under a non-injective simplicial operator. So you",
+  "note": "'synthesizer operator'→'simplicial operator'"
+ },
+ {
+  "line": 154,
+  "en": "right? So F sends goes from [m] to [n]. So now if B is an n cell, so it goes from",
+  "note": "'bracket M'→'[m]'；'bracket N'→'[n]'；'N cell'→'n cell'"
+ },
+ {
+  "line": 155,
+  "en": "[n] to some set. So now together, they go from [m] to some set, right? So that's why",
+  "note": "'bracket N'→'[n]'；'bracket M'→'[m]'"
+ },
+ {
+  "line": 156,
+  "en": "A is an n cell. So now if a cell is not degenerate, I call it non-degenerate cell,",
+  "note": "'N cell'→'n cell'"
+ },
+ {
+  "line": 157,
+  "en": "right? So now you can show that the set of degenerate n-cells are of this form,",
+  "note": "'N cells'→'n cells'；'n cells'→'n-cells'"
+ },
+ {
+  "line": 159,
+  "en": "it's the image of the same simplicial operator",
+  "note": "'visual operator'→'simplicial operator'"
+ },
+ {
+  "line": 179,
+  "en": "for a simplicial set, that's a contravariant functor, so that goes the other direction.",
+  "note": "'function'→'functor'"
+ },
+ {
+  "line": 181,
+  "en": "Okay, so now, if we, so now we can talk about the ∞-category of simplicial sets. So, let me use this notation sSet. So one kind of way of seeing simplicial sets.",
+  "note": "'the one category of the presheaf sets. So, let me use this notation as set. So one kind of way of seeing presheaf sets.'→'the ∞-category of simplicial sets. So, let me use this notation sSet. So one kind of way of seeing simplicial sets.'"
+ },
+ {
+  "line": 182,
+  "en": "Right. So, here the objects are just in simplicial sets, and the more of them being natural transformations or functors. Right. So, since they are just functors.",
+  "note": "'presheaf sets'→'simplicial sets'"
+ },
+ {
+  "line": 183,
+  "en": "So in Jacob Lurie's notation, this is denoted as Set_Δ.",
+  "note": "'So in Jacob-Lewis category, this is denoted as sSet lower delta.'→\"So in Jacob Lurie's notation, this is denoted as Set_Δ.\""
+ },
+ {
+  "line": 184,
+  "en": "So now, as you probably have guessed, the simplicial set has kind of a representing object.",
+  "note": "'presheaf set'→'simplicial set'"
+ },
+ {
+  "line": 187,
+  "en": "Right. So, in particular, the m-cells are just going to be the simplicial operators from [m] to [n].",
+  "note": "'the M cells are just going to be the central operators from bracket and to bracket.'→'the m cells are just going to be the simplicial operators from [m] to [n].'；'m cells'→'m-cells'"
+ },
+ {
+  "line": 188,
+  "en": "So then, as we're saying, there's a Yoneda lemma that says, right, so the, the, that's, well, the natural transformations between, from Δ^n to X is, corresponds to the n-cells, given by evaluation at the identity function of [n].",
+  "note": "'from delta N to X'→'from Δ^n to X'；'bracket N'→'[n]'；'N-cells'→'n-cells'"
+ },
+ {
+  "line": 189,
+  "en": "The category of simplicial sets has initial object, so that's an empty simplicial set",
+  "note": "'presheaf sets'→'simplicial sets'；'presheaf set'→'simplicial set'"
+ },
+ {
+  "line": 190,
+  "en": "that sends every [n] into the empty set, and the terminal object, that's delta, just",
+  "note": "'that sends every bracket into'→'that sends every [n] into'"
+ },
+ {
+  "line": 194,
+  "en": "I think face is supposed to go from N minus one to N,",
+  "note": "'I think phase is supposed'→'I think face is supposed'"
+ },
+ {
+  "line": 210,
+  "en": "So I should say as an ∞-category of simplicial sets",
+  "note": "'as one category of simplicial sets'→'as an ∞-category of simplicial sets'"
+ },
+ {
+  "line": 215,
+  "en": "or functor into the category of sets.",
+  "note": "'function'→'functor'"
+ },
+ {
+  "line": 217,
+  "en": "their colimits and limits are just computed degree wise.",
+  "note": "'co-limits'→'colimits'"
+ },
+ {
+  "line": 230,
+  "en": "So this is the slide that I had on colimits,",
+  "note": "'co-limits'→'colimits'"
+ },
+ {
+  "line": 237,
+  "en": "So the n-cells in the product is product of n-cells",
+  "note": "'N cells'→'n cells'；'n cells'→'n-cells'"
+ },
+ {
+  "line": 238,
+  "en": "and the n-cells in co-product is a co-product of n-cells.",
+  "note": "'N cells'→'n cells'；'n cells'→'n-cells'"
+ },
+ {
+  "line": 240,
+  "en": "that the product of simplicial sets is a simplicial set.",
+  "note": "'that the product of spectrum set is a spectral set.'→'that the product of simplicial sets is a simplicial set.'"
+ },
+ {
+  "line": 243,
+  "en": "connected components of a simplicial set. So the connected components of X is a particular quotient",
+  "note": "'connected components of a spectral set.'→'connected components of a simplicial set.'"
+ },
+ {
+  "line": 246,
+  "en": "is equivalent to some other n-cell if they are connected by a simplicial operator. So that's",
+  "note": "'connected by a spectral operator'→'connected by a simplicial operator'"
+ },
+ {
+  "line": 252,
+  "en": "the functor from simplicial sets to sets,",
+  "note": "'the function from single sets to sets'→'the functor from simplicial sets to sets'"
+ },
+ {
+  "line": 255,
+  "en": "that each connected component is a subcomplex,",
+  "note": "'sub-complex'→'subcomplex'"
+ },
+ {
+  "line": 256,
+  "en": "and you can actually represent a simplicial set",
+  "note": "'synthesizer set'→'simplicial set'"
+ },
+ {
+  "line": 258,
+  "en": "And also, every standard n-simplex is connected.",
+  "note": "'every standard and syntax is connected'→'every standard n-simplex is connected'"
+ },
+ {
+  "line": 262,
+  "en": "that any colimit of simplicial sets is a simplicial set.",
+  "note": "'that any co-coller of synthesizer set is a synthesizer.'→'that any colimit of simplicial sets is a simplicial set.'"
+ },
+ {
+  "line": 264,
+  "en": "about product of simplicial sets.",
+  "note": "'about product of synthetic rosettes.'→'about product of simplicial sets.'"
+ },
+ {
+  "line": 275,
+  "en": "Δ-one and you have two two 2-cells so a is one of them b is the other and so if we look at",
+  "note": "'two cells'→'2-cells'"
+ },
+ {
+  "line": 280,
+  "en": "So in the lecture tomorrow, we're going to see that this is actually a colimit",
+  "note": "'co-limit'→'colimit'"
+ },
+ {
+  "line": 282,
+  "en": "categories, we need another type of subcomplexes. We need to talk about a specific",
+  "note": "'sub-complex'→'subcomplex'"
+ },
+ {
+  "line": 320,
+  "en": "functor that goes from the ∞-category of small categories to the ∞-category of simplicial sets.",
+  "note": "'from the one category of small categories to the one category of simplicial sets'→'from the ∞-category of small categories to the ∞-category of simplicial sets'"
+ },
+ {
+  "line": 322,
+  "en": "simplicial set, so that the n-cells are the functors from the [n] to C, right? So",
+  "note": "'bracket N'→'[n]'；'N cells'→'n cells'；'n cells'→'n-cells'"
+ },
+ {
+  "line": 324,
+  "en": "by composition. So if you have an n cell in nerve of C, you compose that with the functor F itself,",
+  "note": "'N cell'→'n cell'"
+ },
+ {
+  "line": 325,
+  "en": "you will get a cell indeed nerve differential functor from the category of categories to",
+  "note": "'function'→'functor'"
+ },
+ {
+  "line": 327,
+  "en": "the nerve functor the nerve of [m] is precisely the standard N-simplicial set",
+  "note": "'bracket M'→'[m]'"
+ },
+ {
+  "line": 329,
+  "en": "dimensional cells in the nerve complex. So the 0-cells in nerve of C are just the objects,",
+  "note": "'zero cells'→'0-cells'"
+ },
+ {
+  "line": 340,
+  "en": "Probably the most interesting is the 2-cells",
+  "note": "'two cells'→'2-cells'"
+ },
+ {
+  "line": 342,
+  "en": "So I claim that the 2-cells are in one-one correspondence",
+  "note": "'two cells'→'2-cells'"
+ },
+ {
+  "line": 345,
+  "en": "if you have a 2-cell in the nerve of the category,",
+  "note": "'a two cell'→'a 2-cell'"
+ },
+ {
+  "line": 351,
+  "en": "So the third edge is just gonna be the composition",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "所以第三条边就将是复合"
+ },
+ {
+  "line": 352,
+  "en": "of the two maps.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "这两个映射的复合。"
+ },
+ {
+  "line": 355,
+  "en": "So since the nerve functor goes from categories",
+  "note": "'function'→'functor'"
+ },
+ {
+  "line": 364,
+  "en": "between the n-cells in X with a length and sequence",
+  "note": "'n cells'→'n-cells'",
+  "cn": "X 中的 n-胞腔，与"
+ },
+ {
+  "line": 365,
+  "en": "of composable edges.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "可复合边序列之间。"
+ },
+ {
+  "line": 378,
+  "en": "that says the nerve functor is actually a fully,",
+  "note": "'function'→'functor'"
+ },
+ {
+  "line": 385,
+  "en": "So that's why we often identify a 1-category implicitly",
+  "note": "'identify one category implicitly'→'identify a 1-category implicitly'"
+ },
+ {
+  "line": 386,
+  "en": "where identifying a 1-category with your nerve",
+  "note": "'identifying one category with your nerves'→'identifying a 1-category with your nerve'"
+ },
+ {
+  "line": 392,
+  "en": "because the functor between categories",
+  "note": "'function'→'functor'"
+ },
+ {
+  "line": 398,
+  "en": "supposed to recover what's the underlying functor of ordinary categories. So g0 and g1",
+  "note": "'function'→'functor'"
+ },
+ {
+  "line": 399,
+  "en": "already gives the value of that underlying ordinary functor of objects and morphisms.",
+  "note": "'function'→'functor'"
+ },
+ {
+  "line": 400,
+  "en": "And then the composition for that functor is unique basically by this proposition. So that's",
+  "note": "'function'→'functor'"
+ },
+ {
+  "line": 412,
+  "en": "So in other words, you have the n-cells, so this is the Yoneda lemma here.",
+  "note": "'N-cells'→'n-cells'"
+ },
+ {
+  "line": 413,
+  "en": "So you have the n-cells mapping bijectively to the functors from the Δ^1 to X.",
+  "note": "'N-cells'→'n-cells'"
+ },
+ {
+  "line": 415,
+  "en": "a priori we define nerve as a functor from cat to sSet,",
+  "note": "'function'→'functor'"
+ },
+ {
+  "line": 431,
+  "en": "the same way we had for 1-categories.",
+  "note": "'the same way we had for one category'→'the same way we had for 1-categories'"
+ },
+ {
+  "line": 434,
+  "en": "So the objects are gonna be the 0-cells,",
+  "note": "'zero cells'→'0-cells'"
+ },
+ {
+  "line": 435,
+  "en": "morphisms are going to be the 1-cells, and we have these operations I mentioned previously.",
+  "note": "'one cells'→'1-cells'"
+ },
+ {
+  "line": 441,
+  "en": "So that means you can't do the opposite category",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "所以这意味着你不能做对偶范畴"
+ },
+ {
+  "line": 442,
+  "en": "for a simplicial set.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "对于单纯集。"
+ },
+ {
+  "line": 444,
+  "en": "of for the opposite category of the standard n-simplex",
+  "note": "'the standard and syntax'→'the standard n-simplex'"
+ },
+ {
+  "line": 454,
+  "en": "So functors between infinity categories",
+  "note": "'functions'→'functors'"
+ },
+ {
+  "line": 455,
+  "en": "are just functors between simplicial sets.",
+  "note": "'functions'→'functors'；'synthesizer sets'→'simplicial sets'"
+ },
+ {
+  "line": 474,
+  "en": "So it should be a subcomplex.",
+  "note": "'sub-complex'→'subcomplex'"
+ },
+ {
+  "line": 475,
+  "en": "So a subcomplex C prime is a subcomplex,",
+  "note": "'sub-complex'→'subcomplex'"
+ },
+ {
+  "line": 476,
+  "en": "well, a subcomplex C prime in C",
+  "note": "'sub-complex'→'subcomplex'"
+ },
+ {
+  "line": 482,
+  "en": "has any restricted to any horn in the subcomplex, it also implies that the cell",
+  "note": "'sub-complex'→'subcomplex'"
+ },
+ {
+  "line": 483,
+  "en": "is actually in C prime, then that subcomplex is a quasi-category, it's a sub-category of",
+  "note": "'sub-complex'→'subcomplex'"
+ },
+ {
+  "line": 497,
+  "en": "So we might not have this condition, just because it's a subcomplex and C prime itself is a quasi-",
+  "note": "'C prime itself is a quadratic'→'C prime itself is a quasi-'；'sub-complex'→'subcomplex'"
+ },
+ {
+  "line": 498,
+  "en": "category. So as an example, the warning, I'm going to talk about the infinity category of",
+  "note": "'algorithm.'→'category.'"
+ },
+ {
+  "line": 499,
+  "en": "small (∞,1)-categories. So that's this fundamental category Cat₁. So this exact definition",
+  "note": "\"small one categories. So that's this fundamental equation cat lower one.\"→\"small (∞,1)-categories. So that's this fundamental category Cat₁.\""
+ },
+ {
+  "line": 500,
+  "en": "of the n-cells in Cat1 is a little bit difficult to parse,",
+  "note": "'N cells'→'n cells'；'n cells'→'n-cells'"
+ },
+ {
+  "line": 501,
+  "en": "but let me say the 0-cells in this Cat1",
+  "note": "'zero cells'→'0-cells'"
+ },
+ {
+  "line": 505,
+  "en": "So the 1-cells are gonna be functors between categories.",
+  "note": "'one cells'→'1-cells'"
+ },
+ {
+  "line": 506,
+  "en": "And then the 2-cells notice are gonna be",
+  "note": "'two cells'→'2-cells'"
+ },
+ {
+  "line": 528,
+  "en": "So, I'm gonna start with the horn at dimension two.",
+  "note": "'start with an ∞-category at dimension two'→'start with the horn at dimension two'"
+ },
+ {
+  "line": 529,
+  "en": "So, that's the only horn you have.",
+  "note": "\"that's the only ∞-category you have\"→\"that's the only horn you have\""
+ },
+ {
+  "line": 533,
+  "en": "to a 2-cell in Cat₁.",
+  "note": "'in catworm.'→'in Cat₁.'；'a two cell'→'a 2-cell'"
+ },
+ {
+  "line": 542,
+  "en": "that's a construction for Cat₁.",
+  "note": "'a construction for category.'→'a construction for Cat₁.'"
+ },
+ {
+  "line": 544,
+  "en": "this 2-cell here.",
+  "note": "'this two cell'→'this 2-cell'"
+ },
+ {
+  "line": 552,
+  "en": "So what I meant by go wrong is that if you take the nerve of the ordinary category of categories, it's only isomorphic as a subcomplex of this infinity category of categories.",
+  "note": "'sub-complex'→'subcomplex'"
+ },
+ {
+  "line": 555,
+  "en": "And the nerve of the 1-category is not a subcategory of Cat₁.",
+  "note": "'the nerve of the one category is not a sub-category of cat1'→'the nerve of the 1-category is not a subcategory of Cat₁'"
+ },
+ {
+  "line": 556,
+  "en": "so we now have a subcomplex between uh of infinity categories right this is a nerve so",
+  "note": "'sub-complex'→'subcomplex'"
+ },
+ {
+  "line": 559,
+  "en": "so now let me well uh so let's recall what we said about the nerve so we said a nerve is a fully faithful",
+  "note": "'a nerve is a full face'→'a nerve is a fully faithful'"
+ },
+ {
+  "line": 560,
+  "en": "embedding from the ∞-category of categories the ∞-category, the ∞-category of ordinary",
+  "note": "'full face for embedding from the one category of cat the one category one category of ordinary'→'embedding from the ∞-category of categories the ∞-category, the ∞-category of ordinary'"
+ },
+ {
+  "line": 561,
+  "en": "categories into the ∞-category of ∞-categories so you might ask is nerve part of an",
+  "note": "'the category of infinity categories'→'the ∞-category of ∞-categories'"
+ },
+ {
+  "line": 569,
+  "en": "so that the induced function on hom sets",
+  "note": "'the induced function or home sets'→'the induced function on hom sets'"
+ },
+ {
+  "line": 594,
+  "en": "one. So that's this vertex one here. So 0, 1, 2, 3, 4. So this 2-cell here, it exhibits this",
+  "note": "'this two cell'→'this 2-cell'"
+ },
+ {
+  "line": 603,
+  "en": "they define an equivalence relation for each of the hom sets.",
+  "note": "'half sets'→'hom sets'"
+ },
+ {
+  "line": 606,
+  "en": "as objects in the same as the 0-cells in the quasi-category. And also the morphism",
+  "note": "'zero cells'→'0-cells'"
+ },
+ {
+  "line": 615,
+  "en": "category is actually a fundamental category for this infinity category as a simplicial set.",
+  "note": "'as a cyclic set'→'as a simplicial set'"
+ },
+ {
+  "line": 616,
+  "en": "So we have this functor from c to n of hc, that's identity on objects, and also sending",
+  "note": "'function'→'functor'"
+ },
+ {
+  "line": 620,
+  "en": "between infinity categories and the ∞-category of categories. I probably should say this",
+  "note": "'and the one category of categories'→'and the ∞-category of categories'"
+ },
+ {
+  "line": 627,
+  "en": "functor, so H is a well-defined functor. And then to go the other way, I don't think",
+  "note": "'function'→'functor'"
+ },
+ {
+  "line": 670,
+  "en": "in the standard simplex, the standard 2-simplex,",
+  "note": "'in the standard syntax, the standard two syntax,'→'in the standard simplex, the standard 2-simplex,'"
+ }
+]

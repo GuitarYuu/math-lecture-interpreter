@@ -1,0 +1,476 @@
+[
+ {
+  "line": 0,
+  "en": "So, so I want to take it by the anniversary of this talk on the universal property of higher algebraic K-theory, by BGT, I mean, Blumberg, Gepner, and Tabuada, and this is a marvelous paper.",
+  "note": "'operads'→'higher algebraic K-theory, by BGT, I mean, Blumberg, Gepner, and Tabuada,'"
+ },
+ {
+  "line": 2,
+  "en": "functors that are defined on some simple simplicial spaces.",
+  "note": "'functions that are defined'→'functors that are defined'"
+ },
+ {
+  "line": 15,
+  "en": "case for inclusion, here is Cat_∞^perf. This is the category of small and",
+  "note": "'here is ∞-cat of simplicial sets.'→'here is Cat_∞^perf.'"
+ },
+ {
+  "line": 16,
+  "en": "idempotent complete stable ∞-categories. This inclusion, in fact, has a left adjoint,",
+  "note": "'presentable complete simplicial categories'→'idempotent complete stable ∞-categories'"
+ },
+ {
+  "line": 17,
+  "en": "which is the idempotent completion, and I think we denote it as natural. And in fact,",
+  "note": "'the presentable completion'→'the idempotent completion'；'denote it as presheaf.'→'denote it as natural.'"
+ },
+ {
+  "line": 18,
+  "en": "this idempotent completion also has a left adjoint. Sometimes it is called the minimalization",
+  "note": "'this presentable completion'→'this idempotent completion'；'called the localization'→'called the minimalization'"
+ },
+ {
+  "line": 21,
+  "en": "to the localization of ∞-perf, and the",
+  "note": "'Bousfield localization'→'the localization'"
+ },
+ {
+  "line": 22,
+  "en": "simple Morita equivalences or Karoubi equivalences. So what is",
+  "note": "'homotopy equivalences'→'Karoubi equivalences'"
+ },
+ {
+  "line": 37,
+  "en": "after an idempotent completion functor. Yeah, I think it should be a set. Or maybe you can",
+  "note": "'completion factor'→'completion functor'；'unimportant'→'idempotent'"
+ },
+ {
+  "line": 41,
+  "en": "functor. The point is that for a given perfect category or idempotent complete",
+  "note": "'counter.'→'functor.'；'unimportant'→'idempotent'"
+ },
+ {
+  "line": 42,
+  "en": "stable infinity category C, its minimalization is a full replete and dense stable subcategory",
+  "note": "'full repeat and dense'→'full replete and dense'；'stable infinity counter C'→'stable infinity category C'"
+ },
+ {
+  "line": 44,
+  "en": "idempotent completion functor preserves both limits and colimits. It is called the left",
+  "note": "'the leather'→'the left'；'unimportant'→'idempotent'；'completion counter'→'completion functor'；'colons'→'colimits'"
+ },
+ {
+  "line": 45,
+  "en": "adjoint and then by the join. And third, I want to list two other important categories. The first",
+  "note": "'join and then by the join.'→'adjoint and then by the join.'"
+ },
+ {
+  "line": 54,
+  "en": "over homotopy types. And so, since there is an adjunction between spaces and spectra, here",
+  "note": "'between spaces and a sphere, here'→'between spaces and spectra, here'"
+ },
+ {
+  "line": 55,
+  "en": "is suspension Σ∞, and here is Ω∞, there is also an adjunction",
+  "note": "'suspension plus ∞, and here is only the ∞'→'suspension Σ∞, and here is Ω∞'"
+ },
+ {
+  "line": 57,
+  "en": "Here, the right adjoint, I think, is not good.",
+  "note": "'the right adjunction, I think, is not good'→'the right adjoint, I think, is not good'"
+ },
+ {
+  "line": 59,
+  "en": "The right adjoint here is a fully faithful functor,",
+  "note": "'The right adjunction here is a fully faithful functor'→'The right adjoint here is a fully faithful functor'"
+ },
+ {
+  "line": 64,
+  "en": "And so the left adjoint is a localization functor, and sometimes it is called the stable",
+  "note": "'left-hand join'→'left adjoint'；'localization function'→'localization functor'"
+ },
+ {
+  "line": 65,
+  "en": "envelope functor. So that is our paradigm for these categorical structures. So I want to,",
+  "note": "'envelope function'→'envelope functor'"
+ },
+ {
+  "line": 68,
+  "en": "inverted sequence if and only if it is a bifiber sequence in that infinity in S.",
+  "note": "'bifibrous'→'bifiber'"
+ },
+ {
+  "line": 69,
+  "en": "So by bifiber, I want to mean that this is called a bifiber sequence and a",
+  "note": "'bifibrous'→'bifiber'"
+ },
+ {
+  "line": 70,
+  "en": "cofiber sequence, notice that in fact there is a zero object in cat.emdini.es, which is the",
+  "note": "'co-virus sequence'→'cofiber sequence'"
+ },
+ {
+  "line": 71,
+  "en": "contract node. And we shall say that it is an exact sequence, or a Verdier sequence,",
+  "note": "'terribly sequence'→'Verdier sequence'"
+ },
+ {
+  "line": 75,
+  "en": "idempotent completion preserves both limits and colimits, but the right",
+  "note": "'but the writer'→'but the right'；'eigenpolar completion'→'idempotent completion'"
+ },
+ {
+  "line": 76,
+  "en": "adjoint only preserves the limits and the filtered colimits. So if you want to compute",
+  "note": "'join only preserves'→'adjoint only preserves'"
+ },
+ {
+  "line": 85,
+  "en": "or homotopy spaces in C as in this formula. So Map_C(X, G(Y)) where X and Y belongs to",
+  "note": "'So NavC operad X GY where F and Y belongs to'→'So Map_C(X, G(Y)) where X and Y belongs to'"
+ },
+ {
+  "line": 86,
+  "en": "B is equivalent to a pullback of here NavB here we put. And here is a profile of a morphism",
+  "note": "'a full limit of'→'a pullback of'"
+ },
+ {
+  "line": 87,
+  "en": "from F A to Y U. Here the pullback is taken with respect to this morphism, that is, the",
+  "note": "'Here the full limit is taken'→'Here the pullback is taken'"
+ },
+ {
+  "line": 93,
+  "en": "the functor j that is defined on the category of the finitely generated projective modules, etc., and lands in the",
+  "note": "'the function j that'→'the functor j that'"
+ },
+ {
+  "line": 95,
+  "en": "from zero to x. And maybe you can try to compute its Verdier quotient and extend j to a split",
+  "note": "'vertical quotient'→'Verdier quotient'"
+ },
+ {
+  "line": 96,
+  "en": "Verdier sequence. And believe me, that is a bit interesting. So now let's find the",
+  "note": "'Puppe sequence'→'Verdier sequence'"
+ },
+ {
+  "line": 97,
+  "en": "invariants for stable ∞-categories, we say that such a concept, if you add it",
+  "note": "'invariance for stable'→'invariants for stable'"
+ },
+ {
+  "line": 100,
+  "en": "If and only if E preserves a homotopy colimit, we say that E is Morita invariant",
+  "note": "'non-return invariant'→'Morita invariant'"
+ },
+ {
+  "line": 102,
+  "en": "Or in other words, in the case where E is Morita invariant, you can factor E through after.",
+  "note": "'in the case where E is more involved'→'in the case where E is Morita invariant'"
+ },
+ {
+  "line": 104,
+  "en": "if and only if it sends distinguished sequences to fiber sequences in X.",
+  "note": "'further sequences'→'fiber sequences'"
+ },
+ {
+  "line": 106,
+  "en": "If and only if E preserves exact sequences to fiber sequences in X,",
+  "note": "'further sequences'→'fiber sequences'"
+ },
+ {
+  "line": 109,
+  "en": "fiber sequences in S and at the same time E is Morita invariant.",
+  "note": "'more the inherent'→'Morita invariant'"
+ },
+ {
+  "line": 126,
+  "en": "But yesterday, Madison and Branson had started to post an article on arXiv, saying that",
+  "note": "'on Archive'→'on arXiv'"
+ },
+ {
+  "line": 146,
+  "en": "This localization is different, in fact, due to the so-called Morita equivalence",
+  "note": "'multiplicity equivalence'→'Morita equivalence'"
+ },
+ {
+  "line": 147,
+  "en": "And the functor between, say, an exact functor between stable categories is said to be a",
+  "note": "'And the function between'→'And the functor between'；'function between'→'functor between'"
+ },
+ {
+  "line": 152,
+  "en": "Okay, let me give a very brief construction of such a functor.",
+  "note": "'contour'→'functor'；'brief instruction of such a'→'brief construction of such a'"
+ },
+ {
+  "line": 153,
+  "en": "Public speaking, the technique is that first we have a category of exact functors and several categories.",
+  "note": "'contours'→'functors'"
+ },
+ {
+  "line": 154,
+  "en": "Then we apply the idempotent completion functor to arrive at an infinite curve.",
+  "note": "'unimportant'→'idempotent'；'contour'→'functor'"
+ },
+ {
+  "line": 155,
+  "en": "Then, we can use a slightly modified version of Yoneda embedding to map it to the category",
+  "note": "'Yoneda Viretto'→'Yoneda embedding'"
+ },
+ {
+  "line": 157,
+  "en": "Notice that this functor is a faster preserved scope of performance.",
+  "note": "'this compass is'→'this functor is'"
+ },
+ {
+  "line": 164,
+  "en": "is the algebraic K-theory functor.",
+  "note": "'algebraic behavior concepts.'→'algebraic K-theory functor.'"
+ },
+ {
+  "line": 165,
+  "en": "There are many versions of algebraic K-theory functors,",
+  "note": "'algebraic behavior concepts'→'algebraic K-theory functors'"
+ },
+ {
+  "line": 166,
+  "en": "and I will start on a definition due to Clark Barwick, which is generalized from the Waldhausen",
+  "note": "'Mauthausen'→'Waldhausen'；'Claude Barwick'→'Clark Barwick'"
+ },
+ {
+  "line": 167,
+  "en": "definition of a... in the original article of Waldhausen, he defined algebraic K-theories",
+  "note": "'Mauthausen'→'Waldhausen'；'k-theories'→'K-theories'"
+ },
+ {
+  "line": 181,
+  "en": "for Waldhausen ∞-categories, and for those functors between Waldhausen ∞",
+  "note": "'for both Quillen and infinity categories, and for those functors between both Quillen and infinity'→'for Waldhausen ∞-categories, and for those functors between Waldhausen ∞'"
+ },
+ {
+  "line": 182,
+  "en": "categories that preserve the structures, which are called exact functors. And Waldhausen ∞",
+  "note": "'And both Quillen and infinity'→'And Waldhausen ∞'"
+ },
+ {
+  "line": 183,
+  "en": "categories and exact functors settle into a category of Waldhausen ∞-categories,",
+  "note": "'a category of both Quillen and infinity categories'→'a category of Waldhausen ∞-categories'"
+ },
+ {
+  "line": 185,
+  "en": "So, I just remarked that if C is stable, then the pair C and C itself is a Waldhausen ∞-category.",
+  "note": "'is a Quillen and infinity.'→'is a Waldhausen ∞-category.'"
+ },
+ {
+  "line": 186,
+  "en": "Now, let me recall the definition of the algebraic K-theory functor for stable categories or Waldhausen ∞-categories.",
+  "note": "'Quillen and infinity categories'→'Waldhausen ∞-categories'"
+ },
+ {
+  "line": 192,
+  "en": "So, we want to find such a reasonable space A such that, first, it is a based space,",
+  "note": "'it is a basic space'→'it is a based space'"
+ },
+ {
+  "line": 197,
+  "en": "in a derivative. And then, for any cofibration from X to Y, we know that we need an equality",
+  "note": "''→'cofibration'"
+ },
+ {
+  "line": 203,
+  "en": "let us extend this diagram to a 10th region. Now we put that and this is in general the y",
+  "note": "'to a homotopy extension.'→'to a 10th region.'"
+ },
+ {
+  "line": 214,
+  "en": "this functor category and the domain is the parallel category of the simplicial n. Codomain",
+  "note": "'this function category'→'this functor category'"
+ },
+ {
+  "line": 237,
+  "en": "Now we can define our K-theory functor.",
+  "note": "'K-theory concept'→'K-theory functor'"
+ },
+ {
+  "line": 238,
+  "en": "First, let's define the K-theory space functor.",
+  "note": "'K-theory space concept'→'K-theory space functor'"
+ },
+ {
+  "line": 241,
+  "en": "the geometric realization, we can construct a map from i to the 0 of C, sorry, from S1 to i to the 0 of C to this geometric realization.",
+  "note": "'geometric derivation'→'geometric realization'"
+ },
+ {
+  "line": 246,
+  "en": "epsilon zero. And now the iterated S-construction phase can construct a net epsilon n to the",
+  "note": "'the iterated cofibration-constructed phase'→'the iterated S-construction phase'"
+ },
+ {
+  "line": 247,
+  "en": "space of r times zero, n plus one. And a crucial fact provided by the so-called",
+  "note": "'by the so-called additive'→'by the so-called'"
+ },
+ {
+  "line": 248,
+  "en": "additivity theorem for K-theory is that this map is an equivalence as long as n is a positive",
+  "note": "'entity theory for play theory'→'additivity theorem for K-theory'"
+ },
+ {
+  "line": 249,
+  "en": "So, as a consequence, we found that the space space of C is in fact an infinite loop space,",
+  "note": "'infinity loop space'→'infinite loop space'"
+ },
+ {
+  "line": 266,
+  "en": "is not a Morita invariant.",
+  "note": "'more re-threading event'→'Morita invariant'"
+ },
+ {
+  "line": 271,
+  "en": "So as a result, idempotent completions sometimes do not preserve the connectivity of K0 spectra.",
+  "note": "'unimportant'→'idempotent'"
+ },
+ {
+  "line": 274,
+  "en": "additive or not local. So, a slight modification would be to compose K with the idempotent",
+  "note": "'compose k with'→'compose K with'"
+ },
+ {
+  "line": 275,
+  "en": "completion functor. Now, you know that it is still omega-3, but it is apparently Morita invariant.",
+  "note": "'function.'→'completion functor.'；'more than invariant'→'Morita invariant'"
+ },
+ {
+  "line": 278,
+  "en": "We need another invariant, the non-connective algebraic K-theory.",
+  "note": "'non-connected algebraic K-theory'→'non-connective algebraic K-theory'"
+ },
+ {
+  "line": 283,
+  "en": "And finally, you use Q. The point is that in general, this term is not idempotently complete.",
+  "note": "'identically complete'→'idempotently complete'"
+ },
+ {
+  "line": 284,
+  "en": "So you can map it to its idempotent completion and we denote it by a topping category of",
+  "note": "'identically completion'→'idempotent completion'"
+ },
+ {
+  "line": 288,
+  "en": "So since this row is a Puppe sequence, now we can get a fiber sequence.",
+  "note": "'finer sequence'→'fiber sequence'"
+ },
+ {
+  "line": 290,
+  "en": "swindle. So, as a result, the first term is equivalent to the loop of the third term. So,",
+  "note": "'suspension.'→'swindle.'"
+ },
+ {
+  "line": 304,
+  "en": "So now here, let us try non-connective K here.",
+  "note": "'non-connected K here'→'non-connective K here'"
+ },
+ {
+  "line": 333,
+  "en": "And for every segment you label it with a morphism,",
+  "note": "'label it with a morphing'→'label it with a morphism'"
+ },
+ {
+  "line": 336,
+  "en": "as a homology over X1. So, the result is that THH also satisfy these five conditions.",
+  "note": "'thin A-threads'→'THH'"
+ },
+ {
+  "line": 337,
+  "en": "Okay, and I think I'm not going to go into the detail for the THH. And there is also",
+  "note": "'thin A-threads'→'THH'"
+ },
+ {
+  "line": 338,
+  "en": "a therein, the closed values of the THH called the topological cyclic homology.",
+  "note": "'thin A-threads'→'THH'"
+ },
+ {
+  "line": 343,
+  "en": "Okay. So, suppose that C and D are idempotently complete, say, within any category.",
+  "note": "'identically complete'→'idempotently complete'"
+ },
+ {
+  "line": 350,
+  "en": "So, in other words, algebraic K-theory, to say it explicitly, the connective algebraic",
+  "note": "'algebraic k-theoretic,'→'algebraic K-theory,'"
+ },
+ {
+  "line": 351,
+  "en": "K-theory spectrum is co-representable in all apps.",
+  "note": "'k-theoretic spectra'→'K-theory spectrum'"
+ },
+ {
+  "line": 375,
+  "en": "you apply the Puppe sequence to get a fiber sequence change the battery of not only",
+  "note": "\"you add people's sequence\"→'you apply the Puppe sequence'"
+ },
+ {
+  "line": 380,
+  "en": "geometric realization functor to arrive at most paths.",
+  "note": "'geometric realization function'→'geometric realization functor'"
+ },
+ {
+  "line": 397,
+  "en": "Now we observe that first lambda f is a left adjoint functor.",
+  "note": "'left adjoint function'→'left adjoint functor'"
+ },
+ {
+  "line": 402,
+  "en": "because the left adjoint commutes with all the structure",
+  "note": "'data join'→'left adjoint'"
+ },
+ {
+  "line": 441,
+  "en": "then the result will be Ω∞",
+  "note": "'only the infinity'→'Ω∞'"
+ },
+ {
+  "line": 444,
+  "en": "just Ω∞ of the sphere spectrum, which tells you",
+  "note": "'only the infinity'→'Ω∞'"
+ },
+ {
+  "line": 23,
+  "en": "a Karoubi equivalence? That refers to an exact functor",
+  "note": "'an exact category'→'an exact functor'"
+ },
+ {
+  "line": 135,
+  "en": "And here is a small remark that there is a final result",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "这里有一个小注记，有一个最终结果"
+ },
+ {
+  "line": 136,
+  "en": "about the localizing case.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "关于局部化情形。"
+ },
+ {
+  "line": 143,
+  "en": "functors.",
+  "note": "'functions.'→'functors.'"
+ },
+ {
+  "line": 296,
+  "en": "And this is defined, and this is in the definition",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "而这是定义好的，并且这正是体现在"
+ },
+ {
+  "line": 297,
+  "en": "of non-connective K-theory of C.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "C 的非连通 K-理论的定义之中。"
+ }
+]
