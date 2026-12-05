@@ -36,6 +36,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 BLOCK_S = 40.0
 BATCH = 12          # 每次调用处理的句子数
 CTX = 3             # 续跑补译时，每段缺失的行前后各带几行上下文
+AUDIT_ROUNDS = 2    # 审校遍数：单遍总会漏，第二遍在更干净的文本上还能再抓一批
 ERR_WAITS = (30, 90, 180, 300, 300, 300)   # 调用出错（限流/网络）后的等待
 
 CORRECT_SYS = ("You are fixing ASR output lines of a graduate mathematics lecture. Fix only clearly "
@@ -437,15 +438,50 @@ def apply_audit(prog, blocks, pre, audited):
         e = word_edits(pre[i], audited[i])
         edits.append({"line": i, "edits": e if e is not None else [[pre[i], audited[i]]]})
     prog.update({"fixed": list(audited), "fixed_pre_audit": list(pre),
-                 "audit_edits": edits, "audited": True})
+                 "audit_edits": edits, "audited": True,
+                 # 标记：这一讲后续的翻译、解说拿到的都是审校后的文本（2026-12-05 之前的管线没有，
+                 # 那时审校的改动传不到翻译，补审工具要据此刻把早先各轮改过的行重译）。
+                 "audit_handoff": "fixed"})
     prog.pop("audit", None)
     return changed, edits, invalidate_dependents(prog, blocks, changed)
 
 
-def glm_stages(glm, cfg, segs, blocks, prog, prog_p, audit=True, lect=""):
-    """规则纠错 → 审校 → 翻译 → 解说，每个阶段都能断点续跑。返回 (fixed, cn)。
+def audit_round(glm, cfg, blocks, prog, prog_p, lect, rnd):
+    """对 prog["fixed"] 的当前文本做第 rnd 遍审校并落盘：换掉 fixed、记录每处词级改动、
+    让依赖旧文本的译文与解说失效。返回 (changed, edits)。管线和 tools/audit_lecture.py 共用。
 
-    新讲次走单遍强审校，跳过弱纠错那一轮（CORRECT_SYS：不带词表、不知道讲座题目）。
+    为什么要审不止一遍：单遍总会漏（K-理论一遍改了 104 行，仍漏掉成片的 counter / join /
+    function），同一份文本再审一遍还能再抓一批（L10 二轮又改对 14 行）。
+    第 1 遍的改动记在 audit_edits，之后各遍记在 audit_edits_round<N>。
+    """
+    api = cfg["api"]
+    n = len(prog["fixed"])
+    flag = "audited" if rnd == 1 else f"audited_round{rnd}"
+    key = "audit" if rnd == 1 else f"audit{rnd}"
+    pre = list(prog["fixed"])
+    audited = stage(prog, prog_p, key, n, lambda r, d: glm_batches(
+        glm, api["model_correct"], api["temperature"].get("audit", 0.3), audit_sys(lect), pre, key,
+        done=d, result=r, check=lambda a, b: word_edits(a, b) is not None, reject_suspect=True,
+        notes=prog.setdefault("audit_notes", {})), key)
+    if rnd == 1:
+        changed, edits, _ = apply_audit(prog, blocks, pre, audited)
+    else:
+        changed = [i for i, (a, b) in enumerate(zip(pre, audited)) if a != b]
+        edits = [{"line": i, "edits": word_edits(pre[i], audited[i]) or [[pre[i], audited[i]]]}
+                 for i in changed]
+        prog["fixed"] = list(audited)
+        prog[flag] = True
+        prog.pop(key, None)
+        prog.setdefault(f"audit_edits_round{rnd}", []).extend(edits)
+        invalidate_dependents(prog, blocks, changed)
+    save_json(prog, prog_p)
+    return changed, edits
+
+
+def glm_stages(glm, cfg, segs, blocks, prog, prog_p, audit=True, lect=""):
+    """规则纠错 → 审校（两遍）→ 翻译 → 解说，每个阶段都能断点续跑。返回 (fixed, cn)。
+
+    新讲次走强审校，跳过弱纠错那一轮（CORRECT_SYS：不带词表、不知道讲座题目）。
     对照实验（L10 第 88–130 句）：强审校直接审原始识别文本，42 行改 17 处全对，还抓住了
     两遍流程都漏掉的 Neapolitan theorem → nilpotence theorem；而弱纠错会把听错的词改坏
     （neoprotons → neoproduct），信息丢了，后面的审校对着改坏的词很难救。
@@ -462,25 +498,18 @@ def glm_stages(glm, cfg, segs, blocks, prog, prog_p, audit=True, lect=""):
         fixed = stage(prog, prog_p, "fixed", n, lambda r, d: glm_batches(
             glm, api["model_correct"], api["temperature"]["correct"], CORRECT_SYS, det, "correct",
             done=d, result=r, notes=prog.setdefault("correct_notes", {})), "correct")
-    fixed = prog["fixed"]
 
-    # 审校：第一轮纠错偏保守，讲者口音造成的新误听会漏网（L3 里 an operad 被听成 Alphared、
-    # linear isometries operad 被听成 linear isometry offered，译文照样把它们翻成了中文）。
-    if audit and not prog.get("audited"):
-        print("[audit] 审校：专找漏网的误听", flush=True)
-        pre = list(fixed)
-        audited = stage(prog, prog_p, "audit", n, lambda r, d: glm_batches(
-            glm, api["model_correct"], api["temperature"].get("audit", 0.3), audit_sys(lect), pre, "audit",
-            done=d, result=r, check=lambda a, b: word_edits(a, b) is not None, reject_suspect=True,
-            notes=prog.setdefault("audit_notes", {})), "audit")
-        changed, edits, _ = apply_audit(prog, blocks, pre, audited)
-        save_json(prog, prog_p)
-        print(f"[audit] 改动 {len(changed)} 行：", flush=True)
+    for rnd in range(1, AUDIT_ROUNDS + 1):
+        if not audit or prog.get("audited" if rnd == 1 else f"audited_round{rnd}"):
+            continue
+        print(f"[audit{'' if rnd == 1 else rnd}] 第 {rnd} 遍审校：专找漏网的误听", flush=True)
+        changed, edits = audit_round(glm, cfg, blocks, prog, prog_p, lect, rnd)
+        print(f"[audit{'' if rnd == 1 else rnd}] 改动 {len(changed)} 行：", flush=True)
         for e in edits:
             print(f"    [{e['line']}] " + "；".join(f"{a!r} → {b!r}" for a, b in e["edits"]), flush=True)
 
-    # 必须重新取：apply_audit 换掉了 prog["fixed"]（新列表），上面的局部变量还指着审校前的文本。
-    # 漏掉这一行时，审校的改动只进了英文，翻译和解说拿到的仍是审校前的文本
+    # 必须从 prog 里取：审校各遍都会换掉 prog["fixed"]（新列表），不能沿用之前的局部变量。
+    # 漏掉这一步时，审校的改动只进了英文，翻译和解说拿到的仍是审校前的文本
     # （L10 第 195 句英文已改成 Landweber exact theorem，译文还是"Lambert 波定理"）。
     fixed = prog["fixed"]
 

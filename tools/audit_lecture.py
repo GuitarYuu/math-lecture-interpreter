@@ -1,14 +1,17 @@
 # -*- coding: utf-8 -*-
-"""给已经处理完的讲次补做审校（管线后来才加的阶段），并把它依赖的译文、解说一并更新。
+"""给已经处理完的讲次补做审校（管线后来才加的阶段，或当时管线只审了一遍），并更新它依赖的译文、解说。
 
 用法：
   python tools/audit_lecture.py --bv BV18B4y1B7kA --dry-run [--lo 176 --hi 200]
       只看审校会改什么，不写任何文件；不给范围就看全讲
   python tools/audit_lecture.py --bv BV18B4y1B7kA --detach
-      脱机执行（推荐）：审校落盘 → 改过的行重译 → 受影响的块重做解说 → 重写 demo_data.js。
-      每一步都有断点，中断后重跑同命令会接着补完（已审校过就只补后续）。
+      没审过的讲审第 1 遍；脱机执行（推荐）：审校落盘 → 改过的行重译 → 受影响的块重做解说
+      → 重写 demo_data.js。每一步都有断点，中断后重跑同命令会接着补完（已审校过就只补后续）。
       日志 results/audit_<BV>.log。之后跑 tools/merge_full.py + tools/sync_pages.py 上线
       （队列里下一讲完成时也会自动带上）。
+  python tools/audit_lecture.py --bv BV18B4y1B7kA --round 2 --detach
+      审过一遍的讲再审第 2 遍（专找第 1 遍漏掉的误听）。2026-12-05 上午跑完的讲次出自只审
+      一遍的管线，要这样补；之后的管线自己审两遍。
 注意：这一讲正在被队列处理时不要跑（两边会同时写 progress.json），等它出了 demo_data.js 再补审。
 """
 import argparse
@@ -47,7 +50,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="只预览改动，不写文件")
     ap.add_argument("--detach", action="store_true", help="脱机执行")
     ap.add_argument("--round", type=int, default=1,
-                    help="1=首次审校；>=2 表示已审校过的讲再审一轮（用当前的提示词重审当前文本）")
+                    help="1=首次审校；>=2 表示已审校过的讲再审一遍（用当前的提示词重审当前文本）")
     ap.add_argument("--lo", type=int, default=None)
     ap.add_argument("--hi", type=int, default=None)
     args = ap.parse_args()
@@ -95,42 +98,23 @@ def main():
     n = len(items)
     blocks = pf.make_blocks(segs)
 
-    def report(edits, changed, touched):
+    # 还没审过就先审第 1 遍（--round 给多大都一样）；审过了且 --round >= 2 就再审一遍。
+    rnd = 1 if not prog.get("audited") else args.round
+    if rnd == 1 or rnd >= 2:
+        say(f"第 {rnd} 遍审校：" + ("专找漏网的误听" if rnd == 1 else "对当前文本重审，专找上一遍漏掉的"))
+        changed, edits = pf.audit_round(glm, cfg, blocks, prog, prog_p, lect, rnd)
         for e in edits:
             say(f"    [{e['line']}] " + "；".join(f"{a!r} → {b!r}" for a, b in e["edits"]))
-        say(f"审校改动 {len(changed)} 行，涉及 {len(touched)} 块解说；notes={notes}")
-
-    if not prog.get("audited"):
-        say("审校：专找漏网的误听")
-        pre = list(items)
-        audited = pf.stage(prog, prog_p, "audit", n, lambda r, d: pf.glm_batches(
-            glm, cfg["api"]["model_correct"], temp, pf.audit_sys(lect), pre, "audit",
-            done=d, result=r, check=check, reject_suspect=True, notes=notes), "audit")
-        changed, edits, touched = pf.apply_audit(prog, blocks, pre, audited)
-        pf.save_json(prog, prog_p)
-        report(edits, changed, touched)
-    elif args.round >= 2:
-        # 再审一轮：第一轮有一部分是在提示词还没带讲座题目时审的，成片的误听会漏网
-        # （L10 里 neoproduct / Neoproton theorem 那一族），用现在的提示词对当前文本重审。
-        key = f"audit{args.round}"
-        say(f"第 {args.round} 轮审校：对当前文本重审")
-        pre = list(items)
-        audited = pf.stage(prog, prog_p, key, n, lambda r, d: pf.glm_batches(
-            glm, cfg["api"]["model_correct"], temp, pf.audit_sys(lect), pre, key,
-            done=d, result=r, check=check, reject_suspect=True, notes=notes), key)
-        changed = [i for i, (a, b) in enumerate(zip(pre, audited)) if a != b]
-        edits = [{"line": i, "edits": pf.word_edits(pre[i], audited[i]) or [[pre[i], audited[i]]]}
-                 for i in changed]
-        prog["fixed"] = list(audited)
-        prog.setdefault(f"audit_edits_round{args.round}", []).extend(edits)
-        prog.pop(key, None)
-        # 早先各轮改过的行也一并重译：2026-12-05 之前管线里有个 bug，审校的改动没有传给翻译和
-        # 解说（它们拿的是审校前的文本），那些行的译文、解说都要重做。多译几十行，代价很小。
-        stale = sorted({e["line"] for e in prog.get("audit_edits", [])} | set(changed))
-        touched = pf.invalidate_dependents(prog, blocks, stale)
-        pf.save_json(prog, prog_p)
-        report(edits, changed, touched)
-        say(f"连同早先审校改过的行，共重译 {len(stale)} 行")
+        say(f"第 {rnd} 遍审校改动 {len(changed)} 行；notes={notes}")
+        if rnd >= 2 and prog.get("audit_handoff") != "fixed":
+            # 这一遍改过的行在上面已经失效了。没有 audit_handoff 标记的讲次出自 2026-12-05 之前的
+            # 管线：那时审校的改动没有传给翻译、解说（它们拿的是审校前的文本），第一遍改过的行
+            # 也要重译、重做解说。
+            old = sorted({e["line"] for e in prog.get("audit_edits", [])} - set(changed))
+            if old:
+                touched = pf.invalidate_dependents(prog, blocks, old)
+                pf.save_json(prog, prog_p)
+                say(f"这一讲出自旧管线：连同第一遍审校改过的 {len(old)} 行一起重译（涉及 {len(touched)} 块解说）")
     else:
         say(f"已经审校过（{len(prog.get('audit_edits', []))} 处改动），只补齐后续的译文、解说和输出")
 
