@@ -124,9 +124,13 @@ def main():
         prog["fixed"] = list(audited)
         prog.setdefault(f"audit_edits_round{args.round}", []).extend(edits)
         prog.pop(key, None)
-        touched = pf.invalidate_dependents(prog, blocks, changed)
+        # 早先各轮改过的行也一并重译：2026-12-05 之前管线里有个 bug，审校的改动没有传给翻译和
+        # 解说（它们拿的是审校前的文本），那些行的译文、解说都要重做。多译几十行，代价很小。
+        stale = sorted({e["line"] for e in prog.get("audit_edits", [])} | set(changed))
+        touched = pf.invalidate_dependents(prog, blocks, stale)
         pf.save_json(prog, prog_p)
         report(edits, changed, touched)
+        say(f"连同早先审校改过的行，共重译 {len(stale)} 行")
     else:
         say(f"已经审校过（{len(prog.get('audit_edits', []))} 处改动），只补齐后续的译文、解说和输出")
 

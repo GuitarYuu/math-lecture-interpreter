@@ -443,14 +443,26 @@ def apply_audit(prog, blocks, pre, audited):
 
 
 def glm_stages(glm, cfg, segs, blocks, prog, prog_p, audit=True, lect=""):
-    """纠错 → 审校 → 翻译 → 解说，每个阶段都能断点续跑。返回 (fixed, cn)。"""
+    """规则纠错 → 审校 → 翻译 → 解说，每个阶段都能断点续跑。返回 (fixed, cn)。
+
+    新讲次走单遍强审校，跳过弱纠错那一轮（CORRECT_SYS：不带词表、不知道讲座题目）。
+    对照实验（L10 第 88–130 句）：强审校直接审原始识别文本，42 行改 17 处全对，还抓住了
+    两遍流程都漏掉的 Neapolitan theorem → nilpotence theorem；而弱纠错会把听错的词改坏
+    （neoprotons → neoproduct），信息丢了，后面的审校对着改坏的词很难救。
+    """
     api = cfg["api"]
     n = len(segs)
     det = [gl.apply_confusion_rules(s["text"], gl.load_confusions())[0] for s in segs]
 
-    fixed = stage(prog, prog_p, "fixed", n, lambda r, d: glm_batches(
-        glm, api["model_correct"], api["temperature"]["correct"], CORRECT_SYS, det, "correct",
-        done=d, result=r, notes=prog.setdefault("correct_notes", {})), "correct")
+    if audit and not isinstance(prog.get("fixed"), list):
+        prog.update({"fixed": list(det), "fixed_source": "rules+audit"})
+        prog.pop("fixed_part", None)
+        save_json(prog, prog_p)
+    if not isinstance(prog.get("fixed"), list):
+        fixed = stage(prog, prog_p, "fixed", n, lambda r, d: glm_batches(
+            glm, api["model_correct"], api["temperature"]["correct"], CORRECT_SYS, det, "correct",
+            done=d, result=r, notes=prog.setdefault("correct_notes", {})), "correct")
+    fixed = prog["fixed"]
 
     # 审校：第一轮纠错偏保守，讲者口音造成的新误听会漏网（L3 里 an operad 被听成 Alphared、
     # linear isometries operad 被听成 linear isometry offered，译文照样把它们翻成了中文）。
@@ -466,6 +478,11 @@ def glm_stages(glm, cfg, segs, blocks, prog, prog_p, audit=True, lect=""):
         print(f"[audit] 改动 {len(changed)} 行：", flush=True)
         for e in edits:
             print(f"    [{e['line']}] " + "；".join(f"{a!r} → {b!r}" for a, b in e["edits"]), flush=True)
+
+    # 必须重新取：apply_audit 换掉了 prog["fixed"]（新列表），上面的局部变量还指着审校前的文本。
+    # 漏掉这一行时，审校的改动只进了英文，翻译和解说拿到的仍是审校前的文本
+    # （L10 第 195 句英文已改成 Landweber exact theorem，译文还是"Lambert 波定理"）。
+    fixed = prog["fixed"]
 
     trans_sys, n_terms = translate_sys(fixed)
     if not isinstance(prog.get("cn"), list):
