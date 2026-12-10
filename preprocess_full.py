@@ -228,7 +228,7 @@ def audit_sys(lect=""):
             + "\n本领域常见术语（供参照，不限于这些）：" + ", ".join(kept))
 
 
-def lecture_terms(texts, cap=130):
+def lecture_terms(texts, cap=200):   # 上限 130 在词库扩到 87 条后不够用（K-理论整讲 137 条），超出的会被悄悄丢掉
     """本讲实际出现的术语对照，按首次出现排序。词汇表各领域的术语 + 定义速查词条的中文译名，
     同一术语以速查为准（字幕和右侧面板要叫同一个名字；词汇表里 suspension spectrum 是"悬挂谱"，
     速查面板是"悬置谱"）。速查词条的 aliases 把相关词也拉齐（suspension → 悬置，不然同一句里

@@ -40,16 +40,6 @@
   "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
  },
  {
-  "line": 185,
-  "en": "So here we are proving that K(n) also detects phantom classes. So we already assume that",
-  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
- },
- {
-  "line": 186,
-  "en": "Hurewicz's image in this K(n) homology are trivial. And so by the phantom theorem, to show that",
-  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
- },
- {
   "line": 265,
   "en": "the fact that K(m) star key",
   "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
@@ -107,7 +97,49 @@
  {
   "line": 171,
   "en": "it's saying that if x is nilpotent in this sense, then it's sufficient to say that T",
-  "note": "'near potent'→'nilpotent'",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
   "cn": "它是说，如果 x 在这个意义上是幂零的，那么只需说明 T"
+ },
+ {
+  "line": 183,
+  "en": "mu acyclic. So, by Lemma 1 and the nilpotence theorem. So, by nilpotence theorem, nilpotence",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "是平凡的。因此，根据引理 1 和幂零性定理。因此，根据幂零性定理，幂零性"
+ },
+ {
+  "line": 184,
+  "en": "theorem is here, that we already know that MU detects the nilpotent classes.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "定理在这里，我们已经知道 MU 能检测幂零类。"
+ },
+ {
+  "line": 185,
+  "en": "So here we are proving that K(n) also detects nilpotent classes. So we already assume that",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "所以这里我们正在证明 K(n) 也能检测幂零类。所以我们已经假设"
+ },
+ {
+  "line": 186,
+  "en": "Hurewicz's image in this K(n) homology are trivial. And so by the nilpotence theorem, to show that",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "x 在 K(n) 同调中的 Hurewicz 像是平凡的。因此根据幂零性定理，要证明"
+ },
+ {
+  "line": 187,
+  "en": "x is nilpotent, then it's sufficient to show that the image of x in mu is trivial.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "x 是幂零的，只需证明 x 在 mu 中的像是平凡的。"
+ },
+ {
+  "line": 188,
+  "en": "And by the lemma one, to show that x is nilpotent, it's sufficient to show that",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "根据引理一，要证明 x 是幂零的，只需证明"
+ },
+ {
+  "line": 191,
+  "en": "some some spectra called height n, called pn so oops it seems that our speakers cut off",
+  "note": "'called high end called pn'→'called height n, called pn'",
+  "cn": "一些一些谱，称为高度 n 的谱，叫做 pn，哎呀，看来我们的扬声器断开了"
  }
 ]

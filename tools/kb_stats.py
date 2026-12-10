@@ -5,8 +5,14 @@ r"""速查面板的密度统计 + 播放器脚本的冒烟测试，跑的都是 
 再按 0.25 秒一步把每个讲次从头"播"到尾，记录速查卡片在什么时候换成了哪个词条。
 所以这里看到的节奏就是浏览器里的节奏（排版除外）。
 
-用法：python tools/kb_stats.py [--hold 20] [--repeat 600] [--talk N] [--verbose]
-      --hold / --repeat 只在模拟里覆盖卡片的最短停留秒数、同词条不重复弹出的秒数（不改文件）
+除了"几分钟换一张"，更该看的是每张卡片在屏幕上停留多久：分段演示里词条密，卡片几乎总是一到最短停留时间
+就被换掉，所以"最短停留"这个数直接决定观众看到的每张卡片能看多久。
+
+用法：python tools/kb_stats.py [--hold 90] [--kb 别的词库.json] [--short 60] [--talk N] [--brief] [--verbose]
+      --hold   只在模拟里覆盖卡片的最短停留秒数（不改文件）
+      --kb     换一份词库 JSON 试效果（不动演示包里的 kb_definitions.js），加词条前先估密度
+      --short  停留不足这么多秒的算「一闪而过」（默认 60）
+      --brief  只打印分段演示 / 整讲两行汇总；--verbose 列出每张卡片的时刻和停留时长
 """
 import argparse
 import json
@@ -66,6 +72,9 @@ const out = want.map(simulate).filter(Boolean);
 out.forEach(r => { if (r.bad) { console.log(`FAIL  ${r.name}：播放中出现了"没有收录"的提示 ${r.bad} 次`); fail++; } });
 check("播放中速查面板不再显示「没有收录」（换成保留上一张卡片）", out.every(r => !r.bad));
 check("速查卡片确实渲染出词条和定义", out.some(r => r.shown > 0 && r.cards.length > 0));
+check("每张卡片都停留够了最短时间才换（最后一张留到讲完）",
+      out.every(r => r.cards.every((c, i) => i === r.cards.length - 1 || r.cards[i + 1].t - c.t >= opt.hold - 0.5)));
+check("同一场里每个词条只弹出一次", out.every(r => new Set(r.cards.map(c => c.key)).size === r.cards.length));
 console.log(JSON.stringify(out));
 process.exit(fail ? 1 : 0);
 """
@@ -74,32 +83,39 @@ process.exit(fail ? 1 : 0);
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--hold", type=int, default=None, help="模拟里覆盖：一张卡片至少停留多少秒")
-    ap.add_argument("--repeat", type=int, default=None, help="模拟里覆盖：同一词条多少秒内不重复弹出")
+    ap.add_argument("--prefer", choices=["rare", "latest"], default="rare",
+                    help="模拟里换卡时在候选词条里怎么挑：rare（默认，同播放器）最生僻的；latest 最新讲到的")
     ap.add_argument("--talk", type=int, default=-1, help="只模拟第几个讲次（默认全部）")
-    ap.add_argument("--verbose", action="store_true", help="列出每张卡片出现的时刻")
+    ap.add_argument("--short", type=int, default=60, help="停留不足这么多秒的卡片算「一闪而过」（默认 60）")
+    ap.add_argument("--brief", action="store_true", help="只打印分段演示 / 整讲两行汇总")
+    ap.add_argument("--kb", default=None, help="换一份词库 JSON 来试（不动演示包里的 kb_definitions.js）")
+    ap.add_argument("--verbose", action="store_true", help="列出每张卡片出现的时刻和停留时长")
     ap.add_argument("--data", default=r"D:\译席演示\demo_data.js")
     args = ap.parse_args()
 
     html = open(PLAYER, encoding="utf-8").read()
     inline = re.search(r"<script>\s*(.*?)</script>", html, re.S).group(1)
-    if args.hold is not None or args.repeat is not None:
-        pat = re.compile(r"const KB_PICKER = kbPicker\(kbItems\(KB\), (\d+), (\d+)\);")
-        m = pat.search(inline)
-        if not m:
-            sys.exit("播放器里找不到 KB_PICKER 的定义行")
-        inline = inline.replace(m.group(0), "const KB_PICKER = kbPicker(kbItems(KB), %d, %d);"
-                               % (args.hold if args.hold is not None else int(m.group(1)),
-                                  args.repeat if args.repeat is not None else int(m.group(2))))
+    pat = re.compile(r"const KB_PICKER = kbPicker\(KB_ITEMS, (\d+), kbRarity\(KB_ITEMS\)\);")
+    m = pat.search(inline)
+    if not m:
+        sys.exit("播放器里找不到 KB_PICKER 的定义行")
+    hold = args.hold if args.hold is not None else int(m.group(1))
+    # --prefer latest：候选词条的生僻程度全设成相等，于是总是取最新讲到的（用来对比"生僻词优先"的效果）
+    rare = "kbRarity(KB_ITEMS)" if args.prefer == "rare" else "{}"
+    inline = inline.replace(m.group(0), f"const KB_PICKER = kbPicker(KB_ITEMS, {hold}, {rare});")
     kb_js = os.path.join(os.path.dirname(args.data), "kb_definitions.js")
-    parts = [PRELUDE, open(args.data, encoding="utf-8").read(), open(kb_js, encoding="utf-8").read(),
-             inline, DRIVER]
+    if args.kb:
+        kb_js = "window.KB_DEFINITIONS = " + json.dumps(json.load(open(args.kb, encoding="utf-8")), ensure_ascii=False) + ";"
+    else:
+        kb_js = open(kb_js, encoding="utf-8").read()
+    parts = [PRELUDE, open(args.data, encoding="utf-8").read(), kb_js, inline, DRIVER]
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
     tmp = os.path.join(ROOT, "results", "_kb_sim.js")
     with open(tmp, "w", encoding="utf-8") as f:
         f.write("\n".join(parts))
     try:
-        r = subprocess.run(["node", tmp, json.dumps({"never": ["本段讲完自动弹出", "没有收录的术语"],
-                                                     "html": html, "talk": args.talk})],
+        r = subprocess.run(["node", tmp, json.dumps({"never": ["本段讲完自动弹出", "没有收录的术语"], "html": html,
+                                                     "talk": args.talk, "hold": hold})],
                            capture_output=True, text=True, encoding="utf-8")
     finally:
         os.remove(tmp)
@@ -110,19 +126,50 @@ def main():
     if data is None:
         print(r.stdout)
         sys.exit("模拟没有产出结果")
+    print(f"最短停留 {hold} 秒，弹出过的词条一场内不再重复；词库 {len(json.loads(kb_js[len('window.KB_DEFINITIONS = '):].rstrip(';\r\n ')))} 条")
+
+    def visible(cards, dur, hold):
+        """每张卡片在屏幕上停留的秒数：被下一张换掉的按实际停留算；最后一张如果离讲完还很久，也按留到讲完算
+        （讲完前最后几十秒才弹出的那张其实会一直留着，不算它）。"""
+        if not cards:
+            return []
+        tail = dur - cards[-1]["t"]
+        return sorted([round(b["t"] - a["t"]) for a, b in zip(cards, cards[1:])] + ([round(tail)] if tail >= hold else []))
+
+    groups = {"分段演示": [], "整讲": []}
     for row in data:
         if not row:
             continue
         cards, dur = row["cards"], row["dur"]
-        gaps = sorted(b["t"] - a["t"] for a, b in zip(cards, cards[1:]))
-        med = gaps[len(gaps) // 2] if gaps else 0
+        vis = visible(cards, dur, hold)
+        med = vis[len(vis) // 2] if vis else 0
+        again = len(cards) - len({c["key"] for c in cards})
+        lost = sorted(set(row["hits"]) - {c["key"] for c in cards})
         busy = max((sum(1 for c in cards if lo <= c["t"] < lo + 60) for lo in range(0, int(dur), 15)), default=0)
-        print(f"{row['name'][:34]:<34} {dur / 60:5.1f} 分钟 {row['n']:>3} 句 | 命中 {row['matched']:>3} 句"
-              f"（{100 * row['matched'] / max(1, row['n']):3.0f}%） {len(row['hits']):>2} 个词条 | 卡片 {len(cards):>2} 张"
-              f"  {60 * len(cards) / max(1, dur):4.2f} 张/分钟  间隔中位数 {med:3.0f} 秒  最密的一分钟 {busy} 张")
+        kind = "分段演示" if "完整版" not in row["name"] else "整讲"
+        groups[kind].append((cards, dur, vis))
+        if args.brief and not args.verbose:
+            continue
+        print(f"{row['name'][:30]:<30} {dur / 60:5.1f} 分钟 | 卡片 {len(cards):>2} 张（重复 {again}）"
+              f" {60 * len(cards) / max(1, dur):4.2f} 张/分钟 | 每张停留 中位 {med:3.0f} 秒、最短 {vis[0] if vis else 0:3.0f} 秒、"
+              f"不足 {args.short} 秒的 {sum(1 for v in vis if v < args.short)} 张 | 最密的一分钟 {busy} 张"
+              f" | 命中过却没弹出的词条 {len(lost)} 个")
         if args.verbose:
-            print("    " + "   ".join(f"{int(c['t'] // 60)}:{int(c['t'] % 60):02d} {c['key']}" for c in cards))
+            shown = {c["t"]: v for c, v in zip(cards, [round(b["t"] - a["t"]) for a, b in zip(cards, cards[1:])]
+                                                + [round(dur - cards[-1]["t"])])}
+            print("    " + "   ".join(f"{int(c['t'] // 60)}:{int(c['t'] % 60):02d} {c['key']}({shown[c['t']]:.0f}s)" for c in cards))
             print("    命中句数：" + "  ".join(f"{k}={v}" for k, v in sorted(row["hits"].items(), key=lambda kv: -kv[1])))
+            if lost:
+                print("    没弹出：" + "  ".join(lost))
+    for kind, rows in groups.items():
+        if not rows:
+            continue
+        cards = sum(len(c) for c, _, _ in rows)
+        vis = sorted(v for _, _, vs in rows for v in vs)
+        dur = sum(d for _, d, _ in rows)
+        print(f"【{kind}】{len(rows)} 个讲次 共 {cards} 张，平均 {60 * cards / max(1, dur):.2f} 张/分钟；"
+              f"每张停留 中位 {vis[len(vis) // 2]:.0f} 秒，最短 {vis[0]:.0f} 秒，不足 {args.short} 秒的 {sum(1 for v in vis if v < args.short)} 张"
+              f"（{100 * sum(1 for v in vis if v < args.short) / len(vis):.0f}%）")
     for l in lines:
         if l.startswith(("PASS", "FAIL")):
             print(l)

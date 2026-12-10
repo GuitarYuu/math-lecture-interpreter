@@ -33,14 +33,14 @@
     "def": "谱 HG 的第 n 层是 Eilenberg–Mac Lane 空间 K(G,n)——它只有一个同伦群 πₙ = G。HG 表示系数群为 G 的普通上同调。",
     "detail": "K(G,n) 是“把抽象群变成空间”的机器；把所有 n 层拼起来就得到谱，这也是最简单的谱之一。",
     "example": "HZ 表示整系数上同调 Hⁿ(X;ℤ)，H𝔽_p 表示 mod p 上同调。",
-    "triggers": ["eilenberg-mac lane", "eilenberg–mac lane", "eilenberg mac lane", "hm spectrum"]
+    "triggers": ["eilenberg-mac lane", "eilenberg–mac lane", "eilenberg mac lane", "eilenberg-maclane", "eilenberg–maclane", "eilenberg maclane", "hm spectrum"]
   },
   "omega_spectrum": {
     "cn": "Ω-谱",
     "def": "谱 E 的每个结构映射 ΣEₙ → Eₙ₊₁ 都是同伦等价（等价地说 Eₙ ≃ ΩEₙ₊₁，Ω 是取环路空间）。",
     "detail": "Ω-谱的每一层都能由上一层取环路得到，它直接编码一个上同调理论：Eⁿ(X) = [X, Eₙ]。KU、HG 都是 Ω-谱；球面谱不是。",
     "example": "KU 的第 2k 层是 BU × ℤ；HG 的第 n 层是 K(G,n)。",
-    "triggers": ["omega spectrum", "omega-spectrum"]
+    "triggers": ["omega spectrum", "omega-spectrum", "ω spectrum", "ω-spectrum", "ω spectra"]
   },
   "stable_homotopy_group": {
     "cn": "稳定同伦群",
@@ -61,7 +61,7 @@
     "def": "带基点空间 X 的约化悬置 ΣX = S¹ ∧ X：让 X 的每个点扫过一圈，维数加一。对谱来说，Σ 只是把整列空间移一格。",
     "detail": "悬置与环路空间 Ω 是一对伴随：[ΣX, Y] = [X, ΩY]。同伦群在悬置下趋于稳定，这是“稳定同伦论”名字的由来。",
     "example": "ΣSⁿ = Sⁿ⁺¹。",
-    "triggers": ["suspension"]
+    "triggers": ["reduced suspension", "suspension of a space", "suspension of a based"]
   },
   "loop_space": {
     "cn": "环路空间",
@@ -80,7 +80,7 @@
   "generalized_cohomology": {
     "cn": "广义上同调理论",
     "def": "满足 Eilenberg–Steenrod 公理（去掉维数公理）的上同调理论：同伦不变、对余纤维序列有长正合列、有 Mayer–Vietoris……普通上同调 H 只是其中一个。",
-    "detail": "Brown 表示定理：每个广义上同调理论都由一个谱 E 给出，Eⁿ(X) = [Σ^∞X, Eₙ]。所以“广义上同调理论”与“谱”是一一对应的。",
+    "detail": "Brown 表示定理：每个广义上同调理论都由一个谱 E 给出，Eⁿ(X) = [Σ^∞X, Eₙ]。所以“广义上同调理论”与“谱”是一一对应的。常说既约（reduced）版本：一点的上同调为 0，用带基点的 Σ^∞X 去映射。",
     "example": "K-理论 KU、复配边 MU、Morava K-理论 K(n) 都是广义上同调理论。",
     "triggers": ["cohomology theory", "homology theory", "generalized cohomology", "generalised cohomology"]
   },
@@ -103,7 +103,7 @@
     "def": "从球面谱出发，经过有限次取余纤维、悬置和 retract 造出来的谱，相当于稳定世界的“有限 CW 复形”。",
     "detail": "有限谱有确定的“类型”，并且是厚子范畴定理分类的对象；它的同调只在有限多个维数非零。",
     "example": "球面谱 S、球面的悬置谱 Σ^∞Sⁿ 都是有限谱。",
-    "triggers": ["finite spectrum", "finite spectra", "cw spectrum"]
+    "triggers": ["finite spectrum", "finite spectra"]
   },
   "p_localization": {
     "cn": "p-局部化",
@@ -215,7 +215,7 @@
     "def": "带有群 G 作用的谱，并且对 G 的每个子群 H 都有相容的“H-不动点”结构，表示系数里带着 G 的表示的上同调理论。",
     "detail": "真正的（genuine）G-谱比“带 G 作用的谱”多出一层结构：几何不动点函子 Φ^H。这些函子在 Balmer 谱上诱导出一批映射，合起来是满射。",
     "example": "RO(G)-分次上同调：对 G 的每个表示 V 有一个 Hⱽ。",
-    "triggers": ["equivariant stable homotopy", "g-spectr", "g spectrum", "g-spectra", "equivariant", "geometric fixed", "fixed point"]
+    "triggers": ["equivariant stable homotopy", "g-spectr", "g spectrum", "g-spectra", "geometric fixed", "fixed point"]
   },
   "localization_of_category": {
     "cn": "局部化",
@@ -281,7 +281,7 @@
     "triggers": ["additivity theorem", "additivity"]
   },
   "stable_infinity_category": {
-    "cn": "稳定 ∞-范畴",
+    "cn": "稳定范畴（稳定 ∞-范畴）",
     "def": "一个 ∞-范畴，其中每个态射都可以补成纤维序列和余纤维序列，而且两者是一回事；稳定范畴之间的映射是保持这些序列的“正合函子”。",
     "detail": "稳定 ∞-范畴是做“同伦代数”的地方：谱的范畴、模的导出范畴都是。它的同伦范畴是三角范畴。",
     "example": "Sp（谱的范畴）、有限谱的范畴、链复形的导出范畴 D(R)。",
@@ -362,10 +362,10 @@
     "def": "把“态射之间的态射、再之间的态射……”全部纳入的范畴：对象之间不只有态射的集合，而是一个“态射空间”。常用模型是拟范畴——满足内角填充条件的单纯集。",
     "detail": "在 ∞-范畴里，两个态射的复合不要求严格唯一，只要求在高阶同伦意义下唯一。普通范畴是只有 0 维和 1 维态射的特例。",
     "example": "拓扑空间的 ∞-范畴：对象是空间，两个对象之间的“态射空间”是映射空间 Map(X, Y)。",
-    "triggers": ["infinity category", "infinity categories", "infinity-categor", "∞-categor", "quasi-category"]
+    "triggers": ["infinity category", "infinity categories", "infinity-categor", "∞-categor", "∞ categor", "quasi-category"]
   },
   "simplicial_set": {
-    "cn": "单纯集",
+    "cn": "单纯集（单纯集合）",
     "def": "一个“组合版的空间”：对每个 n ≥ 0 给一个集合 Xₙ（元素叫 n-单纯形），再用面算子 dᵢ 和退化算子 sⱼ 说明它们怎样贴合，满足一组恒等式。",
     "detail": "形式地说，单纯集是“单纯范畴 Δ”上的预层（反变函子）。它是 ∞-范畴最常用的模型，几何实现后变成真正的空间。",
     "example": "标准 n-单纯形 Δⁿ：[m] 上的元素是单调映射 [m] → [n]。",
@@ -439,7 +439,7 @@
     "def": "单纯集 X 的一个单纯子集 K ⊂ X，满足：一个单纯形属于 K，当且仅当它的所有非退化面都属于 K。",
     "detail": "子复形由它的非退化单纯形决定；拟范畴里满足角填充条件的子复形本身又是拟范畴，给出一个子 ∞-范畴。",
     "example": "标准 n-单形的边界 ∂Δⁿ 和角 Λⁿᵢ 都是 Δⁿ 的子复形。",
-    "triggers": ["subcomplex", "sub-complex"]
+    "triggers": ["subcomplex", "sub complex"]
   },
   "face_and_degeneracy": {
     "cn": "面算子与退化算子",
@@ -461,5 +461,151 @@
     "detail": "全忠实的函子把 C 等同于 D 的一个满子范畴。在 ∞-范畴里，把 Hom 集换成“态射空间”，要求是弱等价。",
     "example": "神经 N : Cat → 单纯集 是全忠实的。",
     "triggers": ["fully faithful", "full and faithful", "full faithful"]
+  },
+  "e_infinity_ring_spectrum": {
+    "cn": "E∞ 环谱",
+    "def": "带有交换乘法的环谱：乘法 R ∧ R → R 交换、结合、有单位，并且这些性质在高阶同伦意义下也相容（E∞ 的 ∞ 指的就是高阶相容）。",
+    "detail": "它是「交换环」在稳定同伦论里的对应物，也叫交换环谱。由 E∞ 环谱可推出是环谱，反过来不成立；S、Hℤ、KU、MU 都是 E∞ 环谱。",
+    "example": "L3 里提到：MU 在素数 p 处分解出的 Brown–Peterson 谱 BP 不是 E∞ 环谱。",
+    "triggers": ["e-infinity ring", "e infinity ring", "e∞ ring", "commutative ring spectrum", "e-infinity algebra", "infinity ring spectrum"]
+  },
+  "brown_peterson_spectrum": {
+    "cn": "Brown–Peterson 谱（BP）",
+    "def": "对每个素数 p，BP 是一个 p-局部环谱，同伦环是 π∗BP = ℤ_(p)[v₁, v₂, …]，生成元 vₙ 的次数是 2(pⁿ − 1)。",
+    "detail": "MU 在 p 处局部化后分解成 BP 的若干平移的楔，所以 MU 在 p 处的行为可以转去研究 BP；BP 的同伦环也是色层论里代数计算的出发点。",
+    "example": "p = 2 时 |v₁| = 2、|v₂| = 6。",
+    "triggers": ["brown-peterson", "brown peterson", "bp spectrum"]
+  },
+  "symmetric_spectrum": {
+    "cn": "对称谱",
+    "def": "谱的一种模型：每一层 Eₙ 带有 n 个字母的置换群 Σₙ 的作用，并与结构映射 S¹ ∧ Eₙ → Eₙ₊₁ 相容。",
+    "detail": "好处：压积有逐层的显式公式（第 n 层是把各 E_p ∧ F_q 沿 p + q = n 楔起来），容易推广到单纯集。代价：「稳定同伦等价」不再是这个模型结构里的弱等价。",
+    "example": "悬置谱 Σ^∞X 的第 n 层是 Sⁿ ∧ X，Σₙ 作用在 Sⁿ 上。",
+    "triggers": ["symmetric spectrum", "symmetric spectra"]
+  },
+  "orthogonal_spectrum": {
+    "cn": "正交谱",
+    "def": "把对称谱里的置换群 Σₙ 换成正交群 O(n)：每一层 Eₙ 带有 O(n) 的连续作用，并与结构映射相容。",
+    "detail": "好处：容易推广到带群作用的等变情形（Hill–Hopkins–Ravenel 的做法），而且稳定同伦等价就是弱等价。现代的看法是把它当作「正交范畴上的函子」。",
+    "example": "Σ^∞X 的第 n 层 Sⁿ ∧ X 带 O(n) 的作用。",
+    "triggers": ["orthogonal spectrum", "orthogonal spectra"]
+  },
+  "s_module": {
+    "cn": "S-模",
+    "def": "EKMM（Elmendorf–Kriz–Mandell–May）模型里的「谱」：指标不是整数而是有限维内积空间，再用线性等距操作子把各种选择加起来。",
+    "detail": "球面谱 S 是压积的单位，所以对象叫 S-模；压积严格结合、交换，但定义很不平凡。Ω∞ 严格给出第 0 层的信息，稳定同伦等价就是弱等价。",
+    "triggers": ["s-module", "s-modules", "ekmm"]
+  },
+  "lewis_may_spectrum": {
+    "cn": "Lewis–May 谱",
+    "def": "按所有有限维内积空间 V 指标的谱：对 V ⊂ W 有结构映射 Σ^{W−V} E(V) → E(W)，并且这些映射都是同胚。",
+    "detail": "它是「坐标无关」的 Ω-谱，来自 Lewis–May–Steinberger 的等变理论。S-模的构造就从它出发，再用线性等距操作子去掉对坐标选择的依赖。",
+    "example": "取 V = ℝⁿ，就回到通常的第 n 层。",
+    "triggers": ["lewis-may", "lewis may", "coordinate-free", "coordinate free"]
+  },
+  "linear_isometry_operad": {
+    "cn": "线性等距操作子",
+    "def": "一个操作子：第 n 层由「从 n 份万有空间 U = ℝ^∞ 到 U 的线性等距嵌入」组成，复合就是复合嵌入。",
+    "detail": "它的每一层都可缩，所以「选哪个等距」在同伦意义上没有差别；S-模用它把压积定义里的所有选择加起来，从而不依赖坐标。",
+    "example": "第 n 层记作 𝓛(n) = Iso(Uⁿ, U)。",
+    "triggers": ["linear isometry", "linear isometries"]
+  },
+  "operad": {
+    "cn": "操作子（operad）",
+    "def": "一类抽象的「运算结构」：对每个 n 给出 n 元运算的集合 O(n)，并规定运算之间怎样复合，满足结合与单位公理。",
+    "detail": "一种代数结构就是某个操作子的代数：结合代数、交换代数、Eₙ 代数分别对应结合、交换、Eₙ 操作子。S-模用线性等距操作子来编码压积。",
+    "example": "小 n 方体操作子的代数就是 Eₙ 代数；n = ∞ 时得到 E∞。",
+    "triggers": ["operad", "operads", "operadic"]
+  },
+  "cw_complex": {
+    "cn": "CW 复形 / CW 谱",
+    "def": "CW 复形是逐维用胞腔粘出来的空间：从一批点（0 胞腔）开始，把每个 n 胞腔 Dⁿ 沿边界 Sⁿ⁻¹ 粘到已有的 (n−1) 维骨架上。",
+    "detail": "子复形是其中一族胞腔的并，要求每个胞腔的面也落在里面。CW 谱是同样的做法在谱里的版本：用胞腔搭出来的谱，有限步搭出来的叫有限谱。",
+    "example": "Sⁿ、ℝPⁿ、ℂPⁿ 都是 CW 复形。",
+    "triggers": ["cw complex", "cw complexes", "cw spectrum", "cw spectra", "cw sub", "sub-complex"]
+  },
+  "spectrum_object": {
+    "cn": "谱对象",
+    "def": "在别的范畴里模仿谱：一列对象 X₀, X₁, … 配上结构映射 ΣXₙ → Xₙ₊₁（或对偶地 Xₙ → ΩXₙ₊₁）。",
+    "detail": "把整条塔一次做成一个对象，就不用逐层做选择；一个范畴里的谱对象组成的范畴就是它的稳定化。",
+    "example": "单纯集范畴里的谱对象，群完备化之后就是谱。",
+    "triggers": ["spectrum object", "spectrum objects"]
+  },
+  "derived_category": {
+    "cn": "导出范畴",
+    "def": "在同伦范畴里再把弱等价（链复形的拟同构）翻转成同构得到的范畴；环 R 的导出范畴 D(R) 由 R-模的链复形得到。",
+    "detail": "它是三角范畴，平移就是移位 [1]。谱的同伦范畴也常被叫做「谱的导出范畴」，导出压积 X ∧^L Y 就在那里（先对一个因子做余纤维替换）。",
+    "example": "Extⁿ(M, N) = Hom_{D(R)}(M, N[n])。",
+    "triggers": ["derived category", "derived categories", "derived smash"]
+  },
+  "weak_equivalence": {
+    "cn": "弱等价",
+    "def": "在给定的范畴里被当作「等同」的映射：例如拓扑空间的弱同伦等价（诱导所有同伦群同构）、链复形的拟同构（诱导同调群同构）。",
+    "detail": "把弱等价翻转成同构就得到同伦范畴；稳定同伦范畴就是把谱之间的稳定弱等价翻转后得到的。不同的谱模型里，哪些映射算弱等价并不一样。",
+    "example": "|Sing X| → X 是弱等价。",
+    "triggers": ["weak equivalence"]
+  },
+  "commutative_monoid": {
+    "cn": "交换幺半群",
+    "def": "带有一个交换、结合、有单位元的运算的集合，不要求每个元素有逆元。",
+    "detail": "「交换环」就是加法交换群配上一个乘法交换幺半群；在谱的范畴里，压积之下的交换幺半群对象就是 E∞ 环谱。",
+    "example": "(ℕ, +, 0)；(ℤ, ×, 1)。",
+    "triggers": ["commutative monoid"]
+  },
+  "lax_monoidal_functor": {
+    "cn": "lax（松弛）幺半函子",
+    "def": "两个带张量 ⊗ 的范畴之间的函子 F，配有 F(X) ⊗ F(Y) → F(X ⊗ Y) 和 1 → F(1)，与结合律、单位元相容；这些映射都是同构时叫强幺半函子，只有单向映射时叫 lax。",
+    "detail": "「对称」指与翻转 X ⊗ Y ≅ Y ⊗ X 相容。Ω∞ 是 lax 对称幺半函子：把单位元（球面谱）送到交换幺半群 QS⁰。",
+    "example": "F(−) = − ⊗_k A（A 是交换环 k 上的代数）是 lax 幺半函子。",
+    "triggers": ["lax symmetric monoidal", "lax monoidal", "symmetric monoidal functor", "monoidal functor"]
+  },
+  "stabilization_functor": {
+    "cn": "稳定化函子",
+    "def": "Q = Ω∞Σ∞：把带基点空间 X 送到 colimₙ ΩⁿΣⁿX（反复「悬置再取环路」，直到同伦群稳定下来）。",
+    "detail": "QX 的同伦群就是 X 的稳定同伦群；一般范畴 C 的稳定化 Sp(C) 是它的谱对象范畴，悬置与取环路在那里互为等价。",
+    "example": "πₙ(QS⁰) = 稳定同伦群 πₙ^S。",
+    "triggers": ["stabilization functor", "stabilization"]
+  },
+  "equivariant": {
+    "cn": "等变的",
+    "def": "与群作用相容：G-空间之间的映射 f: X → Y 满足 f(g·x) = g·f(x)。",
+    "detail": "对比：「不变（invariant）」是在群作用下不变的量，「等变」是跟着群作用一起变。等变稳定同伦论研究带群作用的谱。",
+    "example": "球面到实射影空间的典范投射 Sⁿ → ℝPⁿ 对正交群 O(n+1) 等变。",
+    "triggers": ["equivariant"]
+  },
+  "multiplicative_cohomology": {
+    "cn": "乘性上同调论",
+    "def": "带有乘法的上同调论：有双线性、结合、有单位的乘积 E∗(X) × E∗(X) → E∗(X)，使 E∗(X) 成为环。",
+    "detail": "表示它的谱因而是环谱，乘法由谱的压积给出。",
+    "example": "普通上同调的杯积、K-理论里向量丛的张量积、配边里流形的笛卡尔积。",
+    "triggers": ["multiplicative cohomology", "multiplicative structure"]
+  },
+  "kunneth_theorem": {
+    "cn": "Künneth 定理（屈内特定理）",
+    "def": "用各因子的（上）同调计算乘积空间的（上）同调：系数取域 k 时 H∗(X × Y; k) ≅ H∗(X; k) ⊗_k H∗(Y; k)。",
+    "detail": "系数是环时有 Tor 项作修正；对广义同调有相应的谱序列。Morava K-理论 K(n) 的同调满足 Künneth 定理：K(n)∗ 是分次域，没有修正项。",
+    "example": "H∗(S¹ × S¹) = Λ(x, y)。",
+    "triggers": ["kunneth", "künneth"]
+  },
+  "grothendieck_construction": {
+    "cn": "Grothendieck 构造（G-构造）",
+    "def": "K-理论的原始定义：把 X 上向量丛的同构类按直和生成，再对每个短正合列 0 → E′ → E → E″ → 0 加上关系 [E] = [E′] + [E″]，得到的群记作 K⁰(X)。",
+    "detail": "这是「群完备化」（半群 → 群）的一个例子；高阶 K-理论则由 Quillen 的 Q-构造、Waldhausen 的 S-构造给出。",
+    "example": "一点上的向量丛就是向量空间，K⁰(pt) = ℤ 由维数给出。",
+    "triggers": ["grothendieck construction", "the g construction", "g-construction"]
+  },
+  "hurewicz_homomorphism": {
+    "cn": "Hurewicz 同态 / Hurewicz 像",
+    "def": "Hurewicz 同态 h: πₙ(X) → Hₙ(X) 把映射 f: Sⁿ → X 送去它代表的同调类。一个元素在某个谱 E 的同调里的像，就叫它的 E-Hurewicz 像。",
+    "detail": "Hurewicz 定理：X 是 (n−1)-连通时（n ≥ 2）h 是同构。讲幂零性定理时，「Hurewicz 不变量为零」指元素在这些谱的同调里的像都是零。",
+    "example": "π₁(S¹) → H₁(S¹) 是 ℤ 上的同构。",
+    "triggers": ["hurewicz"]
+  },
+  "cofibrant_replacement": {
+    "cn": "余纤维替换函子",
+    "def": "模型范畴里的函子 X ↦ CX：CX 是余纤维性的对象（由胞腔「自由地」搭出来），并且带一个同时是弱等价的余纤维化 CX → X。",
+    "detail": "很多构造只对余纤维性的对象保持弱等价，所以先做替换；导出压积就定义为 X ∧^L Y = X ∧ C Y。",
+    "example": "拓扑空间：|Sing X| → X；链复形：投射分解 P → M。",
+    "triggers": ["cofibrant replacement", "cofibrant object"]
   }
 }

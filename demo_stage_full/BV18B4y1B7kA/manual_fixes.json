@@ -3,5 +3,161 @@
   "line": 285,
   "en": "derived category, and you can see that in future Hana's talk, I think. So let me put Smash-L there,",
   "note": "审校两次给出不同人名（预览 Hana / 实跑 Hovey），都没把握。同一暑期学校其他讲座的转写里有 Thank you for the introduction, Hana，故为 Hana"
+ },
+ {
+  "line": 13,
+  "en": "Oh, it's Cary's note. Cary Malkiewich's note, the stable homotopy category.",
+  "note": "\"it's Carrie's note. Carrie Milkwich's note\"→\"it's Cary's note. Cary Malkiewich's note\"",
+  "cn": "哦，是 Cary 的笔记。Cary Malkiewich 的笔记，《稳定同伦范畴》"
+ },
+ {
+  "line": 128,
+  "en": "spectrum that is loop infinity and the suspension infinity. And we also want them to keep the",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "谱之间的伴随关系，即 Ω∞（无穷环路）与 Σ∞（无穷悬置）。并且我们也想要它们保持"
+ },
+ {
+  "line": 152,
+  "en": "is a commutative monoid in our category. And because our loop infinity as part of",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "是我们范畴中的一个交换幺半群。因为我们的 Ω∞（无穷环路）作为伴随关系的一部分"
+ },
+ {
+  "line": 153,
+  "en": "the adjunction is a lax symmetric monoidal functor, so we apply that to the sphere",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "是一个松弛（lax）对称幺半函子，所以我们把它用在球谱上"
+ },
+ {
+  "line": 155,
+  "en": "this is loop infinity, suspension infinity of S^0, 0-sphere. And by axiom 5, we",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "这就是对 S⁰（0 维球面）做的 Σ∞、Ω∞。根据公理 5，我们"
+ },
+ {
+  "line": 158,
+  "en": "The McClure theorem says, well, there's not that many things that have the strict ring",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "McClure 定理说，嗯，具有严格环结构的东西没有那么多"
+ },
+ {
+  "line": 162,
+  "en": "sentence, sorry, then loop infinity of that spectrum is a product of Eilenberg-MacLane space",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "语句，抱歉，那么这个谱的 Ω∞（无穷环路）是 Eilenberg–MacLane 空间的乘积"
+ },
+ {
+  "line": 166,
+  "en": "Okay, let me try to check for questions. Yeah, Q is a stabilization functor defined as the co-limit",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "好的，让我试着检查有没有问题。是的，Q 是一个稳定化函子，定义为这个的余极限"
+ },
+ {
+  "line": 171,
+  "en": "And let me add, so S-module, this is by Elmendorf, Kriz, Mandell, May, so short as EKMM.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "我要补充的是，S-模，这是由 Elmendorf、Kriz、Mandell 和 May 提出的，简称为 EKMM。"
+ },
+ {
+  "line": 172,
+  "en": "And then later, Mandell, May, Schwede, Shipley have this notion of orthogonal spectra.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "然后，Mandell、May、Schwede 和 Shipley 提出了正交谱的概念。"
+ },
+ {
+  "line": 173,
+  "en": "Also, this picture, I steal it from Cary's notes, so credit for him.",
+  "note": "'from Carriés notes'→\"from Cary's notes\"",
+  "cn": "还有这张图，我是从 Cary 的笔记里拿的，功劳归他。"
+ },
+ {
+  "line": 174,
+  "en": "And then later, Hovey, Shipley, and Smith have this notion of symmetric spectra.",
+  "note": "'Schwede, Shipley, and Smith'→'Hovey, Shipley, and Smith'",
+  "cn": "后来，Hovey、Shipley 和 Smith 提出了对称谱的概念。"
+ },
+ {
+  "line": 186,
+  "en": "that is r-infinity, and then we make the spectrum has a graded. It's also called",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "也就是 ℝ^∞，然后我们让这个谱具有一个分次结构。在他们的论文中也称之为"
+ },
+ {
+  "line": 216,
+  "en": "EKMM approach is highly non-trivial, and I have definitely left out a lot of details and say",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "EKMM 方法是非常非平凡的，而且我肯定遗漏了很多细节，有时"
+ },
+ {
+  "line": 234,
+  "en": "but at least we have a formula and that's a lot of progress. Also, this formula is much",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "但至少我们有了一个公式，这已经是很大的进展。而且这个公式要"
+ },
+ {
+  "line": 235,
+  "en": "easier from the EKMM approach. Okay, so I am gonna take a shortcut for orthogonal spectra,",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "容易得多——从 EKMM 的做法来看。好的，对于正交谱我就走个捷径，"
+ },
+ {
+  "line": 236,
+  "en": "because it's almost the same, and Cary said the same thing, sorry. Yeah, so if you replace",
+  "note": "'Carrie said the same thing'→'Cary said the same thing'",
+  "cn": "因为它几乎是一样的，Cary 也讲过同样的内容，抱歉。好，所以如果你把"
+ },
+ {
+  "line": 237,
+  "en": "the sigma n equivariant with O where O is an orthogonal group equivariant, then everything",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "Σₙ-等变的换成 O-等变的（O 是正交群），那么一切"
+ },
+ {
+  "line": 238,
+  "en": "follows and you can get the orthogonal spectra. But the most modern way to understand orthogonal",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "都照搬过来，就得到正交谱。不过，理解正交谱最现代的方式，是去构造一个正交范畴，"
+ },
+ {
+  "line": 239,
+  "en": "spectra is you construct an orthogonal category and think of orthogonal spectra as a functor,",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "把正交谱看成从这个范畴出发的一个函子，"
+ },
+ {
+  "line": 243,
+  "en": "axiom, that is the stabilization functor is not the same as the unit that is like loop infinity,",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "公理，即稳定化函子与单位不同，单位就像无穷环路、"
+ },
+ {
+  "line": 247,
+  "en": "Well the loop infinity will give you",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "嗯，Ω∞（无穷环路）会严格地给你"
+ },
+ {
+  "line": 248,
+  "en": "strictly to the zero space information.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "第零个空间的信息。"
+ },
+ {
+  "line": 249,
+  "en": "And then all the objects are fibrant.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "然后所有对象都是纤维性的。"
+ },
+ {
+  "line": 275,
+  "en": "So weak equivalence, I do not have a better way",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "所以关于弱等价，我没有更好的说法"
+ },
+ {
+  "line": 318,
+  "en": "or something. So it fails to be an infinity ring spectrum. Okay, so I think that is all I have",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "之类的。所以它不是 E∞ 环谱。好的，所以我想这就是我第一场演讲的"
  }
 ]

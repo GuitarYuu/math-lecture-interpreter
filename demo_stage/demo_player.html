@@ -105,23 +105,39 @@ function matchKB(items, en) {
   return best;
 }
 
+// 词条的生僻程度：在全部讲次的字幕里，以它为最佳命中的句子越少就越生僻（0 最生僻）
+function kbRarity(items) {
+  const n = {};
+  items.forEach(it => { n[it.key] = 0; });
+  (typeof DEMO === "undefined" ? [] : DEMO.talks).forEach(t => t.blocks.forEach(b => b.segments.forEach(s => {
+    const k = matchKB(items, s.en || "");
+    if (k) n[k]++;
+  })));
+  return n;
+}
+
 // 卡片的更换节奏，免得词条一多就一句一换：
 //  - 一张卡片至少停留 minHold 秒才换下一张；
-//  - 同一词条 repeat 秒内不重复弹出（否则 spectrum 这种几乎每句都出现的词会把卡片占满）；
+//  - 弹出过的词条这一场不再重复（解释过的词不再占时间）；
 //  - 当前句没有命中时沿用上一张，不清空。
-// pending：已经命中、但还在等当前卡片停留够时间的词条（后命中的替换先命中的）。
-function kbPicker(items, minHold, repeat) {
-  const shownAt = {};            // 词条 -> 上次弹出时的音频时间
-  let cur = null, pending = null;
+// 一张卡片停留期间先后命中的新词条都算候选（后命中的不会顶掉先命中的）；停留时间一到，
+// 在候选里挑最生僻的一个显示——观众要查的是生僻词，免得 "cohomology theory" 这类常见说法
+// 把 "Brown representability" 这样的专有名词挤掉；同样少见就取最新讲到的。
+function kbPicker(items, minHold, rare) {
+  const shownAt = {};            // 弹出过的词条 -> 弹出时的音频时间
+  const cand = {};               // 这张卡片停留期间命中的、还没弹出过的词条 -> 最近一次命中时的音频时间
+  let cur = null;
   return {
-    reset() { for (const k of Object.keys(shownAt)) delete shownAt[k]; cur = null; pending = null; },
+    reset() { for (const k of Object.keys(shownAt)) delete shownAt[k]; for (const k of Object.keys(cand)) delete cand[k]; cur = null; },
     current() { return cur; },
     // 当前句是 en（null = 还没开口）、音频时间 t：返回现在要显示的词条；不需要更换时返回 null
     feed(en, t) {
       const k = en == null ? null : matchKB(items, en);
-      if (k && k !== cur && !((k in shownAt) && Math.abs(t - shownAt[k]) < repeat)) pending = k;
-      if (pending && pending !== cur && (cur === null || t - shownAt[cur] >= minHold)) {
-        cur = pending; pending = null; shownAt[cur] = t;
+      if (k && !(k in shownAt)) cand[k] = t;
+      if (Object.keys(cand).length && (cur === null || t - shownAt[cur] >= minHold)) {
+        cur = Object.keys(cand).reduce((a, b) => (rare[b] < rare[a] || (rare[b] === rare[a] && cand[b] >= cand[a])) ? b : a);
+        shownAt[cur] = t;
+        for (const k of Object.keys(cand)) delete cand[k];
         return cur;
       }
       return null;
@@ -130,7 +146,8 @@ function kbPicker(items, minHold, repeat) {
 }
 // ==== 速查词条的选择逻辑结束 ====
 
-const KB_PICKER = kbPicker(kbItems(KB), 45, 1200);
+const KB_ITEMS = kbItems(KB);
+const KB_PICKER = kbPicker(KB_ITEMS, 90, kbRarity(KB_ITEMS));
 
 function renderKB(key) {
   const d = KB[key];
