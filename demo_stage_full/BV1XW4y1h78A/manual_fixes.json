@@ -612,6 +612,12 @@
   "cn": "单纯集的 ∞-范畴（单纯集稍后再定义）。"
  },
  {
+  "line": 204,
+  "en": "So the standard 2-simplex,",
+  "note": "'the standard two simplex'→'the standard 2-simplex'",
+  "cn": "所以对于标准 2-单形，"
+ },
+ {
   "line": 248,
   "en": "So now, pi naught x is a set of all the equivalence classes",
   "note": "译文人工修订（机器译文被相邻行带跑）",
@@ -622,6 +628,24 @@
   "en": "under this equivalence relation,",
   "note": "译文人工修订（机器译文被相邻行带跑）",
   "cn": "在这个等价关系下构成的集合，"
+ },
+ {
+  "line": 283,
+  "en": "type of sub complexes of the standard n-simplex. So these are called the horns. So the actual",
+  "note": "'of the standard simplicial.'→'of the standard n-simplex.'",
+  "cn": "标准 n-单形的一类子复形。它们叫做角（horn）。所以实际的"
+ },
+ {
+  "line": 285,
+  "en": "definition for the horn. So I'm going to read this as a horn opposite to the vertex j in the",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "角的定义。我把它读作标准 n-单形中与顶点 j 相对的"
+ },
+ {
+  "line": 286,
+  "en": "standard n-simplex. So it is obtained by removing the only one non-degenerate n-cell, so that's the",
+  "note": "'standard simplicial.'→'standard n-simplex.'",
+  "cn": "那个角。它是去掉唯一一个非退化的 n-胞腔得到的，也就是"
  },
  {
   "line": 323,
@@ -710,7 +734,7 @@
  {
   "line": 668,
   "en": "it has all-horn extension.",
-  "note": "'all-uniform extension'→'all-horn extension'",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
   "cn": "它所有的角都能填充。"
  }
 ]

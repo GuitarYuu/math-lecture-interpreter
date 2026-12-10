@@ -28,6 +28,10 @@ SPECIAL = {
     265: [(r"K\(m\) star key", "K(m)_*(T)", "star key = _*(T)")],
     277: [(r"the Allen-Bert-McLean spectra", "the Eilenberg-MacLane spectra",
            "域谱只有 Morava K-理论与 Eilenberg–MacLane 谱 HF；同规则库里的 allen-brown-mclean / Eilenburg McClain")],
+    # 2026-12-11 验证并入规则库的规则时发现的残留：原始识别 spanning Whitehead = Spanier–Whitehead
+    386: [(r"the spanning Whitehead itself is kind of a ring spectrum",
+           "the Spanier-Whitehead dual itself is kind of a ring spectrum",
+           "Spanier–Whitehead 对偶（它是个谱，所以能说「有点像环谱」）")],
 }
 
 CN = {
@@ -43,6 +47,7 @@ CN = {
     198: "也就是 v₀、v₁，直到 v_{n−1}。接下来有些细节我要跳过，比如",
     265: "K(m)_*(T)",
     277: "我认为只有 K(m) 谱和定义域的 Eilenberg–MacLane 谱满足这个条件，因为",
+    386: "Spanier–Whitehead 对偶本身有点像环谱，所以你可以让它",
 }
 
 RULES = []

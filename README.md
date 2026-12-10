@@ -8,7 +8,7 @@
 |---|---|---|
 | Level 0 · 行业基线 | YouTube 实时字幕 / 讯飞级通用转写（参照系，未实测） | —— |
 | Level 1 · 成果一：实时管线 | **上游开源项目 [ionic-bond/stream-translator-gpt](https://github.com/ionic-bond/stream-translator-gpt)**（MIT，已 vendor 快照 `9bf2682`） | 上游提供：yt-dlp 直播流/设备音频/WASAPI loopback 采集、silero VAD、SimulStreaming 实时识别、OpenAI 兼容 LLM 翻译。我们的本地实例（D:\stream-translator-gpt-main，独立于本仓库）在其上做过 mini 置顶字幕窗、URL 提取、双模式采集子进程、Ollama 接入等改编——已跑通验证（字幕 2–5 秒） |
-| Level 2 · 成果二：数学特化层 | 本仓库（GLM/BigModel，与 ZCode 同源模型族） | 106 条误听修正规则（25 讲人工校对提炼）+ LLM 上下文纠错 + 中译 + 四档听者画像解说 + 滚动上下文；25 讲对照实验（热词无效、纠错层清零、迁移 28.8%/43.6%）；术语资产 996 词条来自 MathVideoTranslator 的实战积累 |
+| Level 2 · 成果二：数学特化层 | 本仓库（GLM/BigModel，与 ZCode 同源模型族） | 259 条误听修正规则（106 条来自 25 讲人工校对；153 条是 2026-12 五讲人工修订时新并入的，只收不可能是正常英文的误听形式）+ LLM 上下文纠错 + 中译 + 四档听者画像解说 + 滚动上下文；25 讲对照实验（热词无效、纠错层清零、迁移 28.8%/43.6%）；术语资产 996 词条来自 MathVideoTranslator 的实战积累 |
 | Level 3 · 进行中 | 本仓库 `live_panel.py` | **采集引擎改编自上游**（vendor 引入 DeviceAudioGetter：系统声音 WASAPI loopback / 麦克风），LLM 三用（纠错/翻译/解说）统一接 GLM，实时双语字幕流 + 实时理解面板。真人听测工具包就绪 |
 
 **LLM 说明**：纠错、翻译、解说统一走 GLM（BigModel OpenAI 兼容端点；与 ZCode 同源模型族），thinking 强制关闭 + 429 指数退避 + 非致命降级，见 `src/llm.py`。

@@ -92,6 +92,10 @@ SPECIAL = {
     666: [(r"in the con-complex X", "in the Kan complex X", "con-complex = Kan complex")],
     667: [(r"this is a con-complex,", "this is a Kan complex,", "con-complex = Kan complex")],
     668: [(r"all-uniform extension", "all-horn extension", "Kan 复形的定义就是所有的角（horn）都能填充")],
+    # 2026-12-11 验证并入规则库的规则时发现：原始识别 standard and syntax / two syntax（= n-simplex / 2-simplex）被审校改成了 standard simplicial
+    204: [(r"the standard two simplex", "the standard 2-simplex", "原始识别 standard two syntax = standard 2-simplex")],
+    283: [(r"of the standard simplicial\.", "of the standard n-simplex.", "原始识别 standard and syntax = standard n-simplex（角是去掉一个面的单形）")],
+    286: [(r"^standard simplicial\.", "standard n-simplex.", "同第 283 句：读作「与顶点 j 相对的那个角」")],
 }
 
 # 机器译文被相邻行带跑、改为人工给定的译文（英文不一定改）
@@ -122,6 +126,10 @@ CN = {
     666: "所以如果你取 Kan 复形 X 里的任意一条边，对吧？",
     667: "由于这是 Kan 复形，",
     668: "它所有的角都能填充。",
+    204: "所以对于标准 2-单形，",
+    283: "标准 n-单形的一类子复形。它们叫做角（horn）。所以实际的",
+    285: "角的定义。我把它读作标准 n-单形中与顶点 j 相对的",
+    286: "那个角。它是去掉唯一一个非退化的 n-胞腔得到的，也就是",
 }
 
 # 逐行指定（同一句里 "function" 有时确实是"函数"，所以不给全讲一刀切的规则）

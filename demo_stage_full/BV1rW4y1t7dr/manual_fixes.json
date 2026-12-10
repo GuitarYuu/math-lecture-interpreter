@@ -135,25 +135,31 @@
  {
   "line": 194,
   "en": "that MU_*(T) is trivial.",
-  "note": "'that MU star key is trivial'→'that MU_*(T) is trivial'",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
   "cn": "也就是 MU_*(T) 是平凡的。"
  },
  {
   "line": 198,
   "en": "and this is v0, v1, until v_{n-1}. So I'm going to skip the details about, for example,",
-  "note": "'this is b0, b1, until bn-1.'→'this is v0, v1, until v_{n-1}.'",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
   "cn": "也就是 v₀、v₁，直到 v_{n−1}。接下来有些细节我要跳过，比如"
  },
  {
   "line": 265,
   "en": "the fact that K(m)_*(T)",
-  "note": "'K(m) star key'→'K(m)_*(T)'",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
   "cn": "K(m)_*(T)"
  },
  {
   "line": 277,
   "en": "I think only the K(m) spectra and the Eilenberg-MacLane spectra of our fields satisfy that because",
-  "note": "'the Allen-Bert-McLean spectra'→'the Eilenberg-MacLane spectra'",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
   "cn": "我认为只有 K(m) 谱和定义域的 Eilenberg–MacLane 谱满足这个条件，因为"
+ },
+ {
+  "line": 386,
+  "en": "the Spanier-Whitehead dual itself is kind of a ring spectrum so you can you can you can multiply",
+  "note": "'the spanning Whitehead itself is kind of a ring spectrum'→'the Spanier-Whitehead dual itself is kind of a ring spectrum'",
+  "cn": "Spanier–Whitehead 对偶本身有点像环谱，所以你可以让它"
  }
 ]

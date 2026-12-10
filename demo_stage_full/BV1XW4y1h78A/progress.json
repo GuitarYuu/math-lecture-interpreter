@@ -204,7 +204,7 @@
   "you have two vertices and an edge connecting them.",
   "So I should note that in this picture,",
   "I'm only drawing non-degenerate cells.",
-  "So the standard two simplex,",
+  "So the standard 2-simplex,",
   "I have three edges and also the interior.",
   "So I'm gonna write alpha there to say it's not,",
   "the interior is not empty.",
@@ -283,10 +283,10 @@
   "So in the lecture tomorrow, we're going to see that this is actually a colimit",
   "in an infinity category, not just in simplicial sets. Right, so now to talk about infinity",
   "categories, we need another type of subcomplexes. We need to talk about a specific",
-  "type of sub complexes of the standard simplicial. So these are called the horns. So the actual",
+  "type of sub complexes of the standard n-simplex. So these are called the horns. So the actual",
   "definition here can be a little bit difficult to read, but I'm going to use this one as the",
   "definition for the horn. So I'm going to read this as a horn opposite to the vertex j in the",
-  "standard simplicial. So it is obtained by removing the only one non-degenerate n-cell, so that's the",
+  "standard n-simplex. So it is obtained by removing the only one non-degenerate n-cell, so that's the",
   "the largest non-degenerate n cell,",
   "and that's the only one in here.",
   "And also the face, so that means a co-dimensional one cell",
@@ -3191,9 +3191,7 @@
   "12": "这段讲座在介绍n-群oid与n-截断空间之间的对应关系，特别关注n=1时的简单情况。\n\n对于低年级同学，可以这样理解：群oid是一种带有结构的集合，可以看作\"带箭头的对象\"。当n=1时，一个群G可以看作只有一个对象的群oid，这个对象的\"箭头\"就是群中的元素。这种对应关系让我们能把代数结构（群）与几何结构（分类空间）联系起来。例如，整数群Z可以对应到一个圆周，因为圆周上的基本群就是Z。这种对应是同伦论中的基本思想，帮助我们从代数角度研究几何形状。",
   "14": "这段讲座是在介绍从简单层到更高级的∞范畴理论的推广。之前我们学习了取值于集合的层，现在要推广到取值于群oid的∞层。可以把群oid想象成一种特殊的\"范畴\"，其中对象之间可以有多个不同的态射（类似于多个不同的路径）。虽然这里不会详细解释∞范畴和∞层的严格定义，但这会是后续讲座的重要内容。目前演讲者将转向更具体的主题讲解。注意，\"good point\"应该是\"groupoid\"的误听，在数学语境中通常指群oid这一概念。",
   "24": "这段讲座在讨论面算子和退化算子的定义问题，讲者意识到自己可能混淆了这两个概念。\n\n面算子是把一个(n-1)维单纯形看作n维单纯形的\"面\"的操作，可以想象成把一个三角形(2维单纯形)的某条边(1维单纯形)包含进去。退化算子则是把一个n维单纯形\"压扁\"成较低维度的对象，就像把一个三角形压成一条线段。\n\n讲者提到自己可能把这两个算子的名称弄混了，需要后续修正。在几何直观上，面算子对应的是包含关系，而退化算子对应的是映射关系，这是两个不同的概念。",
-  "29": "这段讲座在介绍标准单形的几何构造。单形是拓扑学中的基本对象，可以看作是\"高维三角形\"。\n\n标准0单形就是一个点（顶点）。标准1单形有两个顶点和一条连接它们的边，就像一条线段。标准2单形有三个顶点、三条边和内部区域，就像一个三角形。讲者特别说明图中只画了非退化单元，即有实际维度的部分，而不是退化为更低维的情况。这里\"zero one vertex\"可能是口误，正确说法应为\"a single vertex\"（一个顶点）。单形是构建更复杂拓扑空间的基础单元，通过它们可以直观地理解高维空间的构造方式。",
   "31": "这段讲解在介绍单纯复形的子对象概念。简单来说，就是在单纯复形的世界里，什么是\"子复形\"。把单纯复形想象成由不同维度的小三角形(0维点、1维边、2维面等)组成的几何结构，子复形就是那些\"封闭\"的子结构——如果一个低维元素在里面，所有包含它的高维面也必须都在里面。如果你学过集合的子集，这有点类似，但多了\"保持结构\"的要求。讲师提到子复形可以表示为标准单纯复形的余极限，两个单纯复形的并集可以表示为推出(pullback)。这里\"colimit\"应为\"limit\"(极限)，\"push out\"应为\"pushout\"(推出)，这是范畴论中的基本构造。",
-  "38": "这段在介绍标准单纯复形的子复形类型，称为\"角\"（horn）。\n\n\"单纯复形\"可以想象为由三角形、四面体等基本几何形状粘合而成的复杂结构，就像用三角形拼出各种形状。\"角\"是指从标准单纯复形中移除一个特定的n维胞腔（最大的那个）以及与之相对的一个低维面后得到的子复形。\n\n举个例子，在一个三角形（2维单纯复形）中，如果我们移除整个三角形本身（最大的2维胞腔）和与之相对的一条边（1维面），就得到了一个\"角\"，这实际上就是由两条边组成的\"V\"字形结构。这种结构在代数拓扑中很重要，因为它可以帮助我们研究更复杂的空间性质。",
   "39": "这段讲座在介绍单形的\"horn\"（角）的概念，这是同伦论中的基本构造。\n\n简单来说，单形就像是几何学中的三角形、四面体等简单形状。一个标准的一维单形就是一条线段，有两个顶点和一条边。当我们考虑\"零号角\"时，我们去掉最高维的非退化单元（这条边）以及与顶点0相对的余一维单元（另一个顶点），结果只剩下顶点0。类似地，\"一号角\"就是另一个顶点。对于二维单形（三角形），我们可以通过去掉特定的边和顶点来构造不同的\"角\"，这种构造在研究空间的拓扑性质时非常重要。",
   "40": "这段在讲解单纯复形中的\"horn\"（角）的概念。在拓扑学中，\"horn\"是指从一个单纯形（如三角形）中移除特定部分后得到的结构。我们可以把三角形看作一个二维的\"细胞\"，它的边是一维的\"细胞\"。当我们讨论\"middle horn\"（中间角）时，是指移除三角形的内部（二维部分）和与某个顶点相对的那条边（一维部分）。例如，与顶点1相对的角就是移除三角形内部和与顶点1相对的那条边后得到的结构。同样地，我们可以构造与顶点0和顶点2相对的角。这种构造在研究单纯复形和同调理论时非常重要，是理解更高级拓扑概念的基础。",
   "41": "这段讲座在解释单纯形理论中的\"角\"（horn）的概念。在代数拓扑中，\"角\"是指从一个单纯形中移除某些面后得到的结构。具体来说，当j小于n时，我们称之为\"左角\"；当j为正数时，称为\"右角\"；而当j严格介于两者之间时，则称为\"内角\"。内角可以看作是从左角和右角演变而来的。这些概念之所以被称为\"角\"，是因为在三维空间中，标准的三维单纯形（一个实心金字塔）去掉某些面后，形状上确实像动物的角。例如，如果我们考虑一个四面体（三维单纯形），去掉其中一面后剩下的部分就构成了一个\"角\"。这种结构在研究单纯复形的性质时非常重要。",
@@ -3263,7 +3261,9 @@
   "16": "这段讲座在介绍拟范畴(Quasi-category)的基本概念及其在范畴论中的位置。拟范畴是一种特殊的∞-范畴，可以看作是范畴论的高维推广。首先，Cat表示所有小范畴构成的∞-范畴，这是范畴论的基础对象。Cat₁则是所有小(∞,1)-范畴构成的∞-范畴，这是一种特殊的∞-范畴，其中高维映射都是可逆的。而QCat(Quasi-category的缩写)是今天讲座的主角，它是一种特殊的∞-范畴，可以看作是\"弱范畴\"的高维版本，在更高层次的结构中扮演重要角色。这些概念按照复杂度递增排列，从普通的范畴到更复杂的∞-范畴结构。",
   "72": "这段讲座是在讲解范畴论中的同伦关系，说明左右同伦是等价关系。\n\n首先，\"infinity category\"是指无限范畴，可以想象成一个更复杂的范畴，其中态射之间可以有更高维度的关系。当说C是无限范畴时，意味着它不仅仅是简单的对象和态射，还包含更丰富的结构。\n\n\"full standard three simplex\"指的是标准三维单形，可以想象成一个四面体，代表了一种高维的构造方式。\n\n讲座中提到的\"right homotopic\"和\"left homotopic\"分别是右同伦和左同伦，它们是范畴论中两种不同的同伦关系。通过类似的方法，可以证明这两种关系实际上是等价的，并且在每个同伦集合中都定义了一种等价关系。\n\n这里\"an honest choosing to fail\"可能是讲者口误，正确表达应该是\"an honest choice of maps\"（态射的诚实选择）。",
   "80": "这段讲座主要是在介绍Kan复形和无穷群组的定义，以及它们与同伦假设的关系。\n\nKan复形是一种特殊的复形，它要求对所有\"角\"（horn）都具有扩张性质，而不仅仅是单位角。简单来说，就像一个拼图，无论你缺少哪一块，都能找到合适的补全方式。\n\n无穷群组被定义为一种特殊的无穷范畴，其基础范畴是普通的群组。群组中的每个态射都是等价关系，就像群论中每个元素都有逆元一样。\n\n讲座提到在同伦假设的一个方面，在这个准范畴模型中，每个Kan复形实际上就是一个无穷群组。这就像说，满足特定条件的几何对象（Kan复形）恰好对应于某种代数结构（无穷群组）。",
-  "81": "这段讲座在讲解Kan复形中边缘的扩张性质及其应用，展示了如何构造映射的后逆元。\n\nKan复形是同伦论中的一个重要概念，可以想象成一种\"填充性很好的空间\"。具体来说，Kan复形中的任意\"角形\"（horn）都可以被\"填满\"，就像一个有缺口的图形可以被补全一样。当我们在标准2-单形中考虑一个左角形时，由于Kan复形的性质，这个角形可以被扩张，从而产生一个第三条边为单位映射的三角形。这意味着我们为映射F构造了一个同伦意义下的后逆元。通过同样的方法，可以证明每条边都有后逆元，这是展示映射具有某种同伦可逆性的标准技巧。"
+  "81": "这段讲座在讲解Kan复形中边缘的扩张性质及其应用，展示了如何构造映射的后逆元。\n\nKan复形是同伦论中的一个重要概念，可以想象成一种\"填充性很好的空间\"。具体来说，Kan复形中的任意\"角形\"（horn）都可以被\"填满\"，就像一个有缺口的图形可以被补全一样。当我们在标准2-单形中考虑一个左角形时，由于Kan复形的性质，这个角形可以被扩张，从而产生一个第三条边为单位映射的三角形。这意味着我们为映射F构造了一个同伦意义下的后逆元。通过同样的方法，可以证明每条边都有后逆元，这是展示映射具有某种同伦可逆性的标准技巧。",
+  "29": "这段内容是在介绍标准单形（simplex）的几何表示。单形是拓扑学中的基本几何对象，可以理解为\"三角形的高维推广\"。零维单形就是一个点，一维单形是由两个顶点和一条边连接而成的线段，而二维单形则是一个三角形，包含三条边和内部区域。讲者特别说明图中只展示非退化单形，即具有完整维度的几何对象。图中用希腊字母α标记了二维单形的内部区域，可能是为了区分不同的部分。这些简单图形将帮助理解后续更复杂的拓扑概念。",
+  "38": "这段讲座在讲解标准n单纯形的子复形类型，称为\"horn\"（角）。\n\nhorn是指从标准n单纯形中移除唯一的非退化n-胞腔（即最大的n-胞腔）以及与顶点j相对的共维度1-胞面后得到的子复形。这个定义可能有些抽象，我们可以通过具体例子来理解。例如，在2维单纯形（三角形）中，移除整个三角形内部区域（2-胞腔）和与某个顶点相对的边（1-胞面），剩下的结构就是一个horn。这种结构在单纯形范畴的研究中很重要，特别是在讨论某些极限或余极限构造时。"
  },
  "manual_fixes": [
   {
@@ -4449,6 +4449,38 @@
    "old_cn": "它具有全一致扩张。",
    "new_cn": "它所有的角都能填充。",
    "note": "'all-uniform extension'→'all-horn extension'"
+  },
+  {
+   "line": 204,
+   "old": "So the standard two simplex,",
+   "new": "So the standard 2-simplex,",
+   "old_cn": "所以这是标准二维单形，",
+   "new_cn": "所以对于标准 2-单形，",
+   "note": "'the standard two simplex'→'the standard 2-simplex'"
+  },
+  {
+   "line": 283,
+   "old": "type of sub complexes of the standard simplicial. So these are called the horns. So the actual",
+   "new": "type of sub complexes of the standard n-simplex. So these are called the horns. So the actual",
+   "old_cn": "标准单纯的子复形类型。所以这些被称为角。所以实际的",
+   "new_cn": "标准 n-单形的一类子复形。它们叫做角（horn）。所以实际的",
+   "note": "'of the standard simplicial.'→'of the standard n-simplex.'"
+  },
+  {
+   "line": 285,
+   "old": "definition for the horn. So I'm going to read this as a horn opposite to the vertex j in the",
+   "new": "definition for the horn. So I'm going to read this as a horn opposite to the vertex j in the",
+   "old_cn": "horn的定义。我将把它读作标准单纯复形中顶点j的",
+   "new_cn": "角的定义。我把它读作标准 n-单形中与顶点 j 相对的",
+   "note": "译文人工修订（机器译文被相邻行带跑）"
+  },
+  {
+   "line": 286,
+   "old": "standard simplicial. So it is obtained by removing the only one non-degenerate n-cell, so that's the",
+   "new": "standard n-simplex. So it is obtained by removing the only one non-degenerate n-cell, so that's the",
+   "old_cn": "horn。它是通过移除唯一的非退化n-胞腔得到的，也就是那个",
+   "new_cn": "那个角。它是去掉唯一一个非退化的 n-胞腔得到的，也就是",
+   "note": "'standard simplicial.'→'standard n-simplex.'"
   }
  ],
  "cn": [
@@ -4656,7 +4688,7 @@
   "你有两个顶点和一条连接它们的边。",
   "所以我应该注意在这张图中，",
   "我只画非退化胞腔。",
-  "所以这是标准二维单形，",
+  "所以对于标准 2-单形，",
   "我有三条边以及内部。",
   "所以我会在那里写上 alpha 来表示它不是，",
   "内部不是空的。",
@@ -4735,10 +4767,10 @@
   "所以在明天的讲座中，我们将看到这实际上是一个余极限",
   "在一个∞-范畴中，而不仅仅是在单纯集中。对，所以现在要谈论∞-",
   "范畴，我们需要另一种类型的子复形。我们需要谈论一种特定的",
-  "标准单纯的子复形类型。所以这些被称为角。所以实际的",
+  "标准 n-单形的一类子复形。它们叫做角（horn）。所以实际的",
   "定义在这里可能有点难以理解，但我将使用这个作为",
-  "horn的定义。我将把它读作标准单纯复形中顶点j的",
-  "horn。它是通过移除唯一的非退化n-胞腔得到的，也就是那个",
+  "角的定义。我把它读作标准 n-单形中与顶点 j 相对的",
+  "那个角。它是去掉唯一一个非退化的 n-胞腔得到的，也就是",
   "最大的非退化n-胞腔，",
   "而且这是这里唯一的一个。",
   "还有那个面，所以这是一个余维数为一的胞腔",
