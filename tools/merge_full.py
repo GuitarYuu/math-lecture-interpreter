@@ -19,8 +19,8 @@ OUT = r"D:\译席演示"
 SEGMENTS = [   # (stage 相对路径, BV, 下拉标签, 包内音频文件名) —— 音频源都是该 stage 的 audio/talk.mp3
     ("demo_stage/demo_data.js", "BV18B4y1B7kA", "Chromatic L3「Spectra and Smash Products」", "BV18B4y1B7kA.mp3"),
     ("demo_stage_l10/demo_data.js", "BV1rW4y1t7dr", "Chromatic L10「Nilpotence Theorem & Thick Subcategory」", "BV1rW4y1t7dr.mp3"),
-    ("demo_stage_kt_a/demo_data.js", "BV1yt8161Eac", "Alg. K-theory A「S-构造与加性公理」", "BV1yt8161Eac_A.mp3"),
-    ("demo_stage_kt_b/demo_data.js", "BV1yt8161Eac", "Alg. K-theory B「Waldhausen 范畴与几何实现」", "BV1yt8161Eac_B.mp3"),
+    ("demo_stage_kt_a/demo_data.js", "BV1yt8161Eac", "Alg. K-theory A「S-构造与加性定理」", "BV1yt8161Eac_A.mp3"),
+    ("demo_stage_kt_b/demo_data.js", "BV1yt8161Eac", "Alg. K-theory B「Waldhausen 范畴与 K-理论空间」", "BV1yt8161Eac_B.mp3"),
 ]
 
 

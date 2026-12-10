@@ -8,9 +8,12 @@
 
 这里用桩 GLM 跑一遍 glm_stages：第一遍审校把 badword 改成 goodword，第二遍把 badtwo 改成
 goodtwo，翻译返回 "译:<原文>"，并记录每个阶段收到的输入。再模拟第二遍审校做到一半被杀后续跑。
+最后测解说的人工修订层（manual_explain.json 是写出 demo_data.js 时套上的，见 tools/fix_explain.py）。
 
 用法：python tools/test_stages.py
 """
+import contextlib
+import io
 import json
 import os
 import sys
@@ -92,6 +95,24 @@ def main():
         run(glm, prog2, prog_p2)
         calls = [(s, len(lines)) for s, lines in glm.seen]
 
+        # 解说的人工修订层（该讲目录下的 manual_explain.json）：写 demo_data.js 时套上，
+        # 进度里的解说保持模型原文；旧片段找不到（解说被重新生成过）的条目不改、只报告
+        b2 = [segs[:2], segs[2:4]]
+        prog_e = {"fixed": ["line a", "line b", "line c", "line d"], "cn": ["甲", "乙", "丙", "丁"],
+                  "expl": {"0": "圆周的悬置是环面。", "1": "原样的一段。"}}
+        json.dump([{"block": 1, "old": "是环面", "new": "是球面", "note": ""},
+                   {"block": 1, "old": "重新生成后才有的措辞", "new": "x", "note": ""},
+                   {"block": 2, "old": None, "new": "整段替换的新解说", "note": ""},
+                   {"block": 3, "old": "x", "new": "y", "note": ""}],
+                  open(os.path.join(d, "manual_explain.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        report = []
+        with contextlib.redirect_stdout(io.StringIO()):
+            pf.manual_explain_layer(d, prog_e["expl"], report)
+            pf.write_demo(d, {}, segs, b2, prog_e)
+        expl_layered = [b["explanation"] for b in json.loads(
+            open(os.path.join(d, "demo_data.js"), encoding="utf-8").read()
+            [len("window.DEMO = "):].rstrip(";\r\n "))["blocks"]]
+
     stages = [s for s, _ in first_run]
     audits = [lines for s, lines in first_run if s == "audit"]
     translated = [l for s, lines in first_run if s == "translate" for l in lines]
@@ -127,6 +148,12 @@ def main():
           calls == [("audit", 7), ("translate", 7)])
     check("续跑的结果与一次跑完的一致",
           prog2["fixed"] == prog["fixed"] and prog2["cn"] == prog["cn"])
+    check("解说的人工修订：写 demo_data.js 时套上，进度里的解说保持模型原文",
+          expl_layered == ["圆周的悬置是球面。", "整段替换的新解说"]
+          and prog_e["expl"] == {"0": "圆周的悬置是环面。", "1": "原样的一段。"})
+    check("解说的人工修订：旧片段找不到（解说被重新生成过）就不改并报告，没有解说的块也报告",
+          [s for _, s in report] == ["套用", "套不上：解说已重新生成、旧片段找不到，要重新看过再改",
+                                     "整段替换", "这块还没有解说，没套"])
     print("ALL PASS" if ok else "有失败项")
     sys.exit(0 if ok else 1)
 

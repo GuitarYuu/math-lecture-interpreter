@@ -36,11 +36,16 @@ import preprocess_full as pf
 
 
 def pipeline_busy(bv):
-    """这一讲的管线子进程（preprocess_full.py … --bv <bv>）还在跑就返回 True。"""
-    r = subprocess.run(["powershell", "-NoProfile", "-Command",
-                        "Get-CimInstance Win32_Process -Filter \"Name like 'python%'\" | "
-                        "ForEach-Object { $_.CommandLine }"],
-                       capture_output=True, text=True, timeout=60)
+    """这一讲的管线子进程（preprocess_full.py … --bv <bv>）还在跑就返回 True。
+    查询本身失败按"还在跑"处理（宁可多等）：PowerShell 的输出是 GBK，进程命令行里带中文时
+    （比如并行会话跑的脚本路径）按 UTF-8 解码会抛异常，读取线程一死 stdout 就是空的，等于没查。"""
+    ps = ("[Console]::OutputEncoding = [Text.Encoding]::UTF8; "
+          "Get-CimInstance Win32_Process -Filter \"Name like 'python%'\" | ForEach-Object { $_.CommandLine }")
+    try:
+        r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True,
+                           encoding="utf-8", errors="replace", timeout=60, check=True)
+    except (OSError, subprocess.SubprocessError):
+        return True
     return any("preprocess_full" in line and bv in line for line in (r.stdout or "").splitlines())
 
 

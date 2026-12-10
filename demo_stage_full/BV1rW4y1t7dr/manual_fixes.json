@@ -103,5 +103,11 @@
   "line": 383,
   "en": "the K(m) for all m, they detect the nilpotents. So there exists a power of this map. So this is G",
   "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
+ },
+ {
+  "line": 171,
+  "en": "it's saying that if x is nilpotent in this sense, then it's sufficient to say that T",
+  "note": "'near potent'→'nilpotent'",
+  "cn": "它是说，如果 x 在这个意义上是幂零的，那么只需说明 T"
  }
 ]

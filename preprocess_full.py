@@ -552,10 +552,36 @@ def run_explain(glm, cfg, blocks, prog, prog_p, fixed, only=None):
         print(f"    [explain] {len(expl)}/{len(blocks)}", flush=True)
 
 
+def manual_explain_layer(out, expl, report=None):
+    """解说的人工修订层：读该讲目录下的 manual_explain.json，套在模型生成的解说上（格式见 tools/fix_explain.py）。
+    prog 里的解说保持模型原文，所以之后重做解说也不会把人工修订弄丢；每次写 demo_data.js 时在这里套用。
+    重做之后措辞变了、旧片段找不到的条目不改动，只提示（要重新看过再改）。"""
+    fixes = load_json(os.path.join(out, "manual_explain.json"), None) or []
+    res = dict(expl)
+    for f in fixes:
+        k = str(f["block"] - 1)
+        cur = res.get(k)
+        if cur is None:
+            state = "这块还没有解说，没套"
+        elif f.get("old") is None:
+            res[k] = f["new"]
+            state = "整段替换"
+        elif f["old"] in cur:
+            res[k] = cur.replace(f["old"], f["new"])
+            state = "套用"
+        else:
+            state = "套不上：解说已重新生成、旧片段找不到，要重新看过再改"
+        if report is not None:
+            report.append((f["block"], state))
+        if state.startswith("套不上"):
+            print(f"    [explain {k}] 第 {f['block']} 块解说的人工修订套不上（措辞已变，重新看过再改）", flush=True)
+    return res
+
+
 def write_demo(out, meta, segs, blocks, prog):
     """写出播放器用的 demo_data.js（单讲格式）。"""
     start = block_starts(blocks)
-    expl = prog.get("expl", {})
+    expl = manual_explain_layer(out, prog.get("expl", {}))
     demo_blocks = []
     for bi, block in enumerate(blocks):
         lo, hi = start[bi], start[bi] + len(block)

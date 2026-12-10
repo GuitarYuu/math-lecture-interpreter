@@ -73,7 +73,7 @@ audio { width: 100%; margin: 8px 0; flex: none; }
         <h3>📖 定义 / 定理速查</h3>
         <div id="kbbody"><div class="kempty">开始播放后，字幕里出现收录的术语时，这里显示它的定义。</div></div>
       </div>
-      <div class="explcard" id="explcard"><h3>译席解说（本段讲完自动弹出）</h3><div id="explbody"></div></div>
+      <div class="explcard" id="explcard"><h3>译席解说</h3><div id="explbody"></div></div>
       <div class="blocklist"><h3>全部讲次</h3><div id="lecturelist"></div></div>
     </div>
   </div>
@@ -83,39 +83,62 @@ audio { width: 100%; margin: 8px 0; flex: none; }
 <script>
 const $ = id => document.getElementById(id);
 const LAG = 5.0;
-let curTalk = null, segs = [], curBlocks = [], shownExpl = -1, kbKey = null, curIdx = -1;
+let curTalk = null, segs = [], curBlocks = [], shownExpl = -1, curIdx = -1;
 const sel = $("talksel"), au = $("au");
 const KB = window.KB_DEFINITIONS || {};
 
-// 词条按触发短语最长优先：更具体的概念不会被笼统的词抢先
-// （例如 "suspension spectrum" 先于 "spectrum"，"algebraic k-theory" 先于 "k-theory"）
-const KB_ITEMS = Object.keys(KB).map(key => {
-  const trig = (KB[key].triggers || [key.replace(/_/g, " ")]).map(s => s.toLowerCase());
-  return { key, trig, maxLen: Math.max(...trig.map(s => s.length)) };
-}).sort((a, b) => b.maxLen - a.maxLen);
-
-function matchKB(en) {
-  const low = " " + en.toLowerCase() + " ";
-  for (const it of KB_ITEMS) {
-    for (const t of it.trig) {
-      if (low.includes(t)) return it.key;
-    }
-  }
-  return null;
+// ==== 速查词条的选择逻辑开始（tools/kb_stats.py 把这一段原样拿到 Node 里跑统计，改动要保持自包含）====
+function kbItems(KB) {
+  return Object.keys(KB).map(key => ({ key, trig: (KB[key].triggers || [key.replace(/_/g, " ")]).map(s => s.toLowerCase()) }));
 }
 
-function renderKB(key) {
-  const body = $("kbbody");
-  if (!key) {
-    body.innerHTML = '<div class="kempty">当前这句没有收录的术语。</div>';
-    return;
+// 一句里可能命中多个词条：实际命中的触发短语最长者优先
+// （"Morava K-theory" 同时含 "k-theory" 和 "morava k-theory"，取后者；"suspension spectrum" 先于 "spectrum"）
+function matchKB(items, en) {
+  const low = " " + en.toLowerCase() + " ";
+  let best = null, bestLen = 0;
+  for (const it of items) {
+    for (const t of it.trig) {
+      if (t.length > bestLen && low.includes(t)) { best = it.key; bestLen = t.length; }
+    }
   }
+  return best;
+}
+
+// 卡片的更换节奏，免得词条一多就一句一换：
+//  - 一张卡片至少停留 minHold 秒才换下一张；
+//  - 同一词条 repeat 秒内不重复弹出（否则 spectrum 这种几乎每句都出现的词会把卡片占满）；
+//  - 当前句没有命中时沿用上一张，不清空。
+// pending：已经命中、但还在等当前卡片停留够时间的词条（后命中的替换先命中的）。
+function kbPicker(items, minHold, repeat) {
+  const shownAt = {};            // 词条 -> 上次弹出时的音频时间
+  let cur = null, pending = null;
+  return {
+    reset() { for (const k of Object.keys(shownAt)) delete shownAt[k]; cur = null; pending = null; },
+    current() { return cur; },
+    // 当前句是 en（null = 还没开口）、音频时间 t：返回现在要显示的词条；不需要更换时返回 null
+    feed(en, t) {
+      const k = en == null ? null : matchKB(items, en);
+      if (k && k !== cur && !((k in shownAt) && Math.abs(t - shownAt[k]) < repeat)) pending = k;
+      if (pending && pending !== cur && (cur === null || t - shownAt[cur] >= minHold)) {
+        cur = pending; pending = null; shownAt[cur] = t;
+        return cur;
+      }
+      return null;
+    },
+  };
+}
+// ==== 速查词条的选择逻辑结束 ====
+
+const KB_PICKER = kbPicker(kbItems(KB), 45, 1200);
+
+function renderKB(key) {
   const d = KB[key];
   let html = '<div class="kcn">' + d.cn + '<span class="ktag">' + key.replace(/_/g, " ") + '</span></div>';
   html += '<div class="kdef"><b>定义：</b>' + d.def + '</div>';
   if (d.detail) html += '<div class="kdef"><b>背景：</b>' + d.detail + '</div>';
   if (d.example) html += '<div class="kex"><b>例子：</b>' + d.example + '</div>';
-  body.innerHTML = html;
+  $("kbbody").innerHTML = html;
 }
 
 DEMO.talks.forEach((t, i) => {
@@ -136,12 +159,13 @@ function startTalk() {
   curBlocks = curTalk.blocks;
   segs = [];
   curBlocks.forEach(b => b.segments.forEach(s => segs.push(s)));
-  shownExpl = -1; kbKey = null; curIdx = -1;
+  shownExpl = -1; curIdx = -1;
   au.src = curTalk.audio;
   au.currentTime = 0;              // 每次都从头播放
   $("msg").textContent = "已载入「" + (curTalk.meta.lect || curTalk.meta.series) + "」";
   $("explcard").style.display = "none";
-  renderKB(null);
+  KB_PICKER.reset();
+  $("kbbody").innerHTML = '<div class="kempty">开始播放后，字幕里出现收录的术语时，这里显示它的定义。</div>';
   $("capbox").innerHTML = '<div class="kempty">开始播放后，这里显示最近说过的句子（最新在顶部，当前句高亮）。</div>';
   au.play().catch(() => {});
 }
@@ -200,12 +224,8 @@ function updateCaps() {
     curIdx = idx;
     renderCaptions(idx);
   }
-  if (idx < 0) {
-    if (kbKey !== null) { kbKey = null; renderKB(null); }
-    return;
-  }
-  const k = matchKB(segs[idx].en);
-  if (k !== kbKey) { kbKey = k; renderKB(k); }
+  const k = KB_PICKER.feed(idx < 0 ? null : segs[idx].en, t);   // 节奏判断每拍都要做（等停留时间到了再换）
+  if (k) renderKB(k);
   curBlocks.forEach((b, bi) => {
     if (t >= b.explain_at && shownExpl < bi) {
       shownExpl = bi;

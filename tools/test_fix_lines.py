@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""tools/fix_lines.py 的离线测试（不联网）：英文修订、人工给定译文、重复执行安全、--early。
+"""tools/fix_lines.py 的离线测试（不联网）：英文修订、人工给定译文、重复执行安全、--early、
+pipeline_busy 在别的进程命令行带中文时也查得出管线在跑。
 
 在临时目录里拿 K-理论那一讲的真实进度文件做实验（不动原文件），GLM 换成一调用就报错的桩：
 这几种修订都不需要再调用模型。没有那讲的进度文件时跳过。
@@ -10,6 +11,7 @@ import contextlib
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -200,6 +202,23 @@ def main():
               and all(prog4["cn"][k] is not None for k in (22, 23, 24, 25)))
         check("紧挨着的人工译文没有被窗口重译盖掉", prog4["cn"][24] == "人工译文（第 24 句，紧挨着被改的行）"
               and segs4[24]["cn"] == "人工译文（第 24 句，紧挨着被改的行）")
+
+        # ---- pipeline_busy 自己（前面的检查里它都被换成了桩）----
+        # PowerShell 的输出是 GBK：别的进程命令行里带中文时，按 UTF-8 解码的读取线程一崩，查到的进程列表就是空的，
+        # 旧写法在这种情况下等于没查（有管线在跑也报"没在跑"）。
+        decoys = [subprocess.Popen([sys.executable, "-c", "import time; time.sleep(120)",
+                                    r"D:\译席演示\演示 段.mp4"]),
+                  subprocess.Popen([sys.executable, "-c", "import time; time.sleep(120)",
+                                    r"D:\x\preprocess_full.py", "--bv", BV])]
+        try:
+            busy = real[3](BV)
+        finally:
+            for p in decoys:
+                p.kill()
+                p.wait()
+        idle_now = real[3](BV)
+        check("管线在跑、同时有别的进程命令行里带中文：pipeline_busy 仍查得出在跑", busy is True)
+        check("那些进程结束后：不在跑", idle_now is False)
     print("ALL PASS" if ok else "有失败项")
     sys.exit(0 if ok else 1)
 
