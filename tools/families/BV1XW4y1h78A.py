@@ -80,6 +80,18 @@ SPECIAL = {
     603: [(r"half sets", "hom sets", "hom sets")],
     615: [(r"as a cyclic set", "as a simplicial set",
            "simplicial set（这一讲里 simplicial 的误听有十几种写法，cyclical 是又一处；一轮改成了 cyclic）")],
+    # 2026-12-10 过目解说时又看到的（都在第 73–83 块，收尾那一段）
+    113: [(r"And then q-pad,", "And then QCat,",
+           "QCat：第 101 句说 abbreviate that word by QCAT，第 104 句也是 So understanding QCat")],
+    597: [(r"an infinity pathway", "an infinity category",
+           "因为 C 是 ∞-范畴，角才能填满：下一句就是 we know it extends to the full standard three simplex")],
+    663: [(r"this model of polycategories for infinity categories", "this model of quasi-categories for infinity categories",
+           "这场报告讲的就是用拟范畴（quasi-category）给 ∞-范畴建模")],
+    665: [(r"every con-complex is an infinity group\.", "every Kan complex is an infinity groupoid.",
+           "con-complex = Kan complex（同规则库里的 count complex / con compacts / concomplex）；下一句开始逐条验证 Kan 复形是 ∞-群胚")],
+    666: [(r"in the con-complex X", "in the Kan complex X", "con-complex = Kan complex")],
+    667: [(r"this is a con-complex,", "this is a Kan complex,", "con-complex = Kan complex")],
+    668: [(r"all-uniform extension", "all-horn extension", "Kan 复形的定义就是所有的角（horn）都能填充")],
 }
 
 # 机器译文被相邻行带跑、改为人工给定的译文（英文不一定改）
@@ -99,6 +111,17 @@ CN = {
     323: "这是一个 Hom-集。所以神经函子在一个普通函子上的值就是由",
     569: "所以诱导的 Hom-集上的函数",
     603: "它们为每个 Hom-集定义了一个等价关系。",
+    # 2026-12-10：QCat；第 115–117 句的译文把 "to be defined sooner or later" 译成了「在更早的版本中定义」
+    113: "然后是 QCat，就是我在这里写的。",
+    115: "而它们将成为一个满子范畴，",
+    116: "属于那个所谓",
+    117: "单纯集的 ∞-范畴（单纯集稍后再定义）。",
+    597: "唯一的一个。并且由于 C 是一个 ∞-范畴，我们知道它可以填满整个标准三",
+    663: "在用拟范畴为 ∞-范畴建模的这个模型里",
+    665: "所以每个 Kan 复形都是一个 ∞-群胚。",
+    666: "所以如果你取 Kan 复形 X 里的任意一条边，对吧？",
+    667: "由于这是 Kan 复形，",
+    668: "它所有的角都能填充。",
 }
 
 # 逐行指定（同一句里 "function" 有时确实是"函数"，所以不给全讲一刀切的规则）

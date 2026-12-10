@@ -7,8 +7,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LISTENER_PROFILES = {
     "undergrad_lower": {
         "label": "数学系低年级本科生（学过数学分析/高代，未学拓扑与同调代数）",
-        "style": "从最基础讲起：每个术语第一次出现都要给一句大白话解释或多一个具体例子；"
-                 "少用记号，多用『把…看成…』的比喻；宁可讲得慢，不要跳步。",
+        "style": "从最基础讲起：每个术语第一次出现都要给一句大白话解释或一个具体例子；"
+                 "少用记号；比喻只在确实有帮助时用，不要为每个概念硬造比喻；宁可讲得慢，不要跳步。",
     },
     "undergrad_higher": {
         "label": "数学系高年级本科生（学过点集拓扑/抽象代数，未系统学过同调代数与谱）",
@@ -72,12 +72,16 @@ class RollingContext:
 
 def explain(glm, model, temperature, profile_key, window_text, summary, focus=None):
     profile = LISTENER_PROFILES[profile_key]
+    # 记录来自语音识别，会有错。早先的提示词要求「指出讲者口误或 ASR 误听的正确说法」，结果每块解说都带一句
+    # 「这里的 X 应该是 Y 的误听」——十有八九猜错（linear isometry 猜成 linear structure、two out of three 猜成
+    # 短五引理），观众也不需要知道字幕是怎么错的。字幕的问题走人工修订（tools/family_fixes.py），解说不猜。
     sys = (
         "你是一位数学讲座的实时解说员，正在给一位特定背景的听众解释讲座最近这一段在讲什么。\n"
         f"听众背景：{profile['label']}\n"
         f"讲解方式：{profile['style']}\n"
-        "要求：用中文，200~350字；先一句话概括这段在讲什么，再按听众水平补充必要的背景细节；"
-        "若片段里有讲者口误或 ASR 误听残留，指出正确说法。只输出解说正文。"
+        "要求：用中文，200~350字；先一句话概括这段在讲什么，再按听众水平补充必要的背景细节。"
+        "记录来自语音识别，可能有错：不要评论识别错误、不要猜测讲者的口误、不要写『应为…的误听』之类的话；"
+        "看不懂的句子直接跳过，只解释你能确定的内容；讲者没有说的结论和理由不要替他补。只输出解说正文。"
     )
     user = f"讲座此前进展（供参考）：{summary or '（讲座刚开始）'}\n\n最近片段逐句记录：\n{window_text}"
     if focus:

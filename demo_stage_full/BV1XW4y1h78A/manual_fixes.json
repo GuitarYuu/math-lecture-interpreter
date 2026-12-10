@@ -70,24 +70,9 @@
   "note": "'small one categories'→'small (∞,1)-categories'"
  },
  {
-  "line": 113,
-  "en": "And then q-pad, that's what I'm writing here.",
-  "note": "'And then operad,'→'And then q-pad,'"
- },
- {
   "line": 114,
   "en": "it's the ∞-category of ∞-categories.",
   "note": "\"it's a one category of infinity categories\"→\"it's the ∞-category of ∞-categories\""
- },
- {
-  "line": 116,
-  "en": "of the ∞-category of what's called",
-  "note": "\"of the one category of what's called\"→\"of the ∞-category of what's called\""
- },
- {
-  "line": 117,
-  "en": "simplicial set to be defined sooner version.",
-  "note": "'synthetic set'→'simplicial set'"
  },
  {
   "line": 119,
@@ -603,6 +588,30 @@
   "cn": "我的另一个孩子，我不会了解任何关于 ∞-范畴的东西。所以我讲座的另一个主要参考资料显然是私人交流。"
  },
  {
+  "line": 113,
+  "en": "And then QCat, that's what I'm writing here.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "然后是 QCat，就是我在这里写的。"
+ },
+ {
+  "line": 115,
+  "en": "And these are going to be a full subcategory",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "而它们将成为一个满子范畴，"
+ },
+ {
+  "line": 116,
+  "en": "of the ∞-category of what's called",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "属于那个所谓"
+ },
+ {
+  "line": 117,
+  "en": "simplicial set to be defined sooner version.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "单纯集的 ∞-范畴（单纯集稍后再定义）。"
+ },
+ {
   "line": 248,
   "en": "So now, pi naught x is a set of all the equivalence classes",
   "note": "译文人工修订（机器译文被相邻行带跑）",
@@ -663,9 +672,45 @@
   "cn": "所以诱导的 Hom-集上的函数"
  },
  {
+  "line": 597,
+  "en": "unique one. And since C is an infinity category, we know it extends to the full standard three",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "唯一的一个。并且由于 C 是一个 ∞-范畴，我们知道它可以填满整个标准三"
+ },
+ {
   "line": 603,
   "en": "they define an equivalence relation for each of the hom sets.",
   "note": "译文人工修订（机器译文被相邻行带跑）",
   "cn": "它们为每个 Hom-集定义了一个等价关系。"
+ },
+ {
+  "line": 663,
+  "en": "in this model of quasi-categories for infinity categories",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "在用拟范畴为 ∞-范畴建模的这个模型里"
+ },
+ {
+  "line": 665,
+  "en": "So that's every Kan complex is an infinity groupoid.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "所以每个 Kan 复形都是一个 ∞-群胚。"
+ },
+ {
+  "line": 666,
+  "en": "So if you take any edge in the Kan complex X, right?",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "所以如果你取 Kan 复形 X 里的任意一条边，对吧？"
+ },
+ {
+  "line": 667,
+  "en": "Since this is a Kan complex,",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "由于这是 Kan 复形，"
+ },
+ {
+  "line": 668,
+  "en": "it has all-horn extension.",
+  "note": "'all-uniform extension'→'all-horn extension'",
+  "cn": "它所有的角都能填充。"
  }
 ]

@@ -49,6 +49,22 @@ audio { width: 100%; margin: 8px 0; flex: none; }
 .bitem:hover { background: #EBF3EF; }
 .bitem .bt { font-weight: bold; color: var(--brand); }
 .bitem .bd { color: var(--mut); font-size: 12px; margin-top: 2px; }
+.mini { font-size: 13px; padding: 6px 10px; border: 1px solid var(--line); background: #fff; color: var(--brand); border-radius: 6px; cursor: pointer; }
+.mini:hover { background: #EBF3EF; }
+/* 全部词条的面板 */
+.modal { position: fixed; inset: 0; background: rgba(26,46,38,.45); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
+.modal[hidden] { display: none; }
+.msheet { background: #fff; border-radius: 12px; width: min(760px, 100%); max-height: 86vh; display: flex; flex-direction: column; padding: 14px 16px; }
+.mhead { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+.mhead input { flex: 1; min-width: 160px; font-size: 14px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; }
+.mhead .mcount { font-size: 12px; color: var(--mut); }
+.mlist { overflow-y: auto; }
+.kbitem { padding: 8px 10px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.kbitem:hover { background: #EBF3EF; }
+.kbitem .kcn { font-weight: bold; color: var(--brand); }
+.kbitem .ktag { font-size: 12px; color: var(--mut); font-weight: normal; margin-left: 6px; }
+.kbitem .kdef { font-size: 13px; line-height: 1.55; margin-top: 2px; }
+.kbitem .kmore { font-size: 12px; color: var(--mut); margin-top: 2px; }
 @media (max-width: 820px) { .wrap { height: auto; } .row { flex-direction: column; } .col-r { min-width: 0; width: 100%; max-height: none; } .capbox { min-height: 260px; max-height: 60vh; } }
 </style>
 </head>
@@ -59,6 +75,8 @@ audio { width: 100%; margin: 8px 0; flex: none; }
     <label>选择讲次：</label>
     <select id="talksel"></select>
     <button class="gobtn" id="start">● 开始实时翻译</button>
+    <button class="mini" id="linkbtn" title="复制一条从这个时刻开始的链接（?talk=讲次&t=秒）">🔗 复制此处链接</button>
+    <button class="mini" id="kbbtn" title="查看全部收录的术语；点词条跳到本讲第一次讲到它的位置">📚 全部词条</button>
   </div>
   <div class="msg" id="msg">选择讲次后点「开始实时翻译」，音频播放器与字幕同步。</div>
   <div class="row">
@@ -76,6 +94,12 @@ audio { width: 100%; margin: 8px 0; flex: none; }
       <div class="explcard" id="explcard"><h3>译席解说</h3><div id="explbody"></div></div>
       <div class="blocklist"><h3>全部讲次</h3><div id="lecturelist"></div></div>
     </div>
+  </div>
+</div>
+<div class="modal" id="kbmodal" hidden>
+  <div class="msheet">
+    <div class="mhead"><b>定义 / 定理速查 · 全部词条</b><input id="kbq" placeholder="搜索术语或定义，例如 谱序列、Künneth"><span class="mcount" id="kbcount"></span><button class="mini" id="kbclose">关闭</button></div>
+    <div class="mlist" id="kblist"></div>
   </div>
 </div>
 <script src="demo_data.js"></script>
@@ -170,7 +194,33 @@ DEMO.talks.forEach((t, i) => {
   $("lecturelist").appendChild(div);
 });
 
-function startTalk() {
+// 直达链接 ?talk=<下拉里的序号，或 BV 号>&t=<秒>：打开就从这一讲的这一刻开始
+let pendingSeek = 0;
+function parseDeepLink() {
+  const q = new URLSearchParams(location.search);
+  const talk = q.get("talk"), t = parseFloat(q.get("t"));
+  let i = talk === null ? NaN : +talk;       // 没带 talk 参数时保持 NaN（+null 会变成 0）
+  if (talk !== null && isNaN(i)) {          // 不是序号：按 BV 号或讲次名找（下拉里的文字）
+    const low = talk.toLowerCase();
+    const hit = DEMO.talks.map((x, k) =>
+      ((x.meta.url || "") + " " + (x.meta.lect || "")).toLowerCase().includes(low) ? k : -1).filter(k => k >= 0);
+    i = hit.length ? (hit.find(k => /完整版/.test(DEMO.talks[k].meta.lect || "")) >= 0
+                        ? hit.find(k => /完整版/.test(DEMO.talks[k].meta.lect || "")) : hit[0]) : -1;
+  }                                         // 同一个 BV 号同时对应分段和完整版时取完整版（分段用序号或讲次名）
+  return { talk: Number.isInteger(i) && i >= 0 && i < DEMO.talks.length ? i : null, t: isFinite(t) && t > 0 ? t : 0 };
+}
+function deepLink(sec) {
+  return location.href.split(/[?#]/)[0] + "?talk=" + sel.value + "&t=" + Math.max(0, Math.round(sec));
+}
+// 跳到某个位置之后的收尾：字幕、速查卡片、解说都按新位置重来（解说卡片只在本块讲完后弹一次，
+// 不重置的话往回跳之后它会一直停在后面的那块）
+function afterSeek() {
+  shownExpl = -1; curIdx = -1;
+  KB_PICKER.reset();
+  updateCaps();
+}
+
+function startTalk(seekTo) {
   const i = +sel.value;
   curTalk = DEMO.talks[i];
   curBlocks = curTalk.blocks;
@@ -179,16 +229,73 @@ function startTalk() {
   shownExpl = -1; curIdx = -1;
   au.src = curTalk.audio;
   au.currentTime = 0;              // 每次都从头播放
-  $("msg").textContent = "已载入「" + (curTalk.meta.lect || curTalk.meta.series) + "」";
+  pendingSeek = seekTo || 0;
+  $("msg").textContent = "已载入「" + (curTalk.meta.lect || curTalk.meta.series) + "」"
+    + (pendingSeek ? "，从 " + fmtTime(pendingSeek) + " 开始（点播放）" : "");
   $("explcard").style.display = "none";
   KB_PICKER.reset();
   $("kbbody").innerHTML = '<div class="kempty">开始播放后，字幕里出现收录的术语时，这里显示它的定义。</div>';
   $("capbox").innerHTML = '<div class="kempty">开始播放后，这里显示最近说过的句子（最新在顶部，当前句高亮）。</div>';
+  if (pendingSeek) {                // 要等元数据到了才能定位
+    const seek = () => { au.currentTime = pendingSeek; afterSeek(); };
+    if (au.readyState >= 1) seek(); else au.addEventListener("loadedmetadata", seek, { once: true });
+  }
   au.play().catch(() => {});
 }
 sel.onchange = () => startTalk();
 $("start").onclick = () => startTalk();
 au.addEventListener("timeupdate", updateCaps);
+
+// ---- 复制直达链接 ----
+$("linkbtn").onclick = async () => {
+  if (!curTalk) return;
+  const url = deepLink(au.currentTime);
+  const label = "「" + (curTalk.meta.lect || curTalk.meta.series) + "」" + fmtTime(au.currentTime);
+  try {
+    await navigator.clipboard.writeText(url);
+    $("msg").textContent = "已复制直达链接（" + label + "），打开它就从这一刻开始。";
+  } catch (e) {                    // 剪贴板不可用（比如本地 file:// 打开时拒绝了权限）：让人手动复制
+    window.prompt("复制下面的链接（" + label + "）", url);
+  }
+};
+
+// ---- 全部词条的面板：搜索；点词条跳到本讲第一次讲到它的位置 ----
+function renderKBList(q) {
+  q = (q || "").trim().toLowerCase();
+  const all = Object.keys(KB);
+  const keys = all.filter(k => {
+    const d = KB[k];
+    return !q || (d.cn + " " + k.replace(/_/g, " ") + " " + d.def + " " + (d.detail || "") + " " + (d.example || "")).toLowerCase().includes(q);
+  });
+  $("kblist").innerHTML = keys.map(k => {
+    const d = KB[k];
+    return '<div class="kbitem" data-key="' + k + '"><div class="kcn">' + d.cn + '<span class="ktag">' + k.replace(/_/g, " ") + '</span></div>'
+      + '<div class="kdef">' + d.def + '</div>'
+      + (d.detail ? '<div class="kmore">背景：' + d.detail + '</div>' : '')
+      + (d.example ? '<div class="kmore">例子：' + d.example + '</div>' : '') + '</div>';
+  }).join("") || '<div class="kempty">没有匹配的词条</div>';
+  $("kbcount").textContent = keys.length + " / " + all.length;
+}
+function firstOccurrence(key) {     // 本讲第一句以这个词条为最佳命中的字幕；没有则 null
+  for (const b of curBlocks) for (const s of b.segments) if (matchKB(KB_ITEMS, s.en || "") === key) return s;
+  return null;
+}
+function closeKB() { $("kbmodal").hidden = true; }
+$("kbbtn").onclick = () => { renderKBList($("kbq").value); $("kbmodal").hidden = false; $("kbq").focus(); };
+$("kbclose").onclick = closeKB;
+$("kbq").oninput = () => renderKBList($("kbq").value);
+$("kbmodal").onclick = e => { if (e.target === $("kbmodal")) closeKB(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("kbmodal").hidden) closeKB(); });
+$("kblist").onclick = e => {
+  const item = e.target.closest(".kbitem");
+  if (!item || !curTalk) return;
+  const s = firstOccurrence(item.dataset.key);
+  if (!s) { $("msg").textContent = "这一讲里没有讲到「" + KB[item.dataset.key].cn + "」，换一个讲次试试。"; return; }
+  closeKB();
+  au.currentTime = Math.max(0, s.start + LAG);   // 字幕比音频滞后 LAG 秒
+  afterSeek();
+  if (au.paused) au.play().catch(() => {});
+};
 
 // 最多渲染多少句；实际能看到几句由字幕框高度决定（框越高看到越多）
 const SHOW_MAX = 40;
@@ -251,6 +358,10 @@ function updateCaps() {
     }
   });
 }
+
+// 带了 ?talk=…（或只有 ?t=…，那就是第一个讲次）的链接：打开就定位到那一刻（浏览器不一定允许自动播放，点一下播放即可）
+const DEEP = parseDeepLink();
+if (DEEP.talk !== null || DEEP.t > 0) { sel.value = String(DEEP.talk === null ? 0 : DEEP.talk); startTalk(DEEP.t); }
 </script>
 </body>
 </html>

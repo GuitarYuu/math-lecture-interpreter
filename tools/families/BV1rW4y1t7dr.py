@@ -21,6 +21,13 @@ SPECIAL = {
     # 第 191 句：Landweber 定理构造的是高度 n 的谱（pn 应是讲者对 n 型谱的记号，没动，待听原音）。
     #             下一块是等了两分钟再接着讲（speakers cut off = 连接断了）。
     191: [(r"called high end called pn", "called height n, called pn", "high end=height n（色层的高度）")],
+    # 2026-12-10 过目解说时又看到的（记号被识别成了词）
+    194: [(r"that MU star key is trivial", "that MU_*(T) is trivial", "star key = _*(T)：望远镜 T 的 MU-同调平凡（上一行 mu acyclic 的另一种说法）")],
+    198: [(r"this is b0, b1, until bn-1\.", "this is v0, v1, until v_{n-1}.",
+           "构造 n 型谱 P_n 用的是 v₀, v₁, …, v_{n−1}（下面 P₀ 就是 BP）；b = v 的误听")],
+    265: [(r"K\(m\) star key", "K(m)_*(T)", "star key = _*(T)")],
+    277: [(r"the Allen-Bert-McLean spectra", "the Eilenberg-MacLane spectra",
+           "域谱只有 Morava K-理论与 Eilenberg–MacLane 谱 HF；同规则库里的 allen-brown-mclean / Eilenburg McClain")],
 }
 
 CN = {
@@ -32,6 +39,10 @@ CN = {
     187: "x 是幂零的，只需证明 x 在 mu 中的像是平凡的。",
     188: "根据引理一，要证明 x 是幂零的，只需证明",
     191: "一些一些谱，称为高度 n 的谱，叫做 pn，哎呀，看来我们的扬声器断开了",
+    194: "也就是 MU_*(T) 是平凡的。",
+    198: "也就是 v₀、v₁，直到 v_{n−1}。接下来有些细节我要跳过，比如",
+    265: "K(m)_*(T)",
+    277: "我认为只有 K(m) 谱和定义域的 Eilenberg–MacLane 谱满足这个条件，因为",
 }
 
 RULES = []

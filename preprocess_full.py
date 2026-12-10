@@ -578,17 +578,50 @@ def manual_explain_layer(out, expl, report=None):
     return res
 
 
+_TERMS = None
+
+
+def normalize_terms(text):
+    """字幕译文与解说里的术语写法归一：assets/term_normalize.json 里的 [旧写法, 新写法] 按顺序做子串替换。
+    模型原文（progress.json）不动，只在写 demo_data.js 时套用——同一术语模型会用几种写法
+    （无穷范畴 / ∞-范畴、群oid / 广群 / 群胚、smash积 / 压积、同调 / 同伦写错），逐块打补丁不如集中处理。
+    只收不会有歧义的写法；有歧义的（比如单独的「无穷群」「同调代数」）不放进表里。"""
+    global _TERMS
+    if _TERMS is None:
+        _TERMS = [(a, b) for a, b in (load_json(os.path.join(ROOT, "assets", "term_normalize.json"), []) or [])]
+    for a, b in _TERMS:
+        if a in text:
+            text = text.replace(a, b)
+    return text
+
+
+# 模型解说里「对着字幕猜」的句子：评论识别本身的，或对字幕里一段英文猜「应该是 / 可能是指」什么。
+# 早先的提示词要求解说指出误听的正确说法，结果每块都带一句，而且十有八九猜错；观众也不需要知道字幕是怎么错的
+# （字幕的问题走人工修订）。只在写 demo_data.js 时删，人工修订过的块不经过这一步。
+ASR_META = re.compile(r"误听|识别错误|语音识别|听错")
+ASR_GUESS = re.compile(r"[\"“][^\"”]{1,70}[\"”][^。]{0,45}(应该是|可能是指|可能指的是|应为|应是)")
+
+
+def clean_explanation(text):
+    parts = [p for p in re.split(r"(?<=。)", text) if p.strip()]
+    kept = [p for p in parts if not (ASR_META.search(p) or ASR_GUESS.search(p))]
+    return "".join(kept).strip() if kept else text      # 整块都是这种句子时保留原样，不留下空白卡片
+
+
 def write_demo(out, meta, segs, blocks, prog):
     """写出播放器用的 demo_data.js（单讲格式）。"""
     start = block_starts(blocks)
     expl = manual_explain_layer(out, prog.get("expl", {}))
+    manual = {str(f["block"] - 1) for f in (load_json(os.path.join(out, "manual_explain.json"), None) or [])}
     demo_blocks = []
     for bi, block in enumerate(blocks):
         lo, hi = start[bi], start[bi] + len(block)
+        e = expl.get(str(bi), "")
         demo_blocks.append({
             "block": bi + 1, "start": round(block[0]["start"], 2), "end": round(block[-1]["end"], 2),
-            "explain_at": round(block[-1]["end"] + 1.0, 2), "explanation": expl.get(str(bi), ""),
-            "segments": [{"start": s["start"], "end": s["end"], "en": f, "cn": c, "orig": s["text"]}
+            "explain_at": round(block[-1]["end"] + 1.0, 2),
+            "explanation": normalize_terms(e if str(bi) in manual else clean_explanation(e)),
+            "segments": [{"start": s["start"], "end": s["end"], "en": f, "cn": normalize_terms(c), "orig": s["text"]}
                          for s, f, c in zip(segs[lo:hi], prog["fixed"][lo:hi], prog["cn"][lo:hi])],
         })
     data = {"meta": meta, "audio": "audio/talk.mp3", "blocks": demo_blocks}

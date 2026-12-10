@@ -98,20 +98,21 @@ def main():
         # 解说的人工修订层（该讲目录下的 manual_explain.json）：写 demo_data.js 时套上，
         # 进度里的解说保持模型原文；旧片段找不到（解说被重新生成过）的条目不改、只报告
         b2 = [segs[:2], segs[2:4]]
-        prog_e = {"fixed": ["line a", "line b", "line c", "line d"], "cn": ["甲", "乙", "丙", "丁"],
-                  "expl": {"0": "圆周的悬置是环面。", "1": "原样的一段。"}}
+        prog_e = {"fixed": ["line a", "line b", "line c", "line d"], "cn": ["甲", "乙", "这里的 smash积 是广群", "丁"],
+                  "expl": {"0": "圆周的悬挂是环面。", "1": "原样的一段。"}}
         json.dump([{"block": 1, "old": "是环面", "new": "是球面", "note": ""},
                    {"block": 1, "old": "重新生成后才有的措辞", "new": "x", "note": ""},
-                   {"block": 2, "old": None, "new": "整段替换的新解说", "note": ""},
+                   {"block": 2, "old": None, "new": "整段替换的新解说，这里的\"x\"应该是\"y\"的误听。", "note": ""},
                    {"block": 3, "old": "x", "new": "y", "note": ""}],
                   open(os.path.join(d, "manual_explain.json"), "w", encoding="utf-8"), ensure_ascii=False)
         report = []
         with contextlib.redirect_stdout(io.StringIO()):
             pf.manual_explain_layer(d, prog_e["expl"], report)
             pf.write_demo(d, {}, segs, b2, prog_e)
-        expl_layered = [b["explanation"] for b in json.loads(
-            open(os.path.join(d, "demo_data.js"), encoding="utf-8").read()
-            [len("window.DEMO = "):].rstrip(";\r\n "))["blocks"]]
+        data_e = json.loads(open(os.path.join(d, "demo_data.js"), encoding="utf-8").read()
+                            [len("window.DEMO = "):].rstrip(";\r\n "))["blocks"]
+        expl_layered = [b["explanation"] for b in data_e]
+        cn_layered = [s["cn"] for b in data_e for s in b["segments"]]
 
     stages = [s for s, _ in first_run]
     audits = [lines for s, lines in first_run if s == "audit"]
@@ -149,8 +150,16 @@ def main():
     check("续跑的结果与一次跑完的一致",
           prog2["fixed"] == prog["fixed"] and prog2["cn"] == prog["cn"])
     check("解说的人工修订：写 demo_data.js 时套上，进度里的解说保持模型原文",
-          expl_layered == ["圆周的悬置是球面。", "整段替换的新解说"]
-          and prog_e["expl"] == {"0": "圆周的悬置是环面。", "1": "原样的一段。"})
+          expl_layered == ["圆周的悬置是球面。", "整段替换的新解说，这里的\"x\"应该是\"y\"的误听。"]
+          and prog_e["expl"] == {"0": "圆周的悬挂是环面。", "1": "原样的一段。"})
+    check("术语写法归一：写 demo_data.js 时套到译文和解说上，进度文件里保持原文",
+          cn_layered == ["甲", "乙", "这里的 压积 是群胚", "丁"] and prog_e["cn"][2] == "这里的 smash积 是广群"
+          and expl_layered[0] == "圆周的悬置是球面。")
+    check("解说里对着字幕猜的句子写出时删掉；整块都是时不留空；人工修订过的块不动（上面第 2 块原样）",
+          pf.clean_explanation("第一句。这里的\"K\"应该是\"K(n)\"的简写，是常见概念。这里的\"x\"是\"y\"的误听。最后一句。")
+          == "第一句。最后一句。"
+          and pf.clean_explanation("这里的\"x\"是\"y\"的误听。") == "这里的\"x\"是\"y\"的误听。"
+          and "误听" in expl_layered[1])
     check("解说的人工修订：旧片段找不到（解说被重新生成过）就不改并报告，没有解说的块也报告",
           [s for _, s in report] == ["套用", "套不上：解说已重新生成、旧片段找不到，要重新看过再改",
                                      "整段替换", "这块还没有解说，没套"])

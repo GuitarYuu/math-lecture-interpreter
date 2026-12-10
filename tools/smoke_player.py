@@ -5,7 +5,10 @@ tools/kb_stats.py 跑的是同一段逻辑，但 DOM 是假的；这里补上真
 不开窗口、不动鼠标（--headless + 独立的临时 user-data-dir），页面用临时副本，不动 D:\\译席演示。
 
 用法：python tools/smoke_player.py [--talk 0] [--src D:\\译席演示]
+                                   [--query "talk=0&t=120" --expect-deep 0|120]    # 测直达链接
+页面里新加了按钮、面板之类的交互，就在 INJECT 末尾照样驱动一遍、把结果写进 data-* 属性，再在下面加检查。
 """
+
 import argparse
 import html
 import json
@@ -22,8 +25,10 @@ BROWSERS = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
             r"C:\Program Files\Google\Chrome\Application\chrome.exe"]
 
 # 没有音频也能走渲染逻辑：把 currentTime 固定成想要的值，再手动派发 timeupdate
+# （先记下页面载入时的直达链接状态——下面的 startTalk() 会把它冲掉）
 INJECT = """
 <script>
+const deep0 = sel.value + "|" + pendingSeek;
 sel.value = "%d"; startTalk();
 Object.defineProperty(au, "currentTime", {value: 0, writable: true, configurable: true});
 const seq = [], eseq = []; let lastE = "", lastK = KB_PICKER.current(), errors = [];
@@ -35,9 +40,26 @@ const tick = t => {
   const e = $("explbody").textContent; if (e !== lastE) { eseq.push(e); lastE = e; }
 };
 for (let t = 0; t <= end; t += 0.5) tick(t);
+// 直达链接与「全部词条」面板
+let link = "", kbinfo = "";
+try {
+  link = deepLink(83).split("?")[1];
+  $("kbbtn").click();
+  const all = document.querySelectorAll("#kblist .kbitem").length;
+  $("kbq").value = "brown"; $("kbq").dispatchEvent(new Event("input"));
+  const hit = Array.from(document.querySelectorAll("#kblist .kbitem")).map(x => x.dataset.key).join(",");
+  const key = Object.keys(KB).find(k => firstOccurrence(k));
+  const at = key ? Math.round(firstOccurrence(key).start) : -1;
+  const open = !$("kbmodal").hidden;
+  closeKB();
+  kbinfo = [all, hit, key, at, open + "/" + $("kbmodal").hidden].join("|");
+} catch (e) { kbinfo = "ERR " + e.message; }
 document.body.setAttribute("data-kb-seq", seq.join(","));
 document.body.setAttribute("data-expl-seq", eseq.join("|"));
 document.body.setAttribute("data-errors", errors.join("|"));
+document.body.setAttribute("data-deep", deep0);
+document.body.setAttribute("data-link", link);
+document.body.setAttribute("data-kbinfo", kbinfo);
 </script>
 </body>"""
 
@@ -46,6 +68,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--talk", type=int, default=0, help="第几个讲次（下拉里的序号，从 0 起）")
     ap.add_argument("--src", default=r"D:\译席演示", help="演示包目录")
+    ap.add_argument("--query", default=None,
+                    help="页面地址后面带的查询串（测直达链接），例如 \"talk=0&t=120\"；默认不带")
+    ap.add_argument("--expect-deep", default=None,
+                    help="配合 --query：页面载入后应处的「讲次序号|定位秒数」，例如 0|120")
     args = ap.parse_args()
     browsers = [p for p in BROWSERS if os.path.exists(p)]
     if not browsers:
@@ -71,7 +97,8 @@ def main():
         for i, browser in enumerate(browsers):
             r = subprocess.run([browser, "--headless=new", "--disable-gpu", "--no-first-run", "--allow-file-access-from-files",
                                 "--user-data-dir=" + os.path.join(d, "profile%d" % i), "--virtual-time-budget=8000",
-                                "--dump-dom", "file:///" + page.replace("\\", "/")], capture_output=True, timeout=180)
+                                "--dump-dom", "file:///" + page.replace("\\", "/") + ("?" + args.query if args.query else "")],
+                               capture_output=True, timeout=180)
             dom = r.stdout.decode("utf-8", "replace")
             if dom.strip():
                 break
@@ -114,6 +141,23 @@ def main():
     check("这一讲弹出的速查卡片都是词库里的词条（%d 张）" % len(cards), bool(cards) and set(cards) <= kb_keys)
     caps = re.findall(r'<div class="capline (now|age\d|old)"', dom)
     check("字幕列表已渲染、当前句高亮", len(caps) > 5 and caps[0] == "now")
+
+    # 直达链接与「全部词条」面板
+    deep = attr("data-deep")
+    if not deep:
+        check("页面里有直达链接的状态（旧版播放器没有这两个按钮）", False)
+    else:
+        check("直达链接：不带参数打开不自动定位，带 talk / t 时选中讲次并记下定位时间",
+              deep == (args.expect_deep if args.expect_deep else "0|0"))
+        check("「复制此处链接」生成的链接指向本讲当前时刻", attr("data-link") == "talk=%d&t=83" % args.talk)
+        info = (attr("data-kbinfo") or "").split("|")
+        hit = set(filter(None, info[1].split(","))) if len(info) == 5 else set()
+        check("「全部词条」面板：列出词库全部 %d 条、按关键字筛出的都是词库词条、能在本讲里定位词条、能关闭"
+              % len(kb_keys),
+              len(info) == 5 and info[0] == str(len(kb_keys)) and bool(hit) and hit <= kb_keys
+              and info[2] in kb_keys and float(info[3]) >= 0 and info[4] == "true/true")
+        if len(info) != 5:
+            print("   data-kbinfo = %r" % attr("data-kbinfo"))
     print("讲次：%s｜速查卡片 %s" % (talk["meta"].get("lect"), " ".join(cards)))
     print("ALL PASS" if ok else "有失败项")
     sys.exit(0 if ok else 1)

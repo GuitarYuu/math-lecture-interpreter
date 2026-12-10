@@ -40,11 +40,6 @@
   "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
  },
  {
-  "line": 265,
-  "en": "the fact that K(m) star key",
-  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
- },
- {
   "line": 270,
   "en": "one by one, you can use the K(m). K(m) is kind of like a slice of that, and you can use K(m) to",
   "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
@@ -62,11 +57,6 @@
  {
   "line": 275,
   "en": "And what's even greater is that K(m) satisfies the Kunneth theorem.",
-  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
- },
- {
-  "line": 277,
-  "en": "I think only the K(m) spectra and the Allen-Bert-McLean spectra of our fields satisfy that because",
   "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
  },
  {
@@ -139,7 +129,31 @@
  {
   "line": 191,
   "en": "some some spectra called height n, called pn so oops it seems that our speakers cut off",
-  "note": "'called high end called pn'→'called height n, called pn'",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
   "cn": "一些一些谱，称为高度 n 的谱，叫做 pn，哎呀，看来我们的扬声器断开了"
+ },
+ {
+  "line": 194,
+  "en": "that MU_*(T) is trivial.",
+  "note": "'that MU star key is trivial'→'that MU_*(T) is trivial'",
+  "cn": "也就是 MU_*(T) 是平凡的。"
+ },
+ {
+  "line": 198,
+  "en": "and this is v0, v1, until v_{n-1}. So I'm going to skip the details about, for example,",
+  "note": "'this is b0, b1, until bn-1.'→'this is v0, v1, until v_{n-1}.'",
+  "cn": "也就是 v₀、v₁，直到 v_{n−1}。接下来有些细节我要跳过，比如"
+ },
+ {
+  "line": 265,
+  "en": "the fact that K(m)_*(T)",
+  "note": "'K(m) star key'→'K(m)_*(T)'",
+  "cn": "K(m)_*(T)"
+ },
+ {
+  "line": 277,
+  "en": "I think only the K(m) spectra and the Eilenberg-MacLane spectra of our fields satisfy that because",
+  "note": "'the Allen-Bert-McLean spectra'→'the Eilenberg-MacLane spectra'",
+  "cn": "我认为只有 K(m) 谱和定义域的 Eilenberg–MacLane 谱满足这个条件，因为"
  }
 ]

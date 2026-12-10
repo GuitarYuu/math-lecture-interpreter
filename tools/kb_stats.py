@@ -34,8 +34,10 @@ function el(id) {
            play() { return Promise.resolve(); } };
 }
 const byId = {};
-global.document = { getElementById(id) { return byId[id] || (byId[id] = el(id)); }, createElement() { return el('anon'); } };
+global.document = { getElementById(id) { return byId[id] || (byId[id] = el(id)); }, createElement() { return el('anon'); },
+                    addEventListener() {} };          // 页面顶层会给 document 挂键盘监听（词库面板的 Esc）
 global.window = global;
+global.location = { search: "", href: "file:///demo/index.html" };   // 解析直达链接用；这里不带参数
 """
 
 # 与播放器脚本拼在同一个作用域里跑，可以直接用它的变量和函数

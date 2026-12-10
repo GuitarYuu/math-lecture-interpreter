@@ -20,3 +20,6 @@ demo_stage_full/*/audio/
 
 # 重切分段演示前的本地备份（tools/rebuild_segment.py）；旧版本在 git 历史里也有
 demo_stage*/backup_*/
+
+# kb_stats.py 每次生成的临时模拟脚本
+results/_kb_sim.js
