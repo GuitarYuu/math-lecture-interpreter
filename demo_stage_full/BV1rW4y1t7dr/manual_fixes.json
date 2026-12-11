@@ -5,11 +5,6 @@
   "note": "第一轮审校（无讲座题目）漏改：six sub-category theorem 应为 thick subcategory theorem（讲座题目）"
  },
  {
-  "line": 7,
-  "en": "So we know that pi star of K(n) is isomorphic to Fp and Vn plus minus one.",
-  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
- },
- {
   "line": 15,
   "en": "then we claim that E has the structure of K(n) module. For some, N can be equal to infinity.",
   "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
@@ -65,11 +60,6 @@
   "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
  },
  {
-  "line": 281,
-  "en": "of K(m) star x tensor with itself over K(m) star and that's because this is a field and you see that",
-  "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
- },
- {
   "line": 377,
   "en": "and that's because y has dimension greater than n. Therefore, we know that the K(m) homology",
   "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
@@ -83,6 +73,12 @@
   "line": 383,
   "en": "the K(m) for all m, they detect the nilpotents. So there exists a power of this map. So this is G",
   "note": "记号统一：Morava K-理论在全讲统一写作 K(n) / K(m)"
+ },
+ {
+  "line": 7,
+  "en": "So we know that π_*(K(n)) is isomorphic to F_p[v_n^{±1}].",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "我们知道 π_*(K(n)) 同构于 F_p[v_n^{±1}]。"
  },
  {
   "line": 171,
@@ -145,6 +141,90 @@
   "cn": "也就是 v₀、v₁，直到 v_{n−1}。接下来有些细节我要跳过，比如"
  },
  {
+  "line": 223,
+  "en": "trivial. It should be trivial for certain n. So there exists n such that P_n ∧ T is trivial.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "平凡的。对某个 n 应当是平凡的。所以存在 n 使得 P_n ∧ T 是平凡的。"
+ },
+ {
+  "line": 224,
+  "en": "So our goal in the end, our goal is to show that this is trivial. The P_0 ∧ T is trivial.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "我们最终的目标，就是证明它是平凡的：P_0 ∧ T 是平凡的。"
+ },
+ {
+  "line": 226,
+  "en": "right? Decreasingly. We use this to prove that P_{n-1} ∧ T is trivial, P_{n-2} ∧ T is trivial, etc. One by one",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "对吧？递减地。我们用它来证明 P_{n−1} ∧ T 是平凡的、P_{n−2} ∧ T 是平凡的，等等"
+ },
+ {
+  "line": 227,
+  "en": "until the P_0 ∧ T is trivial and that's our strategy in this proof. So we by proof by induction",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "直到 P_0 ∧ T 是平凡的，这就是这个证明的策略。所以我们用归纳法"
+ },
+ {
+  "line": 229,
+  "en": "between P_m and P_{m+1} and remember that so we are going to use the induction so we assume",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "在 P_m 与 P_{m+1} 之间的映射，记住这一点；我们要用归纳法，所以假设"
+ },
+ {
+  "line": 230,
+  "en": "that P_{m+1} ∧ T is trivial so we start from this assumption assume that then our goal",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "P_{m+1} ∧ T 是平凡的；从这个假设出发，那么我们的目标"
+ },
+ {
+  "line": 237,
+  "en": "that the v_m multiplication is invertible here and therefore it's isomorphic. Since it's invertible,",
+  "note": "'the VM multiplication is invertible'→'the v_m multiplication is invertible'",
+  "cn": "这里的 v_m 乘法是可逆的，因此它是同构的。由于它是可逆的，"
+ },
+ {
+  "line": 238,
+  "en": "these two are the same. And then here is the magic. We know that P_m is a module,",
+  "note": "'We know that PM is a module'→'We know that P_m is a module'",
+  "cn": "这两个是相同的。然后这里是神奇的一步。我们知道 P_m 是一个模，"
+ },
+ {
+  "line": 239,
+  "en": "sorry, P_m is a module over MU, actually MU_*, then here we are going to use, consider this",
+  "note": "'sorry, PM is a module over MU, actually MU*'→'sorry, P_m is a module over MU, actually MU_*'",
+  "cn": "抱歉，P_m 是 MU 上的模，更准确地说 MU_* 上的模，那么在这里我们要用、考虑这"
+ },
+ {
+  "line": 240,
+  "en": "one instead. This is a module over MU with BP inverted. So, I mean, since this BP_*(T)",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "这一个。这是 MU 上的模，并且把 BP 的元素取了逆。所以，我是说，由于这个 BP_*(T)"
+ },
+ {
+  "line": 241,
+  "en": "is isomorphic to BP_*(T) with BP inverted.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "同构于取逆之后的 BP_*(T)。"
+ },
+ {
+  "line": 242,
+  "en": "So you can consider this one BP, with BP inverted, and then _*(T).",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "所以你可以考虑这一个：BP，把 BP 取逆，然后取 _*(T)。"
+ },
+ {
+  "line": 247,
+  "en": "BP inverse_*(T) is trivial.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "BP-inverse_*(T) 是平凡的。"
+ },
+ {
+  "line": 261,
+  "en": "E_1 ∧ T, E_0 ∧ T, E_1 ∧ T, they are all trivial one by one. And if we already know this,",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "E_1 ∧ T、E_0 ∧ T、E_1 ∧ T，它们一个接一个都是平凡的。如果我们已经知道这一点，"
+ },
+ {
   "line": 265,
   "en": "the fact that K(m)_*(T)",
   "note": "译文人工修订（机器译文被相邻行带跑）",
@@ -157,9 +237,33 @@
   "cn": "我认为只有 K(m) 谱和定义域的 Eilenberg–MacLane 谱满足这个条件，因为"
  },
  {
+  "line": 281,
+  "en": "of K(m)_*(x) tensor with itself over K(m)_* and that's because this is a field and you see that",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "K(m)_*(x) 在 K(m)_* 上与自身的张量积，这是因为它是域"
+ },
+ {
+  "line": 342,
+  "en": "and dx is behave like the V^* here.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "而 DX 在这里扮演 V^* 的角色。"
+ },
+ {
+  "line": 374,
+  "en": "And then we consider the g_*.",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "然后我们考虑 g_*。"
+ },
+ {
   "line": 386,
   "en": "the Spanier-Whitehead dual itself is kind of a ring spectrum so you can you can you can multiply",
-  "note": "'the spanning Whitehead itself is kind of a ring spectrum'→'the Spanier-Whitehead dual itself is kind of a ring spectrum'",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
   "cn": "Spanier–Whitehead 对偶本身有点像环谱，所以你可以让它"
+ },
+ {
+  "line": 413,
+  "en": "for example, if x^{m+1} is trivial, is nilpotent,",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
+  "cn": "比如说，如果 x 的 m+1 次幂是平凡的，是幂零的，"
  }
 ]

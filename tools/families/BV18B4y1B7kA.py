@@ -25,6 +25,10 @@ SPECIAL = {
            "原始识别是 Povey（= Hovey），第一遍纠错把它改成了 Schwede；"
            "对称谱的论文是 Hovey–Shipley–Smith（Symmetric spectra, 2000）")],
     236: [(r"Carrie said the same thing", "Cary said the same thing", "同第 13 句")],
+    # 2026-12-11 过目解说时看到的：论文标题。按发表时的题目改（外部知识，可对照幻灯片核实）
+    148: [(r"Is There a Convenient Notion of Spectra\?", "Is There a Convenient Category of Spectra?",
+           "Lewis 这篇论文的题目是 Is there a convenient category of spectra?（上一句说的也是"
+           " no notion of category of spectra satisfy the axiom，notion/category 被听串了）")],
 }
 
 CN = {
@@ -56,6 +60,7 @@ CN = {
     237: "Σₙ-等变的换成 O-等变的（O 是正交群），那么一切",
     238: "都照搬过来，就得到正交谱。不过，理解正交谱最现代的方式，是去构造一个正交范畴，",
     239: "把正交谱看成从这个范畴出发的一个函子，",
+    148: "《有没有一种方便的谱的范畴？》这是一篇写得非常好的论文。",
 }
 
 RULES = []

@@ -7,7 +7,7 @@
  {
   "line": 13,
   "en": "Oh, it's Cary's note. Cary Malkiewich's note, the stable homotopy category.",
-  "note": "\"it's Carrie's note. Carrie Milkwich's note\"→\"it's Cary's note. Cary Malkiewich's note\"",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
   "cn": "哦，是 Cary 的笔记。Cary Malkiewich 的笔记，《稳定同伦范畴》"
  },
  {
@@ -15,6 +15,12 @@
   "en": "spectrum that is loop infinity and the suspension infinity. And we also want them to keep the",
   "note": "译文人工修订（机器译文被相邻行带跑）",
   "cn": "谱之间的伴随关系，即 Ω∞（无穷环路）与 Σ∞（无穷悬置）。并且我们也想要它们保持"
+ },
+ {
+  "line": 148,
+  "en": "Is There a Convenient Category of Spectra? That's a very well-written paper.",
+  "note": "'Is There a Convenient Notion of Spectra?'→'Is There a Convenient Category of Spectra?'",
+  "cn": "《有没有一种方便的谱的范畴？》这是一篇写得非常好的论文。"
  },
  {
   "line": 152,
@@ -67,13 +73,13 @@
  {
   "line": 173,
   "en": "Also, this picture, I steal it from Cary's notes, so credit for him.",
-  "note": "'from Carriés notes'→\"from Cary's notes\"",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
   "cn": "还有这张图，我是从 Cary 的笔记里拿的，功劳归他。"
  },
  {
   "line": 174,
   "en": "And then later, Hovey, Shipley, and Smith have this notion of symmetric spectra.",
-  "note": "'Schwede, Shipley, and Smith'→'Hovey, Shipley, and Smith'",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
   "cn": "后来，Hovey、Shipley 和 Smith 提出了对称谱的概念。"
  },
  {
@@ -103,7 +109,7 @@
  {
   "line": 236,
   "en": "because it's almost the same, and Cary said the same thing, sorry. Yeah, so if you replace",
-  "note": "'Carrie said the same thing'→'Cary said the same thing'",
+  "note": "译文人工修订（机器译文被相邻行带跑）",
   "cn": "因为它几乎是一样的，Cary 也讲过同样的内容，抱歉。好，所以如果你把"
  },
  {

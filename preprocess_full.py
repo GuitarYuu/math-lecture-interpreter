@@ -597,14 +597,17 @@ def normalize_terms(text):
 
 # 模型解说里「对着字幕猜」的句子：评论识别本身的，或对字幕里一段英文猜「应该是 / 可能是指」什么。
 # 早先的提示词要求解说指出误听的正确说法，结果每块都带一句，而且十有八九猜错；观众也不需要知道字幕是怎么错的
-# （字幕的问题走人工修订）。只在写 demo_data.js 时删，人工修订过的块不经过这一步。
+# （字幕的问题走人工修订）。只在写 demo_data.js 时删。人工修订过的块同样删，但只删原样来自模型原文的句子：
+# 人工写进去的文字里常有「字幕里识别成了 ×」这类备注，要保留。
 ASR_META = re.compile(r"误听|识别错误|语音识别|听错")
 ASR_GUESS = re.compile(r"[\"“][^\"”]{1,70}[\"”][^。]{0,45}(应该是|可能是指|可能指的是|应为|应是)")
 
 
-def clean_explanation(text):
+def clean_explanation(text, raw=None):
+    """raw 是这块解说的模型原文：给了它，就只删「原样出自模型原文」的猜测句。"""
     parts = [p for p in re.split(r"(?<=。)", text) if p.strip()]
-    kept = [p for p in parts if not (ASR_META.search(p) or ASR_GUESS.search(p))]
+    kept = [p for p in parts
+            if not ((ASR_META.search(p) or ASR_GUESS.search(p)) and (raw is None or p in raw))]
     return "".join(kept).strip() if kept else text      # 整块都是这种句子时保留原样，不留下空白卡片
 
 
@@ -612,6 +615,7 @@ def write_demo(out, meta, segs, blocks, prog):
     """写出播放器用的 demo_data.js（单讲格式）。"""
     start = block_starts(blocks)
     expl = manual_explain_layer(out, prog.get("expl", {}))
+    raw_expl = prog.get("expl", {})
     manual = {str(f["block"] - 1) for f in (load_json(os.path.join(out, "manual_explain.json"), None) or [])}
     demo_blocks = []
     for bi, block in enumerate(blocks):
@@ -620,7 +624,8 @@ def write_demo(out, meta, segs, blocks, prog):
         demo_blocks.append({
             "block": bi + 1, "start": round(block[0]["start"], 2), "end": round(block[-1]["end"], 2),
             "explain_at": round(block[-1]["end"] + 1.0, 2),
-            "explanation": normalize_terms(e if str(bi) in manual else clean_explanation(e)),
+            "explanation": normalize_terms(clean_explanation(e, raw_expl.get(str(bi), "")) if str(bi) in manual
+                                           else clean_explanation(e)),
             "segments": [{"start": s["start"], "end": s["end"], "en": f, "cn": normalize_terms(c), "orig": s["text"]}
                          for s, f, c in zip(segs[lo:hi], prog["fixed"][lo:hi], prog["cn"][lo:hi])],
         })
